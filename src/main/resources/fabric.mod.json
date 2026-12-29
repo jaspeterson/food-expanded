@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "food_expanded",
+	"version": "${version}",
+	"name": "Food Expanded",
+	"description": "An expansion for Farmer's Delight.",
+	"authors": [
+		"Joseph Peterson"
+	],
+	"contact": {
+		"sources": "https://github.com/jaspeterson/food-expanded"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.jaspeterson.foodexpanded.FoodExpanded"
+		],
+		"client": [
+			"io.github.jaspeterson.foodexpanded.client.FoodExpandedClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*",
+		"farmersdelight": "*"
+	}
+}

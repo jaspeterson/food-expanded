@@ -1,0 +1,4 @@
+# Codex loads this only after you trust the project folder.
+# Blockbench must be open with the MCP plugin loaded.
+[mcp_servers.blockbench]
+url = "http://localhost:3000/bb-mcp"
