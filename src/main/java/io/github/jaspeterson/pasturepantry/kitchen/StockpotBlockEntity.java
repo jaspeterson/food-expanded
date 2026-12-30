@@ -2,12 +2,11 @@ package io.github.jaspeterson.pasturepantry.kitchen;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModRecipes;
+import io.github.jaspeterson.pasturepantry.ModSounds;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.Level;
@@ -78,7 +77,7 @@ public class StockpotBlockEntity extends CookwareBlockEntity<StockpotRecipe> {
 					pot.particles(server, ParticleTypes.BUBBLE_POP, 1, SURFACE);
 				}
 				if (time % 60 == 0) {
-					level.playSound(null, pos, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 0.4F, 0.8F);
+					pot.playSound(ModSounds.STOCKPOT_SIMMER);
 				}
 				if (pot.progress >= pot.recipe().get().time()) {
 					pot.finish();
@@ -87,7 +86,7 @@ public class StockpotBlockEntity extends CookwareBlockEntity<StockpotRecipe> {
 			case NEEDS_STIR -> {
 				// A rolling boil and steam, easy to tell from a simmer.
 				if (pot.waited % 20 == 0) {
-					level.playSound(null, pos, SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.BLOCKS, 1.0F, 0.6F);
+					pot.playSound(ModSounds.STOCKPOT_BOIL);
 				}
 				if (time % 3 == 0) {
 					pot.particles(server, ParticleTypes.BUBBLE_POP, 4, SURFACE);
@@ -107,6 +106,7 @@ public class StockpotBlockEntity extends CookwareBlockEntity<StockpotRecipe> {
 	}
 
 	void celebrate(ServerLevel level) {
+		this.playSound(ModSounds.PERFECT);
 		this.particles(level, ParticleTypes.HAPPY_VILLAGER, 6, SURFACE);
 	}
 
@@ -118,7 +118,7 @@ public class StockpotBlockEntity extends CookwareBlockEntity<StockpotRecipe> {
 		}
 		this.container = finished.container().map(ItemStackTemplate::create).orElse(ItemStack.EMPTY);
 		this.returnRemainders();
-		this.level.playSound(null, this.worldPosition, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 1.0F, 1.2F);
+		this.playSound(ModSounds.STOCKPOT_DONE);
 		this.sync();
 	}
 

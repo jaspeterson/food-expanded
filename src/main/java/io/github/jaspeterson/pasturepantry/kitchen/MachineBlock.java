@@ -2,6 +2,7 @@ package io.github.jaspeterson.pasturepantry.kitchen;
 
 import java.util.function.Supplier;
 
+import io.github.jaspeterson.pasturepantry.ModSounds;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 
 import net.minecraft.core.BlockPos;
@@ -10,7 +11,6 @@ import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -74,7 +74,7 @@ public class MachineBlock extends CookwareBlock {
 		if (!level.isClientSide()) {
 			machine.add(stack, room);
 			stack.consume(room, player);
-			playSound(level, pos, SoundEvents.ITEM_FRAME_ADD_ITEM);
+			ModSounds.play(level, pos, ModSounds.PUT);
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -95,7 +95,7 @@ public class MachineBlock extends CookwareBlock {
 			machine.work();
 		} else if (!machine.output().isEmpty() || !machine.isEmpty() && player.isSecondaryUseActive()) {
 			ServingBlock.giveTo(player, machine.takeOut());
-			playSound(level, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM);
+			ModSounds.play(level, pos, ModSounds.TAKE);
 		} else {
 			tell(level, player, machine.isEmpty() ? "empty" : "needs_more");
 		}
@@ -106,7 +106,7 @@ public class MachineBlock extends CookwareBlock {
 	void showWork(ServerLevel level, BlockPos pos, ItemStack food) {
 		level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromStack(food)),
 				pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 3, 0.2, 0.05, 0.2, 0.03);
-		playSound(level, pos, this.sound);
+		ModSounds.play(level, pos, this.sound);
 	}
 
 	@Override

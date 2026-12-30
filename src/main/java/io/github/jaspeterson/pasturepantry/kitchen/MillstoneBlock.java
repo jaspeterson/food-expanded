@@ -1,9 +1,9 @@
 package io.github.jaspeterson.pasturepantry.kitchen;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
+import io.github.jaspeterson.pasturepantry.ModSounds;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.LeadItem;
@@ -22,7 +22,7 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public class MillstoneBlock extends MachineBlock {
 	public MillstoneBlock(Properties properties) {
-		super(properties, PrepRecipe.Tool.MILLSTONE, Block.column(16, 0, 12), SoundEvents.GRINDSTONE_USE,
+		super(properties, PrepRecipe.Tool.MILLSTONE, Block.column(16, 0, 12), ModSounds.MILLSTONE_TURN,
 				() -> ModBlocks.MILLSTONE_ENTITY);
 	}
 

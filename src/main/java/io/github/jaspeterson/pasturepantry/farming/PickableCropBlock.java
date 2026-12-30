@@ -2,9 +2,9 @@ package io.github.jaspeterson.pasturepantry.farming;
 
 import java.util.function.Supplier;
 
+import io.github.jaspeterson.pasturepantry.ModSounds;
+
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -34,7 +34,7 @@ public class PickableCropBlock extends PantryCropBlock {
 		if (!level.isClientSide()) {
 			popResource(level, pos, new ItemStack(this.fruit.get(), 1 + level.getRandom().nextInt(2)));
 			level.setBlock(pos, this.getStateForAge(AGE_AFTER_PICKING), Block.UPDATE_CLIENTS);
-			level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 1.0F);
+			ModSounds.play(level, pos, ModSounds.CROP_PICK);
 		}
 		return InteractionResult.SUCCESS;
 	}

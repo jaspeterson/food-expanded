@@ -3,8 +3,6 @@ package io.github.jaspeterson.pasturepantry.kitchen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -37,10 +35,6 @@ public abstract class CookwareBlock extends BaseEntityBlock {
 		if (!level.isClientSide()) {
 			player.sendOverlayMessage(Component.translatable("message.pasture_pantry." + this.name + "." + message, details));
 		}
-	}
-
-	protected static void playSound(Level level, BlockPos pos, SoundEvent sound) {
-		level.playSound(null, pos, sound, SoundSource.BLOCKS, 0.5F, 1.1F);
 	}
 
 	@Override

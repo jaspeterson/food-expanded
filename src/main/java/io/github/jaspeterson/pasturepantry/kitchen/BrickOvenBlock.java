@@ -3,11 +3,11 @@ package io.github.jaspeterson.pasturepantry.kitchen;
 import java.util.Optional;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
+import io.github.jaspeterson.pasturepantry.ModSounds;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -63,7 +63,7 @@ public class BrickOvenBlock extends CookwareBlock {
 			if (!level.isClientSide()) {
 				oven.addWood(stack);
 				stack.consume(1, player);
-				playSound(level, pos, SoundEvents.BARREL_CLOSE);
+				ModSounds.play(level, pos, ModSounds.OVEN_ADD_WOOD);
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -75,7 +75,7 @@ public class BrickOvenBlock extends CookwareBlock {
 			}
 			if (!level.isClientSide()) {
 				oven.light();
-				playSound(level, pos, SoundEvents.FLINTANDSTEEL_USE);
+				ModSounds.play(level, pos, ModSounds.OVEN_LIGHT);
 				if (stack.isDamageableItem()) {
 					stack.hurtAndBreak(1, player, hand);
 				} else {
@@ -97,7 +97,7 @@ public class BrickOvenBlock extends CookwareBlock {
 		if (!level.isClientSide()) {
 			oven.put(room, stack, recipe.get());
 			stack.consume(1, player);
-			playSound(level, pos, SoundEvents.ITEM_FRAME_ADD_ITEM);
+			ModSounds.play(level, pos, ModSounds.PUT);
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -115,16 +115,17 @@ public class BrickOvenBlock extends CookwareBlock {
 		if (oven.hasDone()) {
 			if (oven.hasGolden()) {
 				tell(level, player, "golden");
+				ModSounds.play(level, pos, ModSounds.PERFECT);
 			}
 			oven.takeDone().forEach(food -> ServingBlock.giveTo(player, food));
-			playSound(level, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM);
+			ModSounds.play(level, pos, ModSounds.TAKE);
 			return InteractionResult.SUCCESS;
 		}
 		if (player.isSecondaryUseActive()) {
 			ItemStack taken = oven.takeRaw(0);
 			if (!taken.isEmpty()) {
 				ServingBlock.giveTo(player, taken);
-				playSound(level, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM);
+				ModSounds.play(level, pos, ModSounds.TAKE);
 				return InteractionResult.SUCCESS;
 			}
 		}

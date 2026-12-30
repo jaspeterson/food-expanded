@@ -15,6 +15,7 @@ public class PasturePantry implements ModInitializer {
 	public void onInitialize() {
 		ModEffects.init();
 		ModRecipes.init();
+		ModSounds.init();
 		ModBlocks.init();
 		ModItems.init();
 		ModTab.init();

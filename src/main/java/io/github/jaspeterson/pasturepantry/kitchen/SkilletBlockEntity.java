@@ -2,12 +2,11 @@ package io.github.jaspeterson.pasturepantry.kitchen;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModRecipes;
+import io.github.jaspeterson.pasturepantry.ModSounds;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -102,7 +101,7 @@ public class SkilletBlockEntity extends CookwareBlockEntity<SkilletRecipe> {
 					pan.particles(server, ParticleTypes.SMOKE, 1, SURFACE);
 				}
 				if (time % 30 == 0) {
-					level.playSound(null, pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.08F, 2.0F);
+					pan.playSound(ModSounds.SKILLET_SIZZLE);
 				}
 				if (pan.progress >= pan.recipe().get().time() * 2) {
 					pan.finish();
@@ -114,8 +113,7 @@ public class SkilletBlockEntity extends CookwareBlockEntity<SkilletRecipe> {
 			case NEEDS_FLIP -> {
 				// Spitting and steaming, easy to tell from a gentle sizzle.
 				if (pan.waited % 10 == 0) {
-					level.playSound(null, pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.3F, 1.7F);
-					level.playSound(null, pos, SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.6F, 1.6F);
+					pan.playSound(ModSounds.SKILLET_SPIT);
 				}
 				if (time % 3 == 0) {
 					pan.particles(server, ParticleTypes.WHITE_SMOKE, 2, SURFACE);
@@ -129,6 +127,7 @@ public class SkilletBlockEntity extends CookwareBlockEntity<SkilletRecipe> {
 	}
 
 	void celebrate(ServerLevel level) {
+		this.playSound(ModSounds.PERFECT);
 		this.particles(level, ParticleTypes.HAPPY_VILLAGER, 6, SURFACE + 0.2);
 	}
 
@@ -139,7 +138,7 @@ public class SkilletBlockEntity extends CookwareBlockEntity<SkilletRecipe> {
 		}
 		this.greasedRounds = Math.max(0, this.greasedRounds - 1);
 		this.returnRemainders();
-		this.level.playSound(null, this.worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.2F, 1.8F);
+		this.playSound(ModSounds.SKILLET_DONE);
 		this.sync();
 	}
 

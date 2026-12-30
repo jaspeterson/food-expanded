@@ -31,11 +31,11 @@ You need JDK 25 or newer.
 ./gradlew build
 ```
 
-The mod jar is written to `build/libs/`. Run `make` to see shortcuts for common tasks, such as `make gallery` to view all the art.
+The mod jar is written to `build/libs/`. Run `make` to see shortcuts for common tasks, such as `make gallery` to see all the art and hear the sounds.
 
 ## Project docs
 
 - [Plan](docs/PLAN.md)
 - [Foods and recipes](docs/RECIPES.md)
 - [Design and content list](docs/DESIGN.md)
-- [Art queue](docs/art/QUEUE.md) and [art style](docs/art/STYLE.md)
+- [Art and sound queue](docs/art/QUEUE.md) and [style guide](docs/art/STYLE.md)

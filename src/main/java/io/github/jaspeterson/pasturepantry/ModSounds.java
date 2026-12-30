@@ -1,0 +1,68 @@
+package io.github.jaspeterson.pasturepantry;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.Level;
+
+/**
+ * Every sound the mod makes. This only says when each one plays. What it sounds like, how loud it is, and its pitch are
+ * all up to {@code assets/pasture_pantry/sounds.json}, which Astra looks after.
+ */
+public final class ModSounds {
+	public static final SoundEvent PUT = register("kitchen.put");
+	public static final SoundEvent TAKE = register("kitchen.take");
+	public static final SoundEvent PERFECT = register("kitchen.perfect");
+	public static final SoundEvent COUNTER_CUT = register("kitchen_counter.cut");
+	public static final SoundEvent COUNTER_KNEAD = register("kitchen_counter.knead");
+	public static final SoundEvent STOCKPOT_ADD = register("stockpot.add");
+	public static final SoundEvent STOCKPOT_SIMMER = register("stockpot.simmer");
+	public static final SoundEvent STOCKPOT_BOIL = register("stockpot.boil");
+	public static final SoundEvent STOCKPOT_STIR = register("stockpot.stir");
+	public static final SoundEvent STOCKPOT_DONE = register("stockpot.done");
+	public static final SoundEvent STOCKPOT_SERVE = register("stockpot.serve");
+	public static final SoundEvent SKILLET_POUR_OIL = register("skillet.pour_oil");
+	public static final SoundEvent SKILLET_BUTTER = register("skillet.butter");
+	public static final SoundEvent SKILLET_SIZZLE = register("skillet.sizzle");
+	public static final SoundEvent SKILLET_SPIT = register("skillet.spit");
+	public static final SoundEvent SKILLET_FLIP = register("skillet.flip");
+	public static final SoundEvent SKILLET_DONE = register("skillet.done");
+	public static final SoundEvent GRILL_SIZZLE = register("grill.sizzle");
+	public static final SoundEvent GRILL_FLARE = register("grill.flare");
+	public static final SoundEvent GRILL_FLIP = register("grill.flip");
+	public static final SoundEvent OVEN_ADD_WOOD = register("brick_oven.add_wood");
+	public static final SoundEvent OVEN_LIGHT = register("brick_oven.light");
+	public static final SoundEvent OVEN_CRACKLE = register("brick_oven.crackle");
+	public static final SoundEvent OVEN_DONE = register("brick_oven.done");
+	public static final SoundEvent OVEN_GO_OUT = register("brick_oven.go_out");
+	public static final SoundEvent MILLSTONE_TURN = register("millstone.turn");
+	public static final SoundEvent CHURN_STROKE = register("butter_churn.stroke");
+	public static final SoundEvent PRESS_TURN = register("cheese_press.turn");
+	public static final SoundEvent CROP_PICK = register("crop.pick");
+
+	/** How much the pitch varies, so that repeated sounds don't get tiring. */
+	private static final float PITCH_VARIATION = 0.05F;
+
+	private ModSounds() {
+	}
+
+	/** Loads this class, which registers everything in it. */
+	public static void init() {
+	}
+
+	/** Plays a sound for everyone near a block. Does nothing on the client, since the server tells everyone. */
+	public static void play(Level level, BlockPos pos, SoundEvent sound) {
+		if (!level.isClientSide()) {
+			float pitch = 1 + (level.getRandom().nextFloat() * 2 - 1) * PITCH_VARIATION;
+			level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, pitch);
+		}
+	}
+
+	private static SoundEvent register(String name) {
+		Identifier id = PasturePantry.id(name);
+		return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
+	}
+}

@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pasture &amp; Pantry art</title>
+<title>Pasture &amp; Pantry art and sound</title>
 <style>
 :root{--ground:#f4f2ea;--ink:#2c2f28;--soft:#676b5f;--line:#d6d3c4;--card:#fffef9;--green:#4d6b3c;--amber:#8a5a00;--red:#a33327;--slot:#8b8b8b}
 @media(prefers-color-scheme:dark){:root{--ground:#1d201b;--ink:#ecebe1;--soft:#a3a797;--line:#3b4036;--card:#272b24;--green:#a4c98b;--amber:#e0b45c;--red:#ec9184;color-scheme:dark}}
@@ -38,10 +38,10 @@ ul{padding-left:20px;margin:0}li{margin:6px 0}
 footer{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:12px 24px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center}
 </style>
 <header>
-  <h1>Pasture &amp; Pantry art</h1>
+  <h1>Pasture &amp; Pantry art and sound</h1>
   <p class="soft" id="summary"></p>
   <div class="bar">
-    <label>Show <select id="filter"><option value="">everything</option><option value="review">waiting for review</option><option value="accepted">accepted</option><option value="todo">needs redoing</option><option value="blocked">blocked</option><option value="untracked">not in the queue</option></select></label>
+    <label>Show <select id="filter"><option value="">everything</option><option value="review">waiting for review</option><option value="accepted">accepted</option><option value="todo">needs redoing</option><option value="standin">vanilla stand-ins</option><option value="blocked">blocked</option><option value="untracked">not in the queue</option></select></label>
     <span role="group" aria-label="Background">Background
       <button data-bg="" aria-pressed="true">Inventory</button> <button data-bg="light" aria-pressed="false">Light</button> <button data-bg="dark" aria-pressed="false">Dark</button></span>
   </div>
@@ -50,7 +50,7 @@ footer{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid
 <footer><span id="count">Approve or reject pieces, then send the feedback to Opus.</span><button id="copy">Copy feedback</button></footer>
 <script>
 const DATA=/*DATA*/null;
-const LABEL={review:'Waiting for review',accepted:'Accepted',todo:'Needs redoing',blocked:'Blocked',untracked:'Not in the queue'};
+const LABEL={review:'Waiting for review',accepted:'Accepted',todo:'Needs redoing',standin:'Vanilla stand-in',blocked:'Blocked',untracked:'Not in the queue'};
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const main=document.getElementById('main'),feedback=new Map(),cards=[];
 
@@ -113,6 +113,21 @@ async function stage(model){
   box.onpointerup=box.onpointercancel=()=>drag=null;
   return box}
 
+// Plays one of a sound's recordings at random, at the volume and pitch the game would use.
+function player(card){
+  const wrap=el('div'),row=el('div','verdict'),list=el('ul');let last=-1;
+  const ready=card.clips.filter(c=>c.audio);
+  const play=clip=>{const a=new Audio(clip.audio);a.preservesPitch=false;a.volume=Math.min(1,clip.volume);
+    a.playbackRate=Math.min(2,Math.max(.5,clip.pitch*(.95+Math.random()*.1)));a.play()};
+  const random=()=>{let i;do i=Math.floor(Math.random()*ready.length);while(ready.length>1&&i===last);last=i;play(ready[i])};
+  const once=el('button','','Play'),many=el('button','','Play 5 times');
+  once.onclick=random;many.onclick=()=>{for(let i=0;i<5;i++)setTimeout(random,i*600)};
+  once.disabled=many.disabled=!ready.length;row.append(once,many);wrap.append(row);
+  for(const clip of card.clips){const li=el('li'),name=el('code','',clip.name+(clip.volume?` · volume ${+clip.volume.toFixed(2)}, pitch ${+clip.pitch.toFixed(2)}`:''));
+    li.append(name);if(clip.problems.length)li.append(el('span','problem',' '+clip.problems.join(', ')));list.append(li)}
+  const more=el('details');more.append(el('summary','',`${card.clips.length} recording${card.clips.length===1?'':'s'}`),list);
+  if(card.clips.some(c=>c.problems.length))more.open=true;wrap.append(more);return wrap}
+
 function verdict(card){
   const wrap=el('div','verdict'),note=el('textarea');note.placeholder='What should change?';note.setAttribute('aria-label','Notes on '+card.name);
   const state={card,choice:'',note:''};feedback.set(card,state);
@@ -131,7 +146,8 @@ function update(){const n=given().length;document.getElementById('count').textCo
       const box=el('article','card'),head=el('div','row');
       head.append(el('h3','',card.name),el('span','status '+card.status,LABEL[card.status]));box.append(head);
       const info=el('p','soft');
-      if(card.model){box.append(await stage(card.model));info.textContent=`${card.model.elements.length} cube${card.model.elements.length===1?"":"s"}. Drag to turn.`;
+      if(card.clips)box.append(player(card));
+      else if(card.model){box.append(await stage(card.model));info.textContent=`${card.model.elements.length} cube${card.model.elements.length===1?"":"s"}. Drag to turn.`;
         if(card.model.missing.length)info.append(el('span','problem',' Missing textures: '+card.model.missing.join(', ')))}
       else{const views=el('div','views');for(const size of ['big','small']){const s=el('div','slot '+size),i=new Image();i.alt=size==='big'?card.name:card.name+' at inventory size';
           if(size==='big')i.onload=()=>checkImage(i,card,info);i.src=card.image;s.append(i);views.append(s)}box.append(views)}
@@ -139,20 +155,20 @@ function update(){const n=given().length;document.getElementById('count').textCo
       if(card.notes)box.append(el('p','','Astra: '+card.notes));
       box.append(el('code','',(card.task?card.task+' · ':'')+card.path),...verdict(card));
       grid.append(box);cards.push([card,box,section])}}
-  if(!DATA.cards.length)main.append(el('p','soft','No art yet.'));
-  if(DATA.waiting.length){const s=el('section');s.append(el('h2','','Still to draw'));const ul=el('ul');
+  if(!DATA.cards.length)main.append(el('p','soft','Nothing here yet.'));
+  if(DATA.waiting.length){const s=el('section');s.append(el('h2','','Still to make'));const ul=el('ul');
     for(const t of DATA.waiting){const li=el('li');li.append(el('strong','',`${t.id}: ${t.name}`));if(t.status==='blocked')li.append(el('span','blocked',' Blocked: '+t.notes));li.append(el('p','soft',t.make));ul.append(li)}
     s.append(ul);main.append(s)}
   const by=s=>DATA.cards.filter(c=>c.status===s).length;
-  document.getElementById('summary').textContent=`${DATA.cards.length} pieces: ${by('review')} waiting for review, ${by('accepted')} accepted, ${by('todo')} to redo. ${DATA.waiting.length} tasks still to draw.`;
+  document.getElementById('summary').textContent=`${DATA.cards.length} pieces: ${by('review')} waiting for review, ${by('accepted')} accepted, ${by('todo')} to redo. ${DATA.waiting.length} tasks still to make.`;
 })();
 document.getElementById('filter').onchange=e=>{for(const [c,b] of cards)b.hidden=!!e.target.value&&c.status!==e.target.value;
   for(const s of new Set(cards.map(c=>c[2])))s.hidden=[...s.querySelectorAll('article')].every(b=>b.hidden)};
 document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{document.body.className=b.dataset.bg;document.querySelectorAll('[data-bg]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 document.getElementById('copy').onclick=async()=>{
-  const lines=given().map(({card,choice,note})=>`- ${card.task||card.path} ${card.name}: ${choice||'Note'}${note?'. '+note:''}`);
+  const lines=given().map(({card,choice,note})=>`- ${card.clips?`${card.task} ${card.path}`.trim():`${card.task||card.path} ${card.name}`}: ${choice||'Note'}${note?'. '+note:''}`);
   const count=document.getElementById('count');if(!lines.length){count.textContent='No feedback to copy yet.';return}
-  const text='Art feedback:\n'+lines.join('\n');
+  const text='Art and sound feedback:\n'+lines.join('\n');
   try{await navigator.clipboard.writeText(text)}catch{const t=el('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove()}
   count.textContent='Copied. Paste it into the chat with Opus.'};
 </script>

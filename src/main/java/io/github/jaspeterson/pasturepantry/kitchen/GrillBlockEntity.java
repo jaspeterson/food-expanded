@@ -3,11 +3,11 @@ package io.github.jaspeterson.pasturepantry.kitchen;
 import java.util.Optional;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
+import io.github.jaspeterson.pasturepantry.ModSounds;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -98,15 +98,14 @@ public class GrillBlockEntity extends SpotCookingBlockEntity {
 		long time = level.getGameTime();
 		if (waiting) {
 			if (time % 10 == 0) {
-				grill.playSound(SoundEvents.LAVA_EXTINGUISH, 0.3F, 1.7F);
-				grill.playSound(SoundEvents.LAVA_POP, 0.6F, 1.6F);
+				grill.playSound(ModSounds.GRILL_FLARE);
 			}
 			if (time % 3 == 0) {
 				grill.particles(server, ParticleTypes.WHITE_SMOKE, 2, SURFACE);
 			}
 		} else if (cooking) {
 			if (time % 30 == 0) {
-				grill.playSound(SoundEvents.LAVA_EXTINGUISH, 0.08F, 2.0F);
+				grill.playSound(ModSounds.GRILL_SIZZLE);
 			}
 			if (time % 12 == 0) {
 				grill.particles(server, ParticleTypes.SMALL_FLAME, 1, 0.05);
@@ -115,6 +114,7 @@ public class GrillBlockEntity extends SpotCookingBlockEntity {
 	}
 
 	void celebrate(ServerLevel level) {
+		this.playSound(ModSounds.PERFECT);
 		this.particles(level, ParticleTypes.HAPPY_VILLAGER, 6, SURFACE + 0.2);
 	}
 }

@@ -28,7 +28,7 @@ A cozy farming and cooking mod that follows food the whole way: raising animals 
 | Placeable food | A core feature. Almost anything can go on a plate, and shared dishes can be grabbed from. |
 | Hot drinks | No coffee anywhere in the mod: no coffee items, ingredients, names (latte, mocha, espresso), or art. Use hot chocolate instead. |
 | Code, design, planning | Opus |
-| Models, textures, visuals | Astra, only through the [art queue](art/QUEUE.md) |
+| Models, textures, visuals, sounds | Astra, only through the [art and sound queue](art/QUEUE.md) |
 
 ## Open
 

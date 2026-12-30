@@ -3,6 +3,7 @@ package io.github.jaspeterson.pasturepantry.kitchen;
 import java.util.List;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
+import io.github.jaspeterson.pasturepantry.ModSounds;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -10,7 +11,6 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
@@ -116,7 +116,7 @@ public class BrickOvenBlockEntity extends SpotCookingBlockEntity {
 			}
 			piece.progress++;
 			if (piece.isDone()) {
-				oven.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.4F, 0.6F);
+				oven.playSound(ModSounds.OVEN_DONE);
 				changed = true;
 			}
 		}
@@ -128,7 +128,7 @@ public class BrickOvenBlockEntity extends SpotCookingBlockEntity {
 
 		long time = level.getGameTime();
 		if (time % 25 == 0) {
-			oven.playSound(SoundEvents.CAMPFIRE_CRACKLE, 0.6F, 1.0F);
+			oven.playSound(ModSounds.OVEN_CRACKLE);
 			oven.particles(server, ParticleTypes.CAMPFIRE_COSY_SMOKE, 1, 1.05);
 		}
 		if (time % 4 == 0 && oven.hasGolden()) {
@@ -147,7 +147,7 @@ public class BrickOvenBlockEntity extends SpotCookingBlockEntity {
 		int last = (int) this.spareLogs() - 1;
 		if (last < 0) {
 			this.lit = false;
-			this.playSound(SoundEvents.FIRE_EXTINGUISH, 0.3F, 1.2F);
+			this.playSound(ModSounds.OVEN_GO_OUT);
 		} else {
 			this.logs.set(last, ItemStack.EMPTY);
 			this.burning = LOG_TIME;

@@ -1,11 +1,10 @@
 package io.github.jaspeterson.pasturepantry.serving;
 
+import io.github.jaspeterson.pasturepantry.ModSounds;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -95,7 +94,7 @@ public class ServingBlock extends BaseEntityBlock {
 		if (!level.isClientSide()) {
 			serving.addOne(pile, stack);
 			stack.consume(1, player);
-			playSound(level, pos, SoundEvents.ITEM_FRAME_ADD_ITEM);
+			ModSounds.play(level, pos, ModSounds.PUT);
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -131,7 +130,7 @@ public class ServingBlock extends BaseEntityBlock {
 		if (!level.isClientSide()) {
 			ItemStack taken = serving.take(pile, takeAll ? food.getCount() : 1);
 			giveTo(player, taken);
-			playSound(level, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM);
+			ModSounds.play(level, pos, ModSounds.TAKE);
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -168,10 +167,6 @@ public class ServingBlock extends BaseEntityBlock {
 		if (!stack.isEmpty() && !player.addItem(stack)) {
 			popResource(player.level(), player.blockPosition(), stack);
 		}
-	}
-
-	private static void playSound(Level level, BlockPos pos, SoundEvent sound) {
-		level.playSound(null, pos, sound, SoundSource.BLOCKS, 0.7F, 1.0F);
 	}
 
 	@Override

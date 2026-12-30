@@ -1,4 +1,4 @@
-# Art queue
+# Art and sound queue
 
 Opus adds, orders, and removes tasks. Astra works them top to bottom and changes only the checkbox and the Notes line.
 
@@ -10,7 +10,7 @@ Opus adds, orders, and removes tasks. Astra works them top to bottom and changes
 
 Paths starting with `assets/` are inside `src/main/resources/`.
 
-To see all the art so far, run `make gallery`.
+`ART` tasks are pictures and models, and `SND` tasks are sounds. To see and hear everything so far, run `make gallery`.
 
 ## To do
 
@@ -185,6 +185,89 @@ To see all the art so far, run `make gallery`.
   - **Done when:** The melted cheese is the first thing you see, and it can't be mistaken for vanilla's bread.
   - **Notes:**
 
+- [ ] **SND-001: Skillet and grill**
+  - **Make:** Frying on iron over a campfire. The skillet is hot fat in a heavy pan. The grill is drier and more open, with drips hissing on the coals.
+  - **Events:**
+    - `skillet.sizzle`: a gentle, steady sizzle. It plays every 1.5 seconds while food fries, for up to 8 seconds at a time, so each one should be about 1.5 seconds long and fade in and out softly enough that several in a row sound like one long sizzle. Very quiet.
+    - `skillet.spit`: the pan is asking for a flip: louder crackling and popping that is clearly different from the sizzle, even without looking. It plays twice a second until the player flips, so keep it under half a second.
+    - `skillet.flip`: a spatula scrapes, then the food slaps back down with a short hiss.
+    - `skillet.done`: a last soft hiss as the food comes off the heat.
+    - `skillet.pour_oil`: a short glug of oil from a bottle into the pan.
+    - `skillet.butter`: a pat of butter lands softly and starts to foam.
+    - `grill.sizzle`: like the skillet's sizzle, with the same length and spacing, but drier and airier.
+    - `grill.flare`: the grill is asking for a flip: fat drips and the flames flare up. The same length and spacing as `skillet.spit`.
+    - `grill.flip`: tongs click, then the food lands on the bars with a hiss.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/skillet/` and `assets/pasture_pantry/sounds/grill/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/cooking.py`
+  - **Reference:** `sounds/block/campfire/` and `sounds/random/fizz.ogg`.
+  - **Done when:** With eyes closed, you can tell cooking from asking for a flip, and the skillet from the grill. Ten sizzles in a row have no obvious seams.
+  - **Notes:**
+
+- [ ] **SND-002: Stockpot**
+  - **Make:** A heavy iron pot of soup.
+  - **Events:**
+    - `stockpot.add`: an ingredient plops into thick broth. No big splash.
+    - `stockpot.simmer`: low, lazy bubbling. It plays every 3 seconds while cooking, so make it 2 to 3 seconds long with soft ends. Quiet.
+    - `stockpot.boil`: the pot is asking for a stir: a fast, rolling boil with the lid-rattling energy of a pot about to boil over. It plays once a second until the player stirs, so keep it to about 1 second.
+    - `stockpot.stir`: a wooden spoon goes once around the inside of the pot, knocking softly against the iron.
+    - `stockpot.done`: one deep, content blub and a breath of steam. It says that dinner is ready.
+    - `stockpot.serve`: a ladle fills a bowl. The same sound plays for bottles.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/stockpot/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/stockpot.py`
+  - **Reference:** `sounds/liquid/` and `sounds/block/brewing_stand/`.
+  - **Done when:** With eyes closed, a simmer and a hard boil can't be confused.
+  - **Notes:**
+
+- [ ] **SND-003: Brick oven**
+  - **Make:** A small wood fire inside thick brick walls, so everything is a little muffled and echoes slightly.
+  - **Events:**
+    - `brick_oven.add_wood`: a split log knocks onto the others in the firebox.
+    - `brick_oven.light`: a spark, then the wood catches with a soft whoomp.
+    - `brick_oven.crackle`: a calm wood fire. It plays about every 1.25 seconds for as long as the oven is lit, which can be 6 minutes, so make at least five and keep them quiet and uneven.
+    - `brick_oven.done`: the food has just turned golden, and the player has 6 seconds to take it out. Clear and friendly enough to notice from across a kitchen, such as a small, warm bell or a crust crackling. Not an alarm.
+    - `brick_oven.go_out`: the last embers settle and sigh.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/brick_oven/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/brick_oven.py`
+  - **Reference:** `sounds/block/campfire/`.
+  - **Done when:** The fire can be left on for minutes without becoming annoying, and `brick_oven.done` still stands out over it.
+  - **Notes:**
+
+- [ ] **SND-004: Counter and knife**
+  - **Make:** Preparing food on a stone counter.
+  - **Events:**
+    - `kitchen_counter.cut`: one confident chop through something crisp, ending in a knock on the board. Players chop two to four times in a row.
+    - `kitchen_counter.knead`: one push into soft dough: a low, dull press with a little stretch and no squelch. Players knead four times in a row.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/kitchen_counter/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/kitchen_counter.py`
+  - **Reference:** `sounds/block/pumpkin/` and `sounds/block/honeyblock/`.
+  - **Done when:** Four chops in a row sound like someone cooking, not like one recording repeated.
+  - **Notes:**
+
+- [ ] **SND-005: Millstone, churn, and press**
+  - **Make:** Simple wooden and stone machines worked by hand. Players hold the button, so each stroke plays up to five times a second and must blend into the next.
+  - **Events:**
+    - `millstone.turn`: a quarter turn: stone rolls on stone with grain crunching between. About 0.4 seconds.
+    - `butter_churn.stroke`: one stroke of the plunger: a wooden knock and a thick slosh. About 0.3 seconds.
+    - `cheese_press.turn`: one turn of a wooden screw: a short, dry creak that ends in a soft squeeze. About 0.4 seconds.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/millstone/`, `assets/pasture_pantry/sounds/butter_churn/`, and `assets/pasture_pantry/sounds/cheese_press/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/machines.py`
+  - **Reference:** `sounds/block/grindstone/` and `sounds/block/barrel/`.
+  - **Done when:** Playing one five times a second for ten seconds sounds like steady work, not like a machine gun.
+  - **Notes:**
+
+- [ ] **SND-006: Everyday kitchen sounds**
+  - **Make:** The small sounds heard all the time, on plates, platters, counters, cookware, and shelves.
+  - **Events:**
+    - `kitchen.put`: something small is set down. It has to suit stoneware, wood, and iron, so keep it soft and neutral. Very short.
+    - `kitchen.take`: the same thing is picked up again. Lighter and a little higher than `kitchen.put`.
+    - `kitchen.perfect`: the reward for perfect timing, when food turns golden brown or the soup is stirred in time. A tiny, warm flourish, such as two or three wooden or bell-like notes going up, under 0.7 seconds. It often plays at the same moment as a flip or a stir, so leave room for those. It should feel lovely the hundredth time.
+    - `crop.pick`: a ripe tomato is twisted off the vine: a small snap and a rustle of leaves.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/kitchen/` and `assets/pasture_pantry/sounds/crop/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/kitchen.py`
+  - **Reference:** `sounds/entity/itemframe/` and `sounds/random/orb.ogg`.
+  - **Done when:** Putting something down and picking it up are easy to tell apart, and `kitchen.perfect` can't be mistaken for vanilla's experience orbs.
+  - **Notes:**
+
 ## Accepted
 
 Opus moves tasks here, one line each, after checking them in the mod. Format: `- **ART-000: Name**` followed by its file paths.
@@ -233,5 +316,19 @@ Opus moves tasks here, one line each, after checking them in the mod. Format: `-
   - **Size:** Texture size, and model bounds for 3D models.
   - **Reference:** The closest vanilla asset, inside `art/reference/assets/minecraft/`.
   - **Done when:** Something that can be checked by looking at the files.
+  - **Notes:**
+```
+
+For a sound:
+
+```markdown
+- [ ] **SND-000: Name**
+  - **Make:** The place, the materials, and the feeling that all of these sounds share.
+  - **Events:**
+    - `group.name`: When it plays, how often, how long it should be, and what it sounds like.
+  - **Files:** Where the recordings go.
+  - **Source:** `art/sounds/<group>.py`
+  - **Reference:** The closest vanilla sounds, inside `art/reference/assets/minecraft/`.
+  - **Done when:** Something that can be checked by listening or measuring.
   - **Notes:**
 ```

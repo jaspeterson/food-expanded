@@ -1,21 +1,21 @@
 # Pasture & Pantry
 
-A cozy farming and cooking mod for Fabric, inspired by Farmer's Delight. You (Opus) own the code, the design, and the organization. Astra, running in Codex, makes all models, textures, and visuals, and works only from `docs/art/QUEUE.md`. Its instructions are in `AGENTS.md`.
+A cozy farming and cooking mod for Fabric, inspired by Farmer's Delight. You (Opus) own the code, the design, and the organization. Astra, running in Codex, makes all models, textures, visuals, and sounds, and works only from `docs/art/QUEUE.md`. Its instructions are in `AGENTS.md`.
 
 - `docs/DESIGN.md`: vision, decisions, and the content table. Keep it current as the user decides things.
 - `docs/RECIPES.md`: every food, its recipe, and its values. The user edits it to ask for changes, so compare it with the game (`git diff` shows what is new) and apply what differs when they say to. Update it whenever a food or recipe changes in code.
 - `docs/PLAN.md`: the phases. Tick items off as they are finished.
 - `docs/ISSUES.md`: everything that is broken, clunky, out of place, or untested. Add to it whenever you come across something, even a small doubt, and say so in your reply. Problems in the work you are doing now get fixed, not listed. Don't fix the rest until the user picks it.
 - `docs/art/QUEUE.md`: Astra's checklist.
-- `docs/art/STYLE.md`: art and export rules.
+- `docs/art/STYLE.md`: art, sound, and export rules.
 
 ## Commands
 
 The `Makefile` wraps the everyday commands. Run `make` to list them:
 
 ```sh
-make gallery     # open one page with all the art, for the user's review
-make reference   # unpack vanilla's art into art/reference/
+make gallery     # open one page with all the art and sounds, for the user's review
+make reference   # unpack vanilla's art and sounds into art/reference/
 make build       # compile and run the headless game tests
 make run         # play the mod
 make photos      # opens a game window and saves pictures in build/run/clientGameTest/screenshots
@@ -43,6 +43,14 @@ The mod needs only Fabric API, and must stay that way. Don't read the code, art,
    A food gets a 3D model on plates by selecting on `minecraft:display_context` `none` in its `items/*.json`; no code is needed.
 4. Add a game test when there is behavior to check. New test classes must be listed in `src/gametest/resources/fabric.mod.json`, or they silently don't run; check that the test count in the build output went up.
 
+## Adding sounds
+
+Code only decides when a sound plays. Never choose a sound, volume, or pitch in Java.
+
+1. Add an event to `ModSounds` and play it with `ModSounds.play`. Name it for what happens, such as `skillet.flip`, not for what it sounds like.
+2. Add it to `sounds.json` with a fitting vanilla event as a stand-in, and add its subtitle to the language file. From then on its `sounds` list belongs to Astra.
+3. Add it to an `SND` task in the queue. Say when it plays, how often, and what it should feel like.
+
 ## Reviewing Astra's work
 
 At the start of a session, look in the queue for `[x]` and `[!]` tasks.
@@ -50,6 +58,7 @@ At the start of a session, look in the queue for `[x]` and `[!]` tasks.
 The user reviews art in the gallery. Rebuild it, tell them it's ready, and wait for their verdict before accepting anything. The page has Approve and Redo buttons that copy feedback for you.
 
 - `[x]`: check that every listed file exists at the right path and size, that models use the `pasture_pantry:` namespace, and look at the images yourself. If it passes and the user approves, connect it in code, move the task to **Accepted** as one line, and update the content table. If not, set it back to `[ ]` and say exactly what to fix in the task.
+- For sounds, also check that the files are mono Ogg Vorbis and that `sounds.json` still has every event. You can't hear them, so the user's ears decide.
 - `[!]`: answer the question by editing the task, then set it back to `[ ]`. Ask the user when it's a matter of taste.
 
-Task numbers are never reused. Don't make or edit art yourself, even for small fixes; add a task instead.
+Task numbers are never reused. Don't make or edit art or sounds yourself, even for small fixes; add a task instead.

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build one page showing all of the mod's art: build/art-gallery.html.
+"""Build one page with all of the mod's art and sounds: build/art-gallery.html.
 
 Usage: python3 tools/art_gallery.py [--open]
 
-Pictures come from the mod's assets and each one's status comes from docs/art/QUEUE.md. The page is a single
+Pictures and sounds come from the mod's assets, and each one's status comes from docs/art/QUEUE.md. The page is a single
 file with everything embedded, so it works offline. Needs only Python's standard library.
 """
 import base64
@@ -17,14 +17,66 @@ ROOT = Path(__file__).resolve().parent.parent
 RESOURCES = ROOT / "src/main/resources"
 ASSETS = RESOURCES / "assets/pasture_pantry"
 REFERENCE = ROOT / "art/reference/assets/minecraft"
-TASK = re.compile(r"^- \[([ x!])\] \*\*(ART-\d+): (.+?)\*\*\n((?:[ \t]+.*\n?)*)", re.M)
-ACCEPTED = re.compile(r"^- \*\*(ART-\d+): (.+?)\*\*(.*)$", re.M)
+TASK = re.compile(r"^- \[([ x!])\] \*\*((?:ART|SND)-\d+): (.+?)\*\*\n((?:[ \t]+.*\n?)*)", re.M)
+ACCEPTED = re.compile(r"^- \*\*((?:ART|SND)-\d+): (.+?)\*\*(.*)$", re.M)
 FILE = re.compile(r"`(assets/[^`]+\.(?:png|json))`")
+EVENT = re.compile(r"`([a-z_]+(?:\.[a-z_]+)+)`")
 STATUS = {"x": "review", "!": "blocked", " ": "todo"}
 
 
 def png(path):
     return "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+def ogg(path):
+    return "data:audio/ogg;base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+def ogg_problems(path):
+    """Checks one of our own sounds against the style guide. Reads the Vorbis header and the last page's position."""
+    data = path.read_bytes()
+    header = data.find(b"\x01vorbis")
+    last = data.rfind(b"OggS")
+    if header < 0 or last < 0:
+        return ["not an Ogg Vorbis file"]
+    channels = data[header + 11]
+    rate = int.from_bytes(data[header + 12:header + 16], "little")
+    seconds = int.from_bytes(data[last + 6:last + 14], "little") / max(rate, 1)
+    problems = []
+    if channels != 1:
+        problems.append("not mono, so it plays everywhere at full volume")
+    if seconds > 3:
+        problems.append(f"{seconds:.1f} seconds long")
+    return problems
+
+
+def read_sounds(base):
+    file = base / "sounds.json"
+    return json.loads(file.read_text()) if file.exists() else {}
+
+
+def clips(event, sounds, base, vanilla, volume=1, pitch=1):
+    """Every recording that a sound event can play, following references to vanilla's events."""
+    found = []
+    for entry in sounds.get(event, {}).get("sounds", []):
+        entry = entry if isinstance(entry, dict) else {"name": entry}
+        namespace, _, name = entry["name"].rpartition(":")
+        loud, high = volume * entry.get("volume", 1), pitch * entry.get("pitch", 1)
+        ours = namespace == "pasture_pantry"
+        where = ASSETS if ours else REFERENCE
+        if entry.get("type") == "event":
+            inner = clips(name, read_sounds(ASSETS) if ours else vanilla, where, vanilla, loud, high)
+            found += inner or [{"name": entry["name"], "problems": ["no such sound, or `make reference` hasn't been run"]}]
+            continue
+        file = where / "sounds" / (name + ".ogg")
+        clip = {"name": entry["name"], "volume": loud, "pitch": high, "ours": ours, "problems": []}
+        if file.exists():
+            clip["audio"] = ogg(file)
+            clip["problems"] = ogg_problems(file) if ours else []
+        else:
+            clip["problems"] = ["file not found"]
+        found.append(clip)
+    return found
 
 
 def read_queue():
@@ -36,9 +88,11 @@ def read_queue():
         make = re.search(r"\*\*Make:\*\* (.*)", body)
         notes = re.search(r"\*\*Notes:\*\* *(.*)", body)
         tasks.append({"id": number, "name": name, "status": STATUS[mark], "files": FILE.findall(body),
+                      "events": EVENT.findall(body) if number.startswith("SND") else [],
                       "make": make[1] if make else "", "notes": notes[1] if notes else ""})
     for number, name, rest in ACCEPTED.findall(accepted):
         tasks.append({"id": number, "name": name, "status": "accepted", "files": FILE.findall(rest),
+                      "events": EVENT.findall(rest) if number.startswith("SND") else [],
                       "make": "", "notes": ""})
     return tasks
 
@@ -107,14 +161,27 @@ def collect():
                  ("textures", "entity"): "Animal textures"}.get(kind, "Other")
         add(path, group, image=png(path))
 
+    language = json.loads((ASSETS / "lang/en_us.json").read_text())
+    event_owner = {event: task for task in tasks for event in task["events"]}
+    sounds, vanilla = read_sounds(ASSETS), read_sounds(REFERENCE)
+    for event, details in sounds.items():
+        task = event_owner.get(event)
+        found = clips(event, sounds, ASSETS, vanilla)
+        status = task["status"] if task else "untracked"
+        if status == "todo" and not any(clip.get("ours") for clip in found):
+            status = "standin"
+        cards.append({"path": event, "group": "Sounds", "name": language.get(details.get("subtitle"), event),
+                      "task": task["id"] if task else "", "status": status, "notes": task["notes"] if task else "",
+                      "clips": found})
+
     # Feedback on a task with several pictures needs to say which one it is about.
     for card in cards:
-        if card["task"] and sum(other["task"] == card["task"] for other in cards) > 1:
+        if card["task"] and "clips" not in card and sum(other["task"] == card["task"] for other in cards) > 1:
             card["name"] += " (" + Path(card["path"]).stem.replace("_", " ") + ")"
 
     waiting = [task for task in tasks if task["status"] in ("todo", "blocked")
-               and not all((RESOURCES / file).exists() for file in task["files"])]
-    order = ["3D models", "Item sprites", "Block textures", "Animal textures", "Other"]
+               and (task["events"] or not all((RESOURCES / file).exists() for file in task["files"]))]
+    order = ["3D models", "Item sprites", "Block textures", "Animal textures", "Sounds", "Other"]
     cards.sort(key=lambda card: (order.index(card["group"]), card["task"] or "Z", card["name"]))
     return {"cards": cards, "waiting": waiting}
 
@@ -126,7 +193,7 @@ def main():
     out = ROOT / "build/art-gallery.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(template.replace("/*DATA*/null", payload))
-    print(f"{len(data['cards'])} pieces of art, {len(data['waiting'])} tasks still to draw.")
+    print(f"{len(data['cards'])} pieces of art and sounds, {len(data['waiting'])} tasks still to make.")
     print(f"Open {out}")
     if "--open" in sys.argv[1:]:
         webbrowser.open(out.as_uri())

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Unpack vanilla Minecraft's food and tableware art into art/reference/ (gitignored) for style matching.
+"""Unpack vanilla Minecraft's art and sounds into art/reference/ (gitignored) for style matching.
 
 Run ./gradlew build once first, so Gradle has downloaded Minecraft.
 """
+import json
 import re
 import shutil
 import sys
@@ -11,6 +12,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WANTED = re.compile(r"assets/minecraft/(textures/(item|block)/.*\.png|models/(item|block)/.*\.json)")
+
+SOUNDS = re.compile(r"minecraft/(sounds\.json|sounds/(block|dig|entity|fire|item|liquid|random|step)/.*\.ogg)")
+
+
+def unpack_sounds(version, out):
+    """Sounds aren't in the game's jar. Gradle downloads them under names that only the index knows."""
+    assets = Path.home() / ".gradle/caches/fabric-loom/assets"
+    indexes = sorted(assets.glob(f"indexes/{version}-*.json"))
+    if not indexes:
+        print("No sounds found. Run `make run` or `make photos` once to download them, then try again.")
+        return 0
+    count = 0
+    for name, entry in json.loads(indexes[-1].read_text())["objects"].items():
+        source = assets / "objects" / entry["hash"][:2] / entry["hash"]
+        if SOUNDS.fullmatch(name) and source.exists():
+            target = out / "assets" / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+            count += 1
+    return count
 
 
 def main():
@@ -23,7 +44,8 @@ def main():
     with zipfile.ZipFile(jar) as archive:
         names = [name for name in archive.namelist() if WANTED.fullmatch(name)]
         archive.extractall(out, names)
-    print(f"Unpacked {len(names)} vanilla files into {out.relative_to(ROOT)}/")
+    sounds = unpack_sounds(version, out)
+    print(f"Unpacked {len(names)} vanilla pictures and models and {sounds} sound files into {out.relative_to(ROOT)}/")
 
 
 if __name__ == "__main__":

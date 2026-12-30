@@ -4,12 +4,12 @@ import java.util.List;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModRecipes;
+import io.github.jaspeterson.pasturepantry.ModSounds;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -62,7 +62,7 @@ public class StockpotBlock extends CookwareBlock {
 			}
 			if (!level.isClientSide()) {
 				player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, pot.serve(1)));
-				playSound(level, pos, SoundEvents.BOTTLE_FILL);
+				ModSounds.play(level, pos, ModSounds.STOCKPOT_SERVE);
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -71,7 +71,7 @@ public class StockpotBlock extends CookwareBlock {
 			if (!level.isClientSide()) {
 				pot.add(stack);
 				stack.consume(1, player);
-				playSound(level, pos, SoundEvents.GENERIC_SPLASH);
+				ModSounds.play(level, pos, ModSounds.STOCKPOT_ADD);
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -97,7 +97,7 @@ public class StockpotBlock extends CookwareBlock {
 			ItemStack taken = pot.takeBack();
 			if (!taken.isEmpty()) {
 				ServingBlock.giveTo(player, taken);
-				playSound(level, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM);
+				ModSounds.play(level, pos, ModSounds.TAKE);
 				return InteractionResult.SUCCESS;
 			}
 		}
@@ -109,7 +109,7 @@ public class StockpotBlock extends CookwareBlock {
 			case SIMMERING -> tell(level, player, "simmering");
 			case NEEDS_STIR -> {
 				boolean inTime = pot.stir();
-				playSound(level, pos, SoundEvents.GENERIC_SPLASH);
+				ModSounds.play(level, pos, ModSounds.STOCKPOT_STIR);
 				if (inTime) {
 					pot.celebrate(server);
 				}
@@ -118,7 +118,7 @@ public class StockpotBlock extends CookwareBlock {
 			case READY -> {
 				if (pot.container().isEmpty()) {
 					ServingBlock.giveTo(player, pot.serve(1));
-					playSound(level, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM);
+					ModSounds.play(level, pos, ModSounds.TAKE);
 				} else {
 					tell(level, player, "ready", pot.meal().getHoverName(), pot.meal().getCount(), pot.container().getHoverName());
 				}

@@ -2,6 +2,7 @@ package io.github.jaspeterson.pasturepantry.kitchen;
 
 import java.util.Optional;
 
+import io.github.jaspeterson.pasturepantry.ModSounds;
 import io.github.jaspeterson.pasturepantry.ModTags;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 
@@ -10,8 +11,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -72,7 +71,7 @@ public class KitchenCounterBlock extends ServingBlock {
 		if (moved > 0 && !level.isClientSide()) {
 			counter.setPile(0, stack.copyWithCount(food.getCount() + moved));
 			stack.consume(moved, player);
-			level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.7F, 1.0F);
+			ModSounds.play(level, pos, ModSounds.PUT);
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -88,7 +87,7 @@ public class KitchenCounterBlock extends ServingBlock {
 			this.work(level, pos, counter, recipe.get());
 		} else if (!level.isClientSide()) {
 			giveTo(player, counter.take(0, counter.food().getCount()));
-			level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.7F, 1.0F);
+			ModSounds.play(level, pos, ModSounds.TAKE);
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -105,12 +104,7 @@ public class KitchenCounterBlock extends ServingBlock {
 		ItemStack food = counter.food();
 		server.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromStack(food)),
 				pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 6, 0.15, 0.05, 0.15, 0.05);
-		float pitch = 0.9F + level.getRandom().nextFloat() * 0.3F;
-		if (recipe.tool() == PrepRecipe.Tool.KNIFE) {
-			level.playSound(null, pos, SoundEvents.PUMPKIN_CARVE, SoundSource.BLOCKS, 0.7F, pitch + 0.3F);
-		} else {
-			level.playSound(null, pos, SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.BLOCKS, 0.7F, pitch);
-		}
+		ModSounds.play(level, pos, recipe.tool() == PrepRecipe.Tool.KNIFE ? ModSounds.COUNTER_CUT : ModSounds.COUNTER_KNEAD);
 
 		if (!counter.work(recipe.clicks())) {
 			return false;

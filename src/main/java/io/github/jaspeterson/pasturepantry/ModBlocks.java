@@ -33,7 +33,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -80,12 +79,12 @@ public final class ModBlocks {
 	/** Turns milk into butter. */
 	public static final MachineBlock BUTTER_CHURN = register("butter_churn", properties -> new MachineBlock(
 			properties.strength(1.5F).noOcclusion().sound(BlockSoundSets.WOOD), PrepRecipe.Tool.CHURN, Block.column(10, 0, 14),
-			SoundEvents.GENERIC_SWIM, () -> ModBlocks.MACHINE_ENTITY));
+			ModSounds.CHURN_STROKE, () -> ModBlocks.MACHINE_ENTITY));
 
 	/** Turns curds into a wheel of cheese. */
 	public static final MachineBlock CHEESE_PRESS = register("cheese_press", properties -> new MachineBlock(
 			properties.strength(1.5F).noOcclusion().sound(BlockSoundSets.WOOD), PrepRecipe.Tool.PRESS, Block.column(14, 0, 16),
-			SoundEvents.BARREL_CLOSE, () -> ModBlocks.MACHINE_ENTITY));
+			ModSounds.PRESS_TURN, () -> ModBlocks.MACHINE_ENTITY));
 
 	/** Where cheese ages. */
 	public static final AgingShelfBlock AGING_SHELF = register("aging_shelf", properties -> new AgingShelfBlock(

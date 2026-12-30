@@ -3,12 +3,12 @@ package io.github.jaspeterson.pasturepantry.kitchen;
 import java.util.Optional;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
+import io.github.jaspeterson.pasturepantry.ModSounds;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -63,7 +63,7 @@ public class GrillBlock extends CookwareBlock {
 		if (!level.isClientSide()) {
 			grill.put(room, stack, recipe.get());
 			stack.consume(1, player);
-			playSound(level, pos, SoundEvents.ITEM_FRAME_ADD_ITEM);
+			ModSounds.play(level, pos, ModSounds.PUT);
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -83,7 +83,7 @@ public class GrillBlock extends CookwareBlock {
 			ItemStack taken = grill.takeRaw(aimed);
 			if (!taken.isEmpty()) {
 				ServingBlock.giveTo(player, taken);
-				playSound(level, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM);
+				ModSounds.play(level, pos, ModSounds.TAKE);
 				return InteractionResult.SUCCESS;
 			}
 		}
@@ -92,14 +92,14 @@ public class GrillBlock extends CookwareBlock {
 		int unflipped = grill.findUnflipped(aimed);
 		if (unflipped >= 0 && done != aimed) {
 			boolean inTime = grill.flip(unflipped);
-			playSound(level, pos, SoundEvents.ITEM_FRAME_ROTATE_ITEM);
+			ModSounds.play(level, pos, ModSounds.GRILL_FLIP);
 			if (inTime) {
 				grill.celebrate(server);
 			}
 			tell(level, player, inTime ? "in_time" : "flipped");
 		} else if (done >= 0) {
 			ServingBlock.giveTo(player, grill.take(done));
-			playSound(level, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM);
+			ModSounds.play(level, pos, ModSounds.TAKE);
 		} else {
 			tell(level, player, grill.isEmpty() ? "empty" : grill.isOverFire() ? "cooking" : "no_heat");
 		}

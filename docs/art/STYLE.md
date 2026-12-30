@@ -20,7 +20,7 @@ Shared colors, darkest to lightest:
 
 ## Reference
 
-`python3 tools/art_reference.py` unpacks vanilla's textures and models into `art/reference/`. Git ignores that folder. Use it to compare shading, outlines, and proportions. Don't copy its pixels.
+`python3 tools/art_reference.py` unpacks vanilla's textures, models, and sounds into `art/reference/`. Git ignores that folder. Use it to compare shading, outlines, and proportions. Don't copy its pixels.
 
 ## Textures
 
@@ -56,3 +56,44 @@ Use lowercase `snake_case`.
 Models in `models/block/placeholder/` are Opus's temporary stand-ins. Leave them alone; Opus swaps them for yours.
 
 Opus writes the JSON for flat item sprites, so those tasks need only a texture.
+
+## Sounds
+
+Our kitchen sounds close, warm, and handmade: iron, wood, stone, water, and hot fat. Sounds are small and satisfying, never sharp or loud, because players hear them hundreds of times. They should sit comfortably next to vanilla's.
+
+### How sounds work
+
+The code only says when a sound event plays, such as `skillet.flip`. Everything about how it sounds is yours, in `src/main/resources/assets/pasture_pantry/sounds.json`:
+
+```json
+"skillet.flip": {
+  "subtitle": "subtitles.pasture_pantry.skillet.flip",
+  "sounds": [
+    {"name": "pasture_pantry:skillet/flip1", "volume": 0.8},
+    {"name": "pasture_pantry:skillet/flip2", "volume": 0.8, "pitch": 1.05}
+  ]
+}
+```
+
+- The game picks one entry at random each time, and shifts its pitch by up to 5% either way.
+- `volume` goes from just above 0 to 1. The final pitch must stay between 0.5 and 2.
+- Until a sound is made, its event plays a vanilla sound, with `"type": "event"`. If a vanilla sound is already the best choice, you may keep or adjust it. Say so in Notes.
+
+### Files
+
+- Save them as `src/main/resources/assets/pasture_pantry/sounds/<group>/<name><number>.ogg`, such as `sounds/skillet/flip1.ogg` for `skillet.flip`.
+- **Ogg Vorbis, mono, 44.1 kHz.** Stereo sounds ignore distance and play everywhere, so mono is a must. For example: `ffmpeg -i flip1.wav -ac 1 -ar 44100 -c:a libvorbis -q:a 4 flip1.ogg`
+- Start within 10 ms, with no silence before the sound, and fade the end out so that it doesn't click.
+- Keep peaks below -3 dBFS. Set loudness with `volume` in the JSON, not by making quiet files.
+- A sound for a single action is under 1 second. Nothing is longer than 3 seconds.
+- Make at least three recordings of anything that repeats, and vary their timing and texture, not only their pitch.
+
+### Where sounds come from
+
+- Make them yourself, for example by synthesizing them with a Python script and `ffmpeg`. Save the script as `art/sounds/<group>.py`, so that a sound can be changed later. Use only Python's standard library.
+- Never copy vanilla's sound files into the mod, or anything from another mod or a sound library. Vanilla's are in `art/reference/assets/minecraft/sounds/` for comparing length, loudness, and tone only.
+- If something can't be made well this way, mark the task `[!]` and say what kind of recording it needs.
+
+### Checking them
+
+Measure each file with `ffprobe` and `ffmpeg -af volumedetect`, and compare it with the vanilla sound that it replaces. Be honest in Notes about anything you couldn't judge by listening. The user listens to every sound in the gallery before it is accepted.

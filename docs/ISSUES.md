@@ -59,6 +59,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 29 | Anything with more than one player, such as two people using the same skillet or oven. | Play on a server together. |
 | 30 | How the timing feels in real play. The tests skip ahead, so nobody has judged whether the flips and stirs are too fast or too slow. | Cook a few meals. |
 | 31 | Other food mods installed next to ours, such as whether their tomatoes and flour work in our recipes. | Try it with one or two. |
+| 32 | How the sounds feel together. They were vanilla stand-ins picked by name, and neither Opus nor Astra can listen the way a person can. | Listen in the gallery and in the game. |
 
 ## Settled
 

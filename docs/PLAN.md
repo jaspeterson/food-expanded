@@ -45,6 +45,7 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] **Flour for dough.** Wheat Dough is made from flour, and bread is baked from dough.
 - [x] **Dairy.** A butter churn, a cheese press, and an aging shelf. Butter is the best fat for the skillet.
 - [ ] Art for all of it.
+- [ ] Our own sounds for everything built so far. Vanilla sounds stand in until then.
 
 ### 4. Butchery
 
