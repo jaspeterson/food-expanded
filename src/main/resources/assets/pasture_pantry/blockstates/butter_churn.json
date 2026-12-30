@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "pasture_pantry:block/placeholder/butter_churn"
+      "model": "pasture_pantry:block/butter_churn"
     },
     "facing=east": {
-      "model": "pasture_pantry:block/placeholder/butter_churn",
+      "model": "pasture_pantry:block/butter_churn",
       "y": 90
     },
     "facing=south": {
-      "model": "pasture_pantry:block/placeholder/butter_churn",
+      "model": "pasture_pantry:block/butter_churn",
       "y": 180
     },
     "facing=west": {
-      "model": "pasture_pantry:block/placeholder/butter_churn",
+      "model": "pasture_pantry:block/butter_churn",
       "y": 270
     }
   }

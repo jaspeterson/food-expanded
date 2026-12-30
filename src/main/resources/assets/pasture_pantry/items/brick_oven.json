@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "pasture_pantry:block/placeholder/brick_oven"
+    "model": "pasture_pantry:item/brick_oven"
   }
 }

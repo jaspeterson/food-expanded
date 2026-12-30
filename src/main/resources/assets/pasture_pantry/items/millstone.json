@@ -4,11 +4,11 @@
     "models": [
       {
         "type": "minecraft:model",
-        "model": "pasture_pantry:block/placeholder/millstone"
+        "model": "pasture_pantry:item/millstone"
       },
       {
         "type": "minecraft:model",
-        "model": "pasture_pantry:block/placeholder/millstone_wheel"
+        "model": "pasture_pantry:item/millstone_wheel"
       }
     ]
   }

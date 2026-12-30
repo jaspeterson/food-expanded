@@ -87,7 +87,9 @@ def read_queue():
     for mark, number, name, body in TASK.findall(todo):
         make = re.search(r"\*\*Make:\*\* (.*)", body)
         notes = re.search(r"\*\*Notes:\*\* *(.*)", body)
-        tasks.append({"id": number, "name": name, "status": STATUS[mark], "files": FILE.findall(body),
+        # Other lines may mention another task's files, such as a reference.
+        files = re.search(r"\*\*Files:\*\* (.*)", body)
+        tasks.append({"id": number, "name": name, "status": STATUS[mark], "files": FILE.findall(files[1]) if files else [],
                       "events": EVENT.findall(body) if number.startswith("SND") else [],
                       "make": make[1] if make else "", "notes": notes[1] if notes else ""})
     for number, name, rest in ACCEPTED.findall(accepted):
@@ -152,7 +154,7 @@ def collect():
         if "placeholder" not in path.parts and "elements" in json.loads(path.read_text()):
             add(path, "3D models", model=load_model(path))
     shown_on_models = {file for card in cards if card["task"]
-                       for file in owner[card["path"]]["files"] if file.endswith(".png")}
+                       for file in owner[card["path"]]["files"] if "/textures/block/" in file}
     for path in sorted(ASSETS.rglob("*.png")):
         if path.relative_to(RESOURCES).as_posix() in shown_on_models:
             continue
@@ -177,7 +179,8 @@ def collect():
     # Feedback on a task with several pictures needs to say which one it is about.
     for card in cards:
         if card["task"] and "clips" not in card and sum(other["task"] == card["task"] for other in cards) > 1:
-            card["name"] += " (" + Path(card["path"]).stem.replace("_", " ") + ")"
+            kind = " picture" if "/textures/item/" in card["path"] else ""
+            card["name"] += " (" + Path(card["path"]).stem.replace("_", " ") + kind + ")"
 
     waiting = [task for task in tasks if task["status"] in ("todo", "blocked")
                and (task["events"] or not all((RESOURCES / file).exists() for file in task["files"]))]

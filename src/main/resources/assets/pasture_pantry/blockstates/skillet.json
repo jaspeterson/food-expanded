@@ -1,33 +1,33 @@
 {
   "variants": {
     "facing=north,greased=false": {
-      "model": "pasture_pantry:block/placeholder/skillet"
+      "model": "pasture_pantry:block/skillet"
     },
     "facing=east,greased=false": {
-      "model": "pasture_pantry:block/placeholder/skillet",
+      "model": "pasture_pantry:block/skillet",
       "y": 90
     },
     "facing=south,greased=false": {
-      "model": "pasture_pantry:block/placeholder/skillet",
+      "model": "pasture_pantry:block/skillet",
       "y": 180
     },
     "facing=west,greased=false": {
-      "model": "pasture_pantry:block/placeholder/skillet",
+      "model": "pasture_pantry:block/skillet",
       "y": 270
     },
     "facing=north,greased=true": {
-      "model": "pasture_pantry:block/placeholder/skillet_greased"
+      "model": "pasture_pantry:block/skillet_greased"
     },
     "facing=east,greased=true": {
-      "model": "pasture_pantry:block/placeholder/skillet_greased",
+      "model": "pasture_pantry:block/skillet_greased",
       "y": 90
     },
     "facing=south,greased=true": {
-      "model": "pasture_pantry:block/placeholder/skillet_greased",
+      "model": "pasture_pantry:block/skillet_greased",
       "y": 180
     },
     "facing=west,greased=true": {
-      "model": "pasture_pantry:block/placeholder/skillet_greased",
+      "model": "pasture_pantry:block/skillet_greased",
       "y": 270
     }
   }

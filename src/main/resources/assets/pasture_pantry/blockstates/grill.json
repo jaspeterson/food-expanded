@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "pasture_pantry:block/placeholder/grill"
+      "model": "pasture_pantry:block/grill"
     },
     "facing=east": {
-      "model": "pasture_pantry:block/placeholder/grill",
+      "model": "pasture_pantry:block/grill",
       "y": 90
     },
     "facing=south": {
-      "model": "pasture_pantry:block/placeholder/grill",
+      "model": "pasture_pantry:block/grill",
       "y": 180
     },
     "facing=west": {
-      "model": "pasture_pantry:block/placeholder/grill",
+      "model": "pasture_pantry:block/grill",
       "y": 270
     }
   }

@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "pasture_pantry:block/placeholder/drying_rack"
+      "model": "pasture_pantry:block/drying_rack"
     },
     "facing=east": {
-      "model": "pasture_pantry:block/placeholder/drying_rack",
+      "model": "pasture_pantry:block/drying_rack",
       "y": 90
     },
     "facing=south": {
-      "model": "pasture_pantry:block/placeholder/drying_rack",
+      "model": "pasture_pantry:block/drying_rack",
       "y": 180
     },
     "facing=west": {
-      "model": "pasture_pantry:block/placeholder/drying_rack",
+      "model": "pasture_pantry:block/drying_rack",
       "y": 270
     }
   }

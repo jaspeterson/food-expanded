@@ -55,6 +55,7 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] **Drying rack.** Dries jerky and hides anywhere, and smokes ham, bacon, and sausages over a campfire.
 - [x] **Dishes.** Grilled Ribs, Bacon and Eggs, Sausage Hash, Bone Broth, and a Glazed Ham to share.
 - [ ] Art and sounds for all of it.
+- [ ] **A carcass for every kind of animal.** Warm and cold cows, pigs, and chickens, mooshrooms, sheep in every color, and all the rabbits. See [the list](DESIGN.md#more-carcasses-planned).
 
 ### 5. The pasture
 

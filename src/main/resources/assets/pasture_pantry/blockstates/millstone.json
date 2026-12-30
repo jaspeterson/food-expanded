@@ -1,33 +1,33 @@
 {
   "variants": {
     "facing=north,full=false": {
-      "model": "pasture_pantry:block/placeholder/millstone"
+      "model": "pasture_pantry:block/millstone"
     },
     "facing=east,full=false": {
-      "model": "pasture_pantry:block/placeholder/millstone",
+      "model": "pasture_pantry:block/millstone",
       "y": 90
     },
     "facing=south,full=false": {
-      "model": "pasture_pantry:block/placeholder/millstone",
+      "model": "pasture_pantry:block/millstone",
       "y": 180
     },
     "facing=west,full=false": {
-      "model": "pasture_pantry:block/placeholder/millstone",
+      "model": "pasture_pantry:block/millstone",
       "y": 270
     },
     "facing=north,full=true": {
-      "model": "pasture_pantry:block/placeholder/millstone_full"
+      "model": "pasture_pantry:block/millstone_full"
     },
     "facing=east,full=true": {
-      "model": "pasture_pantry:block/placeholder/millstone_full",
+      "model": "pasture_pantry:block/millstone_full",
       "y": 90
     },
     "facing=south,full=true": {
-      "model": "pasture_pantry:block/placeholder/millstone_full",
+      "model": "pasture_pantry:block/millstone_full",
       "y": 180
     },
     "facing=west,full=true": {
-      "model": "pasture_pantry:block/placeholder/millstone_full",
+      "model": "pasture_pantry:block/millstone_full",
       "y": 270
     }
   }

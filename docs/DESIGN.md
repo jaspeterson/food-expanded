@@ -122,17 +122,17 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Kitchen Counter (×2) | 2 smooth stone slabs over 2 planks | Preparing food | ART-024 | done |
 | Kitchen Knife | Iron ingot and stick, placed diagonally | Cutting. Wears by one for each finished piece. Other mods' knives work too. | ART-026 | done |
 | Stockpot | 4 iron ingots and 2 sticks | Cooking meals | ART-025 | done |
-| Skillet | 4 iron ingots and a stick | Frying | ART-035 | in progress |
-| Grill | 3 iron bars over 2 iron ingots | Grilling | ART-038 | in progress |
-| Brick Oven | 8 bricks around a campfire | Baking | ART-039 | in progress |
-| Millstone | Stick over 3 stone over 3 cobblestone | Grinding | ART-040 | in progress |
-| Butter Churn | Stick and 5 planks | Churning | ART-041 | in progress |
-| Cheese Press | Iron ingot and 7 planks | Pressing | ART-042 | in progress |
-| Aging Shelf | 2 sticks over 3 wooden slabs | Aging | ART-043 | in progress |
-| Cleaver | 2 iron ingots over a stick | Butchering | ART-053 | in progress |
-| Hanging Hook | Any chain over an iron ingot | Skinning | ART-054 | in progress |
-| Butcher's Block | 2 logs over 2 planks | Chopping carcasses | ART-055 | in progress |
-| Drying Rack | 5 sticks and 2 string | Drying and smoking | ART-056 | in progress |
+| Skillet | 4 iron ingots and a stick | Frying | ART-035 | done |
+| Grill | 3 iron bars over 2 iron ingots | Grilling | ART-038 | done |
+| Brick Oven | 8 bricks around a campfire | Baking | ART-039 | done |
+| Millstone | Stick over 3 stone over 3 cobblestone | Grinding | ART-040 | done |
+| Butter Churn | Stick and 5 planks | Churning | ART-041 | done |
+| Cheese Press | Iron ingot and 7 planks | Pressing | ART-042 | done |
+| Aging Shelf | 2 sticks over 3 wooden slabs | Aging | ART-043 | done |
+| Cleaver | 2 iron ingots over a stick | Butchering | ART-053 | done |
+| Hanging Hook | Any chain over an iron ingot | Skinning | ART-054, ART-070 | in progress |
+| Butcher's Block | 2 logs over 2 planks | Chopping carcasses | ART-055 | done |
+| Drying Rack | 5 sticks and 2 string | Drying and smoking | ART-056 | done |
 
 ### Crops
 
@@ -165,30 +165,47 @@ Decided, but not started. The flat crop art is finished and stays in use until t
 - **Tomatoes go first, as a test.** Compare the frame rate of a big ripe field with the same size field of vanilla carrots before drawing the rest. By estimate, a ripe plant goes from 8 faces to about 40. If that is noticeably slower, simplify the models first.
 - **Code:** the blockstates already name one model for each stage, such as `models/block/tomatoes_stage3.json`. Those files are ours for now and only put a texture on a vanilla shape. Astra's models would replace them.
 
+#### More carcasses (planned)
+
+Every kind of animal should get a carcass that matches it. For now, each kind uses the same one as its plain relative. Not started: don't queue any of this for Astra until the user says to begin.
+
+| Animal | Kinds that need their own look |
+| --- | --- |
+| Cow | Temperate, which is done, warm, and cold |
+| Mooshroom | Red and brown |
+| Pig | Temperate, which is done, warm, and cold |
+| Sheep | All 16 wool colors, and sheared. The carcass already remembers its wool, but always looks white. |
+| Chicken | Temperate, which is done, warm, and cold |
+| Rabbit | Brown, white, black, black and white, gold, salt and pepper, Toast, and the killer rabbit |
+
+New animals from phase 5 each need carcasses as well, if they are butchered.
+
+**Code:** the carcass item remembers the kind of animal it came from, the same way it remembers wool, and picks its model and picture from that. A side of meat looks the same for every kind.
+
 ### Food
 
 What each food is made from, where, and what it does are in [Foods and recipes](RECIPES.md). This table only tracks the work.
 
 | Food | Art | Status |
 | --- | --- | --- |
-| Flour | ART-046 | in progress |
-| Wheat Dough | ART-034 | in progress |
+| Flour | ART-046 | done |
+| Wheat Dough | ART-034 | done |
 | Raw Pasta | ART-034 | done |
-| Pumpkin Slice | ART-034 | in progress |
+| Pumpkin Slice | ART-034 | done |
 | Corn Kernels | ART-032 | done |
 | Roasted Corn | ART-032 | done |
-| Cooking Oil | ART-037 | in progress |
-| Raw Garden Skewer | ART-047 | in progress |
-| Unbaked Cobbler | ART-048 | in progress |
-| Unbaked Pot Pie | ART-048 | in progress |
-| Unbaked Pizza | ART-048 | in progress |
-| Uncooked Roast | ART-048 | in progress |
-| Butter | ART-045 | in progress |
-| Cheese Curds | ART-045 | in progress |
+| Cooking Oil | ART-037 | done |
+| Raw Garden Skewer | ART-047 | done |
+| Unbaked Cobbler | ART-048 | done |
+| Unbaked Pot Pie | ART-048 | done |
+| Unbaked Pizza | ART-048 | done |
+| Uncooked Roast | ART-048 | done |
+| Butter | ART-045 | done |
+| Cheese Curds | ART-045 | done |
 | Fresh Cheese Wheel | ART-044 | in progress |
 | Aged Cheese Wheel | ART-044 | in progress |
-| Fresh Cheese | ART-045 | in progress |
-| Aged Cheese | ART-045 | in progress |
+| Fresh Cheese | ART-045 | done |
+| Aged Cheese | ART-045 | done |
 | Fried Egg | ART-036 | in progress |
 | Reef Paella | ART-002, ART-014 | done |
 | Rabbit Ragù | ART-003, ART-015 | done |
@@ -200,31 +217,31 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Apple Berry Cobbler | ART-009, ART-021 | done |
 | Chorus Sorbet | ART-010, ART-022 | done |
 | Pumpkin Spice Hot Chocolate | ART-011, ART-023 | done |
-| Garden Skewer | ART-047 | in progress |
+| Garden Skewer | ART-047 | done |
 | Grilled Cheese | ART-052 | in progress |
 | Garden Pizza | ART-051 | in progress |
 | Harvest Pot Pie | ART-049 | in progress |
-| Sunday Roast | ART-050 | in progress |
+| Sunday Roast | ART-050 | done |
 | Cow, Pig, and Sheep Carcass | ART-057 | in progress |
 | Side of Beef, Pork, and Lamb | ART-058 | in progress |
-| Chicken and Rabbit Carcass | ART-059 | in progress |
-| Raw Hide | ART-060 | in progress |
-| Animal Fat | ART-060 | in progress |
-| Lard | ART-060 | in progress |
-| Raw Ribs | ART-061 | in progress |
-| Grilled Ribs | ART-061 | in progress |
-| Pork Belly | ART-062 | in progress |
-| Bacon | ART-062 | in progress |
-| Crispy Bacon | ART-062 | in progress |
-| Raw Ham | ART-063 | in progress |
-| Smoked Ham | ART-063 | in progress |
-| Ham Slice | ART-063 | in progress |
-| Raw Sausage | ART-064 | in progress |
-| Sausage | ART-064 | in progress |
-| Smoked Sausage | ART-064 | in progress |
-| Jerky | ART-065 | in progress |
+| Chicken and Rabbit Carcass | ART-059 | done |
+| Raw Hide | ART-060 | done |
+| Animal Fat | ART-060 | done |
+| Lard | ART-060 | done |
+| Raw Ribs | ART-061 | done |
+| Grilled Ribs | ART-061 | done |
+| Pork Belly | ART-062 | done |
+| Bacon | ART-062 | done |
+| Crispy Bacon | ART-062 | done |
+| Raw Ham | ART-063 | done |
+| Smoked Ham | ART-063 | done |
+| Ham Slice | ART-063 | done |
+| Raw Sausage | ART-064 | done |
+| Sausage | ART-064 | done |
+| Smoked Sausage | ART-064 | done |
+| Jerky | ART-065 | done |
 | Unbaked Glazed Ham | ART-066 | in progress |
 | Glazed Ham | ART-066 | in progress |
 | Bacon and Eggs | ART-067 | in progress |
 | Bone Broth | ART-068 | in progress |
-| Sausage Hash | ART-069 | in progress |
+| Sausage Hash | ART-069 | done |

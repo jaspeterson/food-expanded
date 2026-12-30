@@ -4,11 +4,11 @@
     "models": [
       {
         "type": "minecraft:model",
-        "model": "pasture_pantry:block/placeholder/butter_churn"
+        "model": "pasture_pantry:item/butter_churn"
       },
       {
         "type": "minecraft:model",
-        "model": "pasture_pantry:block/placeholder/butter_churn_plunger"
+        "model": "pasture_pantry:item/butter_churn_plunger"
       }
     ]
   }

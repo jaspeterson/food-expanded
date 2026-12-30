@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "pasture_pantry:block/placeholder/butchers_block"
+      "model": "pasture_pantry:block/butchers_block"
     },
     "facing=east": {
-      "model": "pasture_pantry:block/placeholder/butchers_block",
+      "model": "pasture_pantry:block/butchers_block",
       "y": 90
     },
     "facing=south": {
-      "model": "pasture_pantry:block/placeholder/butchers_block",
+      "model": "pasture_pantry:block/butchers_block",
       "y": 180
     },
     "facing=west": {
-      "model": "pasture_pantry:block/placeholder/butchers_block",
+      "model": "pasture_pantry:block/butchers_block",
       "y": 270
     }
   }

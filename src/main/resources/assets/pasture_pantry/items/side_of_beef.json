@@ -7,7 +7,7 @@
         "when": "none",
         "model": {
           "type": "minecraft:model",
-          "model": "pasture_pantry:block/placeholder/side_of_beef"
+          "model": "pasture_pantry:block/side_of_beef"
         }
       }
     ],

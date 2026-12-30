@@ -1,0 +1,132 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "pasture_pantry:block/side_of_beef",
+		"particle": "pasture_pantry:block/side_of_beef"
+	},
+	"elements": [
+		{
+			"name": "Taper",
+			"from": [4.5, 1, 5],
+			"to": [11.5, 4, 11],
+			"faces": {
+				"north": {"uv": [1.5, 8, 8.5, 11], "texture": "#0"},
+				"east": {"uv": [10, 8, 14, 11], "texture": "#0"},
+				"south": {"uv": [1.5, 8, 8.5, 11], "texture": "#0"},
+				"west": {"uv": [10, 8, 16, 11], "texture": "#0"},
+				"down": {"uv": [0, 13.5, 5, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Taper",
+			"from": [3.625, 4, 4.375],
+			"to": [12.375, 6, 11.625],
+			"faces": {
+				"north": {"uv": [0.625, 6, 9.375, 8], "texture": "#0"},
+				"east": {"uv": [10, 6, 14, 8], "texture": "#0"},
+				"south": {"uv": [0.625, 6, 9.375, 8], "texture": "#0"},
+				"west": {"uv": [10, 6, 16, 8], "texture": "#0"},
+				"up": {"uv": [0, 13.5, 5, 16], "texture": "#0"},
+				"down": {"uv": [0, 13.5, 5, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Netted side",
+			"from": [3.625, 6, 4],
+			"to": [12.375, 10.25, 5],
+			"faces": {
+				"north": {"uv": [0, 1.75, 10, 6], "texture": "#0"},
+				"east": {"uv": [10, 1.75, 14, 6], "texture": "#0"},
+				"west": {"uv": [5, 13.5, 9, 16], "texture": "#0"},
+				"up": {"uv": [0, 13.5, 5, 16], "texture": "#0"},
+				"down": {"uv": [0, 13.5, 5, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Netted side",
+			"from": [3, 6, 5],
+			"to": [13, 10.25, 11],
+			"faces": {
+				"north": {"uv": [0, 1.75, 10, 6], "texture": "#0"},
+				"east": {"uv": [10, 1.75, 14, 6], "texture": "#0"},
+				"south": {"uv": [0, 1.75, 10, 6], "texture": "#0"},
+				"west": {"uv": [10, 1.75, 16, 6], "texture": "#0"},
+				"up": {"uv": [0, 13.5, 5, 16], "texture": "#0"},
+				"down": {"uv": [0, 13.5, 5, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Netted side",
+			"from": [3.625, 6, 11],
+			"to": [12.375, 10.25, 12],
+			"faces": {
+				"east": {"uv": [10, 1.75, 14, 6], "texture": "#0"},
+				"south": {"uv": [0, 1.75, 10, 6], "texture": "#0"},
+				"west": {"uv": [5, 13.5, 9, 16], "texture": "#0"},
+				"up": {"uv": [0, 13.5, 5, 16], "texture": "#0"},
+				"down": {"uv": [0, 13.5, 5, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Taper",
+			"from": [3.625, 10.25, 4.5],
+			"to": [12.375, 11.25, 11.5],
+			"faces": {
+				"north": {"uv": [0.625, 0.75, 9.375, 1.75], "texture": "#0"},
+				"east": {"uv": [10, 0.75, 14, 1.75], "texture": "#0"},
+				"south": {"uv": [0.625, 0.75, 9.375, 1.75], "texture": "#0"},
+				"west": {"uv": [10, 0.75, 16, 1.75], "texture": "#0"},
+				"up": {"uv": [0, 13.5, 5, 16], "texture": "#0"},
+				"down": {"uv": [0, 13.5, 5, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Taper",
+			"from": [4.5, 11.25, 5.25],
+			"to": [11.5, 12, 10.75],
+			"faces": {
+				"north": {"uv": [1.5, 0, 8.5, 0.75], "texture": "#0"},
+				"east": {"uv": [10, 0, 14, 0.75], "texture": "#0"},
+				"south": {"uv": [1.5, 0, 8.5, 0.75], "texture": "#0"},
+				"west": {"uv": [10, 0, 16, 0.75], "texture": "#0"},
+				"up": {"uv": [0, 13.5, 5, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Hanging loop",
+			"from": [6.5, 12, 7.6875],
+			"to": [7.125, 13.4375, 8.3125],
+			"faces": {
+				"north": {"uv": [10, 12, 11.5, 14], "texture": "#0"},
+				"east": {"uv": [10, 12, 11.5, 14], "texture": "#0"},
+				"south": {"uv": [10, 12, 11.5, 14], "texture": "#0"},
+				"west": {"uv": [10, 12, 11.5, 14], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Hanging loop",
+			"from": [8.875, 12, 7.6875],
+			"to": [9.5, 13.4375, 8.3125],
+			"faces": {
+				"north": {"uv": [10, 12, 11.5, 14], "texture": "#0"},
+				"east": {"uv": [10, 12, 11.5, 14], "texture": "#0"},
+				"south": {"uv": [10, 12, 11.5, 14], "texture": "#0"},
+				"west": {"uv": [10, 12, 11.5, 14], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Loop crown",
+			"from": [6.5, 13.4375, 7.6875],
+			"to": [9.5, 14, 8.3125],
+			"faces": {
+				"north": {"uv": [11.5, 12, 14.5, 13], "texture": "#0"},
+				"east": {"uv": [11.5, 12, 14.5, 13], "texture": "#0"},
+				"south": {"uv": [11.5, 12, 14.5, 13], "texture": "#0"},
+				"west": {"uv": [11.5, 12, 14.5, 13], "texture": "#0"},
+				"up": {"uv": [11.5, 12, 14.5, 13], "texture": "#0"},
+				"down": {"uv": [11.5, 12, 14.5, 13], "texture": "#0"}
+			}
+		}
+	]
+}

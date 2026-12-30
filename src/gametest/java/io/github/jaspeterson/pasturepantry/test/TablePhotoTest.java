@@ -103,6 +103,18 @@ public class TablePhotoTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			context.takeScreenshot("drying_racks");
 
+			game.getServer().runOnServer(server -> {
+				List<Item> feast = List.of(ModItems.HARVEST_POT_PIE, ModItems.GARDEN_PIZZA, ModItems.SUNDAY_ROAST,
+						ModItems.GLAZED_HAM, ModItems.BACON_AND_EGGS, ModItems.BONE_BROTH);
+				for (int x = 0; x < feast.size(); x++) {
+					server.overworld().setBlockAndUpdate(new BlockPos(55 + x, Y, 0), Blocks.SPRUCE_PLANKS.defaultBlockState());
+					put(server.overworld(), 55 + x, 0, ModBlocks.PLATE).setPile(0, new ItemStack(feast.get(x)));
+				}
+			});
+			game.getServer().runCommand("tp @a 58 -58.6 2.8 180 42");
+			context.waitTicks(40);
+			context.takeScreenshot("feast");
+
 			game.getServer().runOnServer(server -> plantField(server.overworld()));
 			game.getServer().runCommand("tp @a 23.5 -57.2 7 180 38");
 			context.waitTicks(40);
@@ -188,9 +200,8 @@ public class TablePhotoTest implements FabricClientGameTest {
 		press.work();
 		press.work();
 		ServingBlockEntity shelf = (ServingBlockEntity) level.getBlockEntity(new BlockPos(36, Y, 0));
-		// Until the cheese has its art, cookies stand in for it.
-		shelf.setPile(0, new ItemStack(Items.COOKIE));
-		shelf.setPile(3, new ItemStack(Items.COOKIE));
+		shelf.setPile(0, new ItemStack(ModItems.FRESH_CHEESE_WHEEL));
+		shelf.setPile(3, new ItemStack(ModItems.AGED_CHEESE_WHEEL));
 	}
 
 	/** Carcasses on hooks with and without their hides, two on butcher's blocks, and racks with and without smoke. */
@@ -208,9 +219,9 @@ public class TablePhotoTest implements FabricClientGameTest {
 			BlockPos pos = new BlockPos(x, x == 47 ? Y + 1 : Y, 0);
 			level.setBlockAndUpdate(pos, ModBlocks.DRYING_RACK.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
 			DryingRackBlockEntity rack = (DryingRackBlockEntity) level.getBlockEntity(pos);
-			// Until the meat has its art, vanilla's stands in for it.
+			List<Item> meat = List.of(ModItems.RAW_HAM, ModItems.RAW_SAUSAGE, ModItems.PORK_BELLY, ModItems.RAW_HIDE);
 			for (int spot = 0; spot < 4; spot++) {
-				ItemStack stack = new ItemStack(spot % 2 == 0 ? Items.BEEF : Items.PORKCHOP);
+				ItemStack stack = new ItemStack(meat.get(spot));
 				rack.put(spot, stack, DryingRackBlockEntity.recipe(level, stack).orElseThrow());
 			}
 		}
