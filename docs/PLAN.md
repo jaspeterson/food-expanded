@@ -71,5 +71,5 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 
 - [ ] A bonus for everyone at the table that grows with the variety on it.
 - [ ] Centerpiece feasts, and rewards for a varied diet.
-- [ ] A cookbook: an item that shows every dish, its ingredients, where it is made, and what it is served in. It can also sit open on a counter. It waits until the core mechanics are built; until then, recipes are in the [design doc](DESIGN.md#content).
+- [ ] A cookbook: an item that shows every dish, its ingredients, where it is made, and what it is served in. It can also sit open on a counter. It waits until the core mechanics are built; until then, recipes are in [Foods and recipes](RECIPES.md).
 - [ ] The first public release.

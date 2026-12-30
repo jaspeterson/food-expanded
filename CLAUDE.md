@@ -3,6 +3,7 @@
 A cozy farming and cooking mod for Fabric, inspired by Farmer's Delight. You (Opus) own the code, the design, and the organization. Astra, running in Codex, makes all models, textures, and visuals, and works only from `docs/art/QUEUE.md`. Its instructions are in `AGENTS.md`.
 
 - `docs/DESIGN.md`: vision, decisions, and the content table. Keep it current as the user decides things.
+- `docs/RECIPES.md`: every food, its recipe, and its values. The user edits it to ask for changes, so compare it with the game (`git diff` shows what is new) and apply what differs when they say to. Update it whenever a food or recipe changes in code.
 - `docs/PLAN.md`: the phases. Tick items off as they are finished.
 - `docs/art/QUEUE.md`: Astra's checklist.
 - `docs/art/STYLE.md`: art and export rules.
@@ -35,7 +36,7 @@ The mod needs only Fabric API, and must stay that way. Don't read the code, art,
 
 ## Adding content
 
-1. Agree on it with the user and add a row to the content table in `docs/DESIGN.md`.
+1. Agree on it with the user and add a row to the content table in `docs/DESIGN.md`. Foods also get a row in `docs/RECIPES.md`.
 2. Add its art tasks to the queue in the same change, using the template there. Give exact file paths, because the code will refer to them. Astra sees only the task and the style guide, so describe the look in full.
 3. Write the code, recipes, tags, language entries, blockstates, `items/*.json`, and flat item models. Don't make placeholder art at a path that Astra will fill; a missing texture is expected until the task is done. If a block can't be tested without a model, put a simple stand-in made of vanilla textures in `models/block/placeholder/`, and switch the blockstate and item over when Astra's is accepted.
    A food gets a 3D model on plates by selecting on `minecraft:display_context` `none` in its `items/*.json`; no code is needed.

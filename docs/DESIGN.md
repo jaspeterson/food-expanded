@@ -151,73 +151,43 @@ Decided, but not started. The flat crop art is finished and stays in use until t
 - **Tomatoes go first, as a test.** Compare the frame rate of a big ripe field with the same size field of vanilla carrots before drawing the rest. By estimate, a ripe plant goes from 8 faces to about 40. If that is noticeably slower, simplify the models first.
 - **Code:** the blockstates already name one model for each stage, such as `models/block/tomatoes_stage3.json`. Those files are ours for now and only put a texture on a vanilla shape. Astra's models would replace them.
 
-### Prepared ingredients
+### Food
 
-| Item | Made in | From | Art | Status |
-| --- | --- | --- | --- | --- |
-| Flour | Millstone | Wheat | ART-046 | in progress |
-| Sugar (×2) | Millstone | Sugar cane | vanilla | done |
-| Bone Meal (×4) | Millstone | Bone | vanilla | done |
-| Wheat Dough | Counter, by hand | 2 flour | ART-034 | in progress |
-| Raw Pasta (×2) | Counter, knife | Dough | ART-034 | done |
-| Pumpkin Slice (×4) | Counter, knife | Pumpkin | ART-034 | in progress |
-| Corn Kernels (×2) | Counter, knife | Corn | ART-032 | done |
-| Melon Slice (×9) | Counter, knife | Melon | vanilla | done |
-| Roasted Corn | Campfire, smoker, or furnace | Corn | ART-032 | done |
-| Cooking Oil (×3) | Stockpot, glass bottle | 2 sunflowers | ART-037 | in progress |
-| Raw Garden Skewer (×2) | Crafting | Any raw meat, onion, tomato, 2 sticks | ART-047 | in progress |
-| Unbaked Cobbler (×2) | Crafting | Apple, any berry, dough, honey bottle, 2 bowls | ART-048 | in progress |
-| Unbaked Pot Pie (×2) | Crafting | Dough, raw chicken, carrot, potato, onion | ART-048 | in progress |
-| Unbaked Pizza (×2) | Crafting | Dough, tomato, any cheese, garlic | ART-048 | in progress |
-| Uncooked Roast (×2) | Crafting | Raw mutton, potato, carrot, onion, any cooking fat, 2 bowls | ART-048 | in progress |
+What each food is made from, where, and what it does are in [Foods and recipes](RECIPES.md). This table only tracks the work.
 
-### Dairy
-
-| Item | Made in | From | Hunger / saturation modifier | Art | Status |
-| --- | --- | --- | --- | --- | --- |
-| Butter (×2) | Butter churn | Milk bucket | not eaten | ART-045 | in progress |
-| Cheese Curds (×4) | Stockpot | 2 milk buckets | 2 / 0.3 | ART-045 | in progress |
-| Fresh Cheese Wheel | Cheese press | 4 curds | not eaten | ART-044 | in progress |
-| Aged Cheese Wheel | Aging shelf | Fresh wheel | not eaten | ART-044 | in progress |
-| Fresh Cheese (×4) | Counter, knife | Fresh wheel | 3 / 0.6 | ART-045 | in progress |
-| Aged Cheese (×4) | Counter, knife | Aged wheel | 5 / 0.8 | ART-045 | in progress |
-
-There is no tomato sauce or milk bottle. Tomatoes and milk buckets go straight into the pot.
-
-### Simple fried foods
-
-Each is one ingredient, fried in the skillet.
-
-| Food | From | Hunger / saturation modifier | Art | Status |
-| --- | --- | --- | --- | --- |
-| Fried Egg | Any egg | 5 / 0.6 | ART-036 | in progress |
-| Cooked beef, pork, mutton, chicken, rabbit, cod, salmon | The raw kind | Vanilla's | vanilla | done |
-
-### First ten dishes
-
-Stockpot servings don't count the extra one for a well-timed stir.
-
-| Dish | Type | Made in | Ingredients | Effect | Art | Status |
-| --- | --- | --- | --- | --- | --- | --- |
-| Reef Paella (×2) | Meal | Stockpot | Rice, tropical fish, sea pickle, tomato, onion | Hearty 5:00 | ART-002, ART-014 | done |
-| Rabbit Ragù (×2) | Meal | Stockpot | Raw rabbit, raw pasta, 2 tomatoes, garlic, any mushroom | Hearty 5:00 | ART-003, ART-015 | done |
-| Crimson Curry (×2) | Meal | Stockpot | Raw chicken, crimson fungus, nether wart, rice, onion | Hearty 4:00, Fire Resistance 0:30 | ART-004, ART-016 | done |
-| Bamboo Pork Stir-Fry (×2) | Meal | Stockpot | Raw pork, bamboo, carrot, dried kelp, garlic | Hearty 3:00 | ART-005, ART-017 | done |
-| Borscht (×2) | Meal | Stockpot | Beetroot, cabbage, potato, raw mutton | Hearty 3:00 | ART-006, ART-018 | done |
-| Cactus Beef Wrap | Snack | Crafting | Bread, cooked beef, cactus, tomato | none | ART-007, ART-019 | done |
-| Potato Pancakes (×4) | Snack | Skillet | 2 potatoes, egg, onion | none | ART-008, ART-020 | done |
-| Apple Berry Cobbler | Sweet | Brick oven | Unbaked Cobbler | Speed 0:30 | ART-009, ART-021 | done |
-| Chorus Sorbet | Sweet | Crafting | 2 chorus fruit, 2 snowballs, sugar, glass bottle | Slow Falling 0:10 | ART-010, ART-022 | done |
-| Pumpkin Spice Hot Chocolate (×3) | Drink | Stockpot, glass bottle | Milk bucket, pumpkin slice, cocoa beans, sugar | Haste 1:00 | ART-011, ART-023 | done |
-
-### Hearth dishes
-
-| Dish | Type | Made in | Ingredients | Hunger / saturation modifier | Effect | Art | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Garden Skewer | Snack | Grill or campfire | Raw Garden Skewer | 8 / 0.7 | none | ART-047 | in progress |
-| Grilled Cheese (×2) | Snack | Skillet | 2 bread, any cheese | 8 / 0.7 | none | ART-052 | in progress |
-| Garden Pizza | Snack | Brick oven | Unbaked Pizza | 9 / 0.7 | none | ART-051 | in progress |
-| Harvest Pot Pie | Meal | Brick oven | Unbaked Pot Pie | 12 / 0.7 | Hearty 3:00 | ART-049 | in progress |
-| Sunday Roast | Meal | Brick oven | Uncooked Roast | 14 / 0.7 | Hearty 5:00 | ART-050 | in progress |
-| Bread | Snack | Anything that bakes or grills | Wheat Dough | Vanilla's | none | vanilla | done |
-| Baked Potato | Snack | Brick oven, or as in vanilla | Potato | Vanilla's | none | vanilla | done |
+| Food | Art | Status |
+| --- | --- | --- |
+| Flour | ART-046 | in progress |
+| Wheat Dough | ART-034 | in progress |
+| Raw Pasta | ART-034 | done |
+| Pumpkin Slice | ART-034 | in progress |
+| Corn Kernels | ART-032 | done |
+| Roasted Corn | ART-032 | done |
+| Cooking Oil | ART-037 | in progress |
+| Raw Garden Skewer | ART-047 | in progress |
+| Unbaked Cobbler | ART-048 | in progress |
+| Unbaked Pot Pie | ART-048 | in progress |
+| Unbaked Pizza | ART-048 | in progress |
+| Uncooked Roast | ART-048 | in progress |
+| Butter | ART-045 | in progress |
+| Cheese Curds | ART-045 | in progress |
+| Fresh Cheese Wheel | ART-044 | in progress |
+| Aged Cheese Wheel | ART-044 | in progress |
+| Fresh Cheese | ART-045 | in progress |
+| Aged Cheese | ART-045 | in progress |
+| Fried Egg | ART-036 | in progress |
+| Reef Paella | ART-002, ART-014 | done |
+| Rabbit Ragù | ART-003, ART-015 | done |
+| Crimson Curry | ART-004, ART-016 | done |
+| Bamboo Pork Stir-Fry | ART-005, ART-017 | done |
+| Borscht | ART-006, ART-018 | done |
+| Cactus Beef Wrap | ART-007, ART-019 | done |
+| Potato Pancakes | ART-008, ART-020 | done |
+| Apple Berry Cobbler | ART-009, ART-021 | done |
+| Chorus Sorbet | ART-010, ART-022 | done |
+| Pumpkin Spice Hot Chocolate | ART-011, ART-023 | done |
+| Garden Skewer | ART-047 | in progress |
+| Grilled Cheese | ART-052 | in progress |
+| Garden Pizza | ART-051 | in progress |
+| Harvest Pot Pie | ART-049 | in progress |
+| Sunday Roast | ART-050 | in progress |

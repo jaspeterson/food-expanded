@@ -17,7 +17,7 @@ It requires Minecraft 26.4.1 and Fabric API.
 7. Churn milk into butter. For cheese, cook milk into curds, press them, and age the wheel on a shelf.
 8. Put your food on plates and serving platters for everyone to share.
 
-All the recipes are in the [design doc](docs/DESIGN.md#content).
+All the food is in [Foods and recipes](docs/RECIPES.md), and the recipes for tools and cookware are in the [design doc](docs/DESIGN.md#kitchen).
 
 ## Inspiration
 
@@ -36,5 +36,6 @@ The mod jar is written to `build/libs/`. Run `make` to see shortcuts for common 
 ## Project docs
 
 - [Plan](docs/PLAN.md)
+- [Foods and recipes](docs/RECIPES.md)
 - [Design and content list](docs/DESIGN.md)
 - [Art queue](docs/art/QUEUE.md) and [art style](docs/art/STYLE.md)
