@@ -31,7 +31,7 @@ Food you can set out and share.
 - [x] Plate: holds one of almost anything. Food is eaten straight from it, and an empty bowl stays behind.
 - [x] Serving platter: four piles of up to eight servings that anyone can take from.
 - [x] Any item works right away: flat items lie down, and 3D ones stand up.
-- [ ] 3D placed models for our dishes, starting with one to settle the style.
+- [ ] 3D placed models for our dishes. Reef Paella is done and set the style; nine are in the art queue.
 - [ ] More tableware: bowls, mugs, a cake stand, a big roast dish.
 - [ ] A dining table and chairs that connect.
 

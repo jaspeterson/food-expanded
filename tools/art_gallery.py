@@ -92,12 +92,17 @@ def collect():
                       "task": task["id"] if task else "", "status": task["status"] if task else "untracked",
                       "notes": task["notes"] if task else "", **extra})
 
-    for path in sorted(ASSETS.rglob("*.json")):
-        if "models" in path.parts and "placeholder" not in path.parts:
+    # models/item only repeats block models with hand and inventory positions, so it isn't art to review.
+    for path in sorted((ASSETS / "models/block").rglob("*.json")):
+        if "placeholder" not in path.parts:
             model = load_model(path)
             if model:
                 add(path, "3D models", model=model)
+    shown_on_models = {file for card in cards if card["task"]
+                       for file in owner[card["path"]]["files"] if file.endswith(".png")}
     for path in sorted(ASSETS.rglob("*.png")):
+        if path.relative_to(RESOURCES).as_posix() in shown_on_models:
+            continue
         kind = path.relative_to(ASSETS).parts[:2]
         group = {("textures", "item"): "Item sprites", ("textures", "block"): "Block textures",
                  ("textures", "entity"): "Animal textures"}.get(kind, "Other")

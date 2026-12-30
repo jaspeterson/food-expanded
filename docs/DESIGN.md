@@ -64,13 +64,13 @@ These still use Farmer's Delight's ingredients and cooking pot. They get new rec
 
 | Dish | Type | Made in | Ingredients | Effect | Art | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Reef Paella | Meal | Cooking pot | Rice, tropical fish, sea pickle, tomato, onion | Nourishment 5:00 | ART-002 | in progress |
-| Rabbit Ragù | Meal | Cooking pot | Raw rabbit, raw pasta, tomato sauce, any mushroom | Nourishment 5:00 | ART-003 | in progress |
-| Crimson Curry | Meal | Cooking pot | Raw chicken, crimson fungus, nether wart, rice, onion | Nourishment 3:00, Fire Resistance 0:30 | ART-004 | in progress |
-| Bamboo Pork Stir-Fry | Meal | Cooking pot | Raw pork, bamboo, carrot, dried kelp | Nourishment 3:00 | ART-005 | in progress |
-| Borscht | Meal | Cooking pot | Beetroot, cabbage, potato, raw mutton | Nourishment 3:00 | ART-006 | in progress |
-| Cactus Beef Wrap | Snack | Crafting | Bread, cooked beef, cactus, tomato | none | ART-007 | in progress |
-| Potato Pancakes (×2) | Snack | Cooking pot | 2 potatoes, egg, onion | none | ART-008 | in progress |
-| Apple Berry Cobbler | Sweet | Cooking pot | Apple, any berry, wheat dough, honey bottle | Speed 0:30 | ART-009 | in progress |
-| Chorus Sorbet | Sweet | Crafting | 2 chorus fruit, 2 snowballs, sugar, bowl | Slow Falling 0:10 | ART-010 | in progress |
-| Pumpkin Spice Hot Chocolate | Drink | Cooking pot | Milk, pumpkin slice, cocoa beans, sugar | Haste 1:00 | ART-011 | in progress |
+| Reef Paella | Meal | Cooking pot | Rice, tropical fish, sea pickle, tomato, onion | Nourishment 5:00 | ART-002, ART-014 | in progress |
+| Rabbit Ragù | Meal | Cooking pot | Raw rabbit, raw pasta, tomato sauce, any mushroom | Nourishment 5:00 | ART-003, ART-015 | in progress |
+| Crimson Curry | Meal | Cooking pot | Raw chicken, crimson fungus, nether wart, rice, onion | Nourishment 3:00, Fire Resistance 0:30 | ART-004, ART-016 | in progress |
+| Bamboo Pork Stir-Fry | Meal | Cooking pot | Raw pork, bamboo, carrot, dried kelp | Nourishment 3:00 | ART-005, ART-017 | in progress |
+| Borscht | Meal | Cooking pot | Beetroot, cabbage, potato, raw mutton | Nourishment 3:00 | ART-006, ART-018 | in progress |
+| Cactus Beef Wrap | Snack | Crafting | Bread, cooked beef, cactus, tomato | none | ART-007, ART-019 | in progress |
+| Potato Pancakes (×2) | Snack | Cooking pot | 2 potatoes, egg, onion | none | ART-008, ART-020 | in progress |
+| Apple Berry Cobbler | Sweet | Cooking pot | Apple, any berry, wheat dough, honey bottle | Speed 0:30 | ART-009, ART-021 | in progress |
+| Chorus Sorbet | Sweet | Crafting | 2 chorus fruit, 2 snowballs, sugar, glass bottle | Slow Falling 0:10 | ART-010, ART-022 | in progress |
+| Pumpkin Spice Hot Chocolate | Drink | Cooking pot | Milk, pumpkin slice, cocoa beans, sugar | Haste 1:00 | ART-011, ART-023 | in progress |

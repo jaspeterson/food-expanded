@@ -55,7 +55,7 @@ public final class ModItems {
 	// Sweets and drinks
 	public static final Item APPLE_BERRY_COBBLER = register("apple_berry_cobbler", bowl(food(7, 0.6F),
 			eat(effect(MobEffects.SPEED, 600))));
-	public static final Item CHORUS_SORBET = register("chorus_sorbet", bowl(
+	public static final Item CHORUS_SORBET = register("chorus_sorbet", glass(
 			new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).alwaysEdible().build(),
 			eat(effect(MobEffects.SLOW_FALLING, 200))));
 	public static final Item PUMPKIN_SPICE_HOT_CHOCOLATE = register("pumpkin_spice_hot_chocolate", new Item.Properties()
@@ -90,6 +90,10 @@ public final class ModItems {
 
 	private static Item.Properties bowl(FoodProperties food, Consumable consumable) {
 		return new Item.Properties().food(food, consumable).craftRemainder(Items.BOWL).stacksTo(16);
+	}
+
+	private static Item.Properties glass(FoodProperties food, Consumable consumable) {
+		return new Item.Properties().food(food, consumable).craftRemainder(Items.GLASS_BOTTLE).stacksTo(16);
 	}
 
 	private static FoodProperties food(int nutrition, float saturation) {

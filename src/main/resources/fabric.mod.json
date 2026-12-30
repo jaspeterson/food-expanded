@@ -11,6 +11,7 @@
 		"sources": "https://github.com/jaspeterson/food-expanded"
 	},
 	"license": "MIT",
+	"icon": "assets/pasture_pantry/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [

@@ -1,0 +1,155 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "pasture_pantry:block/plate",
+		"particle": "pasture_pantry:block/plate"
+	},
+	"elements": [
+		{
+			"name": "Glazed well",
+			"from": [4, 0, 4],
+			"to": [12, 1, 12],
+			"faces": {
+				"up": {"uv": [2, 2, 10, 10], "texture": "#0"},
+				"down": {"uv": [2, 2, 10, 10], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Sage lip",
+			"from": [4, 0, 3],
+			"to": [12, 1.5, 4],
+			"faces": {
+				"north": {"uv": [0, 12, 16, 15], "texture": "#0"},
+				"south": {"uv": [0, 12, 16, 15], "texture": "#0"},
+				"up": {"uv": [2, 1, 10, 2], "texture": "#0"},
+				"down": {"uv": [2, 2, 10, 3], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Sage lip",
+			"from": [4, 0, 12],
+			"to": [12, 1.5, 13],
+			"faces": {
+				"north": {"uv": [0, 12, 16, 15], "texture": "#0"},
+				"south": {"uv": [0, 12, 16, 15], "texture": "#0"},
+				"up": {"uv": [2, 10, 10, 11], "texture": "#0"},
+				"down": {"uv": [2, 2, 10, 3], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Sage lip",
+			"from": [3, 0, 4],
+			"to": [4, 1.5, 12],
+			"faces": {
+				"east": {"uv": [0, 12, 16, 15], "texture": "#0"},
+				"west": {"uv": [0, 12, 16, 15], "texture": "#0"},
+				"up": {"uv": [1, 2, 2, 10], "texture": "#0"},
+				"down": {"uv": [2, 2, 3, 10], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Sage lip",
+			"from": [12, 0, 4],
+			"to": [13, 1.5, 12],
+			"faces": {
+				"east": {"uv": [0, 12, 16, 15], "texture": "#0"},
+				"west": {"uv": [0, 12, 16, 15], "texture": "#0"},
+				"up": {"uv": [10, 2, 11, 10], "texture": "#0"},
+				"down": {"uv": [2, 2, 3, 10], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Sage lip",
+			"from": [5, 0, 2],
+			"to": [11, 1.5, 3],
+			"faces": {
+				"north": {"uv": [0, 12, 12, 15], "texture": "#0"},
+				"east": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"west": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"up": {"uv": [3, 0, 9, 1], "texture": "#0"},
+				"down": {"uv": [2, 2, 8, 3], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Sage lip",
+			"from": [5, 0, 13],
+			"to": [11, 1.5, 14],
+			"faces": {
+				"east": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"south": {"uv": [0, 12, 12, 15], "texture": "#0"},
+				"west": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"up": {"uv": [3, 11, 9, 12], "texture": "#0"},
+				"down": {"uv": [2, 2, 8, 3], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Sage lip",
+			"from": [2, 0, 5],
+			"to": [3, 1.5, 11],
+			"faces": {
+				"north": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"south": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"west": {"uv": [0, 12, 12, 15], "texture": "#0"},
+				"up": {"uv": [0, 3, 1, 9], "texture": "#0"},
+				"down": {"uv": [2, 2, 3, 8], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Sage lip",
+			"from": [13, 0, 5],
+			"to": [14, 1.5, 11],
+			"faces": {
+				"north": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"east": {"uv": [0, 12, 12, 15], "texture": "#0"},
+				"south": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"up": {"uv": [11, 3, 12, 9], "texture": "#0"},
+				"down": {"uv": [2, 2, 3, 8], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Sage lip",
+			"from": [3, 0, 3],
+			"to": [4, 1.5, 4],
+			"faces": {
+				"north": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"west": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"up": {"uv": [1, 1, 2, 2], "texture": "#0"},
+				"down": {"uv": [2, 2, 3, 3], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Sage lip",
+			"from": [12, 0, 3],
+			"to": [13, 1.5, 4],
+			"faces": {
+				"north": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"east": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"up": {"uv": [10, 1, 11, 2], "texture": "#0"},
+				"down": {"uv": [2, 2, 3, 3], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Sage lip",
+			"from": [3, 0, 12],
+			"to": [4, 1.5, 13],
+			"faces": {
+				"south": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"west": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"up": {"uv": [1, 10, 2, 11], "texture": "#0"},
+				"down": {"uv": [2, 2, 3, 3], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Sage lip",
+			"from": [12, 0, 12],
+			"to": [13, 1.5, 13],
+			"faces": {
+				"east": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"south": {"uv": [0, 12, 2, 15], "texture": "#0"},
+				"up": {"uv": [10, 10, 11, 11], "texture": "#0"},
+				"down": {"uv": [2, 2, 3, 3], "texture": "#0"}
+			}
+		}
+	]
+}

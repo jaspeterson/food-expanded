@@ -79,7 +79,7 @@ public class DishTest {
 	public void craftedDishesCraft(GameTestHelper helper) {
 		assertCrafts(helper, ModItems.CACTUS_BEEF_WRAP, Items.BREAD, Items.COOKED_BEEF, Items.CACTUS, fd("tomato"));
 		assertCrafts(helper, ModItems.CHORUS_SORBET, Items.CHORUS_FRUIT, Items.CHORUS_FRUIT, Items.SNOWBALL,
-				Items.SNOWBALL, Items.SUGAR, Items.BOWL);
+				Items.SNOWBALL, Items.SUGAR, Items.GLASS_BOTTLE);
 		helper.succeed();
 	}
 
@@ -96,6 +96,8 @@ public class DishTest {
 
 		ItemStack bottle = new ItemStack(ModItems.PUMPKIN_SPICE_HOT_CHOCOLATE).finishUsingItem(helper.getLevel(), player);
 		helper.assertTrue(bottle.is(Items.GLASS_BOTTLE), "Drinking the hot chocolate should return a bottle, got " + bottle);
+		ItemStack sundaeGlass = new ItemStack(ModItems.CHORUS_SORBET).finishUsingItem(helper.getLevel(), player);
+		helper.assertTrue(sundaeGlass.is(Items.GLASS_BOTTLE), "The sorbet should return its glass, got " + sundaeGlass);
 		helper.assertTrue(player.hasEffect(MobEffects.HASTE), "The hot chocolate should give Haste");
 		helper.succeed();
 	}

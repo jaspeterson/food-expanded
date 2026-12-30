@@ -29,7 +29,7 @@ public class TablePhotoTest implements FabricClientGameTest {
 		try (TestSingleplayerContext game = context.worldBuilder().create()) {
 			List<Item> dishes = List.of(ModItems.REEF_PAELLA, ModItems.CRIMSON_CURRY, ModItems.CACTUS_BEEF_WRAP,
 					Items.CAKE, ModItems.CHORUS_SORBET);
-			List<Item> shared = List.of(ModItems.POTATO_PANCAKES, Items.BREAD, Items.APPLE, Items.COOKIE,
+			List<Item> shared = List.of(ModItems.REEF_PAELLA, Items.BREAD, Items.APPLE, Items.COOKIE,
 					Items.COOKED_CHICKEN, Items.CARVED_PUMPKIN, Items.SWEET_BERRIES, Items.DIAMOND);
 			game.getServer().runOnServer(server -> {
 				ServerLevel level = server.overworld();
@@ -55,6 +55,13 @@ public class TablePhotoTest implements FabricClientGameTest {
 			game.getServer().runCommand("tp @a 1.5 -59.4 1.9 180 55");
 			context.waitTicks(20);
 			context.takeScreenshot("table_close");
+			// The hotbar shows how things look as items.
+			game.getServer().runCommand("gamemode creative @a");
+			game.getServer().runCommand("item replace entity @a hotbar.0 with pasture_pantry:plate");
+			game.getServer().runCommand("item replace entity @a hotbar.1 with pasture_pantry:serving_platter");
+			game.getServer().runCommand("item replace entity @a hotbar.2 with pasture_pantry:reef_paella");
+			context.waitTicks(20);
+			context.takeScreenshot("hotbar");
 		}
 	}
 
