@@ -1,0 +1,9 @@
+{
+  "type": "pasture_pantry:prep",
+  "ingredient": "#c:crops/wheat",
+  "tool": "millstone",
+  "clicks": 4,
+  "result": {
+    "id": "pasture_pantry:flour"
+  }
+}

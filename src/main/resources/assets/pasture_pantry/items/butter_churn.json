@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "pasture_pantry:block/placeholder/butter_churn"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "pasture_pantry:block/placeholder/butter_churn_plunger"
+      }
+    ]
+  }
+}

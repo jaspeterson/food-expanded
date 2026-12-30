@@ -39,6 +39,7 @@ public class StockpotTest {
 				new Dish(ModItems.BAMBOO_PORK_STIR_FRY, 2, Items.BOWL,
 						Items.PORKCHOP, Items.BAMBOO, Items.CARROT, Items.DRIED_KELP, ModItems.GARLIC),
 				new Dish(ModItems.BORSCHT, 2, Items.BOWL, Items.BEETROOT, ModItems.CABBAGE, Items.POTATO, Items.MUTTON),
+				new Dish(ModItems.CHEESE_CURDS, 4, Items.AIR, Items.MILK_BUCKET, Items.MILK_BUCKET),
 				new Dish(ModItems.COOKING_OIL, 3, Items.GLASS_BOTTLE, Items.SUNFLOWER, Items.SUNFLOWER),
 				new Dish(ModItems.PUMPKIN_SPICE_HOT_CHOCOLATE, 3, Items.GLASS_BOTTLE,
 						Items.MILK_BUCKET, ModItems.PUMPKIN_SLICE, Items.COCOA_BEANS, Items.SUGAR));
@@ -64,7 +65,7 @@ public class StockpotTest {
 			helper.assertValueEqual(player.getInventory().countItem(dish.result()), servings, "servings of " + dish.result());
 			assertStage(helper, pot, Stage.EMPTY);
 		}
-		helper.assertItemEntityPresent(Items.BUCKET, POT, 3);
+		helper.assertItemEntityCountIs(Items.BUCKET, POT, 3, 3);
 		helper.succeed();
 	}
 

@@ -42,6 +42,7 @@ public final class ModItems {
 	public static final Item RICE = registerSeed("rice", ModBlocks.RICE, seed());
 
 	// Prepared by hand
+	public static final Item FLOUR = register("flour", Item::new, new Item.Properties());
 	public static final Item WHEAT_DOUGH = register("wheat_dough", Item::new, new Item.Properties());
 	public static final Item RAW_PASTA = register("raw_pasta", Item::new, new Item.Properties());
 	public static final Item PUMPKIN_SLICE = register("pumpkin_slice", Item::new, produce(2, 0.3F));
@@ -53,9 +54,19 @@ public final class ModItems {
 	public static final Item UNBAKED_POT_PIE = register("unbaked_pot_pie", Item::new, new Item.Properties());
 	public static final Item UNCOOKED_ROAST = register("uncooked_roast", Item::new, new Item.Properties().stacksTo(16));
 
+	public static final Item UNBAKED_PIZZA = register("unbaked_pizza", Item::new, new Item.Properties());
+
 	/** Greases a skillet. */
 	public static final Item COOKING_OIL = register("cooking_oil", Item::new,
 			new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+
+	// Dairy
+	public static final Item BUTTER = register("butter", Item::new, new Item.Properties());
+	public static final Item CHEESE_CURDS = register("cheese_curds", Item::new, new Item.Properties().food(food(2, 0.3F)));
+	public static final Item FRESH_CHEESE_WHEEL = register("fresh_cheese_wheel", Item::new, new Item.Properties().stacksTo(16));
+	public static final Item AGED_CHEESE_WHEEL = register("aged_cheese_wheel", Item::new, new Item.Properties().stacksTo(16));
+	public static final Item FRESH_CHEESE = register("fresh_cheese", Item::new, new Item.Properties().food(food(3, 0.6F)));
+	public static final Item AGED_CHEESE = register("aged_cheese", Item::new, new Item.Properties().food(food(5, 0.8F)));
 
 	// Meals, served in a bowl
 	public static final Item REEF_PAELLA = registerDish("reef_paella", bowl(food(14, 0.7F), eat(hearty(5))));
@@ -76,6 +87,9 @@ public final class ModItems {
 	public static final Item ROASTED_CORN = registerDish("roasted_corn", new Item.Properties().food(food(6, 0.6F)));
 	public static final Item CACTUS_BEEF_WRAP = registerDish("cactus_beef_wrap", new Item.Properties().food(food(10, 0.7F)));
 	public static final Item POTATO_PANCAKES = registerDish("potato_pancakes", new Item.Properties().food(food(7, 0.6F)));
+
+	public static final Item GRILLED_CHEESE = registerDish("grilled_cheese", new Item.Properties().food(food(8, 0.7F)));
+	public static final Item GARDEN_PIZZA = registerDish("garden_pizza", new Item.Properties().food(food(9, 0.7F)));
 
 	// Sweets and drinks
 	public static final Item APPLE_BERRY_COBBLER = registerDish("apple_berry_cobbler", bowl(food(7, 0.5F),

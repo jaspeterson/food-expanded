@@ -13,6 +13,8 @@
 			"io.github.jaspeterson.pasturepantry.test.SkilletTest",
 			"io.github.jaspeterson.pasturepantry.test.GrillTest",
 			"io.github.jaspeterson.pasturepantry.test.BrickOvenTest",
+			"io.github.jaspeterson.pasturepantry.test.MachineTest",
+			"io.github.jaspeterson.pasturepantry.test.CheeseTest",
 			"io.github.jaspeterson.pasturepantry.test.CropTest",
 			"io.github.jaspeterson.pasturepantry.test.ServingTest"
 		],

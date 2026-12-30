@@ -7,12 +7,19 @@ import io.github.jaspeterson.pasturepantry.farming.PickableCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.RiceBlock;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.WildCropBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.AgingShelfBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.AgingShelfBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.GrillBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.GrillBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.KitchenCounterBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.KitchenCounterBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.MachineBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.MachineBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.MillstoneBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.MillstoneBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.PrepRecipe;
 import io.github.jaspeterson.pasturepantry.kitchen.SkilletBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.SkilletBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.StockpotBlock;
@@ -26,6 +33,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -64,6 +72,24 @@ public final class ModBlocks {
 	/** Bakes over its own wood fire. */
 	public static final BrickOvenBlock BRICK_OVEN = register("brick_oven", properties -> new BrickOvenBlock(
 			properties.strength(2.0F, 6.0F).noOcclusion().lightLevel(state -> state.getValue(BrickOvenBlock.LIT) ? 13 : 0)));
+
+	/** Grinds grain, turned by hand or by an animal. */
+	public static final MillstoneBlock MILLSTONE = register("millstone", properties -> new MillstoneBlock(
+			properties.strength(2.0F, 6.0F).noOcclusion().requiresCorrectToolForDrops()));
+
+	/** Turns milk into butter. */
+	public static final MachineBlock BUTTER_CHURN = register("butter_churn", properties -> new MachineBlock(
+			properties.strength(1.5F).noOcclusion().sound(BlockSoundSets.WOOD), PrepRecipe.Tool.CHURN, Block.column(10, 0, 14),
+			SoundEvents.GENERIC_SWIM, () -> ModBlocks.MACHINE_ENTITY));
+
+	/** Turns curds into a wheel of cheese. */
+	public static final MachineBlock CHEESE_PRESS = register("cheese_press", properties -> new MachineBlock(
+			properties.strength(1.5F).noOcclusion().sound(BlockSoundSets.WOOD), PrepRecipe.Tool.PRESS, Block.column(14, 0, 16),
+			SoundEvents.BARREL_CLOSE, () -> ModBlocks.MACHINE_ENTITY));
+
+	/** Where cheese ages. */
+	public static final AgingShelfBlock AGING_SHELF = register("aging_shelf", properties -> new AgingShelfBlock(
+			properties.strength(1.5F).noOcclusion().sound(BlockSoundSets.WOOD)));
 
 	// Crops. Their items are the seeds, in ModItems.
 	public static final Block TOMATOES = registerWithoutItem("tomatoes", properties -> new PickableCropBlock(
@@ -109,6 +135,19 @@ public final class ModBlocks {
 	public static final BlockEntityType<BrickOvenBlockEntity> BRICK_OVEN_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("brick_oven"),
 			FabricBlockEntityTypeBuilder.create(BrickOvenBlockEntity::new, BRICK_OVEN).build());
+
+	public static final BlockEntityType<MillstoneBlockEntity> MILLSTONE_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("millstone"),
+			FabricBlockEntityTypeBuilder.create(MillstoneBlockEntity::new, MILLSTONE).build());
+
+	public static final BlockEntityType<MachineBlockEntity> MACHINE_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("machine"),
+			FabricBlockEntityTypeBuilder.create((pos, state) -> new MachineBlockEntity(ModBlocks.MACHINE_ENTITY, pos, state),
+					BUTTER_CHURN, CHEESE_PRESS).build());
+
+	public static final BlockEntityType<AgingShelfBlockEntity> AGING_SHELF_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("aging_shelf"),
+			FabricBlockEntityTypeBuilder.create(AgingShelfBlockEntity::new, AGING_SHELF).build());
 
 	private ModBlocks() {
 	}

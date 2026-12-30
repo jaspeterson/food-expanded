@@ -1,0 +1,10 @@
+{
+  "type": "pasture_pantry:prep",
+  "ingredient": "minecraft:bone",
+  "tool": "millstone",
+  "clicks": 4,
+  "result": {
+    "count": 4,
+    "id": "minecraft:bone_meal"
+  }
+}

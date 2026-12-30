@@ -1,0 +1,7 @@
+{
+  "type": "pasture_pantry:aging",
+  "ingredient": "pasture_pantry:fresh_cheese_wheel",
+  "result": {
+    "id": "pasture_pantry:aged_cheese_wheel"
+  }
+}

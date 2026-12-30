@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "pasture_pantry:block/placeholder/aging_shelf"
+    },
+    "facing=east": {
+      "model": "pasture_pantry:block/placeholder/aging_shelf",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "pasture_pantry:block/placeholder/aging_shelf",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pasture_pantry:block/placeholder/aging_shelf",
+      "y": 270
+    }
+  }
+}

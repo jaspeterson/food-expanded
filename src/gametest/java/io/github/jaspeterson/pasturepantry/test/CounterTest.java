@@ -40,18 +40,18 @@ public class CounterTest {
 	public void handsKneadDoughAndTakeFoodBack(GameTestHelper helper) {
 		KitchenCounterBlockEntity counter = place(helper);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-		Hands.hold(player, Items.WHEAT, 3);
+		Hands.hold(player, ModItems.FLOUR, 3);
 		Hands.click(helper, player, COUNTER);
 		Hands.click(helper, player, COUNTER, 4);
 		helper.assertItemEntityCountIs(ModItems.WHEAT_DOUGH, COUNTER, 2, 1);
-		helper.assertValueEqual(counter.food().getCount(), 1, "wheat left");
+		helper.assertValueEqual(counter.food().getCount(), 1, "flour left");
 
-		// One wheat isn't enough to knead, so a click picks it up.
+		// One flour isn't enough to knead, so a click picks it up.
 		Hands.click(helper, player, COUNTER);
-		helper.assertTrue(counter.food().isEmpty(), "The leftover wheat should be picked up");
-		helper.assertValueEqual(player.getInventory().countItem(Items.WHEAT), 1, "wheat picked up");
+		helper.assertTrue(counter.food().isEmpty(), "The leftover flour should be picked up");
+		helper.assertValueEqual(player.getInventory().countItem(ModItems.FLOUR), 1, "flour picked up");
 
-		counter.setPile(0, new ItemStack(Items.WHEAT, 8));
+		counter.setPile(0, new ItemStack(ModItems.FLOUR, 8));
 		Hands.empty(player);
 		player.setShiftKeyDown(true);
 		Hands.click(helper, player, COUNTER);

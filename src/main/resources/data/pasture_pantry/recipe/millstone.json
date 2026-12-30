@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "-": "minecraft:stick",
+    "S": "minecraft:stone",
+    "C": "minecraft:cobblestone"
+  },
+  "pattern": [
+    " - ",
+    "SSS",
+    "CCC"
+  ],
+  "result": {
+    "id": "pasture_pantry:millstone"
+  }
+}

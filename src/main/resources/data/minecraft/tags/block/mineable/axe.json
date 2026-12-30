@@ -1,5 +1,8 @@
 {
   "values": [
-    "pasture_pantry:kitchen_counter"
+    "pasture_pantry:kitchen_counter",
+    "pasture_pantry:butter_churn",
+    "pasture_pantry:cheese_press",
+    "pasture_pantry:aging_shelf"
   ]
 }

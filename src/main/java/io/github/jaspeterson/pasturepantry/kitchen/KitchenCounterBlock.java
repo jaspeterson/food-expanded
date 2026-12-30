@@ -30,6 +30,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * with a {@link PrepRecipe} goes on it, so other blocks and tableware can be placed on top as usual.
  */
 public class KitchenCounterBlock extends ServingBlock {
+	private static final PrepRecipe.Tool[] COUNTER_TOOLS = {PrepRecipe.Tool.KNIFE, PrepRecipe.Tool.HANDS};
 	private static final Layout LAYOUT = new Layout(1, 64, 16, 0.6F, Use.GRAB);
 
 	public KitchenCounterBlock(Properties properties) {
@@ -64,7 +65,7 @@ public class KitchenCounterBlock extends ServingBlock {
 		}
 
 		boolean sameFood = ItemStack.isSameItemSameComponents(food, stack);
-		if (food.isEmpty() ? PrepRecipe.find(level, stack).isEmpty() : !sameFood) {
+		if (food.isEmpty() ? PrepRecipe.find(level, stack, COUNTER_TOOLS).isEmpty() : !sameFood) {
 			return InteractionResult.PASS;
 		}
 		int moved = Math.min(stack.getCount(), food.isEmpty() ? stack.getMaxStackSize() : food.getMaxStackSize() - food.getCount());
@@ -93,7 +94,7 @@ public class KitchenCounterBlock extends ServingBlock {
 	}
 
 	private static Optional<PrepRecipe> readyRecipe(Level level, ItemStack food, PrepRecipe.Tool tool) {
-		return PrepRecipe.find(level, food).filter(recipe -> recipe.tool() == tool && food.getCount() >= recipe.count());
+		return PrepRecipe.find(level, food, tool).filter(recipe -> food.getCount() >= recipe.count());
 	}
 
 	/** One chop or knead. Returns whether it finished a piece. */

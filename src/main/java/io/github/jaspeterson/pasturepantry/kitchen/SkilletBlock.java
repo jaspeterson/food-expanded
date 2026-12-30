@@ -31,6 +31,8 @@ import net.minecraft.world.phys.BlockHitResult;
  * food only browns in a greased pan.
  */
 public class SkilletBlock extends CookwareBlock {
+	private static final int ROUNDS_WITH_FAT = 4;
+	private static final int ROUNDS_WITH_RICH_FAT = 8;
 	/** Whether the pan shines with fat, for the model. */
 	public static final BooleanProperty GREASED = BooleanProperty.create("greased");
 
@@ -59,7 +61,7 @@ public class SkilletBlock extends CookwareBlock {
 
 		if (stack.is(ModTags.COOKING_FATS)) {
 			if (!level.isClientSide()) {
-				if (!pan.grease()) {
+				if (!pan.grease(stack.is(ModTags.RICH_COOKING_FATS) ? ROUNDS_WITH_RICH_FAT : ROUNDS_WITH_FAT)) {
 					tell(level, player, "already_greased");
 					return InteractionResult.CONSUME;
 				}
@@ -68,7 +70,7 @@ public class SkilletBlock extends CookwareBlock {
 				if (remainder != null && !player.hasInfiniteMaterials()) {
 					ServingBlock.giveTo(player, remainder.create());
 				}
-				playSound(level, pos, SoundEvents.BOTTLE_EMPTY);
+				playSound(level, pos, remainder == null ? SoundEvents.HONEY_BLOCK_SLIDE : SoundEvents.BOTTLE_EMPTY);
 			}
 			return InteractionResult.SUCCESS;
 		}

@@ -116,7 +116,7 @@ public class TablePhotoTest implements FabricClientGameTest {
 		}
 		SkilletBlockEntity pancakes = (SkilletBlockEntity) level.getBlockEntity(new BlockPos(15, Y + 1, 0));
 		List.of(Items.POTATO, Items.POTATO, Items.EGG, ModItems.ONION).forEach(item -> pancakes.add(new ItemStack(item)));
-		pancakes.grease();
+		pancakes.grease(4);
 		pancakes.flip();
 	}
 

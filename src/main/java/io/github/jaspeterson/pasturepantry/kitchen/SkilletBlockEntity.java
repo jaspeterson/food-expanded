@@ -18,8 +18,6 @@ import net.minecraft.world.level.storage.ValueOutput;
 public class SkilletBlockEntity extends CookwareBlockEntity<SkilletRecipe> {
 	/** Flipping this soon after the food asks for it browns it, if the pan is greased. */
 	public static final int BONUS_WINDOW = 80;
-	/** How many rounds of food one helping of fat is good for. */
-	public static final int ROUNDS_PER_GREASING = 4;
 	private static final double SURFACE = 0.2;
 
 	public enum Stage {
@@ -57,12 +55,12 @@ public class SkilletBlockEntity extends CookwareBlockEntity<SkilletRecipe> {
 		return this.flipped;
 	}
 
-	/** Greases the pan, or returns false if it doesn't need any yet. */
-	public boolean grease() {
-		if (this.greasedRounds == ROUNDS_PER_GREASING) {
+	/** Greases the pan for this many rounds of food, or returns false if it is already good for as many. */
+	public boolean grease(int rounds) {
+		if (this.greasedRounds >= rounds) {
 			return false;
 		}
-		this.greasedRounds = ROUNDS_PER_GREASING;
+		this.greasedRounds = rounds;
 		this.sync();
 		return true;
 	}

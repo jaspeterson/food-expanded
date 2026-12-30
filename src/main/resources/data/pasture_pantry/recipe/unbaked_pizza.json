@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#c:foods/dough",
+    "#c:crops/tomato",
+    "#c:foods/cheese",
+    "#c:crops/garlic"
+  ],
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:unbaked_pizza"
+  }
+}

@@ -65,7 +65,7 @@ public class BrickOvenTest {
 		oven.addWood(new ItemStack(Items.OAK_LOG));
 		oven.light();
 		Map<Item, Item> foods = Map.of(Items.POTATO, Items.BAKED_POTATO, ModItems.UNBAKED_COBBLER, ModItems.APPLE_BERRY_COBBLER,
-				ModItems.UNBAKED_POT_PIE, ModItems.HARVEST_POT_PIE, ModItems.UNCOOKED_ROAST, ModItems.SUNDAY_ROAST);
+				ModItems.UNBAKED_PIZZA, ModItems.GARDEN_PIZZA, ModItems.UNCOOKED_ROAST, ModItems.SUNDAY_ROAST);
 		foods.keySet().forEach(raw -> {
 			Hands.hold(player, raw, 1);
 			Hands.click(helper, player, OVEN);
@@ -76,6 +76,11 @@ public class BrickOvenTest {
 		Hands.click(helper, player, OVEN);
 		foods.values().forEach(baked -> helper.assertTrue(
 				ItemStack.isSameItemSameComponents(Hands.find(player, baked), new ItemStack(baked)), "Expected a plain " + baked));
+		Hands.hold(player, ModItems.UNBAKED_POT_PIE, 1);
+		Hands.click(helper, player, OVEN);
+		bake(helper, oven, BAKE);
+		Hands.click(helper, player, OVEN);
+		helper.assertValueEqual(player.getInventory().countItem(ModItems.HARVEST_POT_PIE), 1, "pot pies");
 		helper.assertTrue(oven.isEmpty(), "One click should take out everything");
 		helper.succeed();
 	}

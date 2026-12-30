@@ -1,0 +1,10 @@
+{
+  "type": "pasture_pantry:prep",
+  "ingredient": "#c:buckets/milk",
+  "tool": "butter_churn",
+  "clicks": 16,
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:butter"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "pasture_pantry:prep",
+  "ingredient": "pasture_pantry:cheese_curds",
+  "count": 4,
+  "tool": "cheese_press",
+  "clicks": 4,
+  "result": {
+    "id": "pasture_pantry:fresh_cheese_wheel"
+  }
+}

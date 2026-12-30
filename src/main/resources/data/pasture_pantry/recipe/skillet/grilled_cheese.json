@@ -1,0 +1,12 @@
+{
+  "type": "pasture_pantry:skillet",
+  "ingredients": [
+    "#c:foods/bread",
+    "#c:foods/bread",
+    "#c:foods/cheese"
+  ],
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:grilled_cheese"
+  }
+}

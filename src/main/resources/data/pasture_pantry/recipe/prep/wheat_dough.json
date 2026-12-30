@@ -1,6 +1,6 @@
 {
   "type": "pasture_pantry:prep",
-  "ingredient": "#c:crops/wheat",
+  "ingredient": "#c:flours/wheat",
   "count": 2,
   "tool": "hands",
   "clicks": 4,

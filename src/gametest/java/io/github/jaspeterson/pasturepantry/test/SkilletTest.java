@@ -88,10 +88,32 @@ public class SkilletTest {
 	}
 
 	@GameTest
+	public void butterLastsLongerThanOil(GameTestHelper helper) {
+		SkilletBlockEntity pan = place(helper);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		for (Item ingredient : new Item[] {ModItems.COOKING_OIL, ModItems.BUTTER}) {
+			Hands.hold(player, ingredient, 1);
+			Hands.click(helper, player, PAN);
+			helper.assertFalse(player.getMainHandItem().is(ingredient), "The pan should take " + ingredient);
+		}
+		for (int round = 1; round <= 8; round++) {
+			helper.assertTrue(pan.isGreased(), "Butter should last through round " + round);
+			for (Item ingredient : new Item[] {Items.BREAD, ModItems.AGED_CHEESE, Items.BREAD}) {
+				Hands.hold(player, ingredient, 1);
+				Hands.click(helper, player, PAN);
+			}
+			fry(helper, player, pan);
+		}
+		helper.assertFalse(pan.isGreased(), "The butter should be used up");
+		helper.assertValueEqual(player.getInventory().countItem(ModItems.GRILLED_CHEESE), 16, "grilled cheese");
+		helper.succeed();
+	}
+
+	@GameTest
 	public void lateFlipOnlyLosesTheBonus(GameTestHelper helper) {
 		SkilletBlockEntity pan = place(helper);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-		pan.grease();
+		pan.grease(4);
 		Hands.hold(player, Items.EGG, 1);
 		Hands.click(helper, player, PAN);
 		cook(helper, pan, SIDE * 10);

@@ -1,0 +1,7 @@
+{
+  "type": "pasture_pantry:baking",
+  "ingredient": "pasture_pantry:unbaked_pizza",
+  "result": {
+    "id": "pasture_pantry:garden_pizza"
+  }
+}

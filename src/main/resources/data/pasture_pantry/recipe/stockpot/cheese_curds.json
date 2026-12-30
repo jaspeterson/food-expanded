@@ -1,0 +1,11 @@
+{
+  "type": "pasture_pantry:stockpot",
+  "ingredients": [
+    "#c:buckets/milk",
+    "#c:buckets/milk"
+  ],
+  "result": {
+    "count": 4,
+    "id": "pasture_pantry:cheese_curds"
+  }
+}

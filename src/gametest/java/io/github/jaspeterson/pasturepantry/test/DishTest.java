@@ -31,11 +31,23 @@ public class DishTest {
 		assertCrafts(helper, ModItems.UNBAKED_POT_PIE, ModItems.WHEAT_DOUGH, Items.CHICKEN, Items.CARROT, Items.POTATO, ModItems.ONION);
 		assertCrafts(helper, ModItems.UNCOOKED_ROAST, Items.MUTTON, Items.POTATO, Items.CARROT, ModItems.ONION, ModItems.COOKING_OIL,
 				Items.BOWL, Items.BOWL);
+		assertCrafts(helper, ModItems.UNBAKED_PIZZA, ModItems.WHEAT_DOUGH, ModItems.TOMATO, ModItems.FRESH_CHEESE, ModItems.GARLIC);
 		SingleRecipeInput corn = new SingleRecipeInput(new ItemStack(ModItems.CORN));
 		ItemStack roasted = helper.getLevel().recipeAccess()
 				.getRecipeFor(RecipeType.CAMPFIRE_COOKING, corn, helper.getLevel())
 				.map(recipe -> recipe.value().assemble(corn)).orElse(ItemStack.EMPTY);
 		helper.assertTrue(roasted.is(ModItems.ROASTED_CORN), "Corn should roast on a campfire, got " + roasted);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void breadIsBakedFromDough(GameTestHelper helper) {
+		assertCrafts(helper, Items.AIR, Items.WHEAT, Items.WHEAT, Items.WHEAT);
+		SingleRecipeInput dough = new SingleRecipeInput(new ItemStack(ModItems.WHEAT_DOUGH));
+		for (var type : List.of(RecipeType.SMELTING, RecipeType.SMOKING, RecipeType.CAMPFIRE_COOKING)) {
+			helper.assertTrue(helper.getLevel().recipeAccess().getRecipeFor(type, dough, helper.getLevel())
+					.filter(recipe -> recipe.value().assemble(dough).is(Items.BREAD)).isPresent(), "Dough should bake into bread by " + type);
+		}
 		helper.succeed();
 	}
 

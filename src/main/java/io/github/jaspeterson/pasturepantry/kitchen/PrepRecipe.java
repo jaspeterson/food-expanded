@@ -1,5 +1,6 @@
 package io.github.jaspeterson.pasturepantry.kitchen;
 
+import java.util.List;
 import java.util.Optional;
 
 import com.mojang.serialization.Codec;
@@ -20,7 +21,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 
 /**
- * Food prepared on a kitchen counter.
+ * Food prepared by hand, on a kitchen counter or in a machine such as a millstone.
  *
  * @param count  how many of the ingredient each result takes
  * @param clicks how many times to use the tool on it
@@ -28,7 +29,10 @@ import net.minecraft.world.level.Level;
 public record PrepRecipe(Ingredient ingredient, int count, Tool tool, int clicks, ItemStackTemplate result)
 		implements HandRecipe<SingleRecipeInput> {
 	public enum Tool implements StringRepresentable {
-		KNIFE("knife"), HANDS("hands");
+		/** On a counter. */
+		KNIFE("knife"), HANDS("hands"),
+		/** In the block with the same name. */
+		MILLSTONE("millstone"), CHURN("butter_churn"), PRESS("cheese_press");
 
 		static final Codec<Tool> CODEC = StringRepresentable.fromEnum(Tool::values);
 
@@ -60,10 +64,10 @@ public record PrepRecipe(Ingredient ingredient, int count, Tool tool, int clicks
 					ItemStackTemplate.STREAM_CODEC, PrepRecipe::result,
 					PrepRecipe::new));
 
-	/** The recipe for an item, whether or not there are enough of it. */
-	public static Optional<PrepRecipe> find(Level level, ItemStack stack) {
-		return stack.isEmpty() ? Optional.empty()
-				: HandRecipe.all(level, ModRecipes.PREP).filter(recipe -> recipe.ingredient.test(stack)).findFirst();
+	/** The recipe for an item with one of these tools, whether or not there are enough of it. */
+	public static Optional<PrepRecipe> find(Level level, ItemStack stack, Tool... tools) {
+		return stack.isEmpty() ? Optional.empty() : HandRecipe.all(level, ModRecipes.PREP)
+				.filter(recipe -> List.of(tools).contains(recipe.tool) && recipe.ingredient.test(stack)).findFirst();
 	}
 
 	@Override
