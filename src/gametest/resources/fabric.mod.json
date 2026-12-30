@@ -1,16 +1,20 @@
 {
 	"schemaVersion": 1,
-	"id": "food_expanded_test",
+	"id": "pasture_pantry_test",
 	"version": "1.0.0",
-	"name": "Food Expanded Tests",
+	"name": "Pasture & Pantry Tests",
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
-			"io.github.jaspeterson.foodexpanded.test.SmokeTest",
-			"io.github.jaspeterson.foodexpanded.test.DishTest"
+			"io.github.jaspeterson.pasturepantry.test.SmokeTest",
+			"io.github.jaspeterson.pasturepantry.test.DishTest",
+			"io.github.jaspeterson.pasturepantry.test.ServingTest"
+		],
+		"fabric-client-gametest": [
+			"io.github.jaspeterson.pasturepantry.test.TablePhotoTest"
 		]
 	},
 	"depends": {
-		"food_expanded": "*"
+		"pasture_pantry": "*"
 	}
 }

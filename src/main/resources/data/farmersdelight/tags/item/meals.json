@@ -1,9 +1,9 @@
 {
   "values": [
-    "food_expanded:reef_paella",
-    "food_expanded:rabbit_ragu",
-    "food_expanded:crimson_curry",
-    "food_expanded:bamboo_pork_stir_fry",
-    "food_expanded:borscht"
+    "pasture_pantry:reef_paella",
+    "pasture_pantry:rabbit_ragu",
+    "pasture_pantry:crimson_curry",
+    "pasture_pantry:bamboo_pork_stir_fry",
+    "pasture_pantry:borscht"
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    "#c:foods/raw_chicken",
+    "minecraft:crimson_fungus",
+    "minecraft:nether_wart",
+    "#c:crops/rice",
+    "#c:crops/onion"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "pasture_pantry:crimson_curry"
+  }
+}

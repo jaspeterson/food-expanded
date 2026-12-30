@@ -22,27 +22,21 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		"food_expanded" {
+		"pasture_pantry" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
 	}
 }
 
-// Headless in-game tests in src/gametest; they run as part of `./gradlew build`.
+// Tests in src/gametest. The headless ones run as part of `./gradlew build`; the client ones need a screen,
+// so run them with `./gradlew runClientGameTest`.
 fabricApi {
 	configureTests {
 		createSourceSet = true
-		modId = 'food_expanded_test'
+		modId = 'pasture_pantry_test'
 		enableGameTests = true
-		enableClientGameTests = false
-	}
-}
-
-configurations {
-	artReference {
-		canBeConsumed = false
-		transitive = false
+		enableClientGameTests = true
 	}
 }
 
@@ -52,17 +46,8 @@ dependencies {
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// Temporary: goes away in phase 2 of docs/PLAN.md.
 	implementation "maven.modrinth:farmers-delight-refabricated:${project.farmers_delight_version}"
-	artReference "maven.modrinth:farmers-delight-refabricated:${project.farmers_delight_version}"
-}
-
-// Unpacks Farmer's Delight's assets into art/reference (gitignored) for style matching.
-tasks.register('artReference', Sync) {
-	from({ zipTree(configurations.artReference.singleFile) }) {
-		include 'assets/farmersdelight/textures/**', 'assets/farmersdelight/models/**'
-	}
-	into layout.projectDirectory.dir('art/reference')
-	includeEmptyDirs = false
 }
 
 processResources {

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#c:foods/bread",
+    "#c:foods/cooked_beef",
+    "minecraft:cactus",
+    "#c:crops/tomato"
+  ],
+  "result": {
+    "id": "pasture_pantry:cactus_beef_wrap"
+  }
+}

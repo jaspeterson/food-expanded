@@ -1,0 +1,13 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    "minecraft:apple",
+    "#c:foods/berry",
+    "#c:foods/dough",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "pasture_pantry:apple_berry_cobbler"
+  }
+}

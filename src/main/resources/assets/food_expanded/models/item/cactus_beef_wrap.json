@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "food_expanded:item/cactus_beef_wrap"
-  }
-}

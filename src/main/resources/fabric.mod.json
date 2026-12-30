@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "food_expanded",
+	"id": "pasture_pantry",
 	"version": "${version}",
-	"name": "Food Expanded",
+	"name": "Pasture & Pantry",
 	"description": "An expansion for Farmer's Delight.",
 	"authors": [
 		"Joseph Peterson"
@@ -14,10 +14,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"io.github.jaspeterson.foodexpanded.FoodExpanded"
+			"io.github.jaspeterson.pasturepantry.PasturePantry"
 		],
 		"client": [
-			"io.github.jaspeterson.foodexpanded.client.FoodExpandedClient"
+			"io.github.jaspeterson.pasturepantry.client.PasturePantryClient"
 		]
 	},
 	"depends": {

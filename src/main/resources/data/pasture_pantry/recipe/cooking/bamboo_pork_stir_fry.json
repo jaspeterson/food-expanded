@@ -1,0 +1,14 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    "#c:foods/raw_pork",
+    "minecraft:bamboo",
+    "#c:crops/carrot",
+    "minecraft:dried_kelp"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "pasture_pantry:bamboo_pork_stir_fry"
+  }
+}

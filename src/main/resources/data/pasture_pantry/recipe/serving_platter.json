@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "#minecraft:wooden_slabs",
+    "-": "minecraft:stick"
+  },
+  "pattern": [
+    "-#-"
+  ],
+  "result": {
+    "id": "pasture_pantry:serving_platter"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    "#c:crops/beetroot",
+    "#c:foods/leafy_green",
+    "#c:crops/potato",
+    "#c:foods/raw_mutton"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "pasture_pantry:borscht"
+  }
+}

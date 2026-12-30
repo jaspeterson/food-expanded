@@ -1,28 +1,37 @@
-# Food Expanded design
+# Pasture & Pantry design
 
 ## Vision
 
-Food Expanded adds more food to Farmer's Delight. It should feel like a natural part of that mod: its ingredients, cooking pot, cutting board, and art style come first, and new systems are added only when a food needs one.
+A cozy farming and cooking mod that follows food the whole way: raising animals and growing crops, preparing ingredients, cooking them, and setting a table full of food. It is its own mod, inspired by Farmer's Delight. The order we build it in is in the [plan](PLAN.md).
+
+- **Hands-on:** farming, preparing, and cooking are things the player does in the world, not items dropped into a slot to wait on.
+- **Cozy:** steps are short and satisfying. Doing well earns a bonus, and a mistake never destroys the food.
+- **Made to be shown off:** food can be placed, shared, and laid out as a feast.
 
 ## Decided
 
 | Decision | Choice |
 | --- | --- |
 | Loader | Fabric |
-| Base mod | Farmer's Delight Refabricated (required) |
+| Dependencies | Only Fabric API. Farmer's Delight is still required until [phase 2](PLAN.md#2-standing-on-our-own) is done. |
 | Minecraft version | 26.4.1 |
-| Mod ID | `food_expanded` |
+| Name | Pasture & Pantry |
+| Credit | The README and mod page say we were inspired by Farmer's Delight. None of its code, art, or text is used. |
+| Mod ID | `pasture_pantry` |
+| Food spoilage | None. |
+| Placeable food | A core feature. Almost anything can go on a plate, and shared dishes can be grabbed from. |
 | Hot drinks | No coffee anywhere in the mod: no coffee items, ingredients, names (latte, mocha, espresso), or art. Use hot chocolate instead. |
 | Code, design, planning | Opus |
 | Models, textures, visuals | Astra, only through the [art queue](art/QUEUE.md) |
 
 ## Open
 
-- What comes after the first ten dishes: a theme, new crops, more drinks and baking, or feasts.
+- What our own meal effect does, to replace Nourishment.
+- Whether new crops are found wild, traded, or both.
 
 ## Balance
 
-Follow Farmer's Delight's tiers so our dishes are neither better nor worse than its own.
+These are the values in use today. They follow Farmer's Delight's tiers and will be replaced by our own in phase 2.
 
 | Tier | Hunger / saturation modifier | Nourishment |
 | --- | --- | --- |
@@ -40,9 +49,18 @@ Every piece of content gets a row here before any code or art is started.
 
 Status: `planned` → `in progress` → `done`. "Done" means the code works, the art is accepted, and it has been checked in game.
 
+### Tableware
+
+| Item | Made from | Holds | Using it with nothing to add | Art | Status |
+| --- | --- | --- | --- | --- | --- |
+| Plate (×3) | 3 bricks | 1 of anything | Eats the food, or picks up what isn't food | ART-012 | in progress |
+| Serving Platter | Any wooden slab between 2 sticks | 4 piles of 8 | Takes one serving | ART-013 | in progress |
+
+Sneaking with empty hands takes a whole pile. Tableware needs something under it, and drops what it holds when broken. A comparator reads how full it is.
+
 ### First ten dishes
 
-All use existing Minecraft and Farmer's Delight ingredients.
+These still use Farmer's Delight's ingredients and cooking pot. They get new recipes in phase 2.
 
 | Dish | Type | Made in | Ingredients | Effect | Art | Status |
 | --- | --- | --- | --- | --- | --- | --- |

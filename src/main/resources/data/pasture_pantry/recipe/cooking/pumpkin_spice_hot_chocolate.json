@@ -1,0 +1,14 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    "#c:drinks/milk",
+    "farmersdelight:pumpkin_slice",
+    "minecraft:cocoa_beans",
+    "minecraft:sugar"
+  ],
+  "recipe_book_tab": "drinks",
+  "result": {
+    "id": "pasture_pantry:pumpkin_spice_hot_chocolate"
+  }
+}

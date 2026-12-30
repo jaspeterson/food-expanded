@@ -1,36 +1,47 @@
-# Food Expanded
+# Pasture & Pantry
 
-A Fabric mod that expands Farmer's Delight Refabricated. You (Opus) own the code, the design, and the organization. Astra, running in Codex, makes all models, textures, and visuals, and works only from `docs/art/QUEUE.md`. Its instructions are in `AGENTS.md`.
+A cozy farming and cooking mod for Fabric, inspired by Farmer's Delight. You (Opus) own the code, the design, and the organization. Astra, running in Codex, makes all models, textures, and visuals, and works only from `docs/art/QUEUE.md`. Its instructions are in `AGENTS.md`.
 
 - `docs/DESIGN.md`: vision, decisions, and the content table. Keep it current as the user decides things.
+- `docs/PLAN.md`: the phases, and what still depends on Farmer's Delight. Tick items off as they are finished.
 - `docs/art/QUEUE.md`: Astra's checklist.
 - `docs/art/STYLE.md`: art and export rules.
 
 ## Commands
 
-The system's default Java is 8, so set `JAVA_HOME` for every Gradle command:
+The `Makefile` wraps the everyday commands. Run `make` to list them:
 
 ```sh
-export JAVA_HOME=/usr/lib/jvm/java-27-openjdk
-./gradlew build          # compile and run the headless game tests
-./gradlew runClient      # play with the mod and Farmer's Delight
-./gradlew artReference   # unpack Farmer's Delight's assets into art/reference/
+make gallery     # open one page with all the art, for the user's review
+make reference   # unpack vanilla's art into art/reference/
+make build       # compile and run the headless game tests
+make run         # play the mod
+make photos      # opens a game window and saves pictures in build/run/clientGameTest/screenshots
 ```
 
-Versions are in `gradle.properties`. Code targets Java 25.
+The system's default Java is 8. The Makefile picks the right one, but if you call `./gradlew` directly, first run `export JAVA_HOME=/usr/lib/jvm/java-27-openjdk`. To rebuild the gallery without opening a browser, run `python3 tools/art_gallery.py`.
+
+Versions are in `gradle.properties`. Code targets Java 25. This computer has 8 GB of memory, so don't run two Minecraft or Gradle jobs at once.
+
+## Independence from Farmer's Delight
+
+The mod is being made to stand alone. Don't add new uses of Farmer's Delight, and don't read its code, art, or data (or any other food mod's) to build ours. Write our own from the design doc and vanilla. The build still includes it until phase 2 of the plan is done.
 
 ## Adding content
 
 1. Agree on it with the user and add a row to the content table in `docs/DESIGN.md`.
 2. Add its art tasks to the queue in the same change, using the template there. Give exact file paths, because the code will refer to them. Astra sees only the task and the style guide, so describe the look in full.
-3. Write the code, recipes, tags, language entries, blockstates, `items/*.json`, and flat item models. Don't make placeholder art at a path that Astra will fill; a missing texture is expected until the task is done.
+3. Write the code, recipes, tags, language entries, blockstates, `items/*.json`, and flat item models. Don't make placeholder art at a path that Astra will fill; a missing texture is expected until the task is done. If a block can't be tested without a model, put a simple stand-in made of vanilla textures in `models/block/placeholder/`, and switch the blockstate and item over when Astra's is accepted.
+   A food gets a 3D model on plates by selecting on `minecraft:display_context` `none` in its `items/*.json`; no code is needed.
 4. Add a game test when there is behavior to check. New test classes must be listed in `src/gametest/resources/fabric.mod.json`, or they silently don't run; check that the test count in the build output went up.
 
 ## Reviewing Astra's work
 
 At the start of a session, look in the queue for `[x]` and `[!]` tasks.
 
-- `[x]`: check that every listed file exists at the right path and size, that models use the `food_expanded:` namespace, and look at the images yourself. If it passes, connect it in code, move the task to **Accepted** as one line, and update the content table. If not, set it back to `[ ]` and say exactly what to fix in the task.
+The user reviews art in the gallery. Rebuild it, tell them it's ready, and wait for their verdict before accepting anything. The page has Approve and Redo buttons that copy feedback for you.
+
+- `[x]`: check that every listed file exists at the right path and size, that models use the `pasture_pantry:` namespace, and look at the images yourself. If it passes and the user approves, connect it in code, move the task to **Accepted** as one line, and update the content table. If not, set it back to `[ ]` and say exactly what to fix in the task.
 - `[!]`: answer the question by editing the task, then set it back to `[ ]`. Ask the user when it's a matter of taste.
 
 Task numbers are never reused. Don't make or edit art yourself, even for small fixes; add a task instead.

@@ -9,4 +9,4 @@ pluginManagement {
 }
 
 // Should match your modid
-rootProject.name = 'food_expanded'
+rootProject.name = 'pasture_pantry'

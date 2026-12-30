@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "pasture_pantry:item/cactus_beef_wrap"
+  }
+}

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasture &amp; Pantry art</title>
+<style>
+:root{--ground:#f4f2ea;--ink:#2c2f28;--soft:#676b5f;--line:#d6d3c4;--card:#fffef9;--green:#4d6b3c;--amber:#8a5a00;--red:#a33327;--slot:#8b8b8b}
+@media(prefers-color-scheme:dark){:root{--ground:#1d201b;--ink:#ecebe1;--soft:#a3a797;--line:#3b4036;--card:#272b24;--green:#a4c98b;--amber:#e0b45c;--red:#ec9184;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding:28px 24px 110px}
+main,header{max-width:1240px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:34px 0 12px}h3{font-size:15px;margin:0}
+p{margin:0}.soft{color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:16px}
+button,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 11px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.status{font-size:13px;white-space:nowrap;color:var(--soft)}
+.review{color:var(--amber)}.accepted{color:var(--green)}.blocked,.problem{color:var(--red)}
+.views{display:flex;gap:12px;align-items:flex-end}
+.slot{background:var(--slot);display:grid;place-items:center;border-radius:3px}
+body.light .slot{background:#fff}body.dark .slot{background:#17171c}
+img,canvas{image-rendering:pixelated;display:block}
+.big{width:176px;height:176px}.big img{max-width:160px;max-height:160px;min-width:160px;object-fit:contain}
+.small{width:36px;height:36px}.small img{width:32px;height:32px;object-fit:contain}
+.stage{width:100%;height:250px;overflow:hidden;cursor:grab;touch-action:none;perspective:900px}
+.stage:active{cursor:grabbing}
+.scene,.scene div{position:absolute;transform-style:preserve-3d}
+.stage{position:relative}.scene{left:50%;top:62%}
+.face{background-repeat:no-repeat;image-rendering:pixelated;backface-visibility:hidden}
+code{font:12px/1.4 ui-monospace,monospace;color:var(--soft);overflow-wrap:anywhere}
+textarea{width:100%;font:inherit;font-size:14px;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-height:38px;resize:vertical}
+.verdict{display:flex;gap:8px}
+ul{padding-left:20px;margin:0}li{margin:6px 0}
+footer{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:12px 24px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center}
+</style>
+<header>
+  <h1>Pasture &amp; Pantry art</h1>
+  <p class="soft" id="summary"></p>
+  <div class="bar">
+    <label>Show <select id="filter"><option value="">everything</option><option value="review">waiting for review</option><option value="accepted">accepted</option><option value="todo">needs redoing</option><option value="blocked">blocked</option><option value="untracked">not in the queue</option></select></label>
+    <span role="group" aria-label="Background">Background
+      <button data-bg="" aria-pressed="true">Inventory</button> <button data-bg="light" aria-pressed="false">Light</button> <button data-bg="dark" aria-pressed="false">Dark</button></span>
+  </div>
+</header>
+<main id="main"></main>
+<footer><span id="count">Approve or reject pieces, then send the feedback to Opus.</span><button id="copy">Copy feedback</button></footer>
+<script>
+const DATA=/*DATA*/null;
+const LABEL={review:'Waiting for review',accepted:'Accepted',todo:'Needs redoing',blocked:'Blocked',untracked:'Not in the queue'};
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const main=document.getElementById('main'),feedback=new Map(),cards=[];
+
+function checkImage(img,card,out){
+  const w=img.naturalWidth,h=img.naturalHeight,problems=[];
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(img,0,0);
+  const d=g.getImageData(0,0,w,h).data;let partial=0;const colors=new Set();
+  for(let i=0;i<d.length;i+=4){if(d[i+3]>0&&d[i+3]<255)partial++;if(d[i+3])colors.add(d[i]<<16|d[i+1]<<8|d[i+2])}
+  if(card.group==='Item sprites'&&(w!==16||h!==16))problems.push('should be 16×16');
+  if(card.group==='Block textures'&&w%16)problems.push('width is not a multiple of 16');
+  if(card.group==='Item sprites'&&partial)problems.push(partial+' semi-transparent pixels');
+  out.textContent=`${w}×${h}, ${colors.size} colors`;
+  if(problems.length)out.append(el('span','problem',' · '+problems.join(', ')));
+}
+
+// Draws a Minecraft block model with CSS 3D. One model pixel is UNIT screen pixels.
+const UNIT=8;
+const DIRS={
+  south:(f,t)=>[t[0]-f[0],t[1]-f[1],f[0],t[1],t[2],0,0],
+  north:(f,t)=>[t[0]-f[0],t[1]-f[1],t[0],t[1],f[2],0,180],
+  east:(f,t)=>[t[2]-f[2],t[1]-f[1],t[0],t[1],t[2],0,90],
+  west:(f,t)=>[t[2]-f[2],t[1]-f[1],f[0],t[1],f[2],0,-90],
+  up:(f,t)=>[t[0]-f[0],t[2]-f[2],f[0],t[1],f[2],90,0],
+  down:(f,t)=>[t[0]-f[0],t[2]-f[2],f[0],f[1],t[2],-90,0]};
+const AUTO={
+  south:(f,t)=>[f[0],16-t[1],t[0],16-f[1]],north:(f,t)=>[16-t[0],16-t[1],16-f[0],16-f[1]],
+  east:(f,t)=>[16-t[2],16-t[1],16-f[2],16-f[1]],west:(f,t)=>[f[2],16-t[1],t[2],16-f[1]],
+  up:(f,t)=>[f[0],f[2],t[0],t[2]],down:(f,t)=>[f[0],16-t[2],t[0],16-f[2]]};
+const SHADE={up:1,down:.5,north:.8,south:.8,east:.6,west:.6};
+function faceImage(img,uv,rot,w,h){
+  const c=document.createElement('canvas'),s=8;c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));
+  const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+  if(!img){g.fillStyle='#f0f';g.fillRect(0,0,c.width,c.height);return c}
+  const k=img.naturalWidth/16,[u1,v1,u2,v2]=uv,turn=((rot||0)/90)%4;
+  g.translate(c.width/2,c.height/2);g.rotate(turn*Math.PI/2);
+  const W=turn%2?c.height:c.width,H=turn%2?c.width:c.height;
+  g.scale(u2<u1?-1:1,v2<v1?-1:1);
+  const sw=Math.abs(u2-u1)*k,sh=Math.abs(v2-v1)*k;
+  if(sw&&sh)g.drawImage(img,Math.min(u1,u2)*k,Math.min(v1,v2)*k,sw,sh,-W/2,-H/2,W,H);
+  return c}
+async function stage(model){
+  const box=el('div','slot stage'),scene=el('div','scene');box.append(scene);box.title='Drag to turn';
+  const images={};
+  await Promise.all(Object.entries(model.textures).map(async([k,src])=>{const i=new Image();i.src=src;await i.decode();images[k]=i}));
+  for(const e of model.elements){
+    const holder=el('div');
+    if(e.rotation&&(e.rotation.angle||e.rotation.x||e.rotation.y||e.rotation.z)){
+      const r=e.rotation,o=r.origin||[8,8,8],p=[(o[0]-8)*UNIT,-o[1]*UNIT,(o[2]-8)*UNIT].map(v=>v+'px').join(',');
+      const a=r.axis?{[r.axis]:r.angle}:r;
+      holder.style.transform=`translate3d(${p}) rotateZ(${-(a.z||0)}deg) rotateY(${a.y||0}deg) rotateX(${-(a.x||0)}deg) translate3d(${p.split(',').map(v=>-parseFloat(v)+'px').join(',')})`}
+    for(const [dir,face] of Object.entries(e.faces||{})){
+      const [w,h,x,y,z,rx,ry]=DIRS[dir](e.from,e.to);if(!w||!h)continue;
+      const c=faceImage(images[(face.texture||'').replace('#','')],face.uv||AUTO[dir](e.from,e.to),face.rotation,w,h);
+      c.className='face';c.style.cssText=`position:absolute;transform-origin:0 0;width:${w*UNIT}px;height:${h*UNIT}px;filter:brightness(${SHADE[dir]});transform:translate3d(${(x-8)*UNIT}px,${-y*UNIT}px,${(z-8)*UNIT}px) rotateY(${ry}deg) rotateX(${rx}deg)`;
+      holder.append(c)}
+    scene.append(holder)}
+  let yaw=-35,pitch=-30,drag=null;const paint=()=>scene.style.transform=`rotateX(${pitch}deg) rotateY(${yaw}deg) translateY(${4*UNIT}px)`;paint();
+  box.onpointerdown=e=>{drag=[e.clientX,e.clientY];box.setPointerCapture(e.pointerId)};
+  box.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.6;pitch=Math.max(-90,Math.min(90,pitch-(e.clientY-drag[1])*.6));drag=[e.clientX,e.clientY];paint()};
+  box.onpointerup=box.onpointercancel=()=>drag=null;
+  return box}
+
+function verdict(card){
+  const wrap=el('div','verdict'),note=el('textarea');note.placeholder='What should change?';note.setAttribute('aria-label','Notes on '+card.name);
+  const state={card,choice:'',note:''};feedback.set(card,state);
+  const buttons=['Approve','Redo'].map(name=>{const b=el('button','',name);b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{state.choice=state.choice===name?'':name;buttons.forEach(x=>x.setAttribute('aria-pressed',x.textContent===state.choice));update()};return b});
+  note.oninput=()=>{state.note=note.value.trim();update()};
+  wrap.append(...buttons);return [wrap,note]}
+const given=()=>[...feedback.values()].filter(s=>s.choice||s.note);
+function update(){const n=given().length;document.getElementById('count').textContent=n?`${n} piece${n>1?'s':''} with feedback`:'Approve or reject pieces, then send the feedback to Opus.'}
+
+(async()=>{
+  const groups=[...new Set(DATA.cards.map(c=>c.group))];
+  for(const group of groups){
+    const section=el('section');section.append(el('h2','',group));const grid=el('div','grid');section.append(grid);main.append(section);
+    for(const card of DATA.cards.filter(c=>c.group===group)){
+      const box=el('article','card'),head=el('div','row');
+      head.append(el('h3','',card.name),el('span','status '+card.status,LABEL[card.status]));box.append(head);
+      const info=el('p','soft');
+      if(card.model){box.append(await stage(card.model));info.textContent=`${card.model.elements.length} cube${card.model.elements.length===1?"":"s"}. Drag to turn.`;
+        if(card.model.missing.length)info.append(el('span','problem',' Missing textures: '+card.model.missing.join(', ')))}
+      else{const views=el('div','views');for(const size of ['big','small']){const s=el('div','slot '+size),i=new Image();i.alt=size==='big'?card.name:card.name+' at inventory size';
+          if(size==='big')i.onload=()=>checkImage(i,card,info);i.src=card.image;s.append(i);views.append(s)}box.append(views)}
+      box.append(info);
+      if(card.notes)box.append(el('p','','Astra: '+card.notes));
+      box.append(el('code','',(card.task?card.task+' · ':'')+card.path),...verdict(card));
+      grid.append(box);cards.push([card,box,section])}}
+  if(!DATA.cards.length)main.append(el('p','soft','No art yet.'));
+  if(DATA.waiting.length){const s=el('section');s.append(el('h2','','Still to draw'));const ul=el('ul');
+    for(const t of DATA.waiting){const li=el('li');li.append(el('strong','',`${t.id}: ${t.name}`));if(t.status==='blocked')li.append(el('span','blocked',' Blocked: '+t.notes));li.append(el('p','soft',t.make));ul.append(li)}
+    s.append(ul);main.append(s)}
+  const by=s=>DATA.cards.filter(c=>c.status===s).length;
+  document.getElementById('summary').textContent=`${DATA.cards.length} pieces: ${by('review')} waiting for review, ${by('accepted')} accepted, ${by('todo')} to redo. ${DATA.waiting.length} tasks still to draw.`;
+})();
+document.getElementById('filter').onchange=e=>{for(const [c,b] of cards)b.hidden=!!e.target.value&&c.status!==e.target.value;
+  for(const s of new Set(cards.map(c=>c[2])))s.hidden=[...s.querySelectorAll('article')].every(b=>b.hidden)};
+document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{document.body.className=b.dataset.bg;document.querySelectorAll('[data-bg]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.getElementById('copy').onclick=async()=>{
+  const lines=given().map(({card,choice,note})=>`- ${card.task||card.path} ${card.name}: ${choice||'Note'}${note?'. '+note:''}`);
+  const count=document.getElementById('count');if(!lines.length){count.textContent='No feedback to copy yet.';return}
+  const text='Art feedback:\n'+lines.join('\n');
+  try{await navigator.clipboard.writeText(text)}catch{const t=el('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove()}
+  count.textContent='Copied. Paste it into the chat with Opus.'};
+</script>
