@@ -10,6 +10,7 @@
 			"io.github.jaspeterson.pasturepantry.test.DishTest",
 			"io.github.jaspeterson.pasturepantry.test.CounterTest",
 			"io.github.jaspeterson.pasturepantry.test.StockpotTest",
+			"io.github.jaspeterson.pasturepantry.test.SkilletTest",
 			"io.github.jaspeterson.pasturepantry.test.CropTest",
 			"io.github.jaspeterson.pasturepantry.test.ServingTest"
 		],

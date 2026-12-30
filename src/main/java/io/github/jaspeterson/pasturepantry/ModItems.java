@@ -46,6 +46,10 @@ public final class ModItems {
 	public static final Item RAW_PASTA = register("raw_pasta", Item::new, new Item.Properties());
 	public static final Item PUMPKIN_SLICE = register("pumpkin_slice", Item::new, produce(2, 0.3F));
 
+	/** Greases a skillet. */
+	public static final Item COOKING_OIL = register("cooking_oil", Item::new,
+			new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+
 	// Meals, served in a bowl
 	public static final Item REEF_PAELLA = registerDish("reef_paella", bowl(food(14, 0.7F), eat(hearty(5))));
 	public static final Item RABBIT_RAGU = registerDish("rabbit_ragu", bowl(food(14, 0.7F), eat(hearty(5))));
@@ -55,6 +59,7 @@ public final class ModItems {
 	public static final Item BORSCHT = registerDish("borscht", bowl(food(12, 0.7F), eat(hearty(3))));
 
 	// Snacks, eaten by hand
+	public static final Item FRIED_EGG = registerDish("fried_egg", new Item.Properties().food(food(5, 0.6F)));
 	public static final Item ROASTED_CORN = registerDish("roasted_corn", new Item.Properties().food(food(6, 0.6F)));
 	public static final Item CACTUS_BEEF_WRAP = registerDish("cactus_beef_wrap", new Item.Properties().food(food(10, 0.7F)));
 	public static final Item POTATO_PANCAKES = registerDish("potato_pancakes", new Item.Properties().food(food(7, 0.6F)));

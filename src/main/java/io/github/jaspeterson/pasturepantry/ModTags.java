@@ -9,7 +9,10 @@ public final class ModTags {
 	/** Tools that cut food on a kitchen counter. Includes other mods' knives. */
 	public static final TagKey<Item> KNIVES = TagKey.create(Registries.ITEM, PasturePantry.id("knives"));
 
-	/** Blocks that heat a stockpot above them. Ones that can be lit only count while they are. */
+	/** Oil, butter, and other fats that grease a skillet. */
+	public static final TagKey<Item> COOKING_FATS = TagKey.create(Registries.ITEM, PasturePantry.id("cooking_fats"));
+
+	/** Blocks that heat cookware above them. Ones that can be lit only count while they are. */
 	public static final TagKey<Block> HEAT_SOURCES = TagKey.create(Registries.BLOCK, PasturePantry.id("heat_sources"));
 
 	/** Ground that rice can be planted on, under shallow water. */

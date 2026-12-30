@@ -18,6 +18,7 @@ public class PasturePantryClient implements ClientModInitializer {
 		register(ModBlocks.SERVING_ENTITY, ServingRenderer::new);
 		register(ModBlocks.COUNTER_ENTITY, ServingRenderer::new);
 		register(ModBlocks.STOCKPOT_ENTITY, StockpotRenderer::new);
+		register(ModBlocks.SKILLET_ENTITY, SkilletRenderer::new);
 	}
 
 	private static <T extends BlockEntity, S extends BlockEntityRenderState> void register(BlockEntityType<T> type,

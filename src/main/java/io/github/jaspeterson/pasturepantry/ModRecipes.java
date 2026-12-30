@@ -1,6 +1,7 @@
 package io.github.jaspeterson.pasturepantry;
 
 import io.github.jaspeterson.pasturepantry.kitchen.PrepRecipe;
+import io.github.jaspeterson.pasturepantry.kitchen.SkilletRecipe;
 import io.github.jaspeterson.pasturepantry.kitchen.StockpotRecipe;
 
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
@@ -14,6 +15,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 public final class ModRecipes {
 	public static final RecipeType<PrepRecipe> PREP = register("prep", PrepRecipe.SERIALIZER);
 	public static final RecipeType<StockpotRecipe> STOCKPOT = register("stockpot", StockpotRecipe.SERIALIZER);
+	public static final RecipeType<SkilletRecipe> SKILLET = register("skillet", SkilletRecipe.SERIALIZER);
 
 	private ModRecipes() {
 	}

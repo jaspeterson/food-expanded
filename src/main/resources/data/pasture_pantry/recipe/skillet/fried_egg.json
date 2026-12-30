@@ -1,0 +1,9 @@
+{
+  "type": "pasture_pantry:skillet",
+  "ingredients": [
+    "#minecraft:eggs"
+  ],
+  "result": {
+    "id": "pasture_pantry:fried_egg"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "pasture_pantry:skillet",
+  "ingredients": [
+    "minecraft:mutton"
+  ],
+  "result": {
+    "id": "minecraft:cooked_mutton"
+  }
+}

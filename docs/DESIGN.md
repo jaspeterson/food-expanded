@@ -61,6 +61,15 @@ A stockpot makes two or more servings at once, so cooking for a group is worth i
 
 Sneaking with empty hands takes back the last ingredient until it has been stirred. An empty hand at any other time says what the pot needs. A comparator reads how many servings are left.
 
+**Skillet.** It goes over the same fires as the stockpot.
+
+1. If you like, grease it with cooking oil. One bottle lasts for four rounds of cooking, and the bottle comes back.
+2. Add food one piece at a time. Simple foods, such as steak, fry up to four at once. Adding or taking back a piece starts that side over.
+3. After 8 seconds it spits and steams, and waits to be flipped with a click. Flipping within 4 seconds in a greased pan makes the food golden brown: 2 more hunger and a quarter more saturation. A late flip or a dry pan gives plain food.
+4. After 8 more seconds it is ready. Click to take it all.
+
+Flipping and taking food work with anything in hand except cooking oil. Sneaking with empty hands takes back the last piece until the flip. A comparator reads 7 when it is time to flip and 15 when the food is ready.
+
 ## Content
 
 Every piece of content gets a row here before any code or art is started.
@@ -83,6 +92,7 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Kitchen Counter (×2) | 2 smooth stone slabs over 2 planks | Preparing food | ART-024 | done |
 | Kitchen Knife | Iron ingot and stick, placed diagonally | Cutting. Wears by one for each finished piece. Other mods' knives work too. | ART-026 | done |
 | Stockpot | 4 iron ingots and 2 sticks | Cooking meals | ART-025 | done |
+| Skillet | 4 iron ingots and a stick | Frying | ART-035 | in progress |
 
 ### Crops
 
@@ -125,8 +135,18 @@ Decided, but not started. The flat crop art is finished and stays in use until t
 | Corn Kernels (×2) | Counter, knife | Corn | ART-032 | done |
 | Melon Slice (×9) | Counter, knife | Melon | vanilla | done |
 | Roasted Corn | Campfire, smoker, or furnace | Corn | ART-032 | done |
+| Cooking Oil (×3) | Stockpot, glass bottle | 2 sunflowers | ART-037 | in progress |
 
 There is no tomato sauce or milk bottle. Tomatoes and milk buckets go straight into the pot.
+
+### Simple fried foods
+
+Each is one ingredient, fried in the skillet.
+
+| Food | From | Hunger / saturation modifier | Art | Status |
+| --- | --- | --- | --- | --- |
+| Fried Egg | Any egg | 5 / 0.6 | ART-036 | in progress |
+| Cooked beef, pork, mutton, chicken, rabbit, cod, salmon | The raw kind | Vanilla's | vanilla | done |
 
 ### First ten dishes
 
@@ -140,7 +160,7 @@ Stockpot servings don't count the extra one for a well-timed stir.
 | Bamboo Pork Stir-Fry (×2) | Meal | Stockpot | Raw pork, bamboo, carrot, dried kelp, garlic | Hearty 3:00 | ART-005, ART-017 | done |
 | Borscht (×2) | Meal | Stockpot | Beetroot, cabbage, potato, raw mutton | Hearty 3:00 | ART-006, ART-018 | done |
 | Cactus Beef Wrap | Snack | Crafting | Bread, cooked beef, cactus, tomato | none | ART-007, ART-019 | done |
-| Potato Pancakes (×4) | Snack | Stockpot, no bowl | 2 potatoes, egg, onion | none | ART-008, ART-020 | done |
+| Potato Pancakes (×4) | Snack | Skillet | 2 potatoes, egg, onion | none | ART-008, ART-020 | done |
 | Apple Berry Cobbler (×2) | Sweet | Stockpot | Apple, any berry, wheat dough, honey bottle | Speed 0:30 | ART-009, ART-021 | done |
 | Chorus Sorbet | Sweet | Crafting | 2 chorus fruit, 2 snowballs, sugar, glass bottle | Slow Falling 0:10 | ART-010, ART-022 | done |
 | Pumpkin Spice Hot Chocolate (×3) | Drink | Stockpot, glass bottle | Milk bucket, pumpkin slice, cocoa beans, sugar | Haste 1:00 | ART-011, ART-023 | done |

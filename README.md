@@ -11,7 +11,8 @@ It requires Minecraft 26.4.1 and Fabric API.
 1. Look for wild crops: onions and corn in plains, garlic in forests, tomatoes in savannas and jungles, cabbages in taigas, and rice in swamps and rivers.
 2. Make a kitchen counter and a kitchen knife. Put food on the counter, then use the knife to cut it or your empty hands to knead it.
 3. Set a stockpot over a campfire and add ingredients one at a time. Stir with an empty hand when it boils hard, and serve it with a bowl.
-4. Put your food on plates and serving platters for everyone to share.
+4. Fry eggs, meat, and potato pancakes in a skillet over a campfire. Grease it with cooking oil and flip the food as soon as it sizzles hard, and it turns golden brown.
+5. Put your food on plates and serving platters for everyone to share.
 
 All the recipes are in the [design doc](docs/DESIGN.md#content).
 

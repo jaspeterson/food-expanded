@@ -9,6 +9,8 @@ import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.WildCropBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.KitchenCounterBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.KitchenCounterBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.SkilletBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.SkilletBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.StockpotBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.StockpotBlockEntity;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
@@ -47,6 +49,10 @@ public final class ModBlocks {
 	public static final StockpotBlock STOCKPOT = register("stockpot", properties -> new StockpotBlock(
 			properties.strength(1.5F, 6.0F).noOcclusion().sound(BlockSoundSets.LANTERN)));
 
+	/** Fries food over a fire. */
+	public static final SkilletBlock SKILLET = register("skillet", properties -> new SkilletBlock(
+			properties.strength(1.0F, 6.0F).noOcclusion().sound(BlockSoundSets.LANTERN)));
+
 	// Crops. Their items are the seeds, in ModItems.
 	public static final Block TOMATOES = registerWithoutItem("tomatoes", properties -> new PickableCropBlock(
 			crop(properties), () -> ModItems.TOMATO_SEEDS, () -> ModItems.TOMATO));
@@ -79,6 +85,10 @@ public final class ModBlocks {
 	public static final BlockEntityType<StockpotBlockEntity> STOCKPOT_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("stockpot"),
 			FabricBlockEntityTypeBuilder.create(StockpotBlockEntity::new, STOCKPOT).build());
+
+	public static final BlockEntityType<SkilletBlockEntity> SKILLET_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("skillet"),
+			FabricBlockEntityTypeBuilder.create(SkilletBlockEntity::new, SKILLET).build());
 
 	private ModBlocks() {
 	}

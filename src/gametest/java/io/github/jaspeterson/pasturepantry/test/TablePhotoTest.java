@@ -5,6 +5,7 @@ import java.util.List;
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModItems;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.SkilletBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.StockpotBlockEntity;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlockEntity;
@@ -71,17 +72,20 @@ public class TablePhotoTest implements FabricClientGameTest {
 
 			game.getServer().runOnServer(server -> layKitchen(server.overworld()));
 			game.getServer().runCommand("gamemode spectator @a");
-			game.getServer().runCommand("tp @a 11.5 -58.6 2.6 180 45");
+			game.getServer().runCommand("tp @a 13 -58.2 3.2 180 45");
 			context.waitTicks(40);
 			context.takeScreenshot("kitchen");
+			game.getServer().runCommand("tp @a 15 -58.6 1.9 180 50");
+			context.waitTicks(20);
+			context.takeScreenshot("skillets");
 
 			game.getServer().runOnServer(server -> plantField(server.overworld()));
 			game.getServer().runCommand("tp @a 23.5 -57.2 7 180 38");
 			context.waitTicks(40);
 			context.takeScreenshot("field");
 
-			List<Item> tools = List.of(ModBlocks.KITCHEN_COUNTER.asItem(), ModBlocks.STOCKPOT.asItem(), ModItems.KITCHEN_KNIFE,
-					ModItems.TOMATO, ModItems.ONION, ModItems.CABBAGE, ModItems.GARLIC, ModItems.CORN, ModItems.RICE);
+			List<Item> tools = List.of(ModBlocks.KITCHEN_COUNTER.asItem(), ModBlocks.STOCKPOT.asItem(), ModBlocks.SKILLET.asItem(),
+					ModItems.KITCHEN_KNIFE, ModItems.ONION, ModItems.CABBAGE, ModItems.GARLIC, ModItems.CORN, ModItems.RICE);
 			game.getServer().runCommand("gamemode creative @a");
 			for (int slot = 0; slot < tools.size(); slot++) {
 				game.getServer().runCommand("item replace entity @a hotbar." + slot + " with " + BuiltInRegistries.ITEM.getKey(tools.get(slot)));
@@ -91,7 +95,7 @@ public class TablePhotoTest implements FabricClientGameTest {
 		}
 	}
 
-	/** A pumpkin and dough to prepare, and two pots on campfires: one empty and one full. */
+	/** A pumpkin and dough to prepare, and four campfires: an empty pot, a full one, steaks in a dry pan, and flipped pancakes in a greased one. */
 	private static void layKitchen(ServerLevel level) {
 		List<ItemStack> food = List.of(new ItemStack(Items.PUMPKIN), new ItemStack(Items.WHEAT, 3));
 		for (int i = 0; i < food.size(); i++) {
@@ -99,12 +103,21 @@ public class TablePhotoTest implements FabricClientGameTest {
 			level.setBlockAndUpdate(pos, ModBlocks.KITCHEN_COUNTER.defaultBlockState().setValue(ServingBlock.FACING, Direction.SOUTH));
 			((ServingBlockEntity) level.getBlockEntity(pos)).setPile(0, food.get(i));
 		}
-		for (int x = 12; x < 14; x++) {
+		for (int x = 12; x < 16; x++) {
 			level.setBlockAndUpdate(new BlockPos(x, Y, 0), Blocks.CAMPFIRE.defaultBlockState());
-			level.setBlockAndUpdate(new BlockPos(x, Y + 1, 0), ModBlocks.STOCKPOT.defaultBlockState());
+			level.setBlockAndUpdate(new BlockPos(x, Y + 1, 0), (x < 14 ? ModBlocks.STOCKPOT : ModBlocks.SKILLET).defaultBlockState()
+					.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
 		}
 		StockpotBlockEntity pot = (StockpotBlockEntity) level.getBlockEntity(new BlockPos(13, Y + 1, 0));
 		List.of(Items.BEETROOT, Items.POTATO, Items.MUTTON).forEach(item -> pot.add(new ItemStack(item)));
+		SkilletBlockEntity steaks = (SkilletBlockEntity) level.getBlockEntity(new BlockPos(14, Y + 1, 0));
+		for (int i = 0; i < 4; i++) {
+			steaks.add(new ItemStack(Items.BEEF));
+		}
+		SkilletBlockEntity pancakes = (SkilletBlockEntity) level.getBlockEntity(new BlockPos(15, Y + 1, 0));
+		List.of(Items.POTATO, Items.POTATO, Items.EGG, ModItems.ONION).forEach(item -> pancakes.add(new ItemStack(item)));
+		pancakes.grease();
+		pancakes.flip();
 	}
 
 	/** A row for each crop, youngest at the back and ripe in front, with the wild plant nearest the camera. */

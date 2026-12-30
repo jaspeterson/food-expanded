@@ -39,7 +39,7 @@ public class StockpotTest {
 				new Dish(ModItems.BAMBOO_PORK_STIR_FRY, 2, Items.BOWL,
 						Items.PORKCHOP, Items.BAMBOO, Items.CARROT, Items.DRIED_KELP, ModItems.GARLIC),
 				new Dish(ModItems.BORSCHT, 2, Items.BOWL, Items.BEETROOT, ModItems.CABBAGE, Items.POTATO, Items.MUTTON),
-				new Dish(ModItems.POTATO_PANCAKES, 4, Items.AIR, Items.POTATO, Items.POTATO, Items.EGG, ModItems.ONION),
+				new Dish(ModItems.COOKING_OIL, 3, Items.GLASS_BOTTLE, Items.SUNFLOWER, Items.SUNFLOWER),
 				new Dish(ModItems.APPLE_BERRY_COBBLER, 2, Items.BOWL,
 						Items.APPLE, Items.SWEET_BERRIES, ModItems.WHEAT_DOUGH, Items.HONEY_BOTTLE),
 				new Dish(ModItems.PUMPKIN_SPICE_HOT_CHOCOLATE, 3, Items.GLASS_BOTTLE,

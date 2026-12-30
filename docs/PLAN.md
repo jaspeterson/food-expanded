@@ -38,12 +38,13 @@ The mod no longer uses Farmer's Delight for anything.
 
 Built in this order, so that each step is playable by itself. Food never burns: good timing earns a bonus, and being late only loses it.
 
-- [ ] **Skillet.** Set it over a fire, add a little fat or oil, and put food in. Flip it when it sizzles; a well-timed flip browns it for a bonus. Potato Pancakes move here from the stockpot, along with simple fried foods such as eggs and steak. It comes first because it is the smallest, and the grill and oven can reuse its timing.
+- [x] **Skillet.** Set it over a fire and fry up to four pieces of food. Flip it when it sizzles hard; a well-timed flip in a greased pan browns it for a bonus. Potato Pancakes moved here from the stockpot, along with eggs, meat, and fish. The grill and oven can reuse its code.
 - [ ] **Grill.** Works like the skillet, for food cooked straight over the fire.
 - [ ] **Brick oven.** Stack wood inside, light it, and slide food in. It browns where you can see it, and taking it out when it is golden earns a bonus. Apple Berry Cobbler moves here from the stockpot, joined by the first breads, pies, and roasts.
 - [ ] **Millstone.** Grinds wheat into flour, turned by hand or by an animal.
 - [ ] **Flour for dough.** Wheat Dough is made from flour instead of wheat, and the recipe for bread changes too. Both wait for the millstone, so that dough can always be made.
 - [ ] **Dairy.** A butter churn, then a cheese press and an aging shelf. Butter becomes the best fat for the skillet.
+- [ ] Art for all of it.
 
 ### 4. Butchery
 

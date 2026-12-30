@@ -32,6 +32,31 @@ To see all the art so far, run `make gallery`.
   - **Done when:** At actual size, the first thing you see is a heart.
   - **Notes:**
 
+- [ ] **ART-035: Skillet**
+  - **Make:** A heavy cast-iron frying pan that sits on top of a campfire, next to the stockpot (`models/block/stockpot.json`), and looks like part of the same set. The pan is wide, low, and dark, with its corners cut or stepped so that it reads as round. The rim is a little lighter where it has worn. One straight handle sticks out from the middle of the north side: a short iron neck, then a warm wooden grip with an iron cap or hanging hole at the end. The inside is slightly smoother and darker than the outside. There are two versions of the same model. `skillet` is dry. `skillet_greased` adds a thin, shiny film of golden oil over the floor, with two or three small highlights and an uneven edge so that some iron shows around it. The game draws the food, so don't include any.
+  - **Files:** `assets/pasture_pantry/models/block/skillet.json`, `assets/pasture_pantry/models/block/skillet_greased.json`, `assets/pasture_pantry/textures/block/skillet.png`
+  - **Source:** `art/blockbench/skillet.bbmodel`
+  - **Size:** 32×32 texture, shared by both models. The pan fits in X 1–15, Y 0–3, Z 1–15, and the handle reaches north to about Z -5, between Y 1 and Y 3. The top of the inside floor must be at exactly Y 1, and the floor must be at least 10×10 units, because the food is placed there. The oil lies no higher than Y 1.1.
+  - **Reference:** `textures/block/cauldron_side.png` for the iron. Use the iron and tool wood colors from the style guide.
+  - **Done when:** It reads as a frying pan from above and from the side, it is easy to tell greased from dry while standing in front of it, and it matches the stockpot.
+  - **Notes:**
+
+- [ ] **ART-036: Fried Egg**
+  - **Make:** One sunny-side-up egg seen from above at a slight angle: a soft, uneven white with a thin, crisp golden-brown edge, and a round, bright yolk a little off center with one highlight. No plate or pan. It is also drawn lying flat in the skillet and on plates, so it should look right from straight above.
+  - **Files:** `assets/pasture_pantry/textures/item/fried_egg.png`
+  - **Size:** 16×16
+  - **Reference:** `textures/item/egg.png` for the outline weight.
+  - **Done when:** It is obviously a fried egg at inventory size, and the white is still easy to see on the cream plate.
+  - **Notes:**
+
+- [ ] **ART-037: Cooking Oil**
+  - **Make:** A glass bottle of clear, golden sunflower oil with a cork. It must not look like vanilla's honey bottle or a potion: make it taller and slimmer, with a long neck, filled almost to the top with bright yellow oil that is lighter than honey. Put a small cream paper label on the front with a simple yellow sunflower on it.
+  - **Files:** `assets/pasture_pantry/textures/item/cooking_oil.png`
+  - **Size:** 16×16
+  - **Reference:** `textures/item/honey_bottle.png` and `textures/item/potion.png`. Ours must look clearly different from both.
+  - **Done when:** Next to those two at inventory size, you can tell which one is cooking oil without reading its name.
+  - **Notes:**
+
 ## Accepted
 
 Opus moves tasks here, one line each, after checking them in the mod. Format: `- **ART-000: Name**` followed by its file paths.

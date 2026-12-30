@@ -1,0 +1,9 @@
+{
+  "type": "pasture_pantry:skillet",
+  "ingredients": [
+    "minecraft:salmon"
+  ],
+  "result": {
+    "id": "minecraft:cooked_salmon"
+  }
+}

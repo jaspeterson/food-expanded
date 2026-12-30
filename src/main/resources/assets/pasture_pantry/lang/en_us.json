@@ -47,5 +47,20 @@
   "message.pasture_pantry.stockpot.simmering": "It is simmering.",
   "message.pasture_pantry.stockpot.stirred_in_time": "Stirred just in time! There will be extra to share.",
   "message.pasture_pantry.stockpot.stirred": "You give it a good stir.",
-  "message.pasture_pantry.stockpot.ready": "%s is ready. %s left to serve with: %s"
+  "message.pasture_pantry.stockpot.ready": "%s is ready. %s left to serve with: %s",
+  "block.pasture_pantry.skillet": "Skillet",
+  "item.pasture_pantry.cooking_oil": "Cooking Oil",
+  "item.pasture_pantry.fried_egg": "Fried Egg",
+  "tooltip.pasture_pantry.golden_brown": "Golden Brown",
+  "message.pasture_pantry.skillet.empty": "The skillet is empty. Add something to fry.",
+  "message.pasture_pantry.skillet.needs_more": "It needs something more.",
+  "message.pasture_pantry.skillet.no_room": "That doesn't fit with what's in the skillet.",
+  "message.pasture_pantry.skillet.no_heat": "The skillet needs a fire under it.",
+  "message.pasture_pantry.skillet.sizzling": "It is sizzling. Wait until it's time to flip.",
+  "message.pasture_pantry.skillet.golden": "A perfect flip! It is golden brown.",
+  "message.pasture_pantry.skillet.flipped": "You flip it over.",
+  "message.pasture_pantry.skillet.flipped_dry": "You flip it over. With a little oil in the pan, it could turn golden brown.",
+  "message.pasture_pantry.skillet.already_greased": "The skillet is still greased.",
+  "tag.item.pasture_pantry.cooking_fats": "Cooking Fats",
+  "tag.item.pasture_pantry.knives": "Kitchen Knives"
 }
