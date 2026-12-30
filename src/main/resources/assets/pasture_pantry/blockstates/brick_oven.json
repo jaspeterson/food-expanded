@@ -1,0 +1,195 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wood": "1"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_wood1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wood": "2"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_wood2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wood": "3"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_wood3"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_fire"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wood": "1"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_wood1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wood": "2"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_wood2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wood": "3"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_wood3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_fire",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wood": "1"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_wood1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wood": "2"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_wood2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wood": "3"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_wood3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_fire",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wood": "1"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_wood1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wood": "2"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_wood2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wood": "3"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_wood3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/brick_oven_fire",
+        "y": 270
+      }
+    }
+  ]
+}

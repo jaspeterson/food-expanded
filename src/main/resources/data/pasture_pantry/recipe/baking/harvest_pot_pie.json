@@ -1,0 +1,7 @@
+{
+  "type": "pasture_pantry:baking",
+  "ingredient": "pasture_pantry:unbaked_pot_pie",
+  "result": {
+    "id": "pasture_pantry:harvest_pot_pie"
+  }
+}

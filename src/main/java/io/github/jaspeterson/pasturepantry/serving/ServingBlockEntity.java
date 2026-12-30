@@ -1,25 +1,19 @@
 package io.github.jaspeterson.pasturepantry.serving;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
+import io.github.jaspeterson.pasturepantry.SyncedBlockEntity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-public class ServingBlockEntity extends BlockEntity {
+public class ServingBlockEntity extends SyncedBlockEntity {
 	private final ServingBlock.Layout layout;
 	private final NonNullList<ItemStack> piles;
 
@@ -102,13 +96,6 @@ public class ServingBlockEntity extends BlockEntity {
 		return count == 0 ? 0 : Math.min(15, 1 + count * 14 / capacity);
 	}
 
-	private void sync() {
-		this.setChanged();
-		if (this.level != null) {
-			this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
-		}
-	}
-
 	@Override
 	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
 		super.preRemoveSideEffects(pos, state);
@@ -128,15 +115,5 @@ public class ServingBlockEntity extends BlockEntity {
 	protected void saveAdditional(ValueOutput output) {
 		super.saveAdditional(output);
 		ContainerHelper.saveAllItems(output, this.piles);
-	}
-
-	@Override
-	public Packet<ClientGamePacketListener> getUpdatePacket() {
-		return ClientboundBlockEntityDataPacket.create(this);
-	}
-
-	@Override
-	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
-		return this.saveCustomOnly(registries);
 	}
 }

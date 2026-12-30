@@ -48,7 +48,7 @@ public class StockpotBlockEntity extends CookwareBlockEntity<StockpotRecipe> {
 		if (this.recipe().isEmpty()) {
 			return Stage.NEEDS_MORE;
 		}
-		if (!this.isHeated()) {
+		if (!this.isOverFire()) {
 			return Stage.NO_HEAT;
 		}
 		return !this.stirred && this.progress >= this.recipe().get().time() / 2 ? Stage.NEEDS_STIR : Stage.SIMMERING;
@@ -97,7 +97,7 @@ public class StockpotBlockEntity extends CookwareBlockEntity<StockpotRecipe> {
 				pot.setChanged();
 			}
 			case READY -> {
-				if (time % 30 == 0 && pot.isHeated()) {
+				if (time % 30 == 0 && pot.isOverFire()) {
 					pot.particles(server, ParticleTypes.WHITE_SMOKE, 1, SURFACE);
 				}
 			}

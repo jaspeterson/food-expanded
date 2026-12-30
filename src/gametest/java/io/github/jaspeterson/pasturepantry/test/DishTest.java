@@ -25,6 +25,12 @@ public class DishTest {
 		assertCrafts(helper, ModItems.CACTUS_BEEF_WRAP, Items.BREAD, Items.COOKED_BEEF, Items.CACTUS, ModItems.TOMATO);
 		assertCrafts(helper, ModItems.CHORUS_SORBET, Items.CHORUS_FRUIT, Items.CHORUS_FRUIT, Items.SNOWBALL,
 				Items.SNOWBALL, Items.SUGAR, Items.GLASS_BOTTLE);
+		assertCrafts(helper, ModItems.RAW_GARDEN_SKEWER, Items.STICK, Items.STICK, Items.PORKCHOP, ModItems.ONION, ModItems.TOMATO);
+		assertCrafts(helper, ModItems.UNBAKED_COBBLER, Items.APPLE, Items.SWEET_BERRIES, ModItems.WHEAT_DOUGH, Items.HONEY_BOTTLE,
+				Items.BOWL, Items.BOWL);
+		assertCrafts(helper, ModItems.UNBAKED_POT_PIE, ModItems.WHEAT_DOUGH, Items.CHICKEN, Items.CARROT, Items.POTATO, ModItems.ONION);
+		assertCrafts(helper, ModItems.UNCOOKED_ROAST, Items.MUTTON, Items.POTATO, Items.CARROT, ModItems.ONION, ModItems.COOKING_OIL,
+				Items.BOWL, Items.BOWL);
 		SingleRecipeInput corn = new SingleRecipeInput(new ItemStack(ModItems.CORN));
 		ItemStack roasted = helper.getLevel().recipeAccess()
 				.getRecipeFor(RecipeType.CAMPFIRE_COOKING, corn, helper.getLevel())

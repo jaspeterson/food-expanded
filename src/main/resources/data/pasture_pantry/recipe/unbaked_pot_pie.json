@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#c:foods/dough",
+    "minecraft:chicken",
+    "#c:crops/carrot",
+    "#c:crops/potato",
+    "#c:crops/onion"
+  ],
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:unbaked_pot_pie"
+  }
+}

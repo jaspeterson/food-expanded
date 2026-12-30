@@ -1,0 +1,7 @@
+{
+  "type": "pasture_pantry:baking",
+  "ingredient": "pasture_pantry:unbaked_cobbler",
+  "result": {
+    "id": "pasture_pantry:apple_berry_cobbler"
+  }
+}

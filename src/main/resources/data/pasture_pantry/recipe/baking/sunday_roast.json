@@ -1,0 +1,7 @@
+{
+  "type": "pasture_pantry:baking",
+  "ingredient": "pasture_pantry:uncooked_roast",
+  "result": {
+    "id": "pasture_pantry:sunday_roast"
+  }
+}

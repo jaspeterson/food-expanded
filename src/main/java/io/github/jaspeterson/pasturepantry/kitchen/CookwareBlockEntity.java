@@ -4,27 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import io.github.jaspeterson.pasturepantry.ModTags;
-
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
@@ -34,7 +21,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  * <p>Nothing in it is ever lost: it waits for the player as long as it takes, stops when the fire goes out, and drops
  * what it holds when broken.
  */
-public abstract class CookwareBlockEntity<R extends CookwareRecipe> extends BlockEntity {
+public abstract class CookwareBlockEntity<R extends CookwareRecipe> extends KitchenBlockEntity {
 	/** What went in. Kept until the food is taken, so that it can still be drawn. */
 	private final NonNullList<ItemStack> ingredients;
 	private final RecipeType<R> recipeType;
@@ -69,11 +56,6 @@ public abstract class CookwareBlockEntity<R extends CookwareRecipe> extends Bloc
 			this.recipeIsCurrent = true;
 		}
 		return this.recipe;
-	}
-
-	protected boolean isHeated() {
-		BlockState below = this.level.getBlockState(this.worldPosition.below());
-		return below.is(ModTags.HEAT_SOURCES) && below.getValueOrElse(BlockStateProperties.LIT, true);
 	}
 
 	/** Whether it is too late to change what is in it. */
@@ -128,35 +110,7 @@ public abstract class CookwareBlockEntity<R extends CookwareRecipe> extends Bloc
 
 	/** Gives back buckets and bottles once their contents are in the food. */
 	protected void returnRemainders() {
-		for (ItemStack ingredient : this.ingredients()) {
-			ItemStackTemplate remainder = ingredient.getItem().getCraftingRemainder();
-			if (remainder != null) {
-				Block.popResource(this.level, this.worldPosition.above(), remainder.create());
-			}
-		}
-	}
-
-	protected void particles(ServerLevel level, ParticleOptions particle, int count, double height) {
-		level.sendParticles(particle, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + height,
-				this.worldPosition.getZ() + 0.5, count, 0.18, 0.02, 0.18, 0.01);
-	}
-
-	/** The block state that shows what is in it now. */
-	protected abstract BlockState updatedState(BlockState state);
-
-	/** Saves it and shows the change to everyone nearby. */
-	protected void sync() {
-		this.setChanged();
-		if (this.level == null) {
-			return;
-		}
-		BlockState state = this.getBlockState();
-		BlockState updated = this.updatedState(state);
-		if (updated != state) {
-			this.level.setBlockAndUpdate(this.worldPosition, updated);
-		}
-		this.level.sendBlockUpdated(this.worldPosition, updated, updated, Block.UPDATE_ALL);
-		this.level.updateNeighbourForOutputSignal(this.worldPosition, updated.getBlock());
+		this.ingredients().forEach(this::returnRemainder);
 	}
 
 	@Override
@@ -185,15 +139,5 @@ public abstract class CookwareBlockEntity<R extends CookwareRecipe> extends Bloc
 		output.putInt("progress", this.progress);
 		output.putInt("waited", this.waited);
 		output.store("meal", ItemStack.OPTIONAL_CODEC, this.meal);
-	}
-
-	@Override
-	public Packet<ClientGamePacketListener> getUpdatePacket() {
-		return ClientboundBlockEntityDataPacket.create(this);
-	}
-
-	@Override
-	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
-		return this.saveCustomOnly(registries);
 	}
 }

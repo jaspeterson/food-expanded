@@ -46,6 +46,13 @@ public final class ModItems {
 	public static final Item RAW_PASTA = register("raw_pasta", Item::new, new Item.Properties());
 	public static final Item PUMPKIN_SLICE = register("pumpkin_slice", Item::new, produce(2, 0.3F));
 
+	// Put together by hand, then cooked on a grill or in an oven
+	public static final Item RAW_GARDEN_SKEWER = register("raw_garden_skewer", Item::new,
+			new Item.Properties().craftRemainder(Items.STICK));
+	public static final Item UNBAKED_COBBLER = register("unbaked_cobbler", Item::new, new Item.Properties().stacksTo(16));
+	public static final Item UNBAKED_POT_PIE = register("unbaked_pot_pie", Item::new, new Item.Properties());
+	public static final Item UNCOOKED_ROAST = register("uncooked_roast", Item::new, new Item.Properties().stacksTo(16));
+
 	/** Greases a skillet. */
 	public static final Item COOKING_OIL = register("cooking_oil", Item::new,
 			new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
@@ -58,7 +65,13 @@ public final class ModItems {
 	public static final Item BAMBOO_PORK_STIR_FRY = registerDish("bamboo_pork_stir_fry", bowl(food(12, 0.7F), eat(hearty(3))));
 	public static final Item BORSCHT = registerDish("borscht", bowl(food(12, 0.7F), eat(hearty(3))));
 
+	public static final Item SUNDAY_ROAST = registerDish("sunday_roast", bowl(food(14, 0.7F), eat(hearty(5))));
+	public static final Item HARVEST_POT_PIE = registerDish("harvest_pot_pie",
+			new Item.Properties().food(food(12, 0.7F), eat(hearty(3))));
+
 	// Snacks, eaten by hand
+	public static final Item GARDEN_SKEWER = registerDish("garden_skewer",
+			new Item.Properties().food(food(8, 0.7F)).usingConvertsTo(Items.STICK));
 	public static final Item FRIED_EGG = registerDish("fried_egg", new Item.Properties().food(food(5, 0.6F)));
 	public static final Item ROASTED_CORN = registerDish("roasted_corn", new Item.Properties().food(food(6, 0.6F)));
 	public static final Item CACTUS_BEEF_WRAP = registerDish("cactus_beef_wrap", new Item.Properties().food(food(10, 0.7F)));

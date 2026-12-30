@@ -1,0 +1,7 @@
+{
+  "type": "pasture_pantry:baking",
+  "ingredient": "#c:foods/dough",
+  "result": {
+    "id": "minecraft:bread"
+  }
+}

@@ -27,8 +27,23 @@ final class Hands {
 
 	/** Clicks the middle of a block's top. */
 	static void click(GameTestHelper helper, Player player, BlockPos pos) {
+		click(helper, player, pos, 0.5, 0.5);
+	}
+
+	/** Clicks somewhere on a block's top, with x and z from 0 to 1. */
+	static void click(GameTestHelper helper, Player player, BlockPos pos, double x, double z) {
 		BlockPos absolute = helper.absolutePos(pos);
-		helper.useBlock(pos, player, new BlockHitResult(Vec3.atLowerCornerOf(absolute).add(0.5, 1, 0.5), Direction.UP, absolute, false));
+		helper.useBlock(pos, player, new BlockHitResult(Vec3.atLowerCornerOf(absolute).add(x, 1, z), Direction.UP, absolute, false));
+	}
+
+	/** The first stack of this item in the inventory, or empty. */
+	static ItemStack find(Player player, ItemLike item) {
+		for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
+			if (player.getInventory().getItem(slot).is(item.asItem())) {
+				return player.getInventory().getItem(slot);
+			}
+		}
+		return ItemStack.EMPTY;
 	}
 
 	static void click(GameTestHelper helper, Player player, BlockPos pos, int times) {

@@ -1,0 +1,7 @@
+{
+  "type": "pasture_pantry:baking",
+  "ingredient": "#c:crops/potato",
+  "result": {
+    "id": "minecraft:baked_potato"
+  }
+}

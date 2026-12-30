@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:mutton",
+    "#c:crops/potato",
+    "#c:crops/carrot",
+    "#c:crops/onion",
+    "#pasture_pantry:cooking_fats",
+    "minecraft:bowl",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:uncooked_roast"
+  }
+}

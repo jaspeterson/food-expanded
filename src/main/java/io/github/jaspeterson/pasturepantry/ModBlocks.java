@@ -7,6 +7,10 @@ import io.github.jaspeterson.pasturepantry.farming.PickableCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.RiceBlock;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.WildCropBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.GrillBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.GrillBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.KitchenCounterBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.KitchenCounterBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.SkilletBlock;
@@ -53,6 +57,14 @@ public final class ModBlocks {
 	public static final SkilletBlock SKILLET = register("skillet", properties -> new SkilletBlock(
 			properties.strength(1.0F, 6.0F).noOcclusion().sound(BlockSoundSets.LANTERN)));
 
+	/** Cooks food right over the flames, four pieces at a time. */
+	public static final GrillBlock GRILL = register("grill", properties -> new GrillBlock(
+			properties.strength(1.0F, 6.0F).noOcclusion().sound(BlockSoundSets.LANTERN)));
+
+	/** Bakes over its own wood fire. */
+	public static final BrickOvenBlock BRICK_OVEN = register("brick_oven", properties -> new BrickOvenBlock(
+			properties.strength(2.0F, 6.0F).noOcclusion().lightLevel(state -> state.getValue(BrickOvenBlock.LIT) ? 13 : 0)));
+
 	// Crops. Their items are the seeds, in ModItems.
 	public static final Block TOMATOES = registerWithoutItem("tomatoes", properties -> new PickableCropBlock(
 			crop(properties), () -> ModItems.TOMATO_SEEDS, () -> ModItems.TOMATO));
@@ -89,6 +101,14 @@ public final class ModBlocks {
 	public static final BlockEntityType<SkilletBlockEntity> SKILLET_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("skillet"),
 			FabricBlockEntityTypeBuilder.create(SkilletBlockEntity::new, SKILLET).build());
+
+	public static final BlockEntityType<GrillBlockEntity> GRILL_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("grill"),
+			FabricBlockEntityTypeBuilder.create(GrillBlockEntity::new, GRILL).build());
+
+	public static final BlockEntityType<BrickOvenBlockEntity> BRICK_OVEN_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("brick_oven"),
+			FabricBlockEntityTypeBuilder.create(BrickOvenBlockEntity::new, BRICK_OVEN).build());
 
 	private ModBlocks() {
 	}

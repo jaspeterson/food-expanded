@@ -46,7 +46,7 @@ public class SkilletBlockEntity extends CookwareBlockEntity<SkilletRecipe> {
 		if (this.recipe().isEmpty()) {
 			return Stage.NEEDS_MORE;
 		}
-		if (!this.isHeated()) {
+		if (!this.isOverFire()) {
 			return Stage.NO_HEAT;
 		}
 		return !this.flipped && this.progress >= this.recipe().get().time() ? Stage.NEEDS_FLIP : Stage.SIZZLING;
@@ -137,7 +137,7 @@ public class SkilletBlockEntity extends CookwareBlockEntity<SkilletRecipe> {
 	private void finish() {
 		this.meal = this.recipe().get().assemble(new CookwareRecipe.Input(this.ingredients()));
 		if (this.golden) {
-			GoldenBrown.apply(this.meal);
+			CookingBonus.GOLDEN_BROWN.apply(this.meal);
 		}
 		this.greasedRounds = Math.max(0, this.greasedRounds - 1);
 		this.returnRemainders();

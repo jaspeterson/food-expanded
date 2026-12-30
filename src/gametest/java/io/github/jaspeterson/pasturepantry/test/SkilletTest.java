@@ -81,7 +81,7 @@ public class SkilletTest {
 			// The leftover steak stays in hand, and must not get in the way of flipping and taking.
 			fry(helper, player, pan);
 			helper.assertValueEqual(player.getInventory().countItem(Items.COOKED_BEEF), 4, "steaks in round " + round);
-			ItemStack steak = find(player, Items.COOKED_BEEF);
+			ItemStack steak = Hands.find(player, Items.COOKED_BEEF);
 			helper.assertValueEqual(steak.get(DataComponents.FOOD).nutrition(), round <= 4 ? plain + 2 : plain, "hunger in round " + round);
 		}
 		helper.succeed();
@@ -104,7 +104,7 @@ public class SkilletTest {
 		helper.setBlock(FIRE, Blocks.CAMPFIRE);
 		cook(helper, pan, SIDE);
 		Hands.click(helper, player, PAN);
-		ItemStack egg = find(player, ModItems.FRIED_EGG);
+		ItemStack egg = Hands.find(player, ModItems.FRIED_EGG);
 		helper.assertTrue(ItemStack.isSameItemSameComponents(egg, new ItemStack(ModItems.FRIED_EGG)), "A late egg should be a plain one");
 		helper.succeed();
 	}
@@ -144,15 +144,6 @@ public class SkilletTest {
 		for (int i = 0; i < ticks; i++) {
 			SkilletBlockEntity.serverTick(helper.getLevel(), pan.getBlockPos(), pan.getBlockState(), pan);
 		}
-	}
-
-	private static ItemStack find(Player player, Item item) {
-		for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
-			if (player.getInventory().getItem(slot).is(item)) {
-				return player.getInventory().getItem(slot);
-			}
-		}
-		return ItemStack.EMPTY;
 	}
 
 	private static void assertStage(GameTestHelper helper, SkilletBlockEntity pan, Stage expected) {
