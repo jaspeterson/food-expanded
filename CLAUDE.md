@@ -5,6 +5,7 @@ A cozy farming and cooking mod for Fabric, inspired by Farmer's Delight. You (Op
 - `docs/DESIGN.md`: vision, decisions, and the content table. Keep it current as the user decides things.
 - `docs/RECIPES.md`: every food, its recipe, and its values. The user edits it to ask for changes, so compare it with the game (`git diff` shows what is new) and apply what differs when they say to. Update it whenever a food or recipe changes in code.
 - `docs/PLAN.md`: the phases. Tick items off as they are finished.
+- `docs/ISSUES.md`: everything that is broken, clunky, out of place, or untested. Add to it whenever you come across something, even a small doubt, and say so in your reply. Problems in the work you are doing now get fixed, not listed. Don't fix the rest until the user picks it.
 - `docs/art/QUEUE.md`: Astra's checklist.
 - `docs/art/STYLE.md`: art and export rules.
 

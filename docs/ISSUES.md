@@ -1,0 +1,65 @@
+# Issues
+
+Anything that doesn't work as it should, feels clunky, looks out of place, or hasn't been tested. Opus adds to this while working. Nothing here gets fixed until the user picks it.
+
+Numbers are never reused. When something is settled, move it to [Settled](#settled) with a few words on what was decided.
+
+## Doesn't work as it should
+
+| # | What happens | Possible fix |
+| --- | --- | --- |
+| 1 | Putting the egg in first for Potato Pancakes starts frying it as a Fried Egg. If the other ingredients take more than 8 seconds, the next click flips the egg instead of adding food, and the pancakes can't be finished. | Let food that still leads to another recipe go in until the flip. |
+| 2 | Breaking a brick oven while the bread is golden drops plain bread. | Apply the bonus to what drops. |
+| 3 | Clicking a full grill with more food does nothing and doesn't say why. The oven says there is no room. | Add a message. |
+| 4 | The grill says "A perfect flip!" even for things that can't get the bonus because they aren't eaten. This could only come up with another mod's campfire recipe. | Only say so for food. |
+
+## Clunky
+
+| # | What happens | Possible fix |
+| --- | --- | --- |
+| 5 | Nothing in the game shows our recipes for the counter, stockpot, skillet, oven, or millstone. Players have to read the docs or guess. | The cookbook, now planned for phase 7. Hints in item tooltips could help until then. |
+| 6 | Adding another steak to a skillet starts that side over for all of them. | Keep the progress, or let each piece cook separately as on the grill. |
+| 7 | A lit oven keeps burning wood when it is empty, for up to 6 minutes, and can't be put out. | Put it out with a shovel or water bucket, as with a campfire. |
+| 8 | When food in the oven stops sparkling, the steam looks the same as while baking. Only the food's own look says it is done. | Give finished food its own sign. |
+| 9 | You can't tell whether there is milk or butter in the churn by looking at it. | Show it in the model, or say so on a click. |
+| 10 | The aging shelf doesn't show how far along the cheese is, and doesn't explain why it refuses other food. | Say the time left on a click, and add a message. |
+| 11 | Cheese ages by time played, so sleeping through the night doesn't speed it up. "One day" really means 20 minutes. | Count nights that were slept through, or leave it. |
+| 12 | To get an animal's lead back from the millstone by hand, you have to empty the millstone first. | Untie on a different click, or show a message. |
+| 13 | Milk buckets don't stack, and the churn takes one at a time, so making a lot of butter or cheese is slow. | Let the churn hold several buckets. |
+| 14 | Hoppers work with the millstone, churn, and press, but not with the stockpot, skillet, grill, oven, or shelf. | Decide whether cooking should be automatic at all. |
+| 15 | Golden Brown and Flame-Grilled food doesn't stack with plain food, which can fill up an inventory. | Accept it, or make the bonus an effect given when the food is taken. |
+| 16 | Cheese curds come out of the stockpot one click at a time. | Take them all at once when no bowl is needed. |
+
+## Looks out of place
+
+| # | What happens | Possible fix |
+| --- | --- | --- |
+| 17 | Campfire smoke drifts up through skillets and grills, and partly hides the food. | Stop the smoke when there is cookware above the fire. |
+| 18 | The lead comes out of the middle of the millstone, and its knot is hidden inside the stone. | Draw the knot on the outside, or design the model around it. |
+| 19 | Nether brick fences probably connect to a millstone, because it counts as a fence so that leads can be tied to it. Not checked in game. | Tie leads in our own code instead. |
+| 20 | The inventory picture of Apple Berry Cobbler has no ice cream, but the placed one was redesigned. | Ask Astra for a matching sprite. |
+
+## Balance and early game
+
+| # | Concern | Possible fix |
+| --- | --- | --- |
+| 21 | The first loaf of bread needs a millstone and a kitchen counter, and the counter needs smooth stone, which is smelted twice. | A cheaper counter, or bring back the wheat recipe. |
+| 22 | Farmer villagers probably still turn wheat straight into bread. Not checked in game. | Leave it, or teach them to use dough. |
+| 23 | Cooking oil needs sunflowers, which only grow wild in sunflower plains. Butter is easier to get and lasts twice as long, so there may be no reason to make oil. | A second source of oil, such as seeds, or a different strength. |
+| 24 | The millstone gives twice the sugar from sugar cane and more bone meal from bones. This might be too generous with an animal and hoppers. | Lower the amounts. |
+| 25 | Rice can't be eaten or cooked by itself, though it is a main crop. | A simple bowl of rice. |
+| 26 | Aged cheese isn't needed for any dish. Fresh cheese works just as well everywhere. | A dish that needs aged cheese. |
+
+## Not tested
+
+| # | What | How to check |
+| --- | --- | --- |
+| 27 | An animal turning the millstone, other than one cow on flat ground: horses, large animals, small spaces, uneven ground, and after leaving and coming back. | Try it in the game. |
+| 28 | How often wild crops appear in a new world. | Explore a few new worlds. |
+| 29 | Anything with more than one player, such as two people using the same skillet or oven. | Play on a server together. |
+| 30 | How the timing feels in real play. The tests skip ahead, so nobody has judged whether the flips and stirs are too fast or too slow. | Cook a few meals. |
+| 31 | Other food mods installed next to ours, such as whether their tomatoes and flour work in our recipes. | Try it with one or two. |
+
+## Settled
+
+Nothing yet.
