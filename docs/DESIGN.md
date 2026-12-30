@@ -22,10 +22,17 @@ A cozy farming and cooking mod that follows food the whole way: raising animals 
 | Meal effect | Hearty: two extra hearts while it lasts. A higher level adds two more, which is saved for shared feasts in phase 7. |
 | New crops | Found wild first, then farmed. |
 | Crop models | Flat for now. The part you harvest will become 3D as it ripens; see [3D crops](#3d-crops-planned). |
+| Burning food | Never happens. Overcooked food is plain and has no bonus. |
+| Flour | Required for dough once the millstone exists in [phase 3](PLAN.md#3-the-hearth). Until then, dough is kneaded from wheat. |
+| Bread | Its recipe will change along with dough. Vanilla's stays in use until then. |
 | Placeable food | A core feature. Almost anything can go on a plate, and shared dishes can be grabbed from. |
 | Hot drinks | No coffee anywhere in the mod: no coffee items, ingredients, names (latte, mocha, espresso), or art. Use hot chocolate instead. |
 | Code, design, planning | Opus |
 | Models, textures, visuals | Astra, only through the [art queue](art/QUEUE.md) |
+
+## Open
+
+- The new recipe for bread, and whether it replaces vanilla's crafting recipe completely. New players need some way to eat early on.
 
 ## Balance
 

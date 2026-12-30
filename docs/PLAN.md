@@ -33,14 +33,17 @@ The mod no longer uses Farmer's Delight for anything.
 - [x] The ten dishes, with new recipes for these tools.
 - [x] Remove the dependency from the build and `fabric.mod.json`.
 - [ ] Art for all of it. Only the wheat dough, pumpkin slice, and Hearty icon are left.
-- [ ] A way to look up counter and stockpot recipes in game. Until then they are in the [design doc](DESIGN.md#first-ten-dishes).
 
 ### 3. The hearth
 
-- [ ] Brick oven: stack wood, light it, slide food in, and take it out when it browns. A golden bake earns a bonus.
-- [ ] Skillet and grill: flip food when it sizzles. Potato Pancakes move here from the stockpot, and Apple Berry Cobbler moves to the oven.
-- [ ] Millstone, turned by hand or by an animal. Butter churn. Cheese press and aging shelf.
-- [ ] Bread, pies, roasts, butter, and cheese.
+Built in this order, so that each step is playable by itself. Food never burns: good timing earns a bonus, and being late only loses it.
+
+- [ ] **Skillet.** Set it over a fire, add a little fat or oil, and put food in. Flip it when it sizzles; a well-timed flip browns it for a bonus. Potato Pancakes move here from the stockpot, along with simple fried foods such as eggs and steak. It comes first because it is the smallest, and the grill and oven can reuse its timing.
+- [ ] **Grill.** Works like the skillet, for food cooked straight over the fire.
+- [ ] **Brick oven.** Stack wood inside, light it, and slide food in. It browns where you can see it, and taking it out when it is golden earns a bonus. Apple Berry Cobbler moves here from the stockpot, joined by the first breads, pies, and roasts.
+- [ ] **Millstone.** Grinds wheat into flour, turned by hand or by an animal.
+- [ ] **Flour for dough.** Wheat Dough is made from flour instead of wheat, and the recipe for bread changes too. Both wait for the millstone, so that dough can always be made.
+- [ ] **Dairy.** A butter churn, then a cheese press and an aging shelf. Butter becomes the best fat for the skillet.
 
 ### 4. Butchery
 
@@ -67,4 +70,5 @@ The mod no longer uses Farmer's Delight for anything.
 
 - [ ] A bonus for everyone at the table that grows with the variety on it.
 - [ ] Centerpiece feasts, and rewards for a varied diet.
-- [ ] A guide in game, then the first public release.
+- [ ] A cookbook: an item that shows every dish, its ingredients, where it is made, and what it is served in. It can also sit open on a counter. It waits until the core mechanics are built; until then, recipes are in the [design doc](DESIGN.md#content).
+- [ ] The first public release.
