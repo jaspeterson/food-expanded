@@ -23,6 +23,12 @@ The system's default Java is 8. The Makefile picks the right one, but if you cal
 
 Versions are in `gradle.properties`. Code targets Java 25. This computer has 8 GB of memory, so don't run two Minecraft or Gradle jobs at once.
 
+## Git
+
+- Each phase in `docs/PLAN.md` gets its own branch, named like `phase-3-hearth` and started from an up-to-date `master`. It is merged into `master` when the user says so.
+- When the user asks for changes, commit them once they are finished and checked, without being asked. Push only when the user asks.
+- Leave the user's own `risky_eval` setting in `.codex/config.toml` out of commits.
+
 ## Independence from other mods
 
 The mod needs only Fabric API, and must stay that way. Don't read the code, art, or data of Farmer's Delight or any other food mod to build ours. Write our own from the design doc and vanilla. Recipes should use the shared `c:` tags where Fabric defines them, so that other mods' ingredients work; for a tag Fabric doesn't define, add our item to it.
