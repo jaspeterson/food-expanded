@@ -1,0 +1,150 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "pasture_pantry:block/aging_shelf",
+		"particle": "pasture_pantry:block/aging_shelf"
+	},
+	"elements": [
+		{
+			"name": "Stacking post",
+			"from": [0, 0, 0],
+			"to": [2, 16, 2],
+			"faces": {
+				"north": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"east": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"south": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"west": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"up": {"uv": [9.5, 0, 10.5, 1], "texture": "#0"},
+				"down": {"uv": [9.5, 0, 10.5, 1], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Stacking post",
+			"from": [0, 0, 14],
+			"to": [2, 16, 16],
+			"faces": {
+				"north": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"east": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"south": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"west": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"up": {"uv": [9.5, 0, 10.5, 1], "texture": "#0"},
+				"down": {"uv": [9.5, 0, 10.5, 1], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Stacking post",
+			"from": [14, 0, 0],
+			"to": [16, 16, 2],
+			"faces": {
+				"north": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"east": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"south": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"west": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"up": {"uv": [9.5, 0, 10.5, 1], "texture": "#0"},
+				"down": {"uv": [9.5, 0, 10.5, 1], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Stacking post",
+			"from": [14, 0, 14],
+			"to": [16, 16, 16],
+			"faces": {
+				"north": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"east": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"south": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"west": {"uv": [8, 0, 9.5, 8], "texture": "#0"},
+				"up": {"uv": [9.5, 0, 10.5, 1], "texture": "#0"},
+				"down": {"uv": [9.5, 0, 10.5, 1], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Front and back rails",
+			"from": [2, 0, 0],
+			"to": [14, 1, 2],
+			"faces": {
+				"north": {"uv": [0, 8, 8, 9], "texture": "#0"},
+				"south": {"uv": [0, 8, 8, 9], "texture": "#0"},
+				"down": {"uv": [0, 8, 8, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Front and back rails",
+			"from": [2, 0, 14],
+			"to": [14, 1, 16],
+			"faces": {
+				"north": {"uv": [0, 8, 8, 9], "texture": "#0"},
+				"south": {"uv": [0, 8, 8, 9], "texture": "#0"},
+				"down": {"uv": [0, 8, 8, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Side support",
+			"from": [0, 0, 2],
+			"to": [2, 1, 14],
+			"faces": {
+				"east": {"uv": [0, 8, 8, 9], "texture": "#0"},
+				"west": {"uv": [0, 8, 8, 9], "texture": "#0"},
+				"up": {"uv": [0, 8, 8, 9], "texture": "#0"},
+				"down": {"uv": [0, 8, 8, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Side support",
+			"from": [14, 0, 2],
+			"to": [16, 1, 14],
+			"faces": {
+				"east": {"uv": [0, 8, 8, 9], "texture": "#0"},
+				"west": {"uv": [0, 8, 8, 9], "texture": "#0"},
+				"up": {"uv": [0, 8, 8, 9], "texture": "#0"},
+				"down": {"uv": [0, 8, 8, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Drying slat",
+			"from": [2, 1, 0],
+			"to": [14, 2, 2],
+			"faces": {
+				"north": {"uv": [0, 9, 8, 10], "texture": "#0"},
+				"south": {"uv": [0, 9, 8, 10], "texture": "#0"},
+				"up": {"uv": [1, 0, 7, 1], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Drying slat",
+			"from": [0, 1, 2.25],
+			"to": [16, 2, 7.875],
+			"faces": {
+				"north": {"uv": [0, 9, 8, 10], "texture": "#0"},
+				"east": {"uv": [9.5, 0, 10.5, 1], "texture": "#0"},
+				"south": {"uv": [0, 9, 8, 10], "texture": "#0"},
+				"west": {"uv": [9.5, 0, 10.5, 1], "texture": "#0"},
+				"up": {"uv": [0, 1, 8, 4], "texture": "#0"},
+				"down": {"uv": [0, 0, 8, 8], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Drying slat",
+			"from": [0, 1, 8.125],
+			"to": [16, 2, 13.75],
+			"faces": {
+				"north": {"uv": [0, 9, 8, 10], "texture": "#0"},
+				"east": {"uv": [9.5, 0, 10.5, 1], "texture": "#0"},
+				"south": {"uv": [0, 9, 8, 10], "texture": "#0"},
+				"west": {"uv": [9.5, 0, 10.5, 1], "texture": "#0"},
+				"up": {"uv": [0, 4, 8, 7], "texture": "#0"},
+				"down": {"uv": [0, 0, 8, 8], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Drying slat",
+			"from": [2, 1, 14],
+			"to": [14, 2, 16],
+			"faces": {
+				"north": {"uv": [0, 9, 8, 10], "texture": "#0"},
+				"south": {"uv": [0, 9, 8, 10], "texture": "#0"},
+				"up": {"uv": [1, 7, 7, 8], "texture": "#0"}
+			}
+		}
+	]
+}

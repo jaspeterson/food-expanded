@@ -1,0 +1,58 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "pasture_pantry:block/cheese_press",
+		"particle": "pasture_pantry:block/cheese_press"
+	},
+	"elements": [
+		{
+			"name": "Drain board",
+			"from": [1, 0, 1],
+			"to": [15, 3, 15],
+			"faces": {
+				"north": {"uv": [0, 8.5, 7, 10], "texture": "#0"},
+				"east": {"uv": [0, 8.5, 7, 10], "texture": "#0"},
+				"south": {"uv": [0, 8.5, 7, 10], "texture": "#0"},
+				"west": {"uv": [0, 8.5, 7, 10], "texture": "#0"},
+				"up": {"uv": [0, 0, 7, 7], "texture": "#0"},
+				"down": {"uv": [0, 8.5, 7, 10], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Post",
+			"from": [1, 3, 6.5],
+			"to": [3.625, 12, 9.5],
+			"faces": {
+				"north": {"uv": [7, 0, 9, 6], "texture": "#0"},
+				"east": {"uv": [7, 0, 9, 6], "texture": "#0"},
+				"south": {"uv": [7, 0, 9, 6], "texture": "#0"},
+				"west": {"uv": [7, 0, 9, 6], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Post",
+			"from": [12.375, 3, 6.5],
+			"to": [15, 12, 9.5],
+			"faces": {
+				"north": {"uv": [7, 0, 9, 6], "texture": "#0"},
+				"east": {"uv": [7, 0, 9, 6], "texture": "#0"},
+				"south": {"uv": [7, 0, 9, 6], "texture": "#0"},
+				"west": {"uv": [7, 0, 9, 6], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Head beam",
+			"from": [1, 12, 6.5],
+			"to": [15, 15, 9.5],
+			"faces": {
+				"north": {"uv": [0, 7, 7, 8.5], "texture": "#0"},
+				"east": {"uv": [7, 7, 9, 9], "texture": "#0"},
+				"south": {"uv": [0, 7, 7, 8.5], "texture": "#0"},
+				"west": {"uv": [7, 7, 9, 9], "texture": "#0"},
+				"up": {"uv": [4, 11.5, 9, 12.5], "texture": "#0"},
+				"down": {"uv": [4, 11.5, 9, 12.5], "texture": "#0"}
+			}
+		}
+	]
+}

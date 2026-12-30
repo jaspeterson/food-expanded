@@ -1,0 +1,100 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "pasture_pantry:block/millstone",
+		"particle": "pasture_pantry:block/millstone"
+	},
+	"elements": [
+		{
+			"name": "Runner",
+			"from": [6, 5, 3],
+			"to": [10, 12, 4.125],
+			"faces": {
+				"north": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"east": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"west": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"up": {"uv": [9.5, 7, 11.5, 7.5625], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Runner",
+			"from": [4.125, 5, 4.125],
+			"to": [11.875, 12, 6],
+			"faces": {
+				"north": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"east": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"south": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"west": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"up": {"uv": [8.5625, 7.5625, 12.4375, 8.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Runner",
+			"from": [3, 5, 6],
+			"to": [6, 12, 10],
+			"faces": {
+				"north": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"east": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"south": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"west": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"up": {"uv": [8, 8.5, 9.5, 10.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Runner",
+			"from": [10, 5, 6],
+			"to": [13, 12, 10],
+			"faces": {
+				"north": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"east": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"south": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"west": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"up": {"uv": [11.5, 8.5, 13, 10.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Runner",
+			"from": [4.125, 5, 10],
+			"to": [11.875, 12, 11.875],
+			"faces": {
+				"north": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"east": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"south": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"west": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"up": {"uv": [8.5625, 10.5, 12.4375, 11.4375], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Runner",
+			"from": [6, 5, 11.875],
+			"to": [10, 12, 13],
+			"faces": {
+				"east": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"south": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"west": {"uv": [0, 10.5, 6, 14], "texture": "#0"},
+				"up": {"uv": [9.5, 11.4375, 11.5, 12], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Feed eye",
+			"from": [6, 5, 6],
+			"to": [10, 11.5, 10],
+			"faces": {
+				"up": {"uv": [9.5, 8.5, 11.5, 10.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Turning peg",
+			"from": [10.5, 12, 7.25],
+			"to": [12, 16, 8.75],
+			"faces": {
+				"north": {"uv": [6.5, 10.5, 7.5, 12.5], "texture": "#0"},
+				"east": {"uv": [6.5, 10.5, 7.5, 12.5], "texture": "#0"},
+				"south": {"uv": [6.5, 10.5, 7.5, 12.5], "texture": "#0"},
+				"west": {"uv": [6.5, 10.5, 7.5, 12.5], "texture": "#0"},
+				"up": {"uv": [6.5, 12.5, 7.5, 13.5], "texture": "#0"}
+			}
+		}
+	]
+}

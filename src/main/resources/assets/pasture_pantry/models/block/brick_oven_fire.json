@@ -1,0 +1,60 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "pasture_pantry:block/brick_oven",
+		"1": "minecraft:block/campfire_fire",
+		"particle": "pasture_pantry:block/brick_oven"
+	},
+	"elements": [
+		{
+			"name": "Coal bed",
+			"from": [2.875, 1.125, 0.375],
+			"to": [13.125, 1.375, 1],
+			"faces": {
+				"north": {"uv": [8, 14, 14, 15.5], "texture": "#0"},
+				"east": {"uv": [8, 14, 14, 15.5], "texture": "#0"},
+				"south": {"uv": [8, 14, 14, 15.5], "texture": "#0"},
+				"west": {"uv": [8, 14, 14, 15.5], "texture": "#0"},
+				"up": {"uv": [8, 14, 14, 15.5], "texture": "#0"},
+				"down": {"uv": [8, 6.5, 14, 9.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Flame",
+			"from": [3, 1.2, 1.04],
+			"to": [7.5, 4.9375, 1.04],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#1"}
+			}
+		},
+		{
+			"name": "Flame",
+			"from": [8.25, 1.15, 1.05],
+			"to": [13, 4.9375, 1.05],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#1"}
+			}
+		},
+		{
+			"name": "Flame",
+			"from": [3.125, 2.5, 3],
+			"to": [12.875, 4.9375, 3],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#1"}
+			}
+		},
+		{
+			"name": "Flame",
+			"from": [3, 2, 8],
+			"to": [13, 4.9375, 8],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#1"}
+			}
+		}
+	]
+}

@@ -1,0 +1,22 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "pasture_pantry:block/brick_oven",
+		"particle": "pasture_pantry:block/brick_oven"
+	},
+	"elements": [
+		{
+			"name": "Split oak",
+			"from": [6.5, 1, 1.5],
+			"to": [9.5, 3.375, 11],
+			"faces": {
+				"north": {"uv": [14, 6.5, 15.75, 7.75], "texture": "#0"},
+				"east": {"uv": [8, 12.5, 11, 13.5], "texture": "#0"},
+				"south": {"uv": [14, 6.5, 15.75, 7.75], "texture": "#0"},
+				"west": {"uv": [8, 12.5, 11, 13.5], "texture": "#0"},
+				"up": {"uv": [8, 12.5, 11, 13.5], "texture": "#0"}
+			}
+		}
+	]
+}

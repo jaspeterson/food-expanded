@@ -1,0 +1,107 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "pasture_pantry:block/cheese_press",
+		"particle": "pasture_pantry:block/cheese_press"
+	},
+	"elements": [
+		{
+			"name": "Press plate",
+			"from": [6, 9, 4],
+			"to": [10, 10.5, 5],
+			"faces": {
+				"north": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"east": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"west": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"up": {"uv": [1, 10, 3, 10.5], "texture": "#0"},
+				"down": {"uv": [0, 10, 4, 14], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Press plate",
+			"from": [5, 9, 5],
+			"to": [11, 10.5, 6],
+			"faces": {
+				"north": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"east": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"west": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"up": {"uv": [0.5, 10.5, 3.5, 11], "texture": "#0"},
+				"down": {"uv": [0, 10, 4, 14], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Press plate",
+			"from": [4, 9, 6],
+			"to": [12, 10.5, 10],
+			"faces": {
+				"north": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"east": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"south": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"west": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"up": {"uv": [0, 11, 4, 13], "texture": "#0"},
+				"down": {"uv": [0, 10, 4, 14], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Press plate",
+			"from": [5, 9, 10],
+			"to": [11, 10.5, 11],
+			"faces": {
+				"east": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"south": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"west": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"up": {"uv": [0.5, 13, 3.5, 13.5], "texture": "#0"},
+				"down": {"uv": [0, 10, 4, 14], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Press plate",
+			"from": [6, 9, 11],
+			"to": [10, 10.5, 12],
+			"faces": {
+				"east": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"south": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"west": {"uv": [4, 10, 8, 11.5], "texture": "#0"},
+				"up": {"uv": [1, 13.5, 3, 14], "texture": "#0"},
+				"down": {"uv": [0, 10, 4, 14], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Thrust pad",
+			"from": [6.5, 10.5, 6.5],
+			"to": [9.5, 11.25, 9.5],
+			"faces": {
+				"north": {"uv": [9, 0, 11, 1.5], "texture": "#0"},
+				"east": {"uv": [9, 0, 11, 1.5], "texture": "#0"},
+				"south": {"uv": [9, 0, 11, 1.5], "texture": "#0"},
+				"west": {"uv": [9, 0, 11, 1.5], "texture": "#0"},
+				"up": {"uv": [9, 0, 11, 1.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Threaded spindle",
+			"from": [7, 11.25, 7],
+			"to": [9, 20.75, 9],
+			"faces": {
+				"north": {"uv": [11, 0, 13, 6], "texture": "#0"},
+				"east": {"uv": [11, 0, 13, 6], "texture": "#0"},
+				"south": {"uv": [11, 0, 13, 6], "texture": "#0"},
+				"west": {"uv": [11, 0, 13, 6], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Tommy bar",
+			"from": [3, 20.75, 7],
+			"to": [13, 22.25, 9],
+			"faces": {
+				"north": {"uv": [4, 11.5, 9, 12.5], "texture": "#0"},
+				"east": {"uv": [7, 7, 9, 9], "texture": "#0"},
+				"south": {"uv": [4, 11.5, 9, 12.5], "texture": "#0"},
+				"west": {"uv": [7, 7, 9, 9], "texture": "#0"},
+				"up": {"uv": [4, 11.5, 9, 12.5], "texture": "#0"},
+				"down": {"uv": [4, 11.5, 9, 12.5], "texture": "#0"}
+			}
+		}
+	]
+}
