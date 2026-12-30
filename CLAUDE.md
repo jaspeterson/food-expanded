@@ -25,7 +25,7 @@ Versions are in `gradle.properties`. Code targets Java 25. This computer has 8 G
 
 ## Git
 
-- Each phase in `docs/PLAN.md` gets its own branch, named like `phase-3-hearth` and started from an up-to-date `master`. It is merged into `master` when the user says so.
+- Each phase in `docs/PLAN.md` gets its own branch, named like `phase-3-hearth` and started from an up-to-date `master`. It is merged into `master` when the user says so, and then deleted here and on GitHub.
 - When the user asks for changes, commit them once they are finished and checked, without being asked. Push only when the user asks.
 - Leave the user's own `risky_eval` setting in `.codex/config.toml` out of commits.
 
