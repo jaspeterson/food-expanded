@@ -5,8 +5,12 @@ import java.util.List;
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModItems;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.GrillBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.MachineBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.SkilletBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.StockpotBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.TimedRecipe;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlockEntity;
 
@@ -79,13 +83,25 @@ public class TablePhotoTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			context.takeScreenshot("skillets");
 
+			game.getServer().runOnServer(server -> buildHearth(server.overworld()));
+			game.getServer().runCommand("tp @a 34 -58.4 3.4 180 35");
+			context.waitTicks(60);
+			context.takeScreenshot("hearth");
+			game.getServer().runCommand("tp @a 32 -59.6 1.7 180 30");
+			context.waitTicks(20);
+			context.takeScreenshot("oven");
+			game.getServer().runCommand("tp @a 35 -58.9 2 180 45");
+			context.waitTicks(20);
+			context.takeScreenshot("dairy");
+
 			game.getServer().runOnServer(server -> plantField(server.overworld()));
 			game.getServer().runCommand("tp @a 23.5 -57.2 7 180 38");
 			context.waitTicks(40);
 			context.takeScreenshot("field");
 
 			List<Item> tools = List.of(ModBlocks.KITCHEN_COUNTER.asItem(), ModBlocks.STOCKPOT.asItem(), ModBlocks.SKILLET.asItem(),
-					ModItems.KITCHEN_KNIFE, ModItems.ONION, ModItems.CABBAGE, ModItems.GARLIC, ModItems.CORN, ModItems.RICE);
+					ModBlocks.GRILL.asItem(), ModBlocks.BRICK_OVEN.asItem(), ModBlocks.MILLSTONE.asItem(), ModBlocks.BUTTER_CHURN.asItem(),
+					ModBlocks.CHEESE_PRESS.asItem(), ModBlocks.AGING_SHELF.asItem());
 			game.getServer().runCommand("gamemode creative @a");
 			for (int slot = 0; slot < tools.size(); slot++) {
 				game.getServer().runCommand("item replace entity @a hotbar." + slot + " with " + BuiltInRegistries.ITEM.getKey(tools.get(slot)));
@@ -118,6 +134,48 @@ public class TablePhotoTest implements FabricClientGameTest {
 		List.of(Items.POTATO, Items.POTATO, Items.EGG, ModItems.ONION).forEach(item -> pancakes.add(new ItemStack(item)));
 		pancakes.grease(4);
 		pancakes.flip();
+	}
+
+	/** The rest of the hearth, all in use: a grill, a lit oven, a millstone, and everything for dairy. */
+	private static void buildHearth(ServerLevel level) {
+		List<Block> blocks = List.of(ModBlocks.GRILL, ModBlocks.BRICK_OVEN, ModBlocks.MILLSTONE, ModBlocks.BUTTER_CHURN,
+				ModBlocks.CHEESE_PRESS, ModBlocks.AGING_SHELF);
+		for (int i = 0; i < blocks.size(); i++) {
+			level.setBlockAndUpdate(new BlockPos(31 + i, Y, 0), blocks.get(i).defaultBlockState()
+					.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
+		}
+		GrillBlockEntity grill = (GrillBlockEntity) level.getBlockEntity(new BlockPos(31, Y, 0));
+		List<Item> food = List.of(Items.BEEF, Items.SALMON, ModItems.CORN, Items.POTATO);
+		for (int spot = 0; spot < food.size(); spot++) {
+			ItemStack stack = new ItemStack(food.get(spot));
+			grill.put(spot, stack, GrillBlockEntity.recipe(level, stack).orElseThrow());
+		}
+		grill.flip(1);
+
+		BrickOvenBlockEntity oven = (BrickOvenBlockEntity) level.getBlockEntity(new BlockPos(32, Y, 0));
+		for (int i = 0; i < 3; i++) {
+			oven.addWood(new ItemStack(Items.OAK_LOG));
+		}
+		oven.light();
+		List<Item> doughs = List.of(ModItems.WHEAT_DOUGH, Items.POTATO, ModItems.WHEAT_DOUGH);
+		for (int spot = 0; spot < doughs.size(); spot++) {
+			ItemStack stack = new ItemStack(doughs.get(spot));
+			oven.put(spot, stack, TimedRecipe.Kind.BAKING.find(level, stack).orElseThrow());
+		}
+
+		MachineBlockEntity millstone = (MachineBlockEntity) level.getBlockEntity(new BlockPos(33, Y, 0));
+		millstone.add(new ItemStack(Items.WHEAT), 5);
+		MachineBlockEntity press = (MachineBlockEntity) level.getBlockEntity(new BlockPos(35, Y, 0));
+		press.add(new ItemStack(ModItems.CHEESE_CURDS), 4);
+		for (int i = 0; i < 5; i++) {
+			millstone.work();
+		}
+		press.work();
+		press.work();
+		ServingBlockEntity shelf = (ServingBlockEntity) level.getBlockEntity(new BlockPos(36, Y, 0));
+		// Until the cheese has its art, cookies stand in for it.
+		shelf.setPile(0, new ItemStack(Items.COOKIE));
+		shelf.setPile(3, new ItemStack(Items.COOKIE));
 	}
 
 	/** A row for each crop, youngest at the back and ripe in front, with the wild plant nearest the camera. */

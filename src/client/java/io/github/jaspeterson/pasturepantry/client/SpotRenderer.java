@@ -33,7 +33,7 @@ public class SpotRenderer<T extends SpotCookingBlockEntity> implements BlockEnti
 	 */
 	public record Layout(float surface, float spread, float forward, float scale, boolean turns, boolean flips) {
 		public static final Layout GRILL = new Layout(2 / 16F, 0.22F, 0, 0.4F, false, true);
-		public static final Layout OVEN = new Layout(7 / 16F, 0.18F, 0.1F, 0.34F, true, false);
+		public static final Layout OVEN = new Layout(6 / 16F, 0.18F, 0.14F, 0.34F, true, false);
 	}
 
 	private final ItemModelResolver itemModels;
@@ -76,7 +76,9 @@ public class SpotRenderer<T extends SpotCookingBlockEntity> implements BlockEnti
 				continue;
 			}
 			float x = (spot & 1) == 0 ? -this.layout.spread() : this.layout.spread();
-			float z = (spot >> 1) == 0 ? -this.layout.spread() : this.layout.spread();
+			// An oven fills from the front, where food is easiest to see.
+			boolean back = (spot >> 1) == 0 != this.layout.turns();
+			float z = back ? -this.layout.spread() : this.layout.spread();
 			pose.pushPose();
 			pose.translate(0.5F, this.layout.surface() + Mth.sin(state.flip[spot] * Mth.PI) * FLIP_HEIGHT, 0.5F);
 			if (this.layout.turns()) {
