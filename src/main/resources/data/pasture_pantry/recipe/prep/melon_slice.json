@@ -1,0 +1,10 @@
+{
+  "type": "pasture_pantry:prep",
+  "ingredient": "minecraft:melon",
+  "tool": "knife",
+  "clicks": 4,
+  "result": {
+    "count": 9,
+    "id": "minecraft:melon_slice"
+  }
+}

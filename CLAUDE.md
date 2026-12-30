@@ -3,7 +3,7 @@
 A cozy farming and cooking mod for Fabric, inspired by Farmer's Delight. You (Opus) own the code, the design, and the organization. Astra, running in Codex, makes all models, textures, and visuals, and works only from `docs/art/QUEUE.md`. Its instructions are in `AGENTS.md`.
 
 - `docs/DESIGN.md`: vision, decisions, and the content table. Keep it current as the user decides things.
-- `docs/PLAN.md`: the phases, and what still depends on Farmer's Delight. Tick items off as they are finished.
+- `docs/PLAN.md`: the phases. Tick items off as they are finished.
 - `docs/art/QUEUE.md`: Astra's checklist.
 - `docs/art/STYLE.md`: art and export rules.
 
@@ -23,9 +23,9 @@ The system's default Java is 8. The Makefile picks the right one, but if you cal
 
 Versions are in `gradle.properties`. Code targets Java 25. This computer has 8 GB of memory, so don't run two Minecraft or Gradle jobs at once.
 
-## Independence from Farmer's Delight
+## Independence from other mods
 
-The mod is being made to stand alone. Don't add new uses of Farmer's Delight, and don't read its code, art, or data (or any other food mod's) to build ours. Write our own from the design doc and vanilla. The build still includes it until phase 2 of the plan is done.
+The mod needs only Fabric API, and must stay that way. Don't read the code, art, or data of Farmer's Delight or any other food mod to build ours. Write our own from the design doc and vanilla. Recipes should use the shared `c:` tags where Fabric defines them, so that other mods' ingredients work; for a tag Fabric doesn't define, add our item to it.
 
 ## Adding content
 

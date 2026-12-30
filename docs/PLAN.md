@@ -1,6 +1,6 @@
 # Plan
 
-Pasture & Pantry started as a Farmer's Delight expansion. It is becoming a mod of its own that needs only Fabric API, so it never has to wait for another mod to update.
+Pasture & Pantry started as a Farmer's Delight expansion. It is now a mod of its own that needs only Fabric API, so it never has to wait for another mod to update.
 
 ## Ground rules
 
@@ -8,19 +8,6 @@ Pasture & Pantry started as a Farmer's Delight expansion. It is becoming a mod o
 - **Different where it counts.** If Farmer's Delight does something in a menu, ours should be something you do in the world.
 - **Gets along with others.** Ingredients use the shared `c:` tags, so our tomatoes work in other mods' recipes and theirs work in ours.
 - **Always playable.** Every phase ends with a build worth playing.
-
-## What still depends on Farmer's Delight
-
-| Used today | Replaced by | Phase |
-| --- | --- | --- |
-| Cooking pot | Our stockpot | 2 |
-| Rice, tomato, onion, cabbage | Our own crops | 2 |
-| Wheat dough, raw pasta, tomato sauce, pumpkin slice, milk bottle | Made by hand on our kitchen counter, or at the stockpot | 2 |
-| Nourishment effect and the food value tiers | Our own meal effect and balance | 2 |
-| `ConsumableItem` (returns bowls, shows effects) | A small item class of our own | 2 |
-| Item tags such as `farmersdelight:meals` | `c:` tags and our own | 2 |
-
-New code must not add to this table. Until phase 2 is done, the mod still needs Farmer's Delight to run.
 
 ## Phases
 
@@ -31,25 +18,27 @@ Food you can set out and share.
 - [x] Plate: holds one of almost anything. Food is eaten straight from it, and an empty bowl stays behind.
 - [x] Serving platter: four piles of up to eight servings that anyone can take from.
 - [x] Any item works right away: flat items lie down, and 3D ones stand up.
-- [ ] 3D placed models for our dishes. Reef Paella is done and set the style; nine are in the art queue.
+- [x] 3D placed models for our dishes.
 - [ ] More tableware: bowls, mugs, a cake stand, a big roast dish.
 - [ ] A dining table and chairs that connect.
 
-### 2. Standing on our own
+### 2. Standing on our own (waiting for art)
 
-Everything in the table above, then the Farmer's Delight requirement goes away.
+The mod no longer uses Farmer's Delight for anything.
 
-- [ ] Crops: tomato, onion, cabbage, rice, garlic, corn. Each has a wild version to find first.
-- [ ] Kitchen counter and knife: put food down, then chop, slice, or knead it with a few clicks.
-- [ ] Stockpot: sits over a fire, takes ingredients by hand, needs a stir, and is served with a bowl. No menu.
-- [ ] Our own meal effect and food values.
-- [ ] The ten dishes, with new recipes for these tools.
-- [ ] Remove the dependency from the build and `fabric.mod.json`.
+- [x] Crops: tomato, onion, cabbage, rice, garlic, corn. Each grows wild somewhere to be found first.
+- [x] Kitchen counter and knife: put food down, then cut or knead it with a few clicks.
+- [x] Stockpot: sits over a fire, takes ingredients by hand, needs a stir, and is served with a bowl. No menu.
+- [x] Our own meal effect and food values.
+- [x] The ten dishes, with new recipes for these tools.
+- [x] Remove the dependency from the build and `fabric.mod.json`.
+- [ ] Art for all of it. Only the wheat dough, pumpkin slice, and Hearty icon are left.
+- [ ] A way to look up counter and stockpot recipes in game. Until then they are in the [design doc](DESIGN.md#first-ten-dishes).
 
 ### 3. The hearth
 
 - [ ] Brick oven: stack wood, light it, slide food in, and take it out when it browns. A golden bake earns a bonus.
-- [ ] Skillet and grill: flip food when it sizzles.
+- [ ] Skillet and grill: flip food when it sizzles. Potato Pancakes move here from the stockpot, and Apple Berry Cobbler moves to the oven.
 - [ ] Millstone, turned by hand or by an animal. Butter churn. Cheese press and aging shelf.
 - [ ] Bread, pies, roasts, butter, and cheese.
 
@@ -68,6 +57,7 @@ Everything in the table above, then the Farmer's Delight requirement goes away.
 
 ### 6. The fields
 
+- [ ] Crops whose harvest becomes 3D as it ripens. The details are in the [design doc](DESIGN.md#3d-crops-planned).
 - [ ] More crops: chili peppers, soybeans, grapes, strawberries.
 - [ ] Olive and lemon trees, and grafting.
 - [ ] Crop rotation, trellises, sprinklers, greenhouses, scarecrows.

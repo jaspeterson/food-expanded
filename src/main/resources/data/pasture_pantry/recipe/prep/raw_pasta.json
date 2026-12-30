@@ -1,0 +1,10 @@
+{
+  "type": "pasture_pantry:prep",
+  "ingredient": "#c:foods/dough",
+  "tool": "knife",
+  "clicks": 3,
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:raw_pasta"
+  }
+}

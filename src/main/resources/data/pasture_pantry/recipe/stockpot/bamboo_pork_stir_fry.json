@@ -1,0 +1,15 @@
+{
+  "type": "pasture_pantry:stockpot",
+  "ingredients": [
+    "minecraft:porkchop",
+    "minecraft:bamboo",
+    "#c:crops/carrot",
+    "minecraft:dried_kelp",
+    "#c:crops/garlic"
+  ],
+  "container": "minecraft:bowl",
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:bamboo_pork_stir_fry"
+  }
+}

@@ -1,0 +1,172 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "pasture_pantry:block/pumpkin_spice_hot_chocolate",
+		"particle": "pasture_pantry:block/pumpkin_spice_hot_chocolate"
+	},
+	"elements": [
+		{
+			"name": "Thick glass base",
+			"from": [3.5, 0, 3.5],
+			"to": [12.5, 0.875, 12.5],
+			"faces": {
+				"north": {"uv": [0, 10, 9, 11], "texture": "#0"},
+				"east": {"uv": [0, 10, 9, 11], "texture": "#0"},
+				"south": {"uv": [0, 10, 9, 11], "texture": "#0"},
+				"west": {"uv": [0, 10, 9, 11], "texture": "#0"},
+				"down": {"uv": [8, 0, 16, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Chocolate",
+			"from": [3.5, 0.875, 3.5],
+			"to": [12.5, 5.5, 12.5],
+			"faces": {
+				"north": {"uv": [0, 5.5, 9, 10], "texture": "#0"},
+				"east": {"uv": [0, 5.5, 9, 10], "texture": "#0"},
+				"south": {"uv": [0, 5.5, 9, 10], "texture": "#0"},
+				"west": {"uv": [0, 5.5, 9, 10], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Pumpkin",
+			"from": [3.5, 5.5, 3.5],
+			"to": [12.5, 6.875, 12.5],
+			"faces": {
+				"north": {"uv": [0, 4, 9, 5.5], "texture": "#0"},
+				"east": {"uv": [0, 4, 9, 5.5], "texture": "#0"},
+				"south": {"uv": [0, 4, 9, 5.5], "texture": "#0"},
+				"west": {"uv": [0, 4, 9, 5.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Glass lip",
+			"from": [3.5, 6.875, 3.5],
+			"to": [12.5, 7.375, 12.5],
+			"faces": {
+				"north": {"uv": [0, 0, 8, 1], "texture": "#0"},
+				"east": {"uv": [0, 0, 8, 1], "texture": "#0"},
+				"south": {"uv": [0, 0, 8, 1], "texture": "#0"},
+				"west": {"uv": [0, 0, 8, 1], "texture": "#0"},
+				"up": {"uv": [9, 4, 16, 11], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Handle top",
+			"from": [0.5, 5.5, 7.25],
+			"to": [3.5, 6.5, 8.75],
+			"faces": {
+				"north": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"south": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"west": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"up": {"uv": [8, 0, 16, 4], "texture": "#0"},
+				"down": {"uv": [8, 0, 16, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Handle bottom",
+			"from": [0.5, 1.5, 7.25],
+			"to": [3.5, 2.5, 8.75],
+			"faces": {
+				"north": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"south": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"west": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"up": {"uv": [8, 0, 16, 4], "texture": "#0"},
+				"down": {"uv": [8, 0, 16, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Handle grip",
+			"from": [0.5, 2.5, 7.25],
+			"to": [1.5, 5.5, 8.75],
+			"faces": {
+				"north": {"uv": [8, 14, 10, 16], "texture": "#0"},
+				"east": {"uv": [8, 14, 10, 16], "texture": "#0"},
+				"south": {"uv": [8, 14, 10, 16], "texture": "#0"},
+				"west": {"uv": [8, 14, 10, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Whipped cream",
+			"from": [4.5, 7.375, 5.75],
+			"to": [11.5, 8.75, 10.25],
+			"faces": {
+				"north": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"east": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"south": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"west": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"up": {"uv": [0, 11, 8, 15], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Whipped cream",
+			"from": [5.75, 7.375, 4.5],
+			"to": [10.25, 8.75, 5.75],
+			"faces": {
+				"north": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"east": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"west": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"up": {"uv": [0, 11, 5, 13], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Whipped cream",
+			"from": [5.75, 7.375, 10.25],
+			"to": [10.25, 8.75, 11.5],
+			"faces": {
+				"east": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"south": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"west": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"up": {"uv": [0, 11, 5, 13], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Cream curl",
+			"from": [5.25, 8.75, 6],
+			"to": [10.75, 9.875, 10.25],
+			"faces": {
+				"north": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"east": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"south": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"west": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"up": {"uv": [0, 11, 8, 15], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Fold",
+			"from": [6.25, 8.75, 5],
+			"to": [9.25, 9.75, 6],
+			"faces": {
+				"north": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"east": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"west": {"uv": [8, 11, 16, 14], "texture": "#0"},
+				"up": {"uv": [0, 12, 4.5, 13.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Peak",
+			"from": [6.75, 9.875, 6.5],
+			"to": [10, 10.875, 9.5],
+			"faces": {
+				"north": {"uv": [8, 11, 13, 13.5], "texture": "#0"},
+				"east": {"uv": [8, 11, 13, 13.5], "texture": "#0"},
+				"south": {"uv": [8, 11, 13, 13.5], "texture": "#0"},
+				"west": {"uv": [8, 11, 13, 13.5], "texture": "#0"},
+				"up": {"uv": [0.5, 11, 5, 15], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Tip",
+			"from": [6.75, 10.875, 7],
+			"to": [8.25, 11.75, 8.75],
+			"faces": {
+				"north": {"uv": [8, 11, 10.5, 13], "texture": "#0"},
+				"east": {"uv": [8, 11, 10.5, 13], "texture": "#0"},
+				"south": {"uv": [8, 11, 10.5, 13], "texture": "#0"},
+				"west": {"uv": [8, 11, 10.5, 13], "texture": "#0"},
+				"up": {"uv": [0, 11, 2.5, 13], "texture": "#0"}
+			}
+		}
+	]
+}

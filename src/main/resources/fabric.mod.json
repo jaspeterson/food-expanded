@@ -3,7 +3,7 @@
 	"id": "pasture_pantry",
 	"version": "${version}",
 	"name": "Pasture & Pantry",
-	"description": "An expansion for Farmer's Delight.",
+	"description": "A cozy farming and cooking mod where you grow, prepare, and cook food by hand, then set a table full of it.",
 	"authors": [
 		"Joseph Peterson"
 	],
@@ -25,7 +25,6 @@
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.4.1",
 		"java": ">=25",
-		"fabric-api": "*",
-		"farmersdelight": "*"
+		"fabric-api": "*"
 	}
 }

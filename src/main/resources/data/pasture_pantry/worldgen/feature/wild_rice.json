@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "pasture_pantry:rice_crop",
+    "properties": {
+      "age": "7",
+      "half": "lower",
+      "waterlogged": "true"
+    }
+  }
+}

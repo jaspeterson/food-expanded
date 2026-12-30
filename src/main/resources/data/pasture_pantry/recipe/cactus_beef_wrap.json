@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "#c:foods/bread",
-    "#c:foods/cooked_beef",
-    "minecraft:cactus",
+    "minecraft:cooked_beef",
+    "#c:crops/cactus",
     "#c:crops/tomato"
   ],
   "result": {

@@ -1,0 +1,14 @@
+{
+  "type": "pasture_pantry:stockpot",
+  "ingredients": [
+    "#c:drinks/milk",
+    "pasture_pantry:pumpkin_slice",
+    "#c:crops/cocoa_bean",
+    "minecraft:sugar"
+  ],
+  "container": "minecraft:glass_bottle",
+  "result": {
+    "count": 3,
+    "id": "pasture_pantry:pumpkin_spice_hot_chocolate"
+  }
+}

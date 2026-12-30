@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "pasture_pantry:block/kitchen_counter"
+    },
+    "facing=east": {
+      "model": "pasture_pantry:block/kitchen_counter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "pasture_pantry:block/kitchen_counter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pasture_pantry:block/kitchen_counter",
+      "y": 270
+    }
+  }
+}

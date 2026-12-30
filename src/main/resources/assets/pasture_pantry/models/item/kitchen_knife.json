@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "pasture_pantry:item/kitchen_knife"
+  }
+}

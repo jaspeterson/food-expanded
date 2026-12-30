@@ -1,20 +1,28 @@
 package io.github.jaspeterson.pasturepantry.client;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
-import io.github.jaspeterson.pasturepantry.serving.ServingBlockEntity;
 
 import net.fabricmc.api.ClientModInitializer;
 
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class PasturePantryClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		BlockEntityRendererProvider<ServingBlockEntity, ServingRenderer.State> servingRenderer = ServingRenderer::new;
+		register(ModBlocks.SERVING_ENTITY, ServingRenderer::new);
+		register(ModBlocks.COUNTER_ENTITY, ServingRenderer::new);
+		register(ModBlocks.STOCKPOT_ENTITY, StockpotRenderer::new);
+	}
+
+	private static <T extends BlockEntity, S extends BlockEntityRenderState> void register(BlockEntityType<T> type,
+			BlockEntityRendererProvider<T, S> renderer) {
 		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
-				BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ModBlocks.SERVING_ENTITY), servingRenderer);
+				BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), renderer);
 	}
 }

@@ -1,0 +1,10 @@
+{
+  "type": "pasture_pantry:prep",
+  "ingredient": "#c:crops/wheat",
+  "count": 2,
+  "tool": "hands",
+  "clicks": 4,
+  "result": {
+    "id": "pasture_pantry:wheat_dough"
+  }
+}

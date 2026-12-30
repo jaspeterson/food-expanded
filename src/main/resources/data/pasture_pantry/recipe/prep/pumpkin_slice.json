@@ -1,0 +1,10 @@
+{
+  "type": "pasture_pantry:prep",
+  "ingredient": "minecraft:pumpkin",
+  "tool": "knife",
+  "clicks": 4,
+  "result": {
+    "count": 4,
+    "id": "pasture_pantry:pumpkin_slice"
+  }
+}

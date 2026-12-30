@@ -1,0 +1,13 @@
+{
+  "type": "pasture_pantry:stockpot",
+  "ingredients": [
+    "#c:crops/potato",
+    "#c:crops/potato",
+    "#minecraft:eggs",
+    "#c:crops/onion"
+  ],
+  "result": {
+    "count": 4,
+    "id": "pasture_pantry:potato_pancakes"
+  }
+}

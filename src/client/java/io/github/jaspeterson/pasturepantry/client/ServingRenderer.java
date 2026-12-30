@@ -28,7 +28,7 @@ import net.minecraft.world.phys.Vec3;
  * items like these. A food can have its own placed model by selecting on {@code display_context: none} in its
  * item definition, with no code.
  */
-public class ServingRenderer implements BlockEntityRenderer<ServingBlockEntity, ServingRenderer.State> {
+public class ServingRenderer<T extends ServingBlockEntity> implements BlockEntityRenderer<T, ServingRenderer.State> {
 	private static final int MAX_VISIBLE = 4;
 	private static final float SPRITE_THICKNESS = 1 / 16F;
 
@@ -53,7 +53,7 @@ public class ServingRenderer implements BlockEntityRenderer<ServingBlockEntity, 
 	}
 
 	@Override
-	public void extractRenderState(ServingBlockEntity serving, State state, float partialTick, Vec3 camera,
+	public void extractRenderState(T serving, State state, float partialTick, Vec3 camera,
 			ModelFeatureRenderer.CrumblingOverlay breakProgress) {
 		BlockEntityRenderer.super.extractRenderState(serving, state, partialTick, camera, breakProgress);
 		state.layout = serving.layout();
@@ -81,20 +81,26 @@ public class ServingRenderer implements BlockEntityRenderer<ServingBlockEntity, 
 				pose.pushPose();
 				pose.translate(offset(state.layout, pile.index() & 1), state.layout.surface() / 16F,
 						offset(state.layout, pile.index() >> 1));
-				pose.rotateDegrees(Axis.YP, state.rotation + layer * 35);
-				if (standing) {
-					// Models are built facing north, while sprites face south.
-					pose.rotateDegrees(Axis.YP, 180);
-					pose.translate(0, scale / 2, 0);
-				} else {
-					pose.translate(0, (layer + 0.5F) * SPRITE_THICKNESS * scale, 0);
-					pose.rotateDegrees(Axis.XP, -90);
-				}
-				pose.scale(scale, scale, scale);
-				pile.item().submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+				layDown(pile.item(), pose, collector, state.lightCoords, state.rotation + layer * 35, scale, layer);
 				pose.popPose();
 			}
 		}
+	}
+
+	/** Draws an item resting on the current position: sprites flat, and 3D models upright. */
+	static void layDown(ItemStackRenderState item, PoseStack pose, SubmitNodeCollector collector, int light,
+			float rotation, float scale, int layer) {
+		pose.rotateDegrees(Axis.YP, rotation);
+		if (item.usesBlockLight()) {
+			// Models are built facing north, while sprites face south.
+			pose.rotateDegrees(Axis.YP, 180);
+			pose.translate(0, scale / 2, 0);
+		} else {
+			pose.translate(0, (layer + 0.5F) * SPRITE_THICKNESS * scale, 0);
+			pose.rotateDegrees(Axis.XP, -90);
+		}
+		pose.scale(scale, scale, scale);
+		item.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
 	}
 
 	private static float offset(ServingBlock.Layout layout, int side) {

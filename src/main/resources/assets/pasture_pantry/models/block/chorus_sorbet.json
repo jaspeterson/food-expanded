@@ -1,0 +1,199 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "pasture_pantry:block/chorus_sorbet",
+		"particle": "pasture_pantry:block/chorus_sorbet"
+	},
+	"elements": [
+		{
+			"name": "Glass foot",
+			"from": [5, 0, 5],
+			"to": [11, 0.625, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.3125, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 6, 1.5], "texture": "#0"},
+				"east": {"uv": [0, 0, 6, 1.5], "texture": "#0"},
+				"south": {"uv": [0, 0, 6, 1.5], "texture": "#0"},
+				"west": {"uv": [0, 0, 6, 1.5], "texture": "#0"},
+				"up": {"uv": [8, 0, 16, 4], "texture": "#0"},
+				"down": {"uv": [8, 0, 16, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Short stem",
+			"from": [7.25, 0.625, 7.25],
+			"to": [8.75, 3, 8.75],
+			"faces": {
+				"north": {"uv": [0, 4, 1, 6.5], "texture": "#0"},
+				"east": {"uv": [0, 4, 1, 7], "texture": "#0"},
+				"south": {"uv": [0, 4, 1, 6.5], "texture": "#0"},
+				"west": {"uv": [0, 4, 1, 7], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Flared glass",
+			"from": [5.75, 3, 5.75],
+			"to": [10.25, 4.125, 10.25],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 3.5625, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"east": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"south": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"west": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"down": {"uv": [8, 0, 16, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Lower cup",
+			"from": [5, 4.125, 5],
+			"to": [11, 5.25, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 4.6875, 8]},
+			"faces": {
+				"north": {"uv": [0, 4, 8, 7], "texture": "#0"},
+				"east": {"uv": [0, 4, 8, 7], "texture": "#0"},
+				"south": {"uv": [0, 4, 8, 7], "texture": "#0"},
+				"west": {"uv": [0, 4, 8, 7], "texture": "#0"},
+				"down": {"uv": [8, 0, 16, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Sorbet in glass",
+			"from": [4.25, 5.25, 4.25],
+			"to": [11.75, 7, 11.75],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 6.125, 8]},
+			"faces": {
+				"north": {"uv": [0, 4, 8, 6.5], "texture": "#0"},
+				"east": {"uv": [0, 4, 8, 6.5], "texture": "#0"},
+				"south": {"uv": [0, 4, 8, 6.5], "texture": "#0"},
+				"west": {"uv": [0, 4, 8, 6.5], "texture": "#0"},
+				"up": {"uv": [0, 12, 6, 16], "texture": "#0"},
+				"down": {"uv": [8, 0, 16, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Scalloped rim",
+			"from": [4.25, 6.25, 3.5],
+			"to": [11.75, 7, 4.25],
+			"faces": {
+				"north": {"uv": [8, 4, 16, 6], "texture": "#0"},
+				"east": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"south": {"uv": [8, 4, 16, 6], "texture": "#0"},
+				"west": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"up": {"uv": [0, 0, 8, 1], "texture": "#0"},
+				"down": {"uv": [0, 0.5, 8, 1.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Scalloped rim",
+			"from": [4.25, 6.25, 11.75],
+			"to": [11.75, 7, 12.5],
+			"faces": {
+				"north": {"uv": [8, 4, 16, 6], "texture": "#0"},
+				"east": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"south": {"uv": [8, 4, 16, 6], "texture": "#0"},
+				"west": {"uv": [0, 0, 8, 2], "texture": "#0"},
+				"up": {"uv": [0, 0, 8, 1], "texture": "#0"},
+				"down": {"uv": [0, 0.5, 8, 1.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Rim highlight",
+			"from": [3.5, 6.25, 4.25],
+			"to": [4.25, 7, 11.75],
+			"faces": {
+				"north": {"uv": [0, 0, 1.5, 1.5], "texture": "#0"},
+				"east": {"uv": [8, 4, 16, 6], "texture": "#0"},
+				"south": {"uv": [0, 0, 1.5, 1.5], "texture": "#0"},
+				"west": {"uv": [8, 4, 16, 6], "texture": "#0"},
+				"up": {"uv": [0, 0, 1, 2], "texture": "#0"},
+				"down": {"uv": [0, 0, 8, 2], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Rim highlight",
+			"from": [11.75, 6.25, 4.25],
+			"to": [12.5, 7, 11.75],
+			"faces": {
+				"north": {"uv": [0, 0, 1.5, 1.5], "texture": "#0"},
+				"east": {"uv": [8, 4, 16, 6], "texture": "#0"},
+				"south": {"uv": [0, 0, 1.5, 1.5], "texture": "#0"},
+				"west": {"uv": [8, 4, 16, 6], "texture": "#0"},
+				"up": {"uv": [0, 0, 1, 2], "texture": "#0"},
+				"down": {"uv": [0, 0, 8, 2], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Left scoop",
+			"from": [8, 7, 4.625],
+			"to": [11.75, 9.75, 9.75],
+			"faces": {
+				"north": {"uv": [6, 7, 12, 11.5], "texture": "#0"},
+				"east": {"uv": [6, 7, 12, 11.5], "texture": "#0"},
+				"south": {"uv": [6, 7, 12, 11.5], "texture": "#0"},
+				"west": {"uv": [6, 7, 12, 11.5], "texture": "#0"},
+				"up": {"uv": [0, 7, 5.5, 12], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Right scoop",
+			"from": [4.25, 7, 5.5],
+			"to": [8, 9.75, 10.375],
+			"faces": {
+				"north": {"uv": [6, 7, 12, 11.5], "texture": "#0"},
+				"east": {"uv": [6, 7, 12, 11.5], "texture": "#0"},
+				"south": {"uv": [6, 7, 12, 11.5], "texture": "#0"},
+				"west": {"uv": [6, 7, 12, 11.5], "texture": "#0"},
+				"up": {"uv": [0, 7, 5.5, 12], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Top scoop",
+			"from": [6, 9.75, 6],
+			"to": [10, 12.375, 9.75],
+			"faces": {
+				"north": {"uv": [6, 7, 12, 11.5], "texture": "#0"},
+				"east": {"uv": [6, 7, 12, 11.5], "texture": "#0"},
+				"south": {"uv": [6, 7, 12, 11.5], "texture": "#0"},
+				"west": {"uv": [6, 7, 12, 11.5], "texture": "#0"},
+				"up": {"uv": [0, 7, 5.5, 12], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Icy crown",
+			"from": [6.5, 12.375, 6.5],
+			"to": [8.75, 13, 9],
+			"faces": {
+				"north": {"uv": [0, 12, 6, 16], "texture": "#0"},
+				"east": {"uv": [0, 12, 6, 16], "texture": "#0"},
+				"south": {"uv": [0, 12, 6, 16], "texture": "#0"},
+				"west": {"uv": [0, 12, 6, 16], "texture": "#0"},
+				"up": {"uv": [0, 7, 5.5, 12], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Chorus wedge",
+			"from": [8.75, 12.375, 7],
+			"to": [10, 14, 8.75],
+			"faces": {
+				"north": {"uv": [12, 7, 16, 10], "texture": "#0"},
+				"east": {"uv": [12, 7, 16, 10], "texture": "#0"},
+				"south": {"uv": [12, 7, 16, 10], "texture": "#0"},
+				"west": {"uv": [12, 7, 16, 10], "texture": "#0"},
+				"up": {"uv": [12, 9.5, 16, 11], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Fruit tip",
+			"from": [10, 12.375, 7],
+			"to": [10.5, 13.25, 8.75],
+			"faces": {
+				"north": {"uv": [12, 7.5, 15, 10], "texture": "#0"},
+				"east": {"uv": [12, 7.5, 15, 10], "texture": "#0"},
+				"south": {"uv": [12, 7.5, 15, 10], "texture": "#0"},
+				"up": {"uv": [12, 9.5, 16, 11], "texture": "#0"},
+				"down": {"uv": [0, 12, 6, 16], "texture": "#0"}
+			}
+		}
+	]
+}

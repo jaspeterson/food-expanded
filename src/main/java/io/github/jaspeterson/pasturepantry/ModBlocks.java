@@ -2,6 +2,15 @@ package io.github.jaspeterson.pasturepantry;
 
 import java.util.function.Function;
 
+import io.github.jaspeterson.pasturepantry.farming.PantryCropBlock;
+import io.github.jaspeterson.pasturepantry.farming.PickableCropBlock;
+import io.github.jaspeterson.pasturepantry.farming.RiceBlock;
+import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
+import io.github.jaspeterson.pasturepantry.farming.WildCropBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.KitchenCounterBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.KitchenCounterBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.StockpotBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.StockpotBlockEntity;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlockEntity;
 
@@ -30,9 +39,46 @@ public final class ModBlocks {
 			properties.instabreak().noOcclusion().sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED),
 			new ServingBlock.Layout(4, 8, 1, 0.42F, ServingBlock.Use.GRAB), Block.column(16, 0, 2)));
 
+	/** Where food is cut and kneaded. */
+	public static final KitchenCounterBlock KITCHEN_COUNTER = register("kitchen_counter", properties -> new KitchenCounterBlock(
+			properties.strength(2.0F, 3.0F).noOcclusion().sound(BlockSoundSets.WOOD)));
+
+	/** Cooks meals over a fire. */
+	public static final StockpotBlock STOCKPOT = register("stockpot", properties -> new StockpotBlock(
+			properties.strength(1.5F, 6.0F).noOcclusion().sound(BlockSoundSets.LANTERN)));
+
+	// Crops. Their items are the seeds, in ModItems.
+	public static final Block TOMATOES = registerWithoutItem("tomatoes", properties -> new PickableCropBlock(
+			crop(properties), () -> ModItems.TOMATO_SEEDS, () -> ModItems.TOMATO));
+	public static final Block ONIONS = registerWithoutItem("onions", properties -> new PantryCropBlock(
+			crop(properties), () -> ModItems.ONION));
+	public static final Block CABBAGES = registerWithoutItem("cabbages", properties -> new PantryCropBlock(
+			crop(properties), () -> ModItems.CABBAGE_SEEDS));
+	public static final Block GARLIC = registerWithoutItem("garlic_crop", properties -> new PantryCropBlock(
+			crop(properties), () -> ModItems.GARLIC));
+	public static final Block CORN = registerWithoutItem("corn_crop", properties -> new TallCropBlock(
+			crop(properties), () -> ModItems.CORN_KERNELS));
+	/** Also grows wild, so there is no separate wild rice. */
+	public static final Block RICE = registerWithoutItem("rice_crop", properties -> new RiceBlock(
+			crop(properties), () -> ModItems.RICE));
+
+	public static final Block WILD_TOMATOES = register("wild_tomatoes", ModBlocks::wildCrop);
+	public static final Block WILD_ONIONS = register("wild_onions", ModBlocks::wildCrop);
+	public static final Block WILD_CABBAGES = register("wild_cabbages", ModBlocks::wildCrop);
+	public static final Block WILD_GARLIC = register("wild_garlic", ModBlocks::wildCrop);
+	public static final Block WILD_CORN = register("wild_corn", ModBlocks::wildCrop);
+
 	public static final BlockEntityType<ServingBlockEntity> SERVING_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("serving"),
 			FabricBlockEntityTypeBuilder.create(ServingBlockEntity::new, PLATE, SERVING_PLATTER).build());
+
+	public static final BlockEntityType<KitchenCounterBlockEntity> COUNTER_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("kitchen_counter"),
+			FabricBlockEntityTypeBuilder.create(KitchenCounterBlockEntity::new, KITCHEN_COUNTER).build());
+
+	public static final BlockEntityType<StockpotBlockEntity> STOCKPOT_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("stockpot"),
+			FabricBlockEntityTypeBuilder.create(StockpotBlockEntity::new, STOCKPOT).build());
 
 	private ModBlocks() {
 	}
@@ -41,12 +87,25 @@ public final class ModBlocks {
 	public static void init() {
 	}
 
+	private static BlockBehaviour.Properties crop(BlockBehaviour.Properties properties) {
+		return properties.noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP).pushReaction(PushReaction.POPPED);
+	}
+
+	private static Block wildCrop(BlockBehaviour.Properties properties) {
+		return new WildCropBlock(properties.noCollision().instabreak().ignitedByLava().sound(BlockSoundSets.GRASS)
+				.offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED));
+	}
+
 	private static <T extends Block> T register(String name, Function<BlockBehaviour.Properties, T> factory) {
-		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, PasturePantry.id(name));
-		T block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(BlockBehaviour.Properties.of().setId(key)));
-		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, key.identifier());
-		ModItems.addToTab(Registry.register(BuiltInRegistries.ITEM, itemKey,
-				new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix())));
+		T block = registerWithoutItem(name, factory);
+		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, PasturePantry.id(name));
+		ModTab.add(Registry.register(BuiltInRegistries.ITEM, key,
+				new BlockItem(block, new Item.Properties().setId(key).useBlockDescriptionPrefix())));
 		return block;
+	}
+
+	private static <T extends Block> T registerWithoutItem(String name, Function<BlockBehaviour.Properties, T> factory) {
+		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, PasturePantry.id(name));
+		return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(BlockBehaviour.Properties.of().setId(key)));
 	}
 }

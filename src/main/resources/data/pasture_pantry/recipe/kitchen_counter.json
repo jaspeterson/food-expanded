@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": "minecraft:smooth_stone_slab",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "SS",
+    "PP"
+  ],
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:kitchen_counter"
+  }
+}

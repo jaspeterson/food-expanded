@@ -4,6 +4,8 @@ import java.util.List;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModItems;
+import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.StockpotBlockEntity;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlockEntity;
 
@@ -13,24 +15,28 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-/** Lays a table in a real client and takes pictures of it, saved in build/run/clientGameTest/screenshots. */
+/** Lays a table, a small kitchen, and a field in a real client and takes pictures of it, saved in build/run/clientGameTest/screenshots. */
 public class TablePhotoTest implements FabricClientGameTest {
 	private static final int Y = -60;
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		try (TestSingleplayerContext game = context.worldBuilder().create()) {
-			List<Item> dishes = List.of(ModItems.REEF_PAELLA, ModItems.CRIMSON_CURRY, ModItems.CACTUS_BEEF_WRAP,
-					Items.CAKE, ModItems.CHORUS_SORBET);
-			List<Item> shared = List.of(ModItems.REEF_PAELLA, Items.BREAD, Items.APPLE, Items.COOKIE,
-					Items.COOKED_CHICKEN, Items.CARVED_PUMPKIN, Items.SWEET_BERRIES, Items.DIAMOND);
+			List<Item> dishes = List.of(ModItems.RABBIT_RAGU, ModItems.CRIMSON_CURRY, ModItems.BORSCHT,
+					ModItems.CACTUS_BEEF_WRAP, ModItems.CHORUS_SORBET);
+			List<Item> shared = List.of(ModItems.REEF_PAELLA, ModItems.POTATO_PANCAKES, Items.APPLE, Items.COOKIE,
+					ModItems.BAMBOO_PORK_STIR_FRY, ModItems.PUMPKIN_SPICE_HOT_CHOCOLATE, ModItems.APPLE_BERRY_COBBLER, Items.SWEET_BERRIES);
 			game.getServer().runOnServer(server -> {
 				ServerLevel level = server.overworld();
 				for (int x = 0; x < 5; x++) {
@@ -62,6 +68,68 @@ public class TablePhotoTest implements FabricClientGameTest {
 			game.getServer().runCommand("item replace entity @a hotbar.2 with pasture_pantry:reef_paella");
 			context.waitTicks(20);
 			context.takeScreenshot("hotbar");
+
+			game.getServer().runOnServer(server -> layKitchen(server.overworld()));
+			game.getServer().runCommand("gamemode spectator @a");
+			game.getServer().runCommand("tp @a 11.5 -58.6 2.6 180 45");
+			context.waitTicks(40);
+			context.takeScreenshot("kitchen");
+
+			game.getServer().runOnServer(server -> plantField(server.overworld()));
+			game.getServer().runCommand("tp @a 23.5 -57.2 7 180 38");
+			context.waitTicks(40);
+			context.takeScreenshot("field");
+
+			List<Item> tools = List.of(ModBlocks.KITCHEN_COUNTER.asItem(), ModBlocks.STOCKPOT.asItem(), ModItems.KITCHEN_KNIFE,
+					ModItems.TOMATO, ModItems.ONION, ModItems.CABBAGE, ModItems.GARLIC, ModItems.CORN, ModItems.RICE);
+			game.getServer().runCommand("gamemode creative @a");
+			for (int slot = 0; slot < tools.size(); slot++) {
+				game.getServer().runCommand("item replace entity @a hotbar." + slot + " with " + BuiltInRegistries.ITEM.getKey(tools.get(slot)));
+			}
+			context.waitTicks(20);
+			context.takeScreenshot("field_hotbar");
+		}
+	}
+
+	/** A pumpkin and dough to prepare, and two pots on campfires: one empty and one full. */
+	private static void layKitchen(ServerLevel level) {
+		List<ItemStack> food = List.of(new ItemStack(Items.PUMPKIN), new ItemStack(Items.WHEAT, 3));
+		for (int i = 0; i < food.size(); i++) {
+			BlockPos pos = new BlockPos(10 + i, Y, 0);
+			level.setBlockAndUpdate(pos, ModBlocks.KITCHEN_COUNTER.defaultBlockState().setValue(ServingBlock.FACING, Direction.SOUTH));
+			((ServingBlockEntity) level.getBlockEntity(pos)).setPile(0, food.get(i));
+		}
+		for (int x = 12; x < 14; x++) {
+			level.setBlockAndUpdate(new BlockPos(x, Y, 0), Blocks.CAMPFIRE.defaultBlockState());
+			level.setBlockAndUpdate(new BlockPos(x, Y + 1, 0), ModBlocks.STOCKPOT.defaultBlockState());
+		}
+		StockpotBlockEntity pot = (StockpotBlockEntity) level.getBlockEntity(new BlockPos(13, Y + 1, 0));
+		List.of(Items.BEETROOT, Items.POTATO, Items.MUTTON).forEach(item -> pot.add(new ItemStack(item)));
+	}
+
+	/** A row for each crop, youngest at the back and ripe in front, with the wild plant nearest the camera. */
+	private static void plantField(ServerLevel level) {
+		int[] ages = {0, 2, 5, 7};
+		List<Block> crops = List.of(ModBlocks.TOMATOES, ModBlocks.ONIONS, ModBlocks.CABBAGES, ModBlocks.GARLIC, ModBlocks.CORN, ModBlocks.RICE);
+		List<Block> wild = List.of(ModBlocks.WILD_TOMATOES, ModBlocks.WILD_ONIONS, ModBlocks.WILD_CABBAGES, ModBlocks.WILD_GARLIC, ModBlocks.WILD_CORN);
+		for (int i = 0; i < crops.size(); i++) {
+			boolean rice = crops.get(i) == ModBlocks.RICE;
+			for (int z = 0; z < ages.length; z++) {
+				BlockPos pos = new BlockPos(21 + i, rice ? Y - 1 : Y, z);
+				level.setBlockAndUpdate(pos.below(), (rice ? Blocks.MUD : Blocks.FARMLAND).defaultBlockState());
+				if (rice) {
+					level.setBlockAndUpdate(pos, Blocks.WATER.defaultBlockState());
+				}
+				BlockState crop = crops.get(i).defaultBlockState().setValue(BlockStateProperties.AGE_7, ages[z]);
+				if (crop.getBlock() instanceof TallCropBlock && ages[z] >= TallCropBlock.TALL_AGE) {
+					DoublePlantBlock.placeAt(level, crop, pos, Block.UPDATE_ALL);
+				} else {
+					level.setBlockAndUpdate(pos, DoublePlantBlock.copyWaterloggedFrom(level, pos, crop));
+				}
+			}
+			if (i < wild.size()) {
+				level.setBlockAndUpdate(new BlockPos(21 + i, Y, ages.length), wild.get(i).defaultBlockState());
+			}
 		}
 	}
 

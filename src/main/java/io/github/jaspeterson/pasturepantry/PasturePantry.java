@@ -13,8 +13,12 @@ public class PasturePantry implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModEffects.init();
+		ModRecipes.init();
 		ModBlocks.init();
 		ModItems.init();
+		ModTab.init();
+		ModWorldgen.init();
 		LOGGER.info("Pasture & Pantry loaded");
 	}
 

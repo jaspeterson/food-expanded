@@ -94,10 +94,9 @@ def collect():
 
     # models/item only repeats block models with hand and inventory positions, so it isn't art to review.
     for path in sorted((ASSETS / "models/block").rglob("*.json")):
-        if "placeholder" not in path.parts:
-            model = load_model(path)
-            if model:
-                add(path, "3D models", model=model)
+        # Models with no shapes of their own only put a texture on a vanilla shape, such as a crop's.
+        if "placeholder" not in path.parts and "elements" in json.loads(path.read_text()):
+            add(path, "3D models", model=load_model(path))
     shown_on_models = {file for card in cards if card["task"]
                        for file in owner[card["path"]]["files"] if file.endswith(".png")}
     for path in sorted(ASSETS.rglob("*.png")):
@@ -107,6 +106,11 @@ def collect():
         group = {("textures", "item"): "Item sprites", ("textures", "block"): "Block textures",
                  ("textures", "entity"): "Animal textures"}.get(kind, "Other")
         add(path, group, image=png(path))
+
+    # Feedback on a task with several pictures needs to say which one it is about.
+    for card in cards:
+        if card["task"] and sum(other["task"] == card["task"] for other in cards) > 1:
+            card["name"] += " (" + Path(card["path"]).stem.replace("_", " ") + ")"
 
     waiting = [task for task in tasks if task["status"] in ("todo", "blocked")
                and not all((RESOURCES / file).exists() for file in task["files"])]

@@ -14,6 +14,7 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -23,7 +24,11 @@ public class ServingBlockEntity extends BlockEntity {
 	private final NonNullList<ItemStack> piles;
 
 	public ServingBlockEntity(BlockPos pos, BlockState state) {
-		super(ModBlocks.SERVING_ENTITY, pos, state);
+		this(ModBlocks.SERVING_ENTITY, pos, state);
+	}
+
+	protected ServingBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+		super(type, pos, state);
 		this.layout = ((ServingBlock) state.getBlock()).layout();
 		this.piles = NonNullList.withSize(this.layout.piles(), ItemStack.EMPTY);
 	}

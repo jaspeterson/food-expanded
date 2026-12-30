@@ -1,0 +1,16 @@
+{
+  "type": "pasture_pantry:stockpot",
+  "ingredients": [
+    "minecraft:rabbit",
+    "#c:foods/pasta",
+    "#c:crops/tomato",
+    "#c:crops/tomato",
+    "#c:crops/garlic",
+    "#c:mushrooms"
+  ],
+  "container": "minecraft:bowl",
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:rabbit_ragu"
+  }
+}

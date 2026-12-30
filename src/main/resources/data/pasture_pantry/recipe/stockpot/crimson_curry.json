@@ -1,0 +1,15 @@
+{
+  "type": "pasture_pantry:stockpot",
+  "ingredients": [
+    "minecraft:chicken",
+    "minecraft:crimson_fungus",
+    "#c:crops/nether_wart",
+    "#c:crops/rice",
+    "#c:crops/onion"
+  ],
+  "container": "minecraft:bowl",
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:crimson_curry"
+  }
+}

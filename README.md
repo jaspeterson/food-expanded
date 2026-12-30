@@ -4,7 +4,16 @@ A cozy farming and cooking mod for Minecraft Fabric. Raise it, grow it, prepare 
 
 It is in early development. The [plan](docs/PLAN.md) shows what is done and what comes next.
 
-For now it requires Minecraft 26.4.1, Fabric API, and [Farmer's Delight Refabricated](https://modrinth.com/mod/farmers-delight-refabricated). The Farmer's Delight requirement is temporary and will be removed before release.
+It requires Minecraft 26.4.1 and Fabric API.
+
+## Getting started
+
+1. Look for wild crops: onions and corn in plains, garlic in forests, tomatoes in savannas and jungles, cabbages in taigas, and rice in swamps and rivers.
+2. Make a kitchen counter and a kitchen knife. Put food on the counter, then use the knife to cut it or your empty hands to knead it.
+3. Set a stockpot over a campfire and add ingredients one at a time. Stir with an empty hand when it boils hard, and serve it with a bowl.
+4. Put your food on plates and serving platters for everyone to share.
+
+All the recipes are in the [design doc](docs/DESIGN.md#content).
 
 ## Inspiration
 

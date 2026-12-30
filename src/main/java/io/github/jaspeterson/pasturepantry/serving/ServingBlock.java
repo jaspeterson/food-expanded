@@ -150,7 +150,7 @@ public class ServingBlock extends BaseEntityBlock {
 	 * Gives the item to the player without putting it in an empty selected slot. If it went there, the next click
 	 * would put it straight back instead of taking another.
 	 */
-	private static void giveTo(Player player, ItemStack stack) {
+	public static void giveTo(Player player, ItemStack stack) {
 		int selected = player.getInventory().getSelectedSlot();
 		for (int slot = 0; slot < 36 && !stack.isEmpty(); slot++) {
 			ItemStack held = player.getInventory().getItem(slot);

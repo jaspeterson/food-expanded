@@ -1,0 +1,88 @@
+package io.github.jaspeterson.pasturepantry.kitchen;
+
+import java.util.Optional;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import io.github.jaspeterson.pasturepantry.ModRecipes;
+
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.ExtraCodecs;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.Level;
+
+/**
+ * Food prepared on a kitchen counter.
+ *
+ * @param count  how many of the ingredient each result takes
+ * @param clicks how many times to use the tool on it
+ */
+public record PrepRecipe(Ingredient ingredient, int count, Tool tool, int clicks, ItemStackTemplate result)
+		implements HandRecipe<SingleRecipeInput> {
+	public enum Tool implements StringRepresentable {
+		KNIFE("knife"), HANDS("hands");
+
+		static final Codec<Tool> CODEC = StringRepresentable.fromEnum(Tool::values);
+
+		private final String name;
+
+		Tool(String name) {
+			this.name = name;
+		}
+
+		@Override
+		public String getSerializedName() {
+			return this.name;
+		}
+	}
+
+	public static final RecipeSerializer<PrepRecipe> SERIALIZER = new RecipeSerializer<>(
+			RecordCodecBuilder.mapCodec(instance -> instance.group(
+					Ingredient.CODEC.fieldOf("ingredient").forGetter(PrepRecipe::ingredient),
+					ExtraCodecs.intRange(1, 64).optionalFieldOf("count", 1).forGetter(PrepRecipe::count),
+					Tool.CODEC.fieldOf("tool").forGetter(PrepRecipe::tool),
+					ExtraCodecs.intRange(1, 64).optionalFieldOf("clicks", 3).forGetter(PrepRecipe::clicks),
+					ItemStackTemplate.CODEC.fieldOf("result").forGetter(PrepRecipe::result)
+			).apply(instance, PrepRecipe::new)),
+			StreamCodec.composite(
+					Ingredient.CONTENTS_STREAM_CODEC, PrepRecipe::ingredient,
+					ByteBufCodecs.VAR_INT, PrepRecipe::count,
+					ByteBufCodecs.VAR_INT.map(index -> Tool.values()[index], Tool::ordinal), PrepRecipe::tool,
+					ByteBufCodecs.VAR_INT, PrepRecipe::clicks,
+					ItemStackTemplate.STREAM_CODEC, PrepRecipe::result,
+					PrepRecipe::new));
+
+	/** The recipe for an item, whether or not there are enough of it. */
+	public static Optional<PrepRecipe> find(Level level, ItemStack stack) {
+		return stack.isEmpty() ? Optional.empty()
+				: HandRecipe.all(level, ModRecipes.PREP).filter(recipe -> recipe.ingredient.test(stack)).findFirst();
+	}
+
+	@Override
+	public boolean matches(SingleRecipeInput input, Level level) {
+		return this.ingredient.test(input.item()) && input.item().getCount() >= this.count;
+	}
+
+	@Override
+	public ItemStack assemble(SingleRecipeInput input) {
+		return this.result.create();
+	}
+
+	@Override
+	public RecipeSerializer<PrepRecipe> getSerializer() {
+		return SERIALIZER;
+	}
+
+	@Override
+	public RecipeType<PrepRecipe> getType() {
+		return ModRecipes.PREP;
+	}
+}

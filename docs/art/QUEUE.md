@@ -14,71 +14,22 @@ To see all the art so far, run `make gallery`.
 
 ## To do
 
-### Changes
-
-- [ ] **ART-010: Chorus Sorbet**
-  - **Make:** The same sorbet, now served like a classic ice cream sundae. Replace the wooden bowl with a clear, footed sundae glass: a flared, tulip-shaped cup with a scalloped rim, a short stem, and a round base. Draw the glass like the mug in `pumpkin_spice_hot_chocolate.png`, with the same pale blue-gray edges and white highlights, and let some of the purple sorbet show through the cup. Three lavender scoops are piled above the rim, with a wedge of darker chorus fruit on top.
-  - **Files:** `assets/pasture_pantry/textures/item/chorus_sorbet.png`
-  - **Size:** 16×16. Use the full height, since the glass is tall.
-  - **Done when:** It reads as an ice cream sundae in a glass at inventory size, with no wooden bowl, and matches the hot chocolate's glass.
+- [ ] **ART-034: Wheat dough and pumpkin slice**
+  - **Make:** Two changes. The raw pasta from this task is approved, so leave it alone.
+    - *Wheat dough:* keep the shape and the fold, but change the color to a clean off-white to pale butter yellow. The gray-brown shading and outline make it look muddy now. Use `#fff8e0` and `#fbeec2` for most of it, `#ecd796` for the shadows and the fold, and a warm tan such as `#b8924a` for the outline.
+    - *Pumpkin slice:* start over, because it reads as an orange segment or a croissant. Show what only a pumpkin has: a tall wedge cut from top to bottom, standing upright and turned slightly, with a short, crooked green-brown stem still attached at the top. The outside edge is deep orange rind with two or three darker vertical ribs, so the outline is bumpy. The cut face is paler yellow-orange, with a hollow in the middle that holds stringy darker orange pulp and three or four large cream seeds.
+  - **Files:** `assets/pasture_pantry/textures/item/wheat_dough.png`, `assets/pasture_pantry/textures/item/pumpkin_slice.png`
+  - **Size:** 16×16
+  - **Reference:** `textures/block/pumpkin_side.png` for the ribs and rind colors.
+  - **Done when:** The pumpkin slice is recognizable at inventory size without its name, from its stem, ribs, and seeds. The dough looks fresh and buttery next to `raw_pasta.png`, and still can't be mistaken for a snowball.
   - **Notes:**
 
-### Placed dishes
-
-The 3D versions that players see on plates and platters. ART-014, the placed Reef Paella, is approved and sets the style. Open `art/blockbench/reef_paella.bbmodel` first and match its bowl, chunkiness, and level of detail. For every one:
-
-- **Source** is `art/blockbench/<name>.bbmodel`, with the same name as the files.
-- **Size** is a 32×32 texture. The model is centered on X and Z and sits on Y 0. Unless the task says otherwise, it is about 12 wide and no taller than 10.
-- Use the same colors as the dish's approved sprite in `assets/pasture_pantry/textures/item/`.
-- **Done when** it is recognizable as the same dish as its sprite, still reads clearly at half size, and has no more than about 15 cubes.
-
-- [ ] **ART-015: Rabbit Ragù, placed**
-  - **Make:** A wooden bowl with loops of pale noodles around the edge and a chunky mound of dark red-brown sauce on top. A few diced rabbit pieces and one brown mushroom cap stick up out of it.
-  - **Files:** `assets/pasture_pantry/models/block/rabbit_ragu.json`, `assets/pasture_pantry/textures/block/rabbit_ragu.png`
-  - **Notes:**
-
-- [ ] **ART-016: Crimson Curry, placed**
-  - **Make:** A wooden bowl split diagonally: a raised mound of white rice on one side and lower crimson sauce on the other, with chicken pieces and one or two small orange fungus bits standing out of the sauce.
-  - **Files:** `assets/pasture_pantry/models/block/crimson_curry.json`, `assets/pasture_pantry/textures/block/crimson_curry.png`
-  - **Notes:**
-
-- [ ] **ART-017: Bamboo Pork Stir-Fry, placed**
-  - **Make:** A wooden bowl with a loose pile of strips lying at different angles: browned pork, pale bamboo, orange carrot, and dark kelp.
-  - **Files:** `assets/pasture_pantry/models/block/bamboo_pork_stir_fry.json`, `assets/pasture_pantry/textures/block/bamboo_pork_stir_fry.png`
-  - **Notes:**
-
-- [ ] **ART-018: Borscht, placed**
-  - **Make:** A wooden bowl of flat, bright magenta soup just below the rim, with a raised white dollop of cream in the middle and a few potato and cabbage cubes breaking the surface.
-  - **Files:** `assets/pasture_pantry/models/block/borscht.json`, `assets/pasture_pantry/textures/block/borscht.png`
-  - **Notes:**
-
-- [ ] **ART-019: Cactus Beef Wrap, placed**
-  - **Make:** The wrap lying on its side with no bowl: a thick rolled flatbread, closed at one end, with cactus strips, diced beef, and tomato showing at the open end.
-  - **Files:** `assets/pasture_pantry/models/block/cactus_beef_wrap.json`, `assets/pasture_pantry/textures/block/cactus_beef_wrap.png`
-  - **Size:** About 13 long, 6 wide, and no taller than 6.
-  - **Notes:**
-
-- [ ] **ART-020: Potato Pancakes, placed**
-  - **Make:** Three thin fritters with no bowl, overlapping in a loose, tilted stack, with uneven edges, pale shreds, and green onion flecks.
-  - **Files:** `assets/pasture_pantry/models/block/potato_pancakes.json`, `assets/pasture_pantry/textures/block/potato_pancakes.png`
-  - **Size:** About 11 wide and no taller than 5.
-  - **Notes:**
-
-- [ ] **ART-021: Apple Berry Cobbler, placed**
-  - **Make:** A wooden bowl of red berry filling with three lumpy golden biscuit clusters raised above it, and pale apple pieces showing in the gaps.
-  - **Files:** `assets/pasture_pantry/models/block/apple_berry_cobbler.json`, `assets/pasture_pantry/textures/block/apple_berry_cobbler.png`
-  - **Notes:**
-
-- [ ] **ART-022: Chorus Sorbet, placed**
-  - **Make:** The 3D version of ART-010: a footed sundae glass with three scoops of lavender sorbet and a wedge of chorus fruit on top. Draw the glass as solid pale-blue edges and highlights with open gaps between them, because see-through pixels don't work here.
-  - **Files:** `assets/pasture_pantry/models/block/chorus_sorbet.json`, `assets/pasture_pantry/textures/block/chorus_sorbet.png`
-  - **Size:** About 9 wide and no taller than 14.
-  - **Notes:**
-
-- [ ] **ART-023: Pumpkin Spice Hot Chocolate, placed**
-  - **Make:** A clear glass mug with a handle, dark chocolate below an orange pumpkin layer, and a swirl of whipped cream with spice specks on top. Draw the glass as solid pale-blue edges and highlights around the drink, because see-through pixels don't work here.
-  - **Files:** `assets/pasture_pantry/models/block/pumpkin_spice_hot_chocolate.json`, `assets/pasture_pantry/textures/block/pumpkin_spice_hot_chocolate.png`
-  - **Size:** About 9 wide without the handle, and no taller than 12.
+- [ ] **ART-027: Hearty effect icon**
+  - **Make:** Start over without the bowl. It hid the point of the heart, so the heart looked like a giant bean. Draw one whole heart, as symmetrical as vanilla's health hearts: two clear round lobes, a deep notch between them, and a sharp point at the bottom. It fills most of the icon and is warm red with a highlight at the top left. To show that it comes from a good meal, cross a small wooden spoon and an iron fork behind it, with the ends sticking out at all four corners. No steam.
+  - **Files:** `assets/pasture_pantry/textures/mob_effect/hearty.png`
+  - **Size:** 18×18, with a 1-pixel empty border.
+  - **Reference:** `textures/mob_effect/health_boost.png`. Ours must look clearly different from it.
+  - **Done when:** At actual size, the first thing you see is a heart.
   - **Notes:**
 
 ## Accepted
@@ -98,6 +49,26 @@ Opus moves tasks here, one line each, after checking them in the mod. Format: `-
 - **ART-012: Plate** `assets/pasture_pantry/models/block/plate.json`, `assets/pasture_pantry/textures/block/plate.png`
 - **ART-013: Serving Platter** `assets/pasture_pantry/models/block/serving_platter.json`, `assets/pasture_pantry/textures/block/serving_platter.png`
 - **ART-014: Reef Paella, placed** `assets/pasture_pantry/models/block/reef_paella.json`, `assets/pasture_pantry/textures/block/reef_paella.png`
+- **ART-010: Chorus Sorbet** `assets/pasture_pantry/textures/item/chorus_sorbet.png`
+- **ART-015: Rabbit Ragù, placed** `assets/pasture_pantry/models/block/rabbit_ragu.json`, `assets/pasture_pantry/textures/block/rabbit_ragu.png`
+- **ART-016: Crimson Curry, placed** `assets/pasture_pantry/models/block/crimson_curry.json`, `assets/pasture_pantry/textures/block/crimson_curry.png`
+- **ART-017: Bamboo Pork Stir-Fry, placed** `assets/pasture_pantry/models/block/bamboo_pork_stir_fry.json`, `assets/pasture_pantry/textures/block/bamboo_pork_stir_fry.png`
+- **ART-018: Borscht, placed** `assets/pasture_pantry/models/block/borscht.json`, `assets/pasture_pantry/textures/block/borscht.png`
+- **ART-019: Cactus Beef Wrap, placed** `assets/pasture_pantry/models/block/cactus_beef_wrap.json`, `assets/pasture_pantry/textures/block/cactus_beef_wrap.png`
+- **ART-020: Potato Pancakes, placed** `assets/pasture_pantry/models/block/potato_pancakes.json`, `assets/pasture_pantry/textures/block/potato_pancakes.png`
+- **ART-022: Chorus Sorbet, placed** `assets/pasture_pantry/models/block/chorus_sorbet.json`, `assets/pasture_pantry/textures/block/chorus_sorbet.png`
+- **ART-023: Pumpkin Spice Hot Chocolate, placed** `assets/pasture_pantry/models/block/pumpkin_spice_hot_chocolate.json`, `assets/pasture_pantry/textures/block/pumpkin_spice_hot_chocolate.png`
+- **ART-021: Apple Berry Cobbler, placed** `assets/pasture_pantry/models/block/apple_berry_cobbler.json`, `assets/pasture_pantry/textures/block/apple_berry_cobbler.png`
+- **ART-024: Kitchen Counter** `assets/pasture_pantry/models/block/kitchen_counter.json`, `assets/pasture_pantry/textures/block/kitchen_counter.png`
+- **ART-025: Stockpot** `assets/pasture_pantry/models/block/stockpot.json`, `assets/pasture_pantry/models/block/stockpot_filled.json`, `assets/pasture_pantry/textures/block/stockpot.png`
+- **ART-026: Kitchen Knife** `assets/pasture_pantry/textures/item/kitchen_knife.png`
+- **ART-028: Tomatoes** `assets/pasture_pantry/textures/item/tomato.png`, `assets/pasture_pantry/textures/item/tomato_seeds.png`, `assets/pasture_pantry/textures/block/tomatoes_stage0.png`, `assets/pasture_pantry/textures/block/tomatoes_stage1.png`, `assets/pasture_pantry/textures/block/tomatoes_stage2.png`, `assets/pasture_pantry/textures/block/tomatoes_stage3.png`, `assets/pasture_pantry/textures/block/wild_tomatoes.png`
+- **ART-029: Onions** `assets/pasture_pantry/textures/item/onion.png`, `assets/pasture_pantry/textures/block/onions_stage0.png`, `assets/pasture_pantry/textures/block/onions_stage1.png`, `assets/pasture_pantry/textures/block/onions_stage2.png`, `assets/pasture_pantry/textures/block/onions_stage3.png`, `assets/pasture_pantry/textures/block/wild_onions.png`
+- **ART-030: Cabbages** `assets/pasture_pantry/textures/item/cabbage.png`, `assets/pasture_pantry/textures/item/cabbage_seeds.png`, `assets/pasture_pantry/textures/block/cabbages_stage0.png`, `assets/pasture_pantry/textures/block/cabbages_stage1.png`, `assets/pasture_pantry/textures/block/cabbages_stage2.png`, `assets/pasture_pantry/textures/block/cabbages_stage3.png`, `assets/pasture_pantry/textures/block/wild_cabbages.png`
+- **ART-031: Garlic** `assets/pasture_pantry/textures/item/garlic.png`, `assets/pasture_pantry/textures/block/garlic_crop_stage0.png`, `assets/pasture_pantry/textures/block/garlic_crop_stage1.png`, `assets/pasture_pantry/textures/block/garlic_crop_stage2.png`, `assets/pasture_pantry/textures/block/garlic_crop_stage3.png`, `assets/pasture_pantry/textures/block/wild_garlic.png`
+- **ART-032: Corn** `assets/pasture_pantry/textures/item/corn.png`, `assets/pasture_pantry/textures/item/corn_kernels.png`, `assets/pasture_pantry/textures/item/roasted_corn.png`, `assets/pasture_pantry/textures/block/corn_crop_stage0.png`, `assets/pasture_pantry/textures/block/corn_crop_stage1.png`, `assets/pasture_pantry/textures/block/corn_crop_stage2_bottom.png`, `assets/pasture_pantry/textures/block/corn_crop_stage2_top.png`, `assets/pasture_pantry/textures/block/corn_crop_stage3_bottom.png`, `assets/pasture_pantry/textures/block/corn_crop_stage3_top.png`, `assets/pasture_pantry/textures/block/wild_corn.png`
+- **ART-033: Rice** `assets/pasture_pantry/textures/item/rice.png`, `assets/pasture_pantry/textures/block/rice_crop_stage0.png`, `assets/pasture_pantry/textures/block/rice_crop_stage1.png`, `assets/pasture_pantry/textures/block/rice_crop_stage2_bottom.png`, `assets/pasture_pantry/textures/block/rice_crop_stage2_top.png`, `assets/pasture_pantry/textures/block/rice_crop_stage3_bottom.png`, `assets/pasture_pantry/textures/block/rice_crop_stage3_top.png`
+- **ART-034: Raw pasta** `assets/pasture_pantry/textures/item/raw_pasta.png`
 
 ## Task template
 
