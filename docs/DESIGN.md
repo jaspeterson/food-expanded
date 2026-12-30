@@ -202,11 +202,11 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Uncooked Roast | ART-048 | done |
 | Butter | ART-045 | done |
 | Cheese Curds | ART-045 | done |
-| Fresh Cheese Wheel | ART-044 | in progress |
-| Aged Cheese Wheel | ART-044 | in progress |
+| Fresh Cheese Wheel | ART-044 | done |
+| Aged Cheese Wheel | ART-044 | done |
 | Fresh Cheese | ART-045 | done |
 | Aged Cheese | ART-045 | done |
-| Fried Egg | ART-036 | in progress |
+| Fried Egg | ART-036 | done |
 | Reef Paella | ART-002, ART-014 | done |
 | Rabbit Ragù | ART-003, ART-015 | done |
 | Crimson Curry | ART-004, ART-016 | done |
@@ -219,11 +219,11 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Pumpkin Spice Hot Chocolate | ART-011, ART-023 | done |
 | Garden Skewer | ART-047 | done |
 | Grilled Cheese | ART-052 | in progress |
-| Garden Pizza | ART-051 | in progress |
-| Harvest Pot Pie | ART-049 | in progress |
+| Garden Pizza | ART-051 | done |
+| Harvest Pot Pie | ART-049 | done |
 | Sunday Roast | ART-050 | done |
-| Cow, Pig, and Sheep Carcass | ART-057 | in progress |
-| Side of Beef, Pork, and Lamb | ART-058 | in progress |
+| Cow, Pig, and Sheep Carcass | ART-057 | done |
+| Side of Beef, Pork, and Lamb | ART-058 | done |
 | Chicken and Rabbit Carcass | ART-059 | done |
 | Raw Hide | ART-060 | done |
 | Animal Fat | ART-060 | done |
@@ -240,8 +240,8 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Sausage | ART-064 | done |
 | Smoked Sausage | ART-064 | done |
 | Jerky | ART-065 | done |
-| Unbaked Glazed Ham | ART-066 | in progress |
-| Glazed Ham | ART-066 | in progress |
-| Bacon and Eggs | ART-067 | in progress |
-| Bone Broth | ART-068 | in progress |
+| Unbaked Glazed Ham | ART-066 | done |
+| Glazed Ham | ART-066 | done |
+| Bacon and Eggs | ART-067 | done |
+| Bone Broth | ART-068 | done |
 | Sausage Hash | ART-069 | done |

@@ -38,77 +38,6 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** It is obviously a hook at inventory size, and can't be mistaken for vanilla's chain or fishing rod.
   - **Notes:**
 
-- [x] **ART-036: Fried Egg**
-  - **Make:** One sunny-side-up egg seen from above at a slight angle: a soft, uneven white with a thin, crisp golden-brown edge, and a round, bright yolk a little off center with one highlight. No plate or pan. It is also drawn lying flat in the skillet and on plates, so it should look right from straight above.
-  - **Files:** `assets/pasture_pantry/textures/item/fried_egg.png`
-  - **Size:** 16×16
-  - **Reference:** `textures/item/egg.png` for the outline weight.
-  - **Done when:** It is obviously a fried egg at inventory size, and the white is still easy to see on the cream plate.
-  - **Notes:** The white has a toasted outline for contrast on cream plates. The yolk is slightly off center.
-
-- [x] **ART-044: Cheese Wheels**
-  - **Make:** Two whole wheels of cheese, each as a sprite and as a 3D model for shelves and plates. The *fresh* wheel is soft and pale cream, with rounded edges and the faint weave of cheesecloth on its sides. The *aged* wheel is deep golden yellow with a darker, firm amber rind, sharper edges, and a few specks. Both are round-looking and low, like a cake. The sprites show the same wheels from the front and slightly above.
-  - **Files:** `assets/pasture_pantry/textures/item/fresh_cheese_wheel.png`, `assets/pasture_pantry/textures/item/aged_cheese_wheel.png`
-  - **Size:** 32×32 texture for the model and 16×16 for the sprite. The model is centered on X and Z, sits on Y 0, is about 12 wide and about 6 tall, and has no more than about 15 cubes.
-  - **Reference:** `textures/item/honeycomb.png` for warm yellows.
-  - **Done when:** You can tell fresh from aged at a glance on a shelf across the room, and neither looks like a cake.
-  - **Notes:** The 3D models are accepted. Only the inventory pictures are waiting, because the gallery didn't show them. Both wheels are 12 wide and 6 tall. The fresh wheel has inset shoulders and a woven side. Checked both colors on stacked shelves.
-
-- [x] **ART-049: Harvest Pot Pie**
-  - **Make:** The baked version of the Unbaked Pot Pie, as a sprite and as a 3D model for plates. A small, deep, round pie with a golden, crimped crust that is darkest at the edges. The lid has a leaf-shaped cut, and creamy filling with orange carrot and bits of potato bubbles up through it. There is no dish around it.
-  - **Files:** `assets/pasture_pantry/textures/item/harvest_pot_pie.png`
-  - **Size:** 32×32 texture for the model and 16×16 for the sprite. The model is centered on X and Z, sits on Y 0, is about 12 wide and no taller than 10, and has no more than about 15 cubes.
-  - **Reference:** `textures/item/pumpkin_pie.png`. Ours must look clearly different from it.
-  - **Done when:** It is clearly savory, and can't be mistaken for vanilla's pumpkin pie.
-  - **Notes:** The 3D models are accepted. Only the inventory pictures are waiting, because the gallery didn't show them. The 13-cube pie has a crimped overhang and raised filling with carrot and potato. It sits at Y 0 and reaches Y 6.625.
-
-- [x] **ART-051: Garden Pizza**
-  - **Make:** The baked version of the Unbaked Pizza, as a sprite and as a 3D model for plates. A small, whole, rustic pizza with a puffy golden crust that has a few darker blisters, red tomato, melted cheese in uneven white and gold patches, and bits of golden garlic. The model is low and wide, with a raised crust.
-  - **Files:** `assets/pasture_pantry/textures/item/garden_pizza.png`
-  - **Size:** 32×32 texture for the model and 16×16 for the sprite. The model is centered on X and Z, sits on Y 0, is about 12 wide and no taller than 3, and has no more than about 15 cubes.
-  - **Done when:** It is obviously a pizza at inventory size.
-  - **Notes:** The 3D models are accepted. Only the inventory pictures are waiting, because the gallery didn't show them. The whole pizza is 12 wide and 2.375 tall. Raised crust, tomato and garlic bring the model to 15 cubes.
-
-- [x] **ART-057: Whole carcasses**
-  - **Make:** Three neat bundles: a cow, a pig, and a sheep, each rolled up in its own hide and tied with twine, like a parcel from a farm shop. There is **no head, face, legs, hooves, tail, or blood**. You can only tell the animal from the hide: brown and white patches for the cow, smooth pink for the pig, and thick curly cream wool for the sheep. Two rounds of twine squeeze each bundle slightly, and a loop of twine at the top goes over a hook. Each one is a sprite and a 3D model.
-  - **Files:** `assets/pasture_pantry/textures/item/cow_carcass.png`, `assets/pasture_pantry/textures/item/pig_carcass.png`, `assets/pasture_pantry/textures/item/sheep_carcass.png`
-  - **Size:** 32×32 textures for the models and 16×16 for the sprites. Each model hangs upright and is centered on X 8 and Z 8. The bundle is about 10 wide and exactly 8 deep (Z 4–12), from Y 1 to Y 12, with the loop up to Y 14. On a butcher's block it lies on its back, so the front (north) must look good from above. No more than about 12 cubes each.
-  - **Reference:** The hides in `textures/entity/cow/cow_temperate.png`, `textures/entity/pig/pig_temperate.png`, and `textures/entity/sheep/sheep_wool.png`, for colors only.
-  - **Done when:** A child could look at them and only see tidy parcels, and you can still tell the three apart across a room.
-  - **Notes:** The 3D models are accepted. Only the inventory pictures are waiting, because the gallery didn't show them. Each parcel has 12 cubes, two recessed ties and a loop at Y 14. The 8-unit depth matches the butcher’s block renderer. Checked both orientations.
-
-- [x] **ART-058: Sides of meat**
-  - **Make:** The same three after the hide is off: a Side of Beef, a Side of Pork, and a Side of Lamb. Each is a clean, simple slab in a net of twine, as in an old butcher's window, with a smooth layer of cream fat along one side. *Beef* is the biggest, deep red with marbling. *Pork* is pale pink with the thickest fat. *Lamb* is the smallest and slimmest, rosy with a thin layer of fat. There are no bones sticking out and nothing wet or dripping. Each one is a sprite and a 3D model, with a loop of twine at the top.
-  - **Files:** `assets/pasture_pantry/textures/item/side_of_beef.png`, `assets/pasture_pantry/textures/item/side_of_pork.png`, `assets/pasture_pantry/textures/item/side_of_lamb.png`
-  - **Size:** 32×32 textures for the models and 16×16 for the sprites. Each hangs upright, is centered on X 8 and Z 8, is 8 to 10 wide and no more than 8 deep, from Y 1 to Y 12, with the loop up to Y 14. The front (north) must look good from above. No more than about 10 cubes each.
-  - **Reference:** `textures/item/beef.png`, `textures/item/porkchop.png`, and `textures/item/mutton.png` for the colors of the meat.
-  - **Done when:** They look like something from a good butcher's shop, match the bundles in ART-057 in size, and the three are easy to tell apart.
-  - **Notes:** The 3D models are accepted. Only the inventory pictures are waiting, because the gallery didn't show them. The beef, pork and lamb are 10, 9 and 8 units wide. Each uses 10 cubes and spans Z 4–12 to sit flush on the block. Pork has the broadest fat cap.
-
-- [x] **ART-066: Glazed Ham**
-  - **Make:** A holiday ham, before and after baking. *Unbaked Glazed Ham*, a sprite: the Smoked Ham from ART-063, lying down, scored in a diamond pattern and brushed with honey, with raw red apple slices around it. It also lies flat inside the oven. *Glazed Ham*, a sprite and a 3D model for plates: one generous serving on its own, two thick rosy slices leaning on each other with a dark, sticky, diamond-patterned crust along the top edge, and golden baked apple slices next to them.
-  - **Files:** `assets/pasture_pantry/textures/item/unbaked_glazed_ham.png`, `assets/pasture_pantry/textures/item/glazed_ham.png`
-  - **Size:** 32×32 texture for the model and 16×16 for the sprite. The model is centered on X and Z, sits on Y 0, is about 12 wide and no taller than 8, and has no more than about 15 cubes.
-  - **Reference:** `assets/pasture_pantry/models/block/sunday_roast.json` for the level of detail.
-  - **Done when:** The shiny glaze is the first thing you see, and the serving looks festive.
-  - **Notes:** The 3D models are accepted. Only the inventory pictures are waiting, because the gallery didn't show them. The unbaked ham has raw red apple wedges. The 12-cube serving has two slices tilted 22.5° with honey scoring and baked apples. Both slices rest on Y 0.
-
-- [x] **ART-067: Bacon and Eggs**
-  - **Make:** A farmhouse breakfast, as a sprite and as a 3D model for plates: a thick slice of toast with a fried egg on top, the yolk bright and slightly off center, and two crispy, wavy strips of bacon crossed next to it or over the edge. There is no plate in it, because it is placed on ours.
-  - **Files:** `assets/pasture_pantry/textures/item/bacon_and_eggs.png`
-  - **Size:** 32×32 texture for the model and 16×16 for the sprite. The model is centered on X and Z, sits on Y 0, is about 12 wide and no taller than 6, and has no more than about 15 cubes.
-  - **Reference:** `assets/pasture_pantry/textures/item/fried_egg.png` for the egg, and the Crispy Bacon from ART-062.
-  - **Done when:** You can pick out the egg, bacon, and toast at inventory size.
-  - **Notes:** The 3D models are accepted. Only the inventory pictures are waiting, because the gallery didn't show them. The serving has 15 cubes, with a raised yolk and two strips crossed over the toast edge. Checked at plate and inventory scale.
-
-- [x] **ART-068: Bone Broth**
-  - **Make:** A warm, clear soup, as a sprite and as a 3D model for plates: our wooden bowl full of glossy, golden brown broth, with a few slices of orange carrot, bits of green, small round spots of shining fat, and one clean, pale bone leaning on the rim.
-  - **Files:** `assets/pasture_pantry/textures/item/bone_broth.png`
-  - **Size:** 32×32 texture for the model and 16×16 for the sprite. The model is centered on X and Z, sits on Y 0, is about 12 wide and no taller than 10, and has no more than about 15 cubes.
-  - **Reference:** The wooden bowl from `assets/pasture_pantry/models/block/borscht.json`.
-  - **Done when:** It is clearly a thin broth, not a stew, and can't be mistaken for vanilla's rabbit stew or mushroom stew.
-  - **Notes:** The 3D models are accepted. Only the inventory pictures are waiting, because the gallery didn't show them. A mostly open broth surface carries small highlights, greens and two carrot coins. The bone leans at 45° over the wooden rim. The serving uses 13 cubes.
-
 - [ ] **SND-001: Skillet and grill**
   - **Make:** Frying on iron over a campfire. The skillet is hot fat in a heavy pan. The grill is drier and more open, with drips hissing on the coals.
   - **Events:**
@@ -251,20 +180,20 @@ Opus moves tasks here, one line each, after checking them in the mod. Format: `-
 - **ART-041: Butter Churn** `assets/pasture_pantry/models/block/butter_churn.json`, `assets/pasture_pantry/models/block/butter_churn_plunger.json`, `assets/pasture_pantry/textures/block/butter_churn.png`
 - **ART-042: Cheese Press** `assets/pasture_pantry/models/block/cheese_press.json`, `assets/pasture_pantry/models/block/cheese_press_plate.json`, `assets/pasture_pantry/textures/block/cheese_press.png`
 - **ART-043: Aging Shelf** `assets/pasture_pantry/models/block/aging_shelf.json`, `assets/pasture_pantry/textures/block/aging_shelf.png`
-- **ART-044: Cheese Wheels, placed** `assets/pasture_pantry/models/block/fresh_cheese_wheel.json`, `assets/pasture_pantry/textures/block/fresh_cheese_wheel.png`, `assets/pasture_pantry/models/block/aged_cheese_wheel.json`, `assets/pasture_pantry/textures/block/aged_cheese_wheel.png`
+- **ART-044: Cheese Wheels** `assets/pasture_pantry/models/block/fresh_cheese_wheel.json`, `assets/pasture_pantry/textures/block/fresh_cheese_wheel.png`, `assets/pasture_pantry/models/block/aged_cheese_wheel.json`, `assets/pasture_pantry/textures/block/aged_cheese_wheel.png`, `assets/pasture_pantry/textures/item/fresh_cheese_wheel.png`, `assets/pasture_pantry/textures/item/aged_cheese_wheel.png`
 - **ART-045: Dairy ingredients** `assets/pasture_pantry/textures/item/butter.png`, `assets/pasture_pantry/textures/item/cheese_curds.png`, `assets/pasture_pantry/textures/item/fresh_cheese.png`, `assets/pasture_pantry/textures/item/aged_cheese.png`
 - **ART-046: Flour** `assets/pasture_pantry/textures/item/flour.png`
 - **ART-047: Garden Skewer** `assets/pasture_pantry/textures/item/raw_garden_skewer.png`, `assets/pasture_pantry/textures/item/garden_skewer.png`
 - **ART-048: Unbaked dishes** `assets/pasture_pantry/textures/item/unbaked_cobbler.png`, `assets/pasture_pantry/textures/item/unbaked_pot_pie.png`, `assets/pasture_pantry/textures/item/unbaked_pizza.png`, `assets/pasture_pantry/textures/item/uncooked_roast.png`
-- **ART-049: Harvest Pot Pie, placed** `assets/pasture_pantry/models/block/harvest_pot_pie.json`, `assets/pasture_pantry/textures/block/harvest_pot_pie.png`
+- **ART-049: Harvest Pot Pie** `assets/pasture_pantry/models/block/harvest_pot_pie.json`, `assets/pasture_pantry/textures/block/harvest_pot_pie.png`, `assets/pasture_pantry/textures/item/harvest_pot_pie.png`
 - **ART-050: Sunday Roast** `assets/pasture_pantry/textures/item/sunday_roast.png`, `assets/pasture_pantry/models/block/sunday_roast.json`, `assets/pasture_pantry/textures/block/sunday_roast.png`
-- **ART-051: Garden Pizza, placed** `assets/pasture_pantry/models/block/garden_pizza.json`, `assets/pasture_pantry/textures/block/garden_pizza.png`
+- **ART-051: Garden Pizza** `assets/pasture_pantry/models/block/garden_pizza.json`, `assets/pasture_pantry/textures/block/garden_pizza.png`, `assets/pasture_pantry/textures/item/garden_pizza.png`
 - **ART-053: Cleaver** `assets/pasture_pantry/textures/item/cleaver.png`
 - **ART-054: Hanging Hook** `assets/pasture_pantry/models/block/hanging_hook.json`, `assets/pasture_pantry/textures/block/hanging_hook.png`
 - **ART-055: Butcher's Block** `assets/pasture_pantry/models/block/butchers_block.json`, `assets/pasture_pantry/textures/block/butchers_block.png`
 - **ART-056: Drying Rack** `assets/pasture_pantry/models/block/drying_rack.json`, `assets/pasture_pantry/textures/block/drying_rack.png`
-- **ART-057: Whole carcasses, placed** `assets/pasture_pantry/models/block/cow_carcass.json`, `assets/pasture_pantry/textures/block/cow_carcass.png`, `assets/pasture_pantry/models/block/pig_carcass.json`, `assets/pasture_pantry/textures/block/pig_carcass.png`, `assets/pasture_pantry/models/block/sheep_carcass.json`, `assets/pasture_pantry/textures/block/sheep_carcass.png`
-- **ART-058: Sides of meat, placed** `assets/pasture_pantry/models/block/side_of_beef.json`, `assets/pasture_pantry/textures/block/side_of_beef.png`, `assets/pasture_pantry/models/block/side_of_pork.json`, `assets/pasture_pantry/textures/block/side_of_pork.png`, `assets/pasture_pantry/models/block/side_of_lamb.json`, `assets/pasture_pantry/textures/block/side_of_lamb.png`
+- **ART-057: Whole carcasses** `assets/pasture_pantry/models/block/cow_carcass.json`, `assets/pasture_pantry/textures/block/cow_carcass.png`, `assets/pasture_pantry/models/block/pig_carcass.json`, `assets/pasture_pantry/textures/block/pig_carcass.png`, `assets/pasture_pantry/models/block/sheep_carcass.json`, `assets/pasture_pantry/textures/block/sheep_carcass.png`, `assets/pasture_pantry/textures/item/cow_carcass.png`, `assets/pasture_pantry/textures/item/pig_carcass.png`, `assets/pasture_pantry/textures/item/sheep_carcass.png`
+- **ART-058: Sides of meat** `assets/pasture_pantry/models/block/side_of_beef.json`, `assets/pasture_pantry/textures/block/side_of_beef.png`, `assets/pasture_pantry/models/block/side_of_pork.json`, `assets/pasture_pantry/textures/block/side_of_pork.png`, `assets/pasture_pantry/models/block/side_of_lamb.json`, `assets/pasture_pantry/textures/block/side_of_lamb.png`, `assets/pasture_pantry/textures/item/side_of_beef.png`, `assets/pasture_pantry/textures/item/side_of_pork.png`, `assets/pasture_pantry/textures/item/side_of_lamb.png`
 - **ART-059: Chicken and rabbit bundles** `assets/pasture_pantry/textures/item/chicken_carcass.png`, `assets/pasture_pantry/textures/item/rabbit_carcass.png`
 - **ART-060: Hide, fat, and lard** `assets/pasture_pantry/textures/item/raw_hide.png`, `assets/pasture_pantry/textures/item/animal_fat.png`, `assets/pasture_pantry/textures/item/lard.png`
 - **ART-061: Ribs** `assets/pasture_pantry/textures/item/raw_ribs.png`, `assets/pasture_pantry/textures/item/grilled_ribs.png`
@@ -272,10 +201,11 @@ Opus moves tasks here, one line each, after checking them in the mod. Format: `-
 - **ART-063: Ham** `assets/pasture_pantry/textures/item/raw_ham.png`, `assets/pasture_pantry/textures/item/smoked_ham.png`, `assets/pasture_pantry/textures/item/ham_slice.png`
 - **ART-064: Sausages** `assets/pasture_pantry/textures/item/raw_sausage.png`, `assets/pasture_pantry/textures/item/sausage.png`, `assets/pasture_pantry/textures/item/smoked_sausage.png`
 - **ART-065: Jerky** `assets/pasture_pantry/textures/item/jerky.png`
-- **ART-066: Glazed Ham, placed** `assets/pasture_pantry/models/block/glazed_ham.json`, `assets/pasture_pantry/textures/block/glazed_ham.png`
-- **ART-067: Bacon and Eggs, placed** `assets/pasture_pantry/models/block/bacon_and_eggs.json`, `assets/pasture_pantry/textures/block/bacon_and_eggs.png`
-- **ART-068: Bone Broth, placed** `assets/pasture_pantry/models/block/bone_broth.json`, `assets/pasture_pantry/textures/block/bone_broth.png`
+- **ART-066: Glazed Ham** `assets/pasture_pantry/models/block/glazed_ham.json`, `assets/pasture_pantry/textures/block/glazed_ham.png`, `assets/pasture_pantry/textures/item/unbaked_glazed_ham.png`, `assets/pasture_pantry/textures/item/glazed_ham.png`
+- **ART-067: Bacon and Eggs** `assets/pasture_pantry/models/block/bacon_and_eggs.json`, `assets/pasture_pantry/textures/block/bacon_and_eggs.png`, `assets/pasture_pantry/textures/item/bacon_and_eggs.png`
+- **ART-068: Bone Broth** `assets/pasture_pantry/models/block/bone_broth.json`, `assets/pasture_pantry/textures/block/bone_broth.png`, `assets/pasture_pantry/textures/item/bone_broth.png`
 - **ART-069: Sausage Hash** `assets/pasture_pantry/textures/item/sausage_hash.png`
+- **ART-036: Fried Egg** `assets/pasture_pantry/textures/item/fried_egg.png`
 
 ## Task template
 
