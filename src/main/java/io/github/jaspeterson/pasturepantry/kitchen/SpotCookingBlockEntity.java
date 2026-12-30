@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.BlockHitResult;
 
 /** Holds up to four pieces of food that each cook on their own. */
 public abstract class SpotCookingBlockEntity extends KitchenBlockEntity {
@@ -57,8 +58,20 @@ public abstract class SpotCookingBlockEntity extends KitchenBlockEntity {
 			this.bonus = bonus;
 		}
 
-		boolean isDone() {
+		public ItemStack raw() {
+			return this.raw;
+		}
+
+		public boolean isDone() {
 			return this.progress >= this.time;
+		}
+
+		public int timeLeft() {
+			return this.time - this.progress;
+		}
+
+		public void advance(int ticks) {
+			this.progress += ticks;
 		}
 	}
 
@@ -69,6 +82,11 @@ public abstract class SpotCookingBlockEntity extends KitchenBlockEntity {
 	protected SpotCookingBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
 		Arrays.fill(this.turnedAt, Long.MIN_VALUE);
+	}
+
+	/** The spot nearest to a click. */
+	public static int spotAt(BlockHitResult hit, BlockPos pos) {
+		return (hit.getLocation().x - pos.getX() >= 0.5 ? 1 : 0) + (hit.getLocation().z - pos.getZ() >= 0.5 ? 2 : 0);
 	}
 
 	protected Stream<Piece> pieces() {
@@ -120,6 +138,11 @@ public abstract class SpotCookingBlockEntity extends KitchenBlockEntity {
 
 	/** Whether to draw the piece cooked. From then on it can't be taken back raw. */
 	protected abstract boolean looksCooked(Piece piece);
+
+	/** The food that a finished piece gives. */
+	protected ItemStack finished(Piece piece) {
+		return piece.cooked;
+	}
 
 	/** What to draw in a spot. */
 	public ItemStack shown(int spot) {

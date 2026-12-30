@@ -1,0 +1,18 @@
+{
+  "type": "pasture_pantry:prep",
+  "ingredient": "pasture_pantry:side_of_lamb",
+  "tool": "cleaver",
+  "clicks": 4,
+  "result": {
+    "count": 3,
+    "id": "minecraft:mutton"
+  },
+  "extras": [
+    {
+      "id": "pasture_pantry:animal_fat"
+    },
+    {
+      "id": "minecraft:bone"
+    }
+  ]
+}

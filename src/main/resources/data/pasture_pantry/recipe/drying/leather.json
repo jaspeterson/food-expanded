@@ -1,0 +1,7 @@
+{
+  "type": "pasture_pantry:drying",
+  "ingredient": "pasture_pantry:raw_hide",
+  "result": {
+    "id": "minecraft:leather"
+  }
+}

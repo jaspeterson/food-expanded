@@ -1,6 +1,7 @@
 {
   "values": [
     "pasture_pantry:cooking_oil",
-    "#c:foods/butter"
+    "#c:foods/butter",
+    "pasture_pantry:lard"
   ]
 }

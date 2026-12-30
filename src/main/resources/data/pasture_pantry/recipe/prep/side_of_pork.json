@@ -1,0 +1,14 @@
+{
+  "type": "pasture_pantry:prep",
+  "ingredient": "pasture_pantry:pig_carcass",
+  "tool": "hanging_hook",
+  "clicks": 4,
+  "result": {
+    "id": "pasture_pantry:side_of_pork"
+  },
+  "extras": [
+    {
+      "id": "pasture_pantry:raw_hide"
+    }
+  ]
+}

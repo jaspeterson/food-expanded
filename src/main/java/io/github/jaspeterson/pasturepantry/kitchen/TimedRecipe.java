@@ -24,7 +24,11 @@ public record TimedRecipe(Kind kind, Ingredient ingredient, int time, ItemStackT
 		/** In a brick oven, for 20 seconds by default. */
 		BAKING(400),
 		/** On an aging shelf, for one day by default. */
-		AGING(24000);
+		AGING(24000),
+		/** On a drying rack, for 5 minutes by default. */
+		DRYING(6000),
+		/** On a drying rack over a campfire, for 2 minutes by default. */
+		SMOKING(2400);
 
 		public final RecipeSerializer<TimedRecipe> serializer;
 
@@ -43,7 +47,12 @@ public record TimedRecipe(Kind kind, Ingredient ingredient, int time, ItemStackT
 		}
 
 		private RecipeType<TimedRecipe> type() {
-			return this == BAKING ? ModRecipes.BAKING : ModRecipes.AGING;
+			return switch (this) {
+				case BAKING -> ModRecipes.BAKING;
+				case AGING -> ModRecipes.AGING;
+				case DRYING -> ModRecipes.DRYING;
+				case SMOKING -> ModRecipes.SMOKING;
+			};
 		}
 
 		public Optional<TimedRecipe> find(Level level, ItemStack stack) {

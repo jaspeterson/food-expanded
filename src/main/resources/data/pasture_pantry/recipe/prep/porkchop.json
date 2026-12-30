@@ -1,0 +1,26 @@
+{
+  "type": "pasture_pantry:prep",
+  "ingredient": "pasture_pantry:side_of_pork",
+  "tool": "cleaver",
+  "clicks": 5,
+  "result": {
+    "count": 2,
+    "id": "minecraft:porkchop"
+  },
+  "extras": [
+    {
+      "id": "pasture_pantry:raw_ham"
+    },
+    {
+      "count": 2,
+      "id": "pasture_pantry:pork_belly"
+    },
+    {
+      "count": 2,
+      "id": "pasture_pantry:animal_fat"
+    },
+    {
+      "id": "minecraft:bone"
+    }
+  ]
+}

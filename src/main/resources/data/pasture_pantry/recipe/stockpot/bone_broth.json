@@ -1,0 +1,15 @@
+{
+  "type": "pasture_pantry:stockpot",
+  "ingredients": [
+    "#c:bones",
+    "#c:bones",
+    "#c:crops/carrot",
+    "#c:crops/onion",
+    "#c:crops/garlic"
+  ],
+  "container": "minecraft:bowl",
+  "result": {
+    "count": 3,
+    "id": "pasture_pantry:bone_broth"
+  }
+}

@@ -20,6 +20,8 @@ public final class ModRecipes {
 	public static final RecipeType<SkilletRecipe> SKILLET = register("skillet", SkilletRecipe.SERIALIZER);
 	public static final RecipeType<TimedRecipe> BAKING = register("baking", TimedRecipe.Kind.BAKING.serializer);
 	public static final RecipeType<TimedRecipe> AGING = register("aging", TimedRecipe.Kind.AGING.serializer);
+	public static final RecipeType<TimedRecipe> DRYING = register("drying", TimedRecipe.Kind.DRYING.serializer);
+	public static final RecipeType<TimedRecipe> SMOKING = register("smoking", TimedRecipe.Kind.SMOKING.serializer);
 
 	private ModRecipes() {
 	}

@@ -1,0 +1,24 @@
+{
+  "type": "pasture_pantry:prep",
+  "ingredient": "pasture_pantry:side_of_beef",
+  "tool": "cleaver",
+  "clicks": 5,
+  "result": {
+    "count": 3,
+    "id": "minecraft:beef"
+  },
+  "extras": [
+    {
+      "count": 2,
+      "id": "pasture_pantry:raw_ribs"
+    },
+    {
+      "count": 2,
+      "id": "pasture_pantry:animal_fat"
+    },
+    {
+      "count": 2,
+      "id": "minecraft:bone"
+    }
+  ]
+}

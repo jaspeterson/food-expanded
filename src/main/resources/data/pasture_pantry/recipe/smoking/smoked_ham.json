@@ -1,0 +1,7 @@
+{
+  "type": "pasture_pantry:smoking",
+  "ingredient": "pasture_pantry:raw_ham",
+  "result": {
+    "id": "pasture_pantry:smoked_ham"
+  }
+}

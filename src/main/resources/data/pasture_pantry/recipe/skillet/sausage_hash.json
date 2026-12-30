@@ -1,0 +1,13 @@
+{
+  "type": "pasture_pantry:skillet",
+  "ingredients": [
+    "pasture_pantry:smoked_sausage",
+    "#c:crops/potato",
+    "#c:crops/cabbage",
+    "#c:crops/onion"
+  ],
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:sausage_hash"
+  }
+}

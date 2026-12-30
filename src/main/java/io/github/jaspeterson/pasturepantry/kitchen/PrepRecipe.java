@@ -7,6 +7,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import io.github.jaspeterson.pasturepantry.ModRecipes;
+import io.github.jaspeterson.pasturepantry.ModTags;
 
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -25,14 +26,20 @@ import net.minecraft.world.level.Level;
  *
  * @param count  how many of the ingredient each result takes
  * @param clicks how many times to use the tool on it
+ * @param extras what else comes off along with the result
  */
-public record PrepRecipe(Ingredient ingredient, int count, Tool tool, int clicks, ItemStackTemplate result)
+public record PrepRecipe(Ingredient ingredient, int count, Tool tool, int clicks, ItemStackTemplate result,
+		List<ItemStackTemplate> extras)
 		implements HandRecipe<SingleRecipeInput> {
 	public enum Tool implements StringRepresentable {
 		/** On a counter. */
 		KNIFE("knife"), HANDS("hands"),
 		/** In the block with the same name. */
-		MILLSTONE("millstone"), CHURN("butter_churn"), PRESS("cheese_press");
+		MILLSTONE("millstone"), CHURN("butter_churn"), PRESS("cheese_press"),
+		/** On a butcher's block. */
+		CLEAVER("cleaver"),
+		/** With a knife, on something hanging from a hook. */
+		HOOK("hanging_hook");
 
 		static final Codec<Tool> CODEC = StringRepresentable.fromEnum(Tool::values);
 
@@ -46,6 +53,15 @@ public record PrepRecipe(Ingredient ingredient, int count, Tool tool, int clicks
 		public String getSerializedName() {
 			return this.name;
 		}
+
+		/** Whether this is the tool to hold. The rest are used with an empty hand. */
+		boolean isHeldAs(ItemStack stack) {
+			return switch (this) {
+				case KNIFE, HOOK -> stack.is(ModTags.KNIVES);
+				case CLEAVER -> stack.is(ModTags.CLEAVERS);
+				default -> false;
+			};
+		}
 	}
 
 	public static final RecipeSerializer<PrepRecipe> SERIALIZER = new RecipeSerializer<>(
@@ -54,7 +70,8 @@ public record PrepRecipe(Ingredient ingredient, int count, Tool tool, int clicks
 					ExtraCodecs.intRange(1, 64).optionalFieldOf("count", 1).forGetter(PrepRecipe::count),
 					Tool.CODEC.fieldOf("tool").forGetter(PrepRecipe::tool),
 					ExtraCodecs.intRange(1, 64).optionalFieldOf("clicks", 3).forGetter(PrepRecipe::clicks),
-					ItemStackTemplate.CODEC.fieldOf("result").forGetter(PrepRecipe::result)
+					ItemStackTemplate.CODEC.fieldOf("result").forGetter(PrepRecipe::result),
+					ItemStackTemplate.CODEC.listOf().optionalFieldOf("extras", List.of()).forGetter(PrepRecipe::extras)
 			).apply(instance, PrepRecipe::new)),
 			StreamCodec.composite(
 					Ingredient.CONTENTS_STREAM_CODEC, PrepRecipe::ingredient,
@@ -62,12 +79,17 @@ public record PrepRecipe(Ingredient ingredient, int count, Tool tool, int clicks
 					ByteBufCodecs.VAR_INT.map(index -> Tool.values()[index], Tool::ordinal), PrepRecipe::tool,
 					ByteBufCodecs.VAR_INT, PrepRecipe::clicks,
 					ItemStackTemplate.STREAM_CODEC, PrepRecipe::result,
+					ItemStackTemplate.STREAM_CODEC.apply(ByteBufCodecs.list()), PrepRecipe::extras,
 					PrepRecipe::new));
 
 	/** The recipe for an item with one of these tools, whether or not there are enough of it. */
 	public static Optional<PrepRecipe> find(Level level, ItemStack stack, Tool... tools) {
 		return stack.isEmpty() ? Optional.empty() : HandRecipe.all(level, ModRecipes.PREP)
 				.filter(recipe -> List.of(tools).contains(recipe.tool) && recipe.ingredient.test(stack)).findFirst();
+	}
+
+	public List<ItemStack> createExtras() {
+		return this.extras.stream().map(ItemStackTemplate::create).toList();
 	}
 
 	@Override

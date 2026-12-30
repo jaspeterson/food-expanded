@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "pasture_pantry:raw_ribs",
+  "result": {
+    "id": "pasture_pantry:grilled_ribs"
+  }
+}

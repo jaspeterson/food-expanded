@@ -268,6 +268,162 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** Putting something down and picking it up are easy to tell apart, and `kitchen.perfect` can't be mistaken for vanilla's experience orbs.
   - **Notes:**
 
+- [ ] **ART-053: Cleaver**
+  - **Make:** A butcher's cleaver, held diagonally with the handle at the bottom left, like vanilla's tools. The blade is a wide, heavy rectangle of dark iron with a bright cutting edge and a small hanging hole in the far top corner. The handle is short warm wood with two rivets, matching the kitchen knife.
+  - **Files:** `assets/pasture_pantry/textures/item/cleaver.png`
+  - **Size:** 16×16
+  - **Reference:** `assets/pasture_pantry/textures/item/kitchen_knife.png` for the materials. Use the tool wood and iron colors.
+  - **Done when:** It can't be mistaken for the kitchen knife or for vanilla's iron axe.
+  - **Notes:**
+
+- [ ] **ART-054: Hanging Hook**
+  - **Make:** An iron hook that hangs from a ceiling: a small round plate against the ceiling, two or three chain links, and a sturdy, blunt S-shaped hook. It should look like something for hanging pots or hams in a farmhouse, not like a weapon. The game hangs a bundle from it.
+  - **Files:** `assets/pasture_pantry/models/block/hanging_hook.json`, `assets/pasture_pantry/textures/block/hanging_hook.png`
+  - **Source:** `art/blockbench/hanging_hook.bbmodel`
+  - **Size:** 16×16 texture. The plate touches Y 16. The hook is centered on X 8 and Z 8, its lowest point is at about Y 11, and all of it fits in X 5–11, Z 5–11.
+  - **Reference:** `textures/block/iron_chain.png`. Use the iron colors.
+  - **Done when:** It reads as a hook from the front and from the side, and has no sharp point.
+  - **Notes:**
+
+- [ ] **ART-055: Butcher's Block**
+  - **Make:** A thick block of pale end-grain wood, like a chessboard of small squares, on four short, sturdy, darker legs. The top is worn slightly lighter in the middle, with a few shallow cut marks. A narrow iron band runs around it. It is clean, with no stains. The game draws the food on top.
+  - **Files:** `assets/pasture_pantry/models/block/butchers_block.json`, `assets/pasture_pantry/textures/block/butchers_block.png`
+  - **Source:** `art/blockbench/butchers_block.bbmodel`
+  - **Size:** 32×32 texture. It fills X 0–16, Z 0–16, Y 0–16, and the top must be flat at exactly Y 16.
+  - **Reference:** `textures/block/stripped_oak_log_top.png` for end grain. Use the tool wood and iron colors.
+  - **Done when:** Next to a kitchen counter, you can tell at a glance which is which. The top doesn't look like a crafting table.
+  - **Notes:**
+
+- [ ] **ART-056: Drying Rack**
+  - **Make:** An open wooden frame for hanging food: four thin corner posts joined at the top, and two poles running from left to right that food hangs from, with a little twine wrapped around their ends. You can see through all four sides, and smoke rises through it. Racks are stacked over a campfire, so the posts must line up.
+  - **Files:** `assets/pasture_pantry/models/block/drying_rack.json`, `assets/pasture_pantry/textures/block/drying_rack.png`
+  - **Source:** `art/blockbench/drying_rack.bbmodel`
+  - **Size:** 32×32 texture. The posts are 2×2 and reach from Y 0 to Y 16 in the four corners. The poles run along X at Z 4.8 and Z 11.2, are 1 thick, and have their undersides at Y 13. Leave everything between the posts empty below Y 13.
+  - **Reference:** `assets/pasture_pantry/models/block/aging_shelf.json`, which is made of the same dry wood.
+  - **Done when:** It can't be confused with the aging shelf, and two stacked on top of each other look like one tall rack.
+  - **Notes:**
+
+- [ ] **ART-057: Whole carcasses**
+  - **Make:** Three neat bundles: a cow, a pig, and a sheep, each rolled up in its own hide and tied with twine, like a parcel from a farm shop. There is **no head, face, legs, hooves, tail, or blood**. You can only tell the animal from the hide: brown and white patches for the cow, smooth pink for the pig, and thick curly cream wool for the sheep. Two rounds of twine squeeze each bundle slightly, and a loop of twine at the top goes over a hook. Each one is a sprite and a 3D model.
+  - **Files:** `assets/pasture_pantry/textures/item/cow_carcass.png`, `assets/pasture_pantry/textures/item/pig_carcass.png`, `assets/pasture_pantry/textures/item/sheep_carcass.png`, `assets/pasture_pantry/models/block/cow_carcass.json`, `assets/pasture_pantry/textures/block/cow_carcass.png`, `assets/pasture_pantry/models/block/pig_carcass.json`, `assets/pasture_pantry/textures/block/pig_carcass.png`, `assets/pasture_pantry/models/block/sheep_carcass.json`, `assets/pasture_pantry/textures/block/sheep_carcass.png`
+  - **Source:** `art/blockbench/cow_carcass.bbmodel`, `art/blockbench/pig_carcass.bbmodel`, `art/blockbench/sheep_carcass.bbmodel`
+  - **Size:** 32×32 textures for the models and 16×16 for the sprites. Each model hangs upright and is centered on X 8 and Z 8. The bundle is about 10 wide and exactly 8 deep (Z 4–12), from Y 1 to Y 12, with the loop up to Y 14. On a butcher's block it lies on its back, so the front (north) must look good from above. No more than about 12 cubes each.
+  - **Reference:** The hides in `textures/entity/cow/cow_temperate.png`, `textures/entity/pig/pig_temperate.png`, and `textures/entity/sheep/sheep_wool.png`, for colors only.
+  - **Done when:** A child could look at them and only see tidy parcels, and you can still tell the three apart across a room.
+  - **Notes:**
+
+- [ ] **ART-058: Sides of meat**
+  - **Make:** The same three after the hide is off: a Side of Beef, a Side of Pork, and a Side of Lamb. Each is a clean, simple slab in a net of twine, as in an old butcher's window, with a smooth layer of cream fat along one side. *Beef* is the biggest, deep red with marbling. *Pork* is pale pink with the thickest fat. *Lamb* is the smallest and slimmest, rosy with a thin layer of fat. There are no bones sticking out and nothing wet or dripping. Each one is a sprite and a 3D model, with a loop of twine at the top.
+  - **Files:** `assets/pasture_pantry/textures/item/side_of_beef.png`, `assets/pasture_pantry/textures/item/side_of_pork.png`, `assets/pasture_pantry/textures/item/side_of_lamb.png`, `assets/pasture_pantry/models/block/side_of_beef.json`, `assets/pasture_pantry/textures/block/side_of_beef.png`, `assets/pasture_pantry/models/block/side_of_pork.json`, `assets/pasture_pantry/textures/block/side_of_pork.png`, `assets/pasture_pantry/models/block/side_of_lamb.json`, `assets/pasture_pantry/textures/block/side_of_lamb.png`
+  - **Source:** `art/blockbench/side_of_beef.bbmodel`, `art/blockbench/side_of_pork.bbmodel`, `art/blockbench/side_of_lamb.bbmodel`
+  - **Size:** 32×32 textures for the models and 16×16 for the sprites. Each hangs upright, is centered on X 8 and Z 8, is 8 to 10 wide and no more than 8 deep, from Y 1 to Y 12, with the loop up to Y 14. The front (north) must look good from above. No more than about 10 cubes each.
+  - **Reference:** `textures/item/beef.png`, `textures/item/porkchop.png`, and `textures/item/mutton.png` for the colors of the meat.
+  - **Done when:** They look like something from a good butcher's shop, match the bundles in ART-057 in size, and the three are easy to tell apart.
+  - **Notes:**
+
+- [ ] **ART-059: Chicken and rabbit bundles**
+  - **Make:** Two small bundles, drawn as sprites only: a whole chicken and a whole rabbit, plucked or skinned, wrapped in cream paper and tied with twine. The chicken's paper is open at the top to show a plump, pale golden breast, and one white feather is tucked under the twine. The rabbit's is slimmer, showing a little rosy pink, with a sprig of green herbs under the twine. No heads, feet, or ears.
+  - **Files:** `assets/pasture_pantry/textures/item/chicken_carcass.png`, `assets/pasture_pantry/textures/item/rabbit_carcass.png`
+  - **Size:** 16×16. They also lie flat on a butcher's block, so they should look right from straight above.
+  - **Reference:** `textures/item/chicken.png` and `textures/item/rabbit.png`. Ours must look clearly different from both.
+  - **Done when:** You can tell them apart from each other and from the raw meat they turn into.
+  - **Notes:**
+
+- [ ] **ART-060: Hide, fat, and lard**
+  - **Make:** Three sprites. *Raw Hide:* a flat, pale tan hide with soft uneven edges, stretched slightly, and lighter and rougher than leather. *Animal Fat:* two or three smooth, creamy white pieces with a faint pink tint. *Lard:* a small brown stoneware crock with a cloth tied back, full of smooth white lard with one scoop taken out.
+  - **Files:** `assets/pasture_pantry/textures/item/raw_hide.png`, `assets/pasture_pantry/textures/item/animal_fat.png`, `assets/pasture_pantry/textures/item/lard.png`
+  - **Size:** 16×16
+  - **Reference:** `textures/item/leather.png` for the hide, which must be clearly different, and `assets/pasture_pantry/textures/item/butter.png` for the fat and lard, which must not look like butter.
+  - **Done when:** None of them can be mistaken for leather, butter, cheese curds, or sugar.
+  - **Notes:**
+
+- [ ] **ART-061: Ribs**
+  - **Make:** Two sprites of the same rack of four or five ribs at an angle, with pale bone ends in a neat row along one edge. *Raw Ribs:* clean red meat with a little cream fat. *Grilled Ribs:* glossy, dark brown-red, with a sticky glaze, black grill marks, and a bright highlight.
+  - **Files:** `assets/pasture_pantry/textures/item/raw_ribs.png`, `assets/pasture_pantry/textures/item/grilled_ribs.png`
+  - **Size:** 16×16
+  - **Reference:** `textures/item/beef.png` and `textures/item/cooked_beef.png` for the meat colors.
+  - **Done when:** The bone ends make it obvious that they are ribs, even at inventory size.
+  - **Notes:**
+
+- [ ] **ART-062: Bacon**
+  - **Make:** Three sprites. *Pork Belly:* a thick rectangular slab with even stripes of pink meat and cream fat, seen at an angle. *Bacon:* two flat, smoked strips side by side, deep pink and cream, with a darker brown edge. *Crispy Bacon:* two wavy, curled strips, browned and glossy, with golden fat.
+  - **Files:** `assets/pasture_pantry/textures/item/pork_belly.png`, `assets/pasture_pantry/textures/item/bacon.png`, `assets/pasture_pantry/textures/item/crispy_bacon.png`
+  - **Size:** 16×16. They also lie flat in a skillet and hang on a drying rack.
+  - **Reference:** `textures/item/porkchop.png` for the pinks.
+  - **Done when:** You can see the same stripes in all three, and tell the smoked bacon from the crispy bacon at a glance.
+  - **Notes:**
+
+- [ ] **ART-063: Ham**
+  - **Make:** Three sprites. *Raw Ham:* a plump, rounded leg of pork, pale pink with a cap of cream fat, a short end of clean bone, and a loop of twine for hanging. *Smoked Ham:* the same shape, now a deep mahogany brown with a golden shine and a net pattern from the twine. *Ham Slice:* one round slice, rosy pink, with a thin brown edge, a line of fat, and a small ring of bone in the middle.
+  - **Files:** `assets/pasture_pantry/textures/item/raw_ham.png`, `assets/pasture_pantry/textures/item/smoked_ham.png`, `assets/pasture_pantry/textures/item/ham_slice.png`
+  - **Size:** 16×16. The two whole hams hang upright on a drying rack with the loop at the top.
+  - **Reference:** `textures/item/porkchop.png` for the raw pinks.
+  - **Done when:** The raw and smoked hams have the same outline. None can be mistaken for a chicken leg.
+  - **Notes:**
+
+- [ ] **ART-064: Sausages**
+  - **Make:** Three sprites of two plump sausages linked by a twist. *Raw Sausage:* pale pink, with specks of garlic and fat. *Sausage:* fried golden brown, with darker seared stripes and a shine. *Smoked Sausage:* deep red-brown and slightly wrinkled, tied at the ends with twine.
+  - **Files:** `assets/pasture_pantry/textures/item/raw_sausage.png`, `assets/pasture_pantry/textures/item/sausage.png`, `assets/pasture_pantry/textures/item/smoked_sausage.png`
+  - **Size:** 16×16. They also lie flat in a skillet and hang on a drying rack.
+  - **Done when:** The three have the same outline and are easy to tell apart by color.
+  - **Notes:**
+
+- [ ] **ART-065: Jerky**
+  - **Make:** Three or four thin, twisted strips of dried meat in a loose bunch. They are dark red-brown, leathery, and matte, with rough edges and lighter grain running along them.
+  - **Files:** `assets/pasture_pantry/textures/item/jerky.png`
+  - **Size:** 16×16
+  - **Reference:** `textures/item/rotten_flesh.png` and `textures/item/leather.png`. Ours must look clearly different from both, and tasty.
+  - **Done when:** It looks like a snack, and can't be mistaken for bacon.
+  - **Notes:**
+
+- [ ] **ART-066: Glazed Ham**
+  - **Make:** A holiday ham, before and after baking. *Unbaked Glazed Ham*, a sprite: the Smoked Ham from ART-063, lying down, scored in a diamond pattern and brushed with honey, with raw red apple slices around it. It also lies flat inside the oven. *Glazed Ham*, a sprite and a 3D model for plates: one generous serving on its own, two thick rosy slices leaning on each other with a dark, sticky, diamond-patterned crust along the top edge, and golden baked apple slices next to them.
+  - **Files:** `assets/pasture_pantry/textures/item/unbaked_glazed_ham.png`, `assets/pasture_pantry/textures/item/glazed_ham.png`, `assets/pasture_pantry/models/block/glazed_ham.json`, `assets/pasture_pantry/textures/block/glazed_ham.png`
+  - **Source:** `art/blockbench/glazed_ham.bbmodel`
+  - **Size:** 32×32 texture for the model and 16×16 for the sprite. The model is centered on X and Z, sits on Y 0, is about 12 wide and no taller than 8, and has no more than about 15 cubes.
+  - **Reference:** `assets/pasture_pantry/models/block/sunday_roast.json` for the level of detail.
+  - **Done when:** The shiny glaze is the first thing you see, and the serving looks festive.
+  - **Notes:**
+
+- [ ] **ART-067: Bacon and Eggs**
+  - **Make:** A farmhouse breakfast, as a sprite and as a 3D model for plates: a thick slice of toast with a fried egg on top, the yolk bright and slightly off center, and two crispy, wavy strips of bacon crossed next to it or over the edge. There is no plate in it, because it is placed on ours.
+  - **Files:** `assets/pasture_pantry/textures/item/bacon_and_eggs.png`, `assets/pasture_pantry/models/block/bacon_and_eggs.json`, `assets/pasture_pantry/textures/block/bacon_and_eggs.png`
+  - **Source:** `art/blockbench/bacon_and_eggs.bbmodel`
+  - **Size:** 32×32 texture for the model and 16×16 for the sprite. The model is centered on X and Z, sits on Y 0, is about 12 wide and no taller than 6, and has no more than about 15 cubes.
+  - **Reference:** `assets/pasture_pantry/textures/item/fried_egg.png` for the egg, and the Crispy Bacon from ART-062.
+  - **Done when:** You can pick out the egg, bacon, and toast at inventory size.
+  - **Notes:**
+
+- [ ] **ART-068: Bone Broth**
+  - **Make:** A warm, clear soup, as a sprite and as a 3D model for plates: our wooden bowl full of glossy, golden brown broth, with a few slices of orange carrot, bits of green, small round spots of shining fat, and one clean, pale bone leaning on the rim.
+  - **Files:** `assets/pasture_pantry/textures/item/bone_broth.png`, `assets/pasture_pantry/models/block/bone_broth.json`, `assets/pasture_pantry/textures/block/bone_broth.png`
+  - **Source:** `art/blockbench/bone_broth.bbmodel`
+  - **Size:** 32×32 texture for the model and 16×16 for the sprite. The model is centered on X and Z, sits on Y 0, is about 12 wide and no taller than 10, and has no more than about 15 cubes.
+  - **Reference:** The wooden bowl from `assets/pasture_pantry/models/block/borscht.json`.
+  - **Done when:** It is clearly a thin broth, not a stew, and can't be mistaken for vanilla's rabbit stew or mushroom stew.
+  - **Notes:**
+
+- [ ] **ART-069: Sausage Hash**
+  - **Make:** A rough, generous heap of fried food: golden potato cubes, wilted green cabbage, bits of browned onion, and round slices of red-brown smoked sausage on top. There is no bowl.
+  - **Files:** `assets/pasture_pantry/textures/item/sausage_hash.png`
+  - **Size:** 16×16. It also lies flat in a skillet and on plates.
+  - **Reference:** `assets/pasture_pantry/textures/item/potato_pancakes.png` for the fried gold.
+  - **Done when:** The round sausage slices stand out, and it can't be mistaken for the potato pancakes.
+  - **Notes:**
+
+- [ ] **SND-007: Butchery**
+  - **Make:** Quiet, careful work in a clean farmhouse larder: wood, iron, leather, and paper. **Nothing wet, squelching, or crunching, and no sounds from animals.**
+  - **Events:**
+    - `hanging_hook.hang`: a bundle is hung up: two or three chain links clink, and the hook takes the weight with a soft creak. Under 0.8 seconds.
+    - `hanging_hook.skin`: one careful stroke of a knife through leather, like cutting heavy cloth or paper. It plays four times in a row. About 0.4 seconds.
+    - `butchers_block.chop`: a heavy cleaver lands on a thick block of wood: a deep, satisfying thunk, lower and heavier than the kitchen knife. It plays two to five times in a row. About 0.4 seconds.
+    - `drying_rack.done`: something has finished drying. The player may be busy nearby, so it should be noticeable but gentle: a dry rustle and a small wooden tap. Under 0.8 seconds.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/hanging_hook/`, `assets/pasture_pantry/sounds/butchers_block/`, and `assets/pasture_pantry/sounds/drying_rack/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/butchery.py`
+  - **Reference:** `sounds/block/chain/`, `sounds/dig/`, and `sounds/item/armor/`.
+  - **Done when:** Nothing about it is unpleasant, and the cleaver can't be confused with the kitchen knife.
+  - **Notes:**
+
 ## Accepted
 
 Opus moves tasks here, one line each, after checking them in the mod. Format: `- **ART-000: Name**` followed by its file paths.

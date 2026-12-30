@@ -7,13 +7,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** The food on a counter, and how far along the current piece is. */
-public class KitchenCounterBlockEntity extends ServingBlockEntity {
+/** The food on a counter, butcher's block, or hook, and how far along the current piece is. */
+public class PrepBlockEntity extends ServingBlockEntity {
 	/** Not saved: leaving halfway through costs a click or two. */
 	private int clicks;
 
-	public KitchenCounterBlockEntity(BlockPos pos, BlockState state) {
-		super(ModBlocks.COUNTER_ENTITY, pos, state);
+	public PrepBlockEntity(BlockPos pos, BlockState state) {
+		super(ModBlocks.PREP_ENTITY, pos, state);
 	}
 
 	public ItemStack food() {

@@ -4,6 +4,7 @@ import java.util.List;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModItems;
+import io.github.jaspeterson.pasturepantry.butchery.DryingRackBlockEntity;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.GrillBlockEntity;
@@ -94,6 +95,14 @@ public class TablePhotoTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			context.takeScreenshot("dairy");
 
+			game.getServer().runOnServer(server -> buildButchery(server.overworld()));
+			game.getServer().runCommand("tp @a 46 -58.4 4 180 15");
+			context.waitTicks(60);
+			context.takeScreenshot("butchery");
+			game.getServer().runCommand("tp @a 47.5 -58.4 2.6 180 25");
+			context.waitTicks(20);
+			context.takeScreenshot("drying_racks");
+
 			game.getServer().runOnServer(server -> plantField(server.overworld()));
 			game.getServer().runCommand("tp @a 23.5 -57.2 7 180 38");
 			context.waitTicks(40);
@@ -102,12 +111,18 @@ public class TablePhotoTest implements FabricClientGameTest {
 			List<Item> tools = List.of(ModBlocks.KITCHEN_COUNTER.asItem(), ModBlocks.STOCKPOT.asItem(), ModBlocks.SKILLET.asItem(),
 					ModBlocks.GRILL.asItem(), ModBlocks.BRICK_OVEN.asItem(), ModBlocks.MILLSTONE.asItem(), ModBlocks.BUTTER_CHURN.asItem(),
 					ModBlocks.CHEESE_PRESS.asItem(), ModBlocks.AGING_SHELF.asItem());
+			List<Item> butchery = List.of(ModBlocks.HANGING_HOOK.asItem(), ModBlocks.BUTCHERS_BLOCK.asItem(), ModBlocks.DRYING_RACK.asItem());
 			game.getServer().runCommand("gamemode creative @a");
 			for (int slot = 0; slot < tools.size(); slot++) {
 				game.getServer().runCommand("item replace entity @a hotbar." + slot + " with " + BuiltInRegistries.ITEM.getKey(tools.get(slot)));
 			}
 			context.waitTicks(20);
 			context.takeScreenshot("field_hotbar");
+			for (int slot = 0; slot < butchery.size(); slot++) {
+				game.getServer().runCommand("item replace entity @a hotbar." + slot + " with " + BuiltInRegistries.ITEM.getKey(butchery.get(slot)));
+			}
+			context.waitTicks(20);
+			context.takeScreenshot("butchery_hotbar");
 		}
 	}
 
@@ -176,6 +191,34 @@ public class TablePhotoTest implements FabricClientGameTest {
 		// Until the cheese has its art, cookies stand in for it.
 		shelf.setPile(0, new ItemStack(Items.COOKIE));
 		shelf.setPile(3, new ItemStack(Items.COOKIE));
+	}
+
+	/** Carcasses on hooks with and without their hides, two on butcher's blocks, and racks with and without smoke. */
+	private static void buildButchery(ServerLevel level) {
+		List<Item> hanging = List.of(ModItems.COW_CARCASS, ModItems.SHEEP_CARCASS, ModItems.SIDE_OF_BEEF, ModItems.SIDE_OF_PORK);
+		for (int x = 0; x < hanging.size(); x++) {
+			level.setBlockAndUpdate(new BlockPos(42 + x, Y + 3, 0), Blocks.SPRUCE_PLANKS.defaultBlockState());
+			fill(level, new BlockPos(42 + x, Y + 2, 0), ModBlocks.HANGING_HOOK, hanging.get(x));
+		}
+		fill(level, new BlockPos(43, Y, 0), ModBlocks.BUTCHERS_BLOCK, ModItems.SIDE_OF_BEEF);
+		fill(level, new BlockPos(44, Y, 0), ModBlocks.BUTCHERS_BLOCK, Items.AIR);
+
+		level.setBlockAndUpdate(new BlockPos(47, Y, 0), Blocks.CAMPFIRE.defaultBlockState());
+		for (int x = 47; x < 49; x++) {
+			BlockPos pos = new BlockPos(x, x == 47 ? Y + 1 : Y, 0);
+			level.setBlockAndUpdate(pos, ModBlocks.DRYING_RACK.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
+			DryingRackBlockEntity rack = (DryingRackBlockEntity) level.getBlockEntity(pos);
+			// Until the meat has its art, vanilla's stands in for it.
+			for (int spot = 0; spot < 4; spot++) {
+				ItemStack stack = new ItemStack(spot % 2 == 0 ? Items.BEEF : Items.PORKCHOP);
+				rack.put(spot, stack, DryingRackBlockEntity.recipe(level, stack).orElseThrow());
+			}
+		}
+	}
+
+	private static void fill(ServerLevel level, BlockPos pos, Block block, Item item) {
+		level.setBlockAndUpdate(pos, block.defaultBlockState().setValue(ServingBlock.FACING, Direction.SOUTH));
+		((ServingBlockEntity) level.getBlockEntity(pos)).setPile(0, new ItemStack(item));
 	}
 
 	/** A row for each crop, youngest at the back and ripe in front, with the wild plant nearest the camera. */

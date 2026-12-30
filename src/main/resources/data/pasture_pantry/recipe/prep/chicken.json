@@ -1,0 +1,19 @@
+{
+  "type": "pasture_pantry:prep",
+  "ingredient": "pasture_pantry:chicken_carcass",
+  "tool": "cleaver",
+  "clicks": 2,
+  "result": {
+    "count": 2,
+    "id": "minecraft:chicken"
+  },
+  "extras": [
+    {
+      "count": 2,
+      "id": "minecraft:feather"
+    },
+    {
+      "id": "minecraft:bone"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "pasture_pantry:baking",
+  "ingredient": "pasture_pantry:unbaked_glazed_ham",
+  "result": {
+    "count": 6,
+    "id": "pasture_pantry:glazed_ham"
+  }
+}

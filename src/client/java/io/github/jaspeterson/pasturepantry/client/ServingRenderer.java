@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlockEntity;
 
@@ -31,6 +32,8 @@ import net.minecraft.world.phys.Vec3;
 public class ServingRenderer<T extends ServingBlockEntity> implements BlockEntityRenderer<T, ServingRenderer.State> {
 	private static final int MAX_VISIBLE = 4;
 	private static final float SPRITE_THICKNESS = 1 / 16F;
+	/** How deep a carcass is from front to back in its model, which hangs upright. */
+	private static final float CARCASS_DEPTH = 8 / 16F;
 
 	private final ItemModelResolver itemModels;
 
@@ -42,6 +45,8 @@ public class ServingRenderer<T extends ServingBlockEntity> implements BlockEntit
 		private final List<Pile> piles = new ArrayList<>();
 		private ServingBlock.Layout layout;
 		private float rotation;
+		/** Whether models lie on their backs, as carcasses do on a butcher's block. */
+		private boolean onItsBack;
 	}
 
 	private record Pile(int index, int count, ItemStackRenderState item) {
@@ -58,6 +63,7 @@ public class ServingRenderer<T extends ServingBlockEntity> implements BlockEntit
 		BlockEntityRenderer.super.extractRenderState(serving, state, partialTick, camera, breakProgress);
 		state.layout = serving.layout();
 		state.rotation = -serving.getBlockState().getValue(ServingBlock.FACING).toYRot();
+		state.onItsBack = serving.getBlockState().is(ModBlocks.BUTCHERS_BLOCK);
 		state.piles.clear();
 		int seed = (int) serving.getBlockPos().asLong();
 		for (int index = 0; index < state.layout.piles(); index++) {
@@ -81,7 +87,15 @@ public class ServingRenderer<T extends ServingBlockEntity> implements BlockEntit
 				pose.pushPose();
 				pose.translate(offset(state.layout, pile.index() & 1), state.layout.surface() / 16F,
 						offset(state.layout, pile.index() >> 1));
-				layDown(pile.item(), pose, collector, state.lightCoords, state.rotation + layer * 35, scale, layer);
+				if (standing && state.onItsBack) {
+					pose.rotateDegrees(Axis.YP, state.rotation + 180);
+					pose.translate(0, CARCASS_DEPTH / 2 * scale, 0);
+					pose.rotateDegrees(Axis.XP, 90);
+					pose.scale(scale, scale, scale);
+					pile.item().submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+				} else {
+					layDown(pile.item(), pose, collector, state.lightCoords, state.rotation + layer * 35, scale, layer);
+				}
 				pose.popPose();
 			}
 		}
@@ -99,6 +113,17 @@ public class ServingRenderer<T extends ServingBlockEntity> implements BlockEntit
 			pose.translate(0, (layer + 0.5F) * SPRITE_THICKNESS * scale, 0);
 			pose.rotateDegrees(Axis.XP, -90);
 		}
+		pose.scale(scale, scale, scale);
+		item.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
+	}
+
+	/** Draws an item hanging down from the current position. */
+	static void hang(ItemStackRenderState item, PoseStack pose, SubmitNodeCollector collector, int light, float scale) {
+		if (item.usesBlockLight()) {
+			// Models are built facing north, while sprites face south.
+			pose.rotateDegrees(Axis.YP, 180);
+		}
+		pose.translate(0, -scale / 2, 0);
 		pose.scale(scale, scale, scale);
 		item.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
 	}

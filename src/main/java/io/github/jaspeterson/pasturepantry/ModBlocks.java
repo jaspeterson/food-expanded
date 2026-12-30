@@ -2,6 +2,9 @@ package io.github.jaspeterson.pasturepantry;
 
 import java.util.function.Function;
 
+import io.github.jaspeterson.pasturepantry.butchery.DryingRackBlock;
+import io.github.jaspeterson.pasturepantry.butchery.DryingRackBlockEntity;
+import io.github.jaspeterson.pasturepantry.butchery.HangingHookBlock;
 import io.github.jaspeterson.pasturepantry.farming.PantryCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.PickableCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.RiceBlock;
@@ -13,12 +16,12 @@ import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.GrillBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.GrillBlockEntity;
-import io.github.jaspeterson.pasturepantry.kitchen.KitchenCounterBlock;
-import io.github.jaspeterson.pasturepantry.kitchen.KitchenCounterBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.MachineBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.MachineBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.MillstoneBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.MillstoneBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.PrepBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.PrepBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.PrepRecipe;
 import io.github.jaspeterson.pasturepantry.kitchen.SkilletBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.SkilletBlockEntity;
@@ -53,8 +56,9 @@ public final class ModBlocks {
 			new ServingBlock.Layout(4, 8, 1, 0.42F, ServingBlock.Use.GRAB), Block.column(16, 0, 2)));
 
 	/** Where food is cut and kneaded. */
-	public static final KitchenCounterBlock KITCHEN_COUNTER = register("kitchen_counter", properties -> new KitchenCounterBlock(
-			properties.strength(2.0F, 3.0F).noOcclusion().sound(BlockSoundSets.WOOD)));
+	public static final PrepBlock KITCHEN_COUNTER = register("kitchen_counter", properties -> new PrepBlock(
+			properties.strength(2.0F, 3.0F).noOcclusion().sound(BlockSoundSets.WOOD), "kitchen_counter",
+			PrepRecipe.Tool.KNIFE, PrepRecipe.Tool.HANDS));
 
 	/** Cooks meals over a fire. */
 	public static final StockpotBlock STOCKPOT = register("stockpot", properties -> new StockpotBlock(
@@ -90,6 +94,18 @@ public final class ModBlocks {
 	public static final AgingShelfBlock AGING_SHELF = register("aging_shelf", properties -> new AgingShelfBlock(
 			properties.strength(1.5F).noOcclusion().sound(BlockSoundSets.WOOD)));
 
+	/** Where a carcass hangs to be skinned. */
+	public static final HangingHookBlock HANGING_HOOK = register("hanging_hook", properties -> new HangingHookBlock(
+			properties.strength(1.5F, 6.0F).noOcclusion().sound(BlockSoundSets.LANTERN)));
+
+	/** Where carcasses are chopped into cuts. */
+	public static final PrepBlock BUTCHERS_BLOCK = register("butchers_block", properties -> new PrepBlock(
+			properties.strength(2.0F, 3.0F).noOcclusion().sound(BlockSoundSets.WOOD), "butchers_block", PrepRecipe.Tool.CLEAVER));
+
+	/** Dries hides and jerky, and smokes meat over a campfire. */
+	public static final DryingRackBlock DRYING_RACK = register("drying_rack", properties -> new DryingRackBlock(
+			properties.strength(1.5F).noOcclusion().sound(BlockSoundSets.WOOD)));
+
 	// Crops. Their items are the seeds, in ModItems.
 	public static final Block TOMATOES = registerWithoutItem("tomatoes", properties -> new PickableCropBlock(
 			crop(properties), () -> ModItems.TOMATO_SEEDS, () -> ModItems.TOMATO));
@@ -115,9 +131,9 @@ public final class ModBlocks {
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("serving"),
 			FabricBlockEntityTypeBuilder.create(ServingBlockEntity::new, PLATE, SERVING_PLATTER).build());
 
-	public static final BlockEntityType<KitchenCounterBlockEntity> COUNTER_ENTITY = Registry.register(
+	public static final BlockEntityType<PrepBlockEntity> PREP_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("kitchen_counter"),
-			FabricBlockEntityTypeBuilder.create(KitchenCounterBlockEntity::new, KITCHEN_COUNTER).build());
+			FabricBlockEntityTypeBuilder.create(PrepBlockEntity::new, KITCHEN_COUNTER, HANGING_HOOK, BUTCHERS_BLOCK).build());
 
 	public static final BlockEntityType<StockpotBlockEntity> STOCKPOT_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("stockpot"),
@@ -147,6 +163,10 @@ public final class ModBlocks {
 	public static final BlockEntityType<AgingShelfBlockEntity> AGING_SHELF_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("aging_shelf"),
 			FabricBlockEntityTypeBuilder.create(AgingShelfBlockEntity::new, AGING_SHELF).build());
+
+	public static final BlockEntityType<DryingRackBlockEntity> DRYING_RACK_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("drying_rack"),
+			FabricBlockEntityTypeBuilder.create(DryingRackBlockEntity::new, DRYING_RACK).build());
 
 	private ModBlocks() {
 	}

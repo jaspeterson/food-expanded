@@ -1,5 +1,7 @@
 package io.github.jaspeterson.pasturepantry;
 
+import io.github.jaspeterson.pasturepantry.butchery.Carcasses;
+
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
@@ -14,12 +16,14 @@ public class PasturePantry implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModEffects.init();
+		ModComponents.init();
 		ModRecipes.init();
 		ModSounds.init();
 		ModBlocks.init();
 		ModItems.init();
 		ModTab.init();
 		ModWorldgen.init();
+		Carcasses.init();
 		LOGGER.info("Pasture & Pantry loaded");
 	}
 

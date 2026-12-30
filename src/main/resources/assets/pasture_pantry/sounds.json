@@ -329,5 +329,49 @@
         "pitch": 1.0
       }
     ]
+  },
+  "hanging_hook.hang": {
+    "subtitle": "subtitles.pasture_pantry.hanging_hook.hang",
+    "sounds": [
+      {
+        "name": "minecraft:block.chain.place",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "hanging_hook.skin": {
+    "subtitle": "subtitles.pasture_pantry.hanging_hook.skin",
+    "sounds": [
+      {
+        "name": "minecraft:entity.sheep.shear",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "butchers_block.chop": {
+    "subtitle": "subtitles.pasture_pantry.butchers_block.chop",
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.break",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "drying_rack.done": {
+    "subtitle": "subtitles.pasture_pantry.drying_rack.done",
+    "sounds": [
+      {
+        "name": "minecraft:item.armor.equip_leather",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 0.9
+      }
+    ]
   }
 }

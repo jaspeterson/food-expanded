@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "pasture_pantry:smoked_ham",
+    "minecraft:honey_bottle",
+    "minecraft:apple"
+  ],
+  "result": {
+    "id": "pasture_pantry:unbaked_glazed_ham"
+  }
+}

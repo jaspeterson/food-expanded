@@ -30,6 +30,10 @@ public final class ModItems {
 	public static final Item KITCHEN_KNIFE = register("kitchen_knife", Item::new,
 			new Item.Properties().sword(ToolMaterial.IRON, 1.0F, -2.0F));
 
+	/** Slower than a knife but heavier. Animals killed with it leave a carcass. */
+	public static final Item CLEAVER = register("cleaver", Item::new,
+			new Item.Properties().sword(ToolMaterial.IRON, 4.0F, -3.0F));
+
 	// Crops and seeds
 	public static final Item TOMATO = register("tomato", Item::new, produce(2, 0.3F));
 	public static final Item TOMATO_SEEDS = registerSeed("tomato_seeds", ModBlocks.TOMATOES, seed());
@@ -68,6 +72,27 @@ public final class ModItems {
 	public static final Item FRESH_CHEESE = register("fresh_cheese", Item::new, new Item.Properties().food(food(3, 0.6F)));
 	public static final Item AGED_CHEESE = register("aged_cheese", Item::new, new Item.Properties().food(food(5, 0.8F)));
 
+	// Butchery
+	public static final Item COW_CARCASS = register("cow_carcass", Item::new, carcass());
+	public static final Item PIG_CARCASS = register("pig_carcass", Item::new, carcass());
+	public static final Item SHEEP_CARCASS = register("sheep_carcass", Item::new, carcass());
+	public static final Item CHICKEN_CARCASS = register("chicken_carcass", Item::new, carcass());
+	public static final Item RABBIT_CARCASS = register("rabbit_carcass", Item::new, carcass());
+	public static final Item SIDE_OF_BEEF = register("side_of_beef", Item::new, carcass());
+	public static final Item SIDE_OF_PORK = register("side_of_pork", Item::new, carcass());
+	public static final Item SIDE_OF_LAMB = register("side_of_lamb", Item::new, carcass());
+	/** Dries into leather. */
+	public static final Item RAW_HIDE = register("raw_hide", Item::new, new Item.Properties());
+	public static final Item ANIMAL_FAT = register("animal_fat", Item::new, new Item.Properties());
+	/** Greases a skillet as well as oil. */
+	public static final Item LARD = register("lard", Item::new, new Item.Properties());
+	public static final Item RAW_RIBS = register("raw_ribs", Item::new, new Item.Properties().food(food(3, 0.3F)));
+	public static final Item PORK_BELLY = register("pork_belly", Item::new, new Item.Properties().food(food(3, 0.3F)));
+	public static final Item RAW_HAM = register("raw_ham", Item::new, new Item.Properties().stacksTo(16));
+	public static final Item RAW_SAUSAGE = register("raw_sausage", Item::new, new Item.Properties().food(food(2, 0.3F)));
+	public static final Item SMOKED_HAM = register("smoked_ham", Item::new, new Item.Properties().stacksTo(16));
+	public static final Item UNBAKED_GLAZED_HAM = register("unbaked_glazed_ham", Item::new, new Item.Properties().stacksTo(16));
+
 	// Meals, served in a bowl
 	public static final Item REEF_PAELLA = registerDish("reef_paella", bowl(food(14, 0.7F), eat(hearty(5))));
 	public static final Item RABBIT_RAGU = registerDish("rabbit_ragu", bowl(food(14, 0.7F), eat(hearty(5))));
@@ -76,9 +101,14 @@ public final class ModItems {
 	public static final Item BAMBOO_PORK_STIR_FRY = registerDish("bamboo_pork_stir_fry", bowl(food(12, 0.7F), eat(hearty(3))));
 	public static final Item BORSCHT = registerDish("borscht", bowl(food(12, 0.7F), eat(hearty(3))));
 
+	public static final Item BONE_BROTH = registerDish("bone_broth", bowl(food(6, 0.8F),
+			eat(effect(MobEffects.REGENERATION, 200))));
 	public static final Item SUNDAY_ROAST = registerDish("sunday_roast", bowl(food(14, 0.7F), eat(hearty(5))));
 	public static final Item HARVEST_POT_PIE = registerDish("harvest_pot_pie",
 			new Item.Properties().food(food(12, 0.7F), eat(hearty(3))));
+
+	/** A thick slice. One ham makes enough for the whole table. */
+	public static final Item GLAZED_HAM = registerDish("glazed_ham", new Item.Properties().food(food(12, 0.7F), eat(hearty(3))));
 
 	// Snacks, eaten by hand
 	public static final Item GARDEN_SKEWER = registerDish("garden_skewer",
@@ -90,6 +120,20 @@ public final class ModItems {
 
 	public static final Item GRILLED_CHEESE = registerDish("grilled_cheese", new Item.Properties().food(food(8, 0.7F)));
 	public static final Item GARDEN_PIZZA = registerDish("garden_pizza", new Item.Properties().food(food(9, 0.7F)));
+
+	public static final Item BACON_AND_EGGS = registerDish("bacon_and_eggs", new Item.Properties().food(food(10, 0.7F)));
+	public static final Item SAUSAGE_HASH = registerDish("sausage_hash", new Item.Properties().food(food(10, 0.7F)));
+	public static final Item GRILLED_RIBS = registerDish("grilled_ribs",
+			new Item.Properties().food(food(9, 0.8F)).usingConvertsTo(Items.BONE));
+	public static final Item SMOKED_SAUSAGE = registerDish("smoked_sausage", new Item.Properties().food(food(8, 0.8F)));
+	public static final Item SAUSAGE = registerDish("sausage", new Item.Properties().food(food(6, 0.7F)));
+	public static final Item HAM_SLICE = registerDish("ham_slice", new Item.Properties().food(food(5, 0.8F)));
+	/** Smoked, but better once it is fried. */
+	public static final Item BACON = registerDish("bacon", new Item.Properties().food(food(3, 0.6F)));
+	public static final Item CRISPY_BACON = registerDish("crispy_bacon", new Item.Properties().food(food(5, 0.8F)));
+	/** Quick to eat on the road. */
+	public static final Item JERKY = registerDish("jerky", new Item.Properties().food(food(4, 0.8F),
+			Consumables.defaultFood().consumeSeconds(0.8F).build()));
 
 	// Sweets and drinks
 	public static final Item APPLE_BERRY_COBBLER = registerDish("apple_berry_cobbler", bowl(food(7, 0.5F),
@@ -122,6 +166,10 @@ public final class ModItems {
 	/** An item that plants a crop. */
 	private static Item registerSeed(String name, Block crop, Item.Properties properties) {
 		return register(name, seedProperties -> new BlockItem(crop, seedProperties), properties.useItemDescriptionPrefix());
+	}
+
+	private static Item.Properties carcass() {
+		return new Item.Properties().stacksTo(16);
 	}
 
 	private static Item.Properties seed() {

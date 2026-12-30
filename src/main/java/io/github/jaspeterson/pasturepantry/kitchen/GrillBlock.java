@@ -38,10 +38,6 @@ public class GrillBlock extends CookwareBlock {
 		return level.isClientSide() ? null : createTickerHelper(type, ModBlocks.GRILL_ENTITY, GrillBlockEntity::serverTick);
 	}
 
-	private static int spotAt(BlockHitResult hit, BlockPos pos) {
-		return (hit.getLocation().x - pos.getX() >= 0.5 ? 1 : 0) + (hit.getLocation().z - pos.getZ() >= 0.5 ? 2 : 0);
-	}
-
 	@Override
 	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
 			InteractionHand hand, BlockHitResult hit) {
@@ -49,7 +45,7 @@ public class GrillBlock extends CookwareBlock {
 			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		}
 		// Food that is waiting comes first, whatever is in hand.
-		int aimed = spotAt(hit, pos);
+		int aimed = SpotCookingBlockEntity.spotAt(hit, pos);
 		if (grill.findUnflipped(aimed) >= 0 || grill.findDone(aimed) == aimed) {
 			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		}
@@ -78,7 +74,7 @@ public class GrillBlock extends CookwareBlock {
 			return InteractionResult.SUCCESS;
 		}
 
-		int aimed = spotAt(hit, pos);
+		int aimed = SpotCookingBlockEntity.spotAt(hit, pos);
 		if (player.isSecondaryUseActive()) {
 			ItemStack taken = grill.takeRaw(aimed);
 			if (!taken.isEmpty()) {

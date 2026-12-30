@@ -25,6 +25,8 @@ A cozy farming and cooking mod that follows food the whole way: raising animals 
 | Burning food | Never happens. Overcooked food is plain and has no bonus. |
 | Flour | Required for dough. It is ground in a millstone. |
 | Bread | Baked from dough in a brick oven, on a campfire or grill, or in a furnace or smoker. |
+| Butchery | Never gory. Carcasses are neat bundles tied with string, with no heads, faces, or blood. |
+| Smoked food | Made on a drying rack over a campfire. Our block isn't called a smoker, because vanilla has one. |
 | Placeable food | A core feature. Almost anything can go on a plate, and shared dishes can be grabbed from. |
 | Hot drinks | No coffee anywhere in the mod: no coffee items, ingredients, names (latte, mocha, espresso), or art. Use hot chocolate instead. |
 | Code, design, planning | Opus |
@@ -63,12 +65,12 @@ Sneaking with empty hands takes back the last ingredient until it has been stirr
 
 **Skillet.** It goes over the same fires as the stockpot.
 
-1. If you like, grease it with cooking oil. One bottle lasts for four rounds of cooking, and the bottle comes back. Butter works too, and lasts for eight.
+1. If you like, grease it with cooking oil. One bottle lasts for four rounds of cooking, and the bottle comes back. Lard is as good as oil. Butter works too, and lasts for eight.
 2. Add food one piece at a time. Simple foods, such as steak, fry up to four at once. Adding or taking back a piece starts that side over.
 3. After 8 seconds it spits and steams, and waits to be flipped with a click. Flipping within 4 seconds in a greased pan makes the food golden brown: 2 more hunger and a quarter more saturation. A late flip or a dry pan gives plain food.
 4. After 8 more seconds it is ready. Click to take it all.
 
-Flipping and taking food work with anything in hand except oil and butter. Sneaking with empty hands takes back the last piece until the flip. A comparator reads 7 when it is time to flip and 15 when the food is ready.
+Flipping and taking food work with anything in hand except oil, lard, and butter. Sneaking with empty hands takes back the last piece until the flip. A comparator reads 7 when it is time to flip and 15 when the food is ready.
 
 **Grill.** It goes over the same fires, and cooks anything a campfire can, including food from other mods. It holds four pieces, and each is on its own: click a spot to put food there, click the piece to flip it, and click again to take it. A side takes a quarter of the campfire's time, which is 7.5 seconds for most food. Flipping within 4 seconds makes it Flame-Grilled, worth the same as golden brown. It needs no oil.
 
@@ -89,6 +91,14 @@ An adult animal can do the work. Lead it to the millstone and click, as with a f
 Hoppers fill all three from above and empty them from below. A comparator reads how much is finished.
 
 **Aging shelf.** Holds four wheels of cheese, and can be stacked. A fresh wheel is aged after one day, even while nobody is near.
+
+**Cleaver.** A cow, mooshroom, pig, sheep, chicken, or rabbit killed with a cleaver drops its carcass instead of the usual meat, leather, wool, and feathers. Anything else it drops, such as a rabbit's foot, still drops. Killing them any other way doesn't change. Young animals drop nothing, as always.
+
+**Hanging hook.** It hangs from a ceiling and holds one carcass of a cow, pig, or sheep. Use a knife on it four times to take off the hide or wool. What is left stays on the hook until you take it down with an empty hand.
+
+**Butcher's block.** Works like the kitchen counter, but with a cleaver. It takes skinned sides, and whole chickens and rabbits. A carcass always gives more than a normal kill would on average, to make the extra work worth it.
+
+**Drying rack.** Hang up four things, and take each one down when it is ready. Hides and jerky dry anywhere in 5 minutes. Ham, bacon, and sausages need smoke from a lit campfire up to four blocks below, and take 2 minutes. Smoke passes through other racks, so they can be stacked, but not through solid blocks. An empty hand says how long is left or what is missing. Sneaking takes back something that isn't ready. A comparator reads 15 when something is.
 
 ## Content
 
@@ -119,6 +129,10 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Butter Churn | Stick and 5 planks | Churning | ART-041 | in progress |
 | Cheese Press | Iron ingot and 7 planks | Pressing | ART-042 | in progress |
 | Aging Shelf | 2 sticks over 3 wooden slabs | Aging | ART-043 | in progress |
+| Cleaver | 2 iron ingots over a stick | Butchering | ART-053 | in progress |
+| Hanging Hook | Any chain over an iron ingot | Skinning | ART-054 | in progress |
+| Butcher's Block | 2 logs over 2 planks | Chopping carcasses | ART-055 | in progress |
+| Drying Rack | 5 sticks and 2 string | Drying and smoking | ART-056 | in progress |
 
 ### Crops
 
@@ -191,3 +205,26 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Garden Pizza | ART-051 | in progress |
 | Harvest Pot Pie | ART-049 | in progress |
 | Sunday Roast | ART-050 | in progress |
+| Cow, Pig, and Sheep Carcass | ART-057 | in progress |
+| Side of Beef, Pork, and Lamb | ART-058 | in progress |
+| Chicken and Rabbit Carcass | ART-059 | in progress |
+| Raw Hide | ART-060 | in progress |
+| Animal Fat | ART-060 | in progress |
+| Lard | ART-060 | in progress |
+| Raw Ribs | ART-061 | in progress |
+| Grilled Ribs | ART-061 | in progress |
+| Pork Belly | ART-062 | in progress |
+| Bacon | ART-062 | in progress |
+| Crispy Bacon | ART-062 | in progress |
+| Raw Ham | ART-063 | in progress |
+| Smoked Ham | ART-063 | in progress |
+| Ham Slice | ART-063 | in progress |
+| Raw Sausage | ART-064 | in progress |
+| Sausage | ART-064 | in progress |
+| Smoked Sausage | ART-064 | in progress |
+| Jerky | ART-065 | in progress |
+| Unbaked Glazed Ham | ART-066 | in progress |
+| Glazed Ham | ART-066 | in progress |
+| Bacon and Eggs | ART-067 | in progress |
+| Bone Broth | ART-068 | in progress |
+| Sausage Hash | ART-069 | in progress |

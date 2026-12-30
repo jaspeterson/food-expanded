@@ -9,6 +9,12 @@ public final class ModTags {
 	/** Tools that cut food on a kitchen counter. Includes other mods' knives. */
 	public static final TagKey<Item> KNIVES = TagKey.create(Registries.ITEM, PasturePantry.id("knives"));
 
+	/** Tools that take whole carcasses and chop them on a butcher's block. */
+	public static final TagKey<Item> CLEAVERS = TagKey.create(Registries.ITEM, PasturePantry.id("cleavers"));
+
+	/** What animals usually drop that stays on the carcass instead. */
+	public static final TagKey<Item> CARCASS_PARTS = TagKey.create(Registries.ITEM, PasturePantry.id("carcass_parts"));
+
 	/** Oil, butter, and other fats that grease a skillet. */
 	public static final TagKey<Item> COOKING_FATS = TagKey.create(Registries.ITEM, PasturePantry.id("cooking_fats"));
 

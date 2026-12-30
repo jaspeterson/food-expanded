@@ -1,0 +1,11 @@
+{
+  "type": "pasture_pantry:stockpot",
+  "ingredients": [
+    "pasture_pantry:animal_fat",
+    "pasture_pantry:animal_fat"
+  ],
+  "result": {
+    "count": 3,
+    "id": "pasture_pantry:lard"
+  }
+}

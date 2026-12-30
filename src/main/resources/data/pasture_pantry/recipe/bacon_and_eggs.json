@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "pasture_pantry:crispy_bacon",
+    "pasture_pantry:crispy_bacon",
+    "pasture_pantry:fried_egg",
+    "minecraft:bread"
+  ],
+  "result": {
+    "id": "pasture_pantry:bacon_and_eggs"
+  }
+}

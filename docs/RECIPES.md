@@ -20,18 +20,52 @@ Every food in Pasture & Pantry, and how it is made.
 | Bamboo Pork Stir-Fry (×2) | Stockpot, served in a bowl | Raw porkchop, bamboo, carrot, dried kelp, garlic | 12 | 0.7 | Hearty 3:00 |
 | Borscht (×2) | Stockpot, served in a bowl | Beetroot, cabbage, potato, raw mutton | 12 | 0.7 | Hearty 3:00 |
 | Harvest Pot Pie | Brick oven | Unbaked Pot Pie | 12 | 0.7 | Hearty 3:00 |
+| Glazed Ham (×6) | Brick oven | Unbaked Glazed Ham | 12 | 0.7 | Hearty 3:00 |
+| Bone Broth (×3) | Stockpot, served in a bowl | 2 bones, carrot, onion, garlic | 6 | 0.8 | Regeneration 0:10 |
 
 ## Snacks
 
 | Food | Made in | Ingredients | Hunger | Saturation |
 | --- | --- | --- | --- | --- |
 | Cactus Beef Wrap | Crafting | Bread, cooked beef, cactus, tomato | 10 | 0.7 |
+| Bacon and Eggs | Crafting | 2 crispy bacon, fried egg, bread | 10 | 0.7 |
+| Sausage Hash (×2) | Skillet | Smoked sausage, potato, cabbage, onion | 10 | 0.7 |
 | Garden Pizza | Brick oven | Unbaked Pizza | 9 | 0.7 |
+| Grilled Ribs | Grill, campfire, furnace, or smoker | Raw Ribs. Leaves a bone. | 9 | 0.8 |
 | Garden Skewer | Grill or campfire | Raw Garden Skewer | 8 | 0.7 |
 | Grilled Cheese (×2) | Skillet | 2 bread, any cheese | 8 | 0.7 |
 | Potato Pancakes (×4) | Skillet | 2 potatoes, any egg, onion | 7 | 0.6 |
 | Roasted Corn | Grill, campfire, furnace, or smoker | Corn | 6 | 0.6 |
 | Fried Egg | Skillet | Any egg | 5 | 0.6 |
+
+## Meat
+
+Killing an animal with a cleaver gives its carcass. Big ones are skinned on a hanging hook, and then everything is chopped on a butcher's block.
+
+| Start with | Where | You get |
+| --- | --- | --- |
+| Cow Carcass | Hanging hook, 4 cuts with a knife | Side of Beef, 2 raw hides |
+| Pig Carcass | Hanging hook, 4 cuts with a knife | Side of Pork, raw hide |
+| Sheep Carcass | Hanging hook, 4 cuts with a knife | Side of Lamb, and 2 wool in the sheep's color. A sheared sheep gives a raw hide instead. |
+| Side of Beef | Butcher's block, 5 chops with a cleaver | 3 raw beef, 2 raw ribs, 2 animal fat, 2 bones |
+| Side of Pork | Butcher's block, 5 chops with a cleaver | 2 raw porkchops, raw ham, 2 pork belly, 2 animal fat, bone |
+| Side of Lamb | Butcher's block, 4 chops with a cleaver | 3 raw mutton, animal fat, bone |
+| Chicken Carcass | Butcher's block, 2 chops with a cleaver | 2 raw chicken, 2 feathers, bone |
+| Rabbit Carcass | Butcher's block, 2 chops with a cleaver | 2 raw rabbit, rabbit hide, bone |
+
+| Food | Made in | Ingredients | Hunger | Saturation |
+| --- | --- | --- | --- | --- |
+| Smoked Sausage | Drying rack over a campfire, 2 minutes | Raw Sausage | 8 | 0.8 |
+| Sausage | Skillet, grill, campfire, furnace, or smoker | Raw Sausage | 6 | 0.7 |
+| Crispy Bacon | Skillet, grill, campfire, furnace, or smoker | Bacon | 5 | 0.8 |
+| Ham Slice (×4) | Counter, 4 cuts with a knife | Smoked Ham | 5 | 0.8 |
+| Jerky (×2) | Drying rack, 5 minutes | Raw beef, porkchop, mutton, or rabbit. Quick to eat. | 4 | 0.8 |
+| Bacon (×2) | Drying rack over a campfire, 2 minutes | Pork Belly | 3 | 0.6 |
+| Raw Ribs | Butcher's block | Side of Beef | 3 | 0.3 |
+| Pork Belly | Butcher's block | Side of Pork | 3 | 0.3 |
+| Raw Sausage (×3) | Crafting | Raw porkchop, animal fat, garlic | 2 | 0.3 |
+| Raw Ham | Butcher's block | Side of Pork | not eaten | |
+| Smoked Ham | Drying rack over a campfire, 2 minutes | Raw Ham | not eaten | |
 
 ## Sweets and drinks
 
@@ -60,9 +94,10 @@ These are put together at a crafting table, then cooked into the food they are n
 | --- | --- |
 | Raw Garden Skewer (×2) | Any raw meat, onion, tomato, 2 sticks |
 | Unbaked Cobbler (×2) | Apple, any berry, wheat dough, honey bottle, 2 bowls |
+| Unbaked Glazed Ham | Smoked ham, honey bottle, apple |
 | Unbaked Pizza (×2) | Wheat dough, tomato, any cheese, garlic |
 | Unbaked Pot Pie (×2) | Wheat dough, raw chicken, carrot, potato, onion |
-| Uncooked Roast (×2) | Raw mutton, potato, carrot, onion, cooking oil or butter, 2 bowls |
+| Uncooked Roast (×2) | Raw mutton, potato, carrot, onion, cooking oil, butter, or lard, 2 bowls |
 
 ## Basic ingredients
 
@@ -72,6 +107,7 @@ These are put together at a crafting table, then cooked into the food they are n
 | Wheat Dough | Counter, 4 kneads by hand | 2 flour | not eaten | |
 | Raw Pasta (×2) | Counter, 3 cuts with a knife | Wheat dough | not eaten | |
 | Cooking Oil (×3) | Stockpot, served in a glass bottle | 2 sunflowers | not eaten | |
+| Lard (×3) | Stockpot | 2 animal fat | not eaten | |
 | Pumpkin Slice (×4) | Counter, 4 cuts with a knife | Pumpkin | 2 | 0.3 |
 | Corn Kernels (×2) | Counter, 2 cuts with a knife | Corn | not eaten | |
 
@@ -99,6 +135,7 @@ Their hunger and saturation are the same as always.
 | Baked Potato | Brick oven or grill | Still works |
 | Dried Kelp | Grill | Still works |
 | Melon Slice (×9) | Counter, 4 cuts with a knife on a melon | Still works |
+| Leather | Drying rack, 5 minutes, from a raw hide | Still works |
 | Sugar (×2) | Millstone, 4 turns on sugar cane | Still works, but makes 1 |
 | Bone Meal (×4) | Millstone, 4 turns on a bone | Still works, but makes 3 |
 
@@ -107,7 +144,7 @@ Their hunger and saturation are the same as always.
 | Where | What to do | Bonus |
 | --- | --- | --- |
 | Stockpot | Stir within 5 seconds of a hard boil | One extra serving |
-| Skillet | Flip within 4 seconds, with oil or butter in the pan | Golden Brown: 2 more hunger and a quarter more saturation |
+| Skillet | Flip within 4 seconds, with oil, lard, or butter in the pan | Golden Brown: 2 more hunger and a quarter more saturation |
 | Grill | Flip within 4 seconds | Flame-Grilled: the same as Golden Brown |
 | Brick oven | Take the food out within 6 seconds of it sparkling | Golden Brown |
 

@@ -17,7 +17,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.phys.Vec3;
 
-/** Draws the four pieces of food on a grill or in an oven. */
+/** Draws the four pieces of food on a grill, in an oven, or on a drying rack. */
 public class SpotRenderer<T extends SpotCookingBlockEntity> implements BlockEntityRenderer<T, SpotRenderer.State> {
 	private static final float FLIP_TICKS = 10;
 	private static final float FLIP_HEIGHT = 0.5F;
@@ -25,15 +25,18 @@ public class SpotRenderer<T extends SpotCookingBlockEntity> implements BlockEnti
 	/**
 	 * Where the food goes, in blocks.
 	 *
-	 * @param surface the height it rests on
+	 * @param surface the height it rests on, or hangs from
 	 * @param spread  how far each piece is from the middle of the group
 	 * @param forward how far the group is moved toward the front of the block
 	 * @param turns   whether the spots turn with the block. If not, they stay under the same part of the crosshair.
 	 * @param flips   whether pieces hop when they turn cooked
+	 * @param hangs   whether pieces hang upright instead of lying down
 	 */
-	public record Layout(float surface, float spread, float forward, float scale, boolean turns, boolean flips) {
-		public static final Layout GRILL = new Layout(2 / 16F, 0.22F, 0, 0.4F, false, true);
-		public static final Layout OVEN = new Layout(6 / 16F, 0.18F, 0.14F, 0.34F, true, false);
+	public record Layout(float surface, float spread, float forward, float scale, boolean turns, boolean flips,
+			boolean hangs) {
+		public static final Layout GRILL = new Layout(2 / 16F, 0.22F, 0, 0.4F, false, true, false);
+		public static final Layout OVEN = new Layout(6 / 16F, 0.18F, 0.14F, 0.34F, true, false, false);
+		public static final Layout RACK = new Layout(13 / 16F, 0.2F, 0, 0.5F, false, false, true);
 	}
 
 	private final ItemModelResolver itemModels;
@@ -88,8 +91,12 @@ public class SpotRenderer<T extends SpotCookingBlockEntity> implements BlockEnti
 			if (!this.layout.turns()) {
 				pose.rotateDegrees(Axis.YP, state.rotation);
 			}
-			pose.rotateDegrees(Axis.XP, 180 * (1 - state.flip[spot]));
-			ServingRenderer.layDown(state.food[spot], pose, collector, state.lightCoords, 0, this.layout.scale(), 0);
+			if (this.layout.hangs()) {
+				ServingRenderer.hang(state.food[spot], pose, collector, state.lightCoords, this.layout.scale());
+			} else {
+				pose.rotateDegrees(Axis.XP, 180 * (1 - state.flip[spot]));
+				ServingRenderer.layDown(state.food[spot], pose, collector, state.lightCoords, 0, this.layout.scale(), 0);
+			}
 			pose.popPose();
 		}
 	}

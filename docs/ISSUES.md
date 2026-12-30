@@ -12,6 +12,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 2 | Breaking a brick oven while the bread is golden drops plain bread. | Apply the bonus to what drops. |
 | 3 | Clicking a full grill with more food does nothing and doesn't say why. The oven says there is no room. | Add a message. |
 | 4 | The grill says "A perfect flip!" even for things that can't get the bonus because they aren't eaten. This could only come up with another mod's campfire recipe. | Only say so for food. |
+| 33 | Looting and Fire Aspect on a cleaver do nothing for carcasses. There is always one, and it is always raw. | Let Looting add an extra cut when it is chopped. |
 
 ## Clunky
 
@@ -29,6 +30,8 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 14 | Hoppers work with the millstone, churn, and press, but not with the stockpot, skillet, grill, oven, or shelf. | Decide whether cooking should be automatic at all. |
 | 15 | Golden Brown and Flame-Grilled food doesn't stack with plain food, which can fill up an inventory. | Accept it, or make the bonus an effect given when the food is taken. |
 | 16 | Cheese curds come out of the stockpot one click at a time. | Take them all at once when no bowl is needed. |
+| 34 | Ham, bacon, and sausages only smoke while somebody is near enough to keep the area loaded, but cheese ages without that. | Make the rack remember the time, like the aging shelf. |
+| 35 | A plain click on a drying rack takes the nearest finished piece, which may not be the one you aimed at. The grill does the same. | Only take the piece aimed at. |
 
 ## Looks out of place
 
@@ -38,6 +41,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 18 | The lead comes out of the middle of the millstone, and its knot is hidden inside the stone. | Draw the knot on the outside, or design the model around it. |
 | 19 | Nether brick fences probably connect to a millstone, because it counts as a fence so that leads can be tied to it. Not checked in game. | Tie leads in our own code instead. |
 | 20 | The inventory picture of Apple Berry Cobbler has no ice cream, but the placed one was redesigned. | Ask Astra for a matching sprite. |
+| 36 | A chicken or rabbit carcass lies flat on the butcher's block, but the big ones are solid. | Give them models too. |
 
 ## Balance and early game
 
@@ -49,6 +53,9 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 24 | The millstone gives twice the sugar from sugar cane and more bone meal from bones. This might be too generous with an animal and hoppers. | Lower the amounts. |
 | 25 | Rice can't be eaten or cooked by itself, though it is a main crop. | A simple bowl of rice. |
 | 26 | Aged cheese isn't needed for any dish. Fresh cheese works just as well everywhere. | A dish that needs aged cheese. |
+| 37 | Cow and pig hides give more leather than a normal kill: two for each cow, and one for each pig, which normally has none. | Two hides for one leather. |
+| 38 | Lard is easy to get and as good as cooking oil, which makes oil even less useful (see 23). | Settle it together with 23. |
+| 39 | Smoking needs no attention and has no bonus for good timing, unlike the skillet, grill, and oven. | Leave it as the relaxed way to cook, or add a small bonus. |
 
 ## Not tested
 
@@ -60,6 +67,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 30 | How the timing feels in real play. The tests skip ahead, so nobody has judged whether the flips and stirs are too fast or too slow. | Cook a few meals. |
 | 31 | Other food mods installed next to ours, such as whether their tomatoes and flour work in our recipes. | Try it with one or two. |
 | 32 | How the sounds feel together. They were vanilla stand-ins picked by name, and neither Opus nor Astra can listen the way a person can. | Listen in the gallery and in the game. |
+| 40 | Animals killed with a cleaver by something other than a direct hit, such as sweeping or thorns, and animals from other mods. | Try it in the game. |
 
 ## Settled
 

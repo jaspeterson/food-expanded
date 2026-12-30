@@ -41,6 +41,10 @@ public final class ModSounds {
 	public static final SoundEvent MILLSTONE_TURN = register("millstone.turn");
 	public static final SoundEvent CHURN_STROKE = register("butter_churn.stroke");
 	public static final SoundEvent PRESS_TURN = register("cheese_press.turn");
+	public static final SoundEvent HOOK_HANG = register("hanging_hook.hang");
+	public static final SoundEvent HOOK_SKIN = register("hanging_hook.skin");
+	public static final SoundEvent BUTCHER_CHOP = register("butchers_block.chop");
+	public static final SoundEvent DRYING_DONE = register("drying_rack.done");
 	public static final SoundEvent CROP_PICK = register("crop.pick");
 
 	/** How much the pitch varies, so that repeated sounds don't get tiring. */

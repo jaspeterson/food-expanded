@@ -1,0 +1,9 @@
+{
+  "type": "pasture_pantry:skillet",
+  "ingredients": [
+    "pasture_pantry:bacon"
+  ],
+  "result": {
+    "id": "pasture_pantry:crispy_bacon"
+  }
+}

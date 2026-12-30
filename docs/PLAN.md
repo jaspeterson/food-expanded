@@ -47,12 +47,14 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [ ] Art for all of it.
 - [ ] Our own sounds for everything built so far. Vanilla sounds stand in until then.
 
-### 4. Butchery
+### 4. Butchery (waiting for art)
 
-- [ ] A cleaver gives a carcass instead of the usual drops. Kills without one don't change.
-- [ ] Hanging hook and butcher's block: each cut is made with the right knife. Never gory.
-- [ ] Cuts, fat, bones, and hides, with a use for each.
-- [ ] Smoker and drying rack: ham, bacon, sausage, jerky.
+- [x] **Cleaver.** Gives a carcass instead of the usual drops. Kills without one don't change.
+- [x] **Hanging hook and butcher's block.** A knife takes off the hide, and a cleaver makes the cuts. Never gory.
+- [x] **A use for everything.** Ribs for the grill, fat for lard and sausages, bones for broth, and hides for leather.
+- [x] **Drying rack.** Dries jerky and hides anywhere, and smokes ham, bacon, and sausages over a campfire.
+- [x] **Dishes.** Grilled Ribs, Bacon and Eggs, Sausage Hash, Bone Broth, and a Glazed Ham to share.
+- [ ] Art and sounds for all of it.
 
 ### 5. The pasture
 

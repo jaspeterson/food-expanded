@@ -2,7 +2,7 @@ package io.github.jaspeterson.pasturepantry.test;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModItems;
-import io.github.jaspeterson.pasturepantry.kitchen.KitchenCounterBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.PrepBlockEntity;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
@@ -18,7 +18,7 @@ public class CounterTest {
 
 	@GameTest
 	public void knifeCutsOnePieceAtATime(GameTestHelper helper) {
-		KitchenCounterBlockEntity counter = place(helper);
+		PrepBlockEntity counter = place(helper);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		Hands.hold(player, Items.PUMPKIN, 3);
 		Hands.click(helper, player, COUNTER);
@@ -38,7 +38,7 @@ public class CounterTest {
 
 	@GameTest
 	public void handsKneadDoughAndTakeFoodBack(GameTestHelper helper) {
-		KitchenCounterBlockEntity counter = place(helper);
+		PrepBlockEntity counter = place(helper);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		Hands.hold(player, ModItems.FLOUR, 3);
 		Hands.click(helper, player, COUNTER);
@@ -61,7 +61,7 @@ public class CounterTest {
 
 	@GameTest
 	public void otherThingsGoOnTop(GameTestHelper helper) {
-		KitchenCounterBlockEntity counter = place(helper);
+		PrepBlockEntity counter = place(helper);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		Hands.hold(player, ModBlocks.PLATE, 1);
 		Hands.click(helper, player, COUNTER);
@@ -70,8 +70,8 @@ public class CounterTest {
 		helper.succeed();
 	}
 
-	private static KitchenCounterBlockEntity place(GameTestHelper helper) {
+	private static PrepBlockEntity place(GameTestHelper helper) {
 		helper.setBlock(COUNTER, ModBlocks.KITCHEN_COUNTER);
-		return helper.getBlockEntity(COUNTER, KitchenCounterBlockEntity.class);
+		return helper.getBlockEntity(COUNTER, PrepBlockEntity.class);
 	}
 }
