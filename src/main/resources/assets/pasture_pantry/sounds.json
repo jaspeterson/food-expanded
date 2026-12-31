@@ -3,10 +3,20 @@
     "subtitle": "subtitles.pasture_pantry.kitchen.put",
     "sounds": [
       {
-        "name": "minecraft:entity.item_frame.add_item",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.1
+        "name": "pasture_pantry:kitchen/put1",
+        "volume": 0.175
+      },
+      {
+        "name": "pasture_pantry:kitchen/put2",
+        "volume": 0.175
+      },
+      {
+        "name": "pasture_pantry:kitchen/put3",
+        "volume": 0.175
+      },
+      {
+        "name": "pasture_pantry:kitchen/put4",
+        "volume": 0.175
       }
     ]
   },
@@ -14,10 +24,20 @@
     "subtitle": "subtitles.pasture_pantry.kitchen.take",
     "sounds": [
       {
-        "name": "minecraft:entity.item_frame.remove_item",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.1
+        "name": "pasture_pantry:kitchen/take1",
+        "volume": 0.14
+      },
+      {
+        "name": "pasture_pantry:kitchen/take2",
+        "volume": 0.14
+      },
+      {
+        "name": "pasture_pantry:kitchen/take3",
+        "volume": 0.14
+      },
+      {
+        "name": "pasture_pantry:kitchen/take4",
+        "volume": 0.14
       }
     ]
   },
@@ -25,10 +45,16 @@
     "subtitle": "subtitles.pasture_pantry.kitchen.perfect",
     "sounds": [
       {
-        "name": "minecraft:entity.experience_orb.pickup",
-        "type": "event",
-        "volume": 0.3,
-        "pitch": 1.2
+        "name": "pasture_pantry:kitchen/perfect1",
+        "volume": 0.13
+      },
+      {
+        "name": "pasture_pantry:kitchen/perfect2",
+        "volume": 0.13
+      },
+      {
+        "name": "pasture_pantry:kitchen/perfect3",
+        "volume": 0.13
       }
     ]
   },
@@ -36,10 +62,24 @@
     "subtitle": "subtitles.pasture_pantry.kitchen_counter.cut",
     "sounds": [
       {
-        "name": "minecraft:block.pumpkin.carve",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 1.3
+        "name": "pasture_pantry:kitchen_counter/cut1",
+        "volume": 0.29
+      },
+      {
+        "name": "pasture_pantry:kitchen_counter/cut2",
+        "volume": 0.29
+      },
+      {
+        "name": "pasture_pantry:kitchen_counter/cut3",
+        "volume": 0.29
+      },
+      {
+        "name": "pasture_pantry:kitchen_counter/cut4",
+        "volume": 0.29
+      },
+      {
+        "name": "pasture_pantry:kitchen_counter/cut5",
+        "volume": 0.29
       }
     ]
   },
@@ -47,10 +87,20 @@
     "subtitle": "subtitles.pasture_pantry.kitchen_counter.knead",
     "sounds": [
       {
-        "name": "minecraft:block.honey_block.slide",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 1.0
+        "name": "pasture_pantry:kitchen_counter/knead1",
+        "volume": 0.215
+      },
+      {
+        "name": "pasture_pantry:kitchen_counter/knead2",
+        "volume": 0.215
+      },
+      {
+        "name": "pasture_pantry:kitchen_counter/knead3",
+        "volume": 0.215
+      },
+      {
+        "name": "pasture_pantry:kitchen_counter/knead4",
+        "volume": 0.215
       }
     ]
   },
@@ -58,10 +108,16 @@
     "subtitle": "subtitles.pasture_pantry.stockpot.add",
     "sounds": [
       {
-        "name": "minecraft:entity.generic.splash",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.1
+        "name": "pasture_pantry:stockpot/add1",
+        "volume": 0.26
+      },
+      {
+        "name": "pasture_pantry:stockpot/add2",
+        "volume": 0.26
+      },
+      {
+        "name": "pasture_pantry:stockpot/add3",
+        "volume": 0.26
       }
     ]
   },
@@ -69,10 +125,16 @@
     "subtitle": "subtitles.pasture_pantry.stockpot.simmer",
     "sounds": [
       {
-        "name": "minecraft:block.bubble_column.upwards_ambient",
-        "type": "event",
-        "volume": 0.4,
-        "pitch": 0.8
+        "name": "pasture_pantry:stockpot/simmer1",
+        "volume": 0.084
+      },
+      {
+        "name": "pasture_pantry:stockpot/simmer2",
+        "volume": 0.084
+      },
+      {
+        "name": "pasture_pantry:stockpot/simmer3",
+        "volume": 0.084
       }
     ]
   },
@@ -80,10 +142,16 @@
     "subtitle": "subtitles.pasture_pantry.stockpot.boil",
     "sounds": [
       {
-        "name": "minecraft:block.bubble_column.bubble_pop",
-        "type": "event",
-        "volume": 1.0,
-        "pitch": 0.6
+        "name": "pasture_pantry:stockpot/boil1",
+        "volume": 0.25
+      },
+      {
+        "name": "pasture_pantry:stockpot/boil2",
+        "volume": 0.25
+      },
+      {
+        "name": "pasture_pantry:stockpot/boil3",
+        "volume": 0.25
       }
     ]
   },
@@ -91,10 +159,16 @@
     "subtitle": "subtitles.pasture_pantry.stockpot.stir",
     "sounds": [
       {
-        "name": "minecraft:entity.generic.splash",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.1
+        "name": "pasture_pantry:stockpot/stir1",
+        "volume": 0.31
+      },
+      {
+        "name": "pasture_pantry:stockpot/stir2",
+        "volume": 0.31
+      },
+      {
+        "name": "pasture_pantry:stockpot/stir3",
+        "volume": 0.31
       }
     ]
   },
@@ -102,10 +176,16 @@
     "subtitle": "subtitles.pasture_pantry.stockpot.done",
     "sounds": [
       {
-        "name": "minecraft:block.brewing_stand.brew",
-        "type": "event",
-        "volume": 1.0,
-        "pitch": 1.2
+        "name": "pasture_pantry:stockpot/done1",
+        "volume": 0.31
+      },
+      {
+        "name": "pasture_pantry:stockpot/done2",
+        "volume": 0.31
+      },
+      {
+        "name": "pasture_pantry:stockpot/done3",
+        "volume": 0.31
       }
     ]
   },
@@ -113,10 +193,16 @@
     "subtitle": "subtitles.pasture_pantry.stockpot.serve",
     "sounds": [
       {
-        "name": "minecraft:item.bottle.fill",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.1
+        "name": "pasture_pantry:stockpot/serve1",
+        "volume": 0.26
+      },
+      {
+        "name": "pasture_pantry:stockpot/serve2",
+        "volume": 0.26
+      },
+      {
+        "name": "pasture_pantry:stockpot/serve3",
+        "volume": 0.26
       }
     ]
   },
@@ -124,10 +210,16 @@
     "subtitle": "subtitles.pasture_pantry.skillet.pour_oil",
     "sounds": [
       {
-        "name": "minecraft:item.bottle.empty",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.1
+        "name": "pasture_pantry:skillet/pour_oil1",
+        "volume": 0.27
+      },
+      {
+        "name": "pasture_pantry:skillet/pour_oil2",
+        "volume": 0.27
+      },
+      {
+        "name": "pasture_pantry:skillet/pour_oil3",
+        "volume": 0.27
       }
     ]
   },
@@ -135,10 +227,16 @@
     "subtitle": "subtitles.pasture_pantry.skillet.butter",
     "sounds": [
       {
-        "name": "minecraft:block.honey_block.slide",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.1
+        "name": "pasture_pantry:skillet/butter1",
+        "volume": 0.24
+      },
+      {
+        "name": "pasture_pantry:skillet/butter2",
+        "volume": 0.24
+      },
+      {
+        "name": "pasture_pantry:skillet/butter3",
+        "volume": 0.24
       }
     ]
   },
@@ -146,10 +244,20 @@
     "subtitle": "subtitles.pasture_pantry.skillet.sizzle",
     "sounds": [
       {
-        "name": "minecraft:block.lava.extinguish",
-        "type": "event",
-        "volume": 0.08,
-        "pitch": 2.0
+        "name": "pasture_pantry:skillet/sizzle1",
+        "volume": 0.058
+      },
+      {
+        "name": "pasture_pantry:skillet/sizzle2",
+        "volume": 0.058
+      },
+      {
+        "name": "pasture_pantry:skillet/sizzle3",
+        "volume": 0.058
+      },
+      {
+        "name": "pasture_pantry:skillet/sizzle4",
+        "volume": 0.058
       }
     ]
   },
@@ -157,16 +265,20 @@
     "subtitle": "subtitles.pasture_pantry.skillet.spit",
     "sounds": [
       {
-        "name": "minecraft:block.lava.extinguish",
-        "type": "event",
-        "volume": 0.3,
-        "pitch": 1.7
+        "name": "pasture_pantry:skillet/spit1",
+        "volume": 0.23
       },
       {
-        "name": "minecraft:block.lava.pop",
-        "type": "event",
-        "volume": 0.6,
-        "pitch": 1.6
+        "name": "pasture_pantry:skillet/spit2",
+        "volume": 0.23
+      },
+      {
+        "name": "pasture_pantry:skillet/spit3",
+        "volume": 0.23
+      },
+      {
+        "name": "pasture_pantry:skillet/spit4",
+        "volume": 0.23
       }
     ]
   },
@@ -174,10 +286,16 @@
     "subtitle": "subtitles.pasture_pantry.skillet.flip",
     "sounds": [
       {
-        "name": "minecraft:entity.item_frame.rotate_item",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.1
+        "name": "pasture_pantry:skillet/flip1",
+        "volume": 0.32
+      },
+      {
+        "name": "pasture_pantry:skillet/flip2",
+        "volume": 0.32
+      },
+      {
+        "name": "pasture_pantry:skillet/flip3",
+        "volume": 0.32
       }
     ]
   },
@@ -185,10 +303,16 @@
     "subtitle": "subtitles.pasture_pantry.skillet.done",
     "sounds": [
       {
-        "name": "minecraft:block.fire.extinguish",
-        "type": "event",
-        "volume": 0.2,
-        "pitch": 1.8
+        "name": "pasture_pantry:skillet/done1",
+        "volume": 0.15
+      },
+      {
+        "name": "pasture_pantry:skillet/done2",
+        "volume": 0.15
+      },
+      {
+        "name": "pasture_pantry:skillet/done3",
+        "volume": 0.15
       }
     ]
   },
@@ -196,10 +320,20 @@
     "subtitle": "subtitles.pasture_pantry.grill.sizzle",
     "sounds": [
       {
-        "name": "minecraft:block.lava.extinguish",
-        "type": "event",
-        "volume": 0.08,
-        "pitch": 2.0
+        "name": "pasture_pantry:grill/sizzle1",
+        "volume": 0.055
+      },
+      {
+        "name": "pasture_pantry:grill/sizzle2",
+        "volume": 0.055
+      },
+      {
+        "name": "pasture_pantry:grill/sizzle3",
+        "volume": 0.055
+      },
+      {
+        "name": "pasture_pantry:grill/sizzle4",
+        "volume": 0.055
       }
     ]
   },
@@ -207,16 +341,20 @@
     "subtitle": "subtitles.pasture_pantry.grill.flare",
     "sounds": [
       {
-        "name": "minecraft:block.lava.extinguish",
-        "type": "event",
-        "volume": 0.3,
-        "pitch": 1.7
+        "name": "pasture_pantry:grill/flare1",
+        "volume": 0.21
       },
       {
-        "name": "minecraft:block.lava.pop",
-        "type": "event",
-        "volume": 0.6,
-        "pitch": 1.6
+        "name": "pasture_pantry:grill/flare2",
+        "volume": 0.21
+      },
+      {
+        "name": "pasture_pantry:grill/flare3",
+        "volume": 0.21
+      },
+      {
+        "name": "pasture_pantry:grill/flare4",
+        "volume": 0.21
       }
     ]
   },
@@ -224,10 +362,16 @@
     "subtitle": "subtitles.pasture_pantry.grill.flip",
     "sounds": [
       {
-        "name": "minecraft:entity.item_frame.rotate_item",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.1
+        "name": "pasture_pantry:grill/flip1",
+        "volume": 0.3
+      },
+      {
+        "name": "pasture_pantry:grill/flip2",
+        "volume": 0.3
+      },
+      {
+        "name": "pasture_pantry:grill/flip3",
+        "volume": 0.3
       }
     ]
   },
@@ -235,10 +379,16 @@
     "subtitle": "subtitles.pasture_pantry.brick_oven.add_wood",
     "sounds": [
       {
-        "name": "minecraft:block.barrel.close",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.1
+        "name": "pasture_pantry:brick_oven/add_wood1",
+        "volume": 0.32
+      },
+      {
+        "name": "pasture_pantry:brick_oven/add_wood2",
+        "volume": 0.32
+      },
+      {
+        "name": "pasture_pantry:brick_oven/add_wood3",
+        "volume": 0.32
       }
     ]
   },
@@ -246,10 +396,16 @@
     "subtitle": "subtitles.pasture_pantry.brick_oven.light",
     "sounds": [
       {
-        "name": "minecraft:item.flintandsteel.use",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.1
+        "name": "pasture_pantry:brick_oven/light1",
+        "volume": 0.26
+      },
+      {
+        "name": "pasture_pantry:brick_oven/light2",
+        "volume": 0.26
+      },
+      {
+        "name": "pasture_pantry:brick_oven/light3",
+        "volume": 0.26
       }
     ]
   },
@@ -257,10 +413,28 @@
     "subtitle": "subtitles.pasture_pantry.brick_oven.crackle",
     "sounds": [
       {
-        "name": "minecraft:block.campfire.crackle",
-        "type": "event",
-        "volume": 0.6,
-        "pitch": 1.0
+        "name": "pasture_pantry:brick_oven/crackle1",
+        "volume": 0.06
+      },
+      {
+        "name": "pasture_pantry:brick_oven/crackle2",
+        "volume": 0.06
+      },
+      {
+        "name": "pasture_pantry:brick_oven/crackle3",
+        "volume": 0.06
+      },
+      {
+        "name": "pasture_pantry:brick_oven/crackle4",
+        "volume": 0.06
+      },
+      {
+        "name": "pasture_pantry:brick_oven/crackle5",
+        "volume": 0.06
+      },
+      {
+        "name": "pasture_pantry:brick_oven/crackle6",
+        "volume": 0.06
       }
     ]
   },
@@ -268,10 +442,16 @@
     "subtitle": "subtitles.pasture_pantry.brick_oven.done",
     "sounds": [
       {
-        "name": "minecraft:entity.experience_orb.pickup",
-        "type": "event",
-        "volume": 0.4,
-        "pitch": 0.6
+        "name": "pasture_pantry:brick_oven/done1",
+        "volume": 0.24
+      },
+      {
+        "name": "pasture_pantry:brick_oven/done2",
+        "volume": 0.24
+      },
+      {
+        "name": "pasture_pantry:brick_oven/done3",
+        "volume": 0.24
       }
     ]
   },
@@ -279,10 +459,16 @@
     "subtitle": "subtitles.pasture_pantry.brick_oven.go_out",
     "sounds": [
       {
-        "name": "minecraft:block.fire.extinguish",
-        "type": "event",
-        "volume": 0.3,
-        "pitch": 1.2
+        "name": "pasture_pantry:brick_oven/go_out1",
+        "volume": 0.17
+      },
+      {
+        "name": "pasture_pantry:brick_oven/go_out2",
+        "volume": 0.17
+      },
+      {
+        "name": "pasture_pantry:brick_oven/go_out3",
+        "volume": 0.17
       }
     ]
   },
@@ -290,10 +476,24 @@
     "subtitle": "subtitles.pasture_pantry.millstone.turn",
     "sounds": [
       {
-        "name": "minecraft:block.grindstone.use",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.1
+        "name": "pasture_pantry:millstone/turn1",
+        "volume": 0.135
+      },
+      {
+        "name": "pasture_pantry:millstone/turn2",
+        "volume": 0.135
+      },
+      {
+        "name": "pasture_pantry:millstone/turn3",
+        "volume": 0.135
+      },
+      {
+        "name": "pasture_pantry:millstone/turn4",
+        "volume": 0.135
+      },
+      {
+        "name": "pasture_pantry:millstone/turn5",
+        "volume": 0.135
       }
     ]
   },
@@ -301,10 +501,24 @@
     "subtitle": "subtitles.pasture_pantry.butter_churn.stroke",
     "sounds": [
       {
-        "name": "minecraft:entity.generic.swim",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.1
+        "name": "pasture_pantry:butter_churn/stroke1",
+        "volume": 0.15
+      },
+      {
+        "name": "pasture_pantry:butter_churn/stroke2",
+        "volume": 0.15
+      },
+      {
+        "name": "pasture_pantry:butter_churn/stroke3",
+        "volume": 0.15
+      },
+      {
+        "name": "pasture_pantry:butter_churn/stroke4",
+        "volume": 0.15
+      },
+      {
+        "name": "pasture_pantry:butter_churn/stroke5",
+        "volume": 0.15
       }
     ]
   },
@@ -312,10 +526,24 @@
     "subtitle": "subtitles.pasture_pantry.cheese_press.turn",
     "sounds": [
       {
-        "name": "minecraft:block.barrel.close",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.1
+        "name": "pasture_pantry:cheese_press/turn1",
+        "volume": 0.14
+      },
+      {
+        "name": "pasture_pantry:cheese_press/turn2",
+        "volume": 0.14
+      },
+      {
+        "name": "pasture_pantry:cheese_press/turn3",
+        "volume": 0.14
+      },
+      {
+        "name": "pasture_pantry:cheese_press/turn4",
+        "volume": 0.14
+      },
+      {
+        "name": "pasture_pantry:cheese_press/turn5",
+        "volume": 0.14
       }
     ]
   },
@@ -323,10 +551,20 @@
     "subtitle": "subtitles.pasture_pantry.crop.pick",
     "sounds": [
       {
-        "name": "minecraft:block.sweet_berry_bush.pick_berries",
-        "type": "event",
-        "volume": 1.0,
-        "pitch": 1.0
+        "name": "pasture_pantry:crop/pick1",
+        "volume": 0.22
+      },
+      {
+        "name": "pasture_pantry:crop/pick2",
+        "volume": 0.22
+      },
+      {
+        "name": "pasture_pantry:crop/pick3",
+        "volume": 0.22
+      },
+      {
+        "name": "pasture_pantry:crop/pick4",
+        "volume": 0.22
       }
     ]
   },
@@ -334,10 +572,16 @@
     "subtitle": "subtitles.pasture_pantry.hanging_hook.hang",
     "sounds": [
       {
-        "name": "minecraft:block.chain.place",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 0.9
+        "name": "pasture_pantry:hanging_hook/hang1",
+        "volume": 0.21
+      },
+      {
+        "name": "pasture_pantry:hanging_hook/hang2",
+        "volume": 0.21
+      },
+      {
+        "name": "pasture_pantry:hanging_hook/hang3",
+        "volume": 0.21
       }
     ]
   },
@@ -345,10 +589,20 @@
     "subtitle": "subtitles.pasture_pantry.hanging_hook.skin",
     "sounds": [
       {
-        "name": "minecraft:entity.sheep.shear",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 0.8
+        "name": "pasture_pantry:hanging_hook/skin1",
+        "volume": 0.175
+      },
+      {
+        "name": "pasture_pantry:hanging_hook/skin2",
+        "volume": 0.175
+      },
+      {
+        "name": "pasture_pantry:hanging_hook/skin3",
+        "volume": 0.175
+      },
+      {
+        "name": "pasture_pantry:hanging_hook/skin4",
+        "volume": 0.175
       }
     ]
   },
@@ -356,10 +610,24 @@
     "subtitle": "subtitles.pasture_pantry.butchers_block.chop",
     "sounds": [
       {
-        "name": "minecraft:block.wood.break",
-        "type": "event",
-        "volume": 0.6,
-        "pitch": 0.8
+        "name": "pasture_pantry:butchers_block/chop1",
+        "volume": 0.34
+      },
+      {
+        "name": "pasture_pantry:butchers_block/chop2",
+        "volume": 0.34
+      },
+      {
+        "name": "pasture_pantry:butchers_block/chop3",
+        "volume": 0.34
+      },
+      {
+        "name": "pasture_pantry:butchers_block/chop4",
+        "volume": 0.34
+      },
+      {
+        "name": "pasture_pantry:butchers_block/chop5",
+        "volume": 0.34
       }
     ]
   },
@@ -367,10 +635,16 @@
     "subtitle": "subtitles.pasture_pantry.drying_rack.done",
     "sounds": [
       {
-        "name": "minecraft:item.armor.equip_leather",
-        "type": "event",
-        "volume": 0.6,
-        "pitch": 0.9
+        "name": "pasture_pantry:drying_rack/done1",
+        "volume": 0.25
+      },
+      {
+        "name": "pasture_pantry:drying_rack/done2",
+        "volume": 0.25
+      },
+      {
+        "name": "pasture_pantry:drying_rack/done3",
+        "volume": 0.25
       }
     ]
   },
@@ -378,10 +652,24 @@
     "subtitle": "subtitles.pasture_pantry.duck.ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.ambient",
-        "type": "event",
-        "volume": 1,
-        "pitch": 0.8
+        "name": "pasture_pantry:duck/ambient1",
+        "volume": 0.126
+      },
+      {
+        "name": "pasture_pantry:duck/ambient2",
+        "volume": 0.126
+      },
+      {
+        "name": "pasture_pantry:duck/ambient3",
+        "volume": 0.126
+      },
+      {
+        "name": "pasture_pantry:duck/ambient4",
+        "volume": 0.126
+      },
+      {
+        "name": "pasture_pantry:duck/ambient5",
+        "volume": 0.126
       }
     ]
   },
@@ -389,10 +677,16 @@
     "subtitle": "subtitles.pasture_pantry.duck.hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.hurt",
-        "type": "event",
-        "volume": 1,
-        "pitch": 0.8
+        "name": "pasture_pantry:duck/hurt1",
+        "volume": 0.32
+      },
+      {
+        "name": "pasture_pantry:duck/hurt2",
+        "volume": 0.32
+      },
+      {
+        "name": "pasture_pantry:duck/hurt3",
+        "volume": 0.32
       }
     ]
   },
@@ -400,10 +694,16 @@
     "subtitle": "subtitles.pasture_pantry.duck.death",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.death",
-        "type": "event",
-        "volume": 1,
-        "pitch": 0.8
+        "name": "pasture_pantry:duck/death1",
+        "volume": 0.22
+      },
+      {
+        "name": "pasture_pantry:duck/death2",
+        "volume": 0.22
+      },
+      {
+        "name": "pasture_pantry:duck/death3",
+        "volume": 0.22
       }
     ]
   },
@@ -411,10 +711,24 @@
     "subtitle": "subtitles.pasture_pantry.duck.step",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.step",
-        "type": "event",
-        "volume": 0.15,
-        "pitch": 1
+        "name": "pasture_pantry:duck/step1",
+        "volume": 0.066
+      },
+      {
+        "name": "pasture_pantry:duck/step2",
+        "volume": 0.066
+      },
+      {
+        "name": "pasture_pantry:duck/step3",
+        "volume": 0.066
+      },
+      {
+        "name": "pasture_pantry:duck/step4",
+        "volume": 0.066
+      },
+      {
+        "name": "pasture_pantry:duck/step5",
+        "volume": 0.066
       }
     ]
   },
@@ -422,10 +736,16 @@
     "subtitle": "subtitles.pasture_pantry.duck.lay_egg",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.egg",
-        "type": "event",
-        "volume": 1,
-        "pitch": 0.9
+        "name": "pasture_pantry:duck/lay_egg1",
+        "volume": 0.195
+      },
+      {
+        "name": "pasture_pantry:duck/lay_egg2",
+        "volume": 0.195
+      },
+      {
+        "name": "pasture_pantry:duck/lay_egg3",
+        "volume": 0.195
       }
     ]
   },
@@ -433,10 +753,16 @@
     "subtitle": "subtitles.pasture_pantry.duck.dabble",
     "sounds": [
       {
-        "name": "minecraft:entity.generic.swim",
-        "type": "event",
-        "volume": 0.3,
-        "pitch": 1.3
+        "name": "pasture_pantry:duck/dabble1",
+        "volume": 0.19
+      },
+      {
+        "name": "pasture_pantry:duck/dabble2",
+        "volume": 0.19
+      },
+      {
+        "name": "pasture_pantry:duck/dabble3",
+        "volume": 0.19
       }
     ]
   },
@@ -444,10 +770,20 @@
     "subtitle": "subtitles.pasture_pantry.duckling.ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.ambient",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 1.6
+        "name": "pasture_pantry:duckling/ambient1",
+        "volume": 0.059
+      },
+      {
+        "name": "pasture_pantry:duckling/ambient2",
+        "volume": 0.059
+      },
+      {
+        "name": "pasture_pantry:duckling/ambient3",
+        "volume": 0.059
+      },
+      {
+        "name": "pasture_pantry:duckling/ambient4",
+        "volume": 0.059
       }
     ]
   },
@@ -455,10 +791,16 @@
     "subtitle": "subtitles.pasture_pantry.duckling.hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.hurt",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 1.6
+        "name": "pasture_pantry:duckling/hurt1",
+        "volume": 0.16
+      },
+      {
+        "name": "pasture_pantry:duckling/hurt2",
+        "volume": 0.16
+      },
+      {
+        "name": "pasture_pantry:duckling/hurt3",
+        "volume": 0.16
       }
     ]
   },
@@ -466,10 +808,16 @@
     "subtitle": "subtitles.pasture_pantry.duckling.death",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.death",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 1.6
+        "name": "pasture_pantry:duckling/death1",
+        "volume": 0.108
+      },
+      {
+        "name": "pasture_pantry:duckling/death2",
+        "volume": 0.108
+      },
+      {
+        "name": "pasture_pantry:duckling/death3",
+        "volume": 0.108
       }
     ]
   },
@@ -477,10 +825,24 @@
     "subtitle": "subtitles.pasture_pantry.turkey.ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.ambient",
-        "type": "event",
-        "volume": 1,
-        "pitch": 0.6
+        "name": "pasture_pantry:turkey/ambient1",
+        "volume": 0.129
+      },
+      {
+        "name": "pasture_pantry:turkey/ambient2",
+        "volume": 0.129
+      },
+      {
+        "name": "pasture_pantry:turkey/ambient3",
+        "volume": 0.129
+      },
+      {
+        "name": "pasture_pantry:turkey/ambient4",
+        "volume": 0.129
+      },
+      {
+        "name": "pasture_pantry:turkey/ambient5",
+        "volume": 0.129
       }
     ]
   },
@@ -488,10 +850,16 @@
     "subtitle": "subtitles.pasture_pantry.turkey.gobble",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.ambient",
-        "type": "event",
-        "volume": 1.2,
-        "pitch": 0.5
+        "name": "pasture_pantry:turkey/gobble1",
+        "volume": 0.34
+      },
+      {
+        "name": "pasture_pantry:turkey/gobble2",
+        "volume": 0.34
+      },
+      {
+        "name": "pasture_pantry:turkey/gobble3",
+        "volume": 0.34
       }
     ]
   },
@@ -499,10 +867,16 @@
     "subtitle": "subtitles.pasture_pantry.turkey.hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.hurt",
-        "type": "event",
-        "volume": 1,
-        "pitch": 0.6
+        "name": "pasture_pantry:turkey/hurt1",
+        "volume": 0.29
+      },
+      {
+        "name": "pasture_pantry:turkey/hurt2",
+        "volume": 0.29
+      },
+      {
+        "name": "pasture_pantry:turkey/hurt3",
+        "volume": 0.29
       }
     ]
   },
@@ -510,10 +884,16 @@
     "subtitle": "subtitles.pasture_pantry.turkey.death",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.death",
-        "type": "event",
-        "volume": 1,
-        "pitch": 0.6
+        "name": "pasture_pantry:turkey/death1",
+        "volume": 0.21
+      },
+      {
+        "name": "pasture_pantry:turkey/death2",
+        "volume": 0.21
+      },
+      {
+        "name": "pasture_pantry:turkey/death3",
+        "volume": 0.21
       }
     ]
   },
@@ -521,10 +901,20 @@
     "subtitle": "subtitles.pasture_pantry.turkey.step",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.step",
-        "type": "event",
-        "volume": 0.2,
-        "pitch": 0.8
+        "name": "pasture_pantry:turkey/step1",
+        "volume": 0.064
+      },
+      {
+        "name": "pasture_pantry:turkey/step2",
+        "volume": 0.064
+      },
+      {
+        "name": "pasture_pantry:turkey/step3",
+        "volume": 0.064
+      },
+      {
+        "name": "pasture_pantry:turkey/step4",
+        "volume": 0.064
       }
     ]
   },
@@ -532,10 +922,20 @@
     "subtitle": "subtitles.pasture_pantry.poult.ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.ambient",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 1.4
+        "name": "pasture_pantry:poult/ambient1",
+        "volume": 0.064
+      },
+      {
+        "name": "pasture_pantry:poult/ambient2",
+        "volume": 0.064
+      },
+      {
+        "name": "pasture_pantry:poult/ambient3",
+        "volume": 0.064
+      },
+      {
+        "name": "pasture_pantry:poult/ambient4",
+        "volume": 0.064
       }
     ]
   },
@@ -543,10 +943,16 @@
     "subtitle": "subtitles.pasture_pantry.poult.hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.hurt",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 1.4
+        "name": "pasture_pantry:poult/hurt1",
+        "volume": 0.15
+      },
+      {
+        "name": "pasture_pantry:poult/hurt2",
+        "volume": 0.15
+      },
+      {
+        "name": "pasture_pantry:poult/hurt3",
+        "volume": 0.15
       }
     ]
   },
@@ -554,10 +960,16 @@
     "subtitle": "subtitles.pasture_pantry.poult.death",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.death",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 1.4
+        "name": "pasture_pantry:poult/death1",
+        "volume": 0.1
+      },
+      {
+        "name": "pasture_pantry:poult/death2",
+        "volume": 0.1
+      },
+      {
+        "name": "pasture_pantry:poult/death3",
+        "volume": 0.1
       }
     ]
   },
@@ -565,10 +977,24 @@
     "subtitle": "subtitles.pasture_pantry.quail.ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.ambient",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 1.25
+        "name": "pasture_pantry:quail/ambient1",
+        "volume": 0.085
+      },
+      {
+        "name": "pasture_pantry:quail/ambient2",
+        "volume": 0.085
+      },
+      {
+        "name": "pasture_pantry:quail/ambient3",
+        "volume": 0.085
+      },
+      {
+        "name": "pasture_pantry:quail/ambient4",
+        "volume": 0.085
+      },
+      {
+        "name": "pasture_pantry:quail/ambient5",
+        "volume": 0.085
       }
     ]
   },
@@ -576,10 +1002,16 @@
     "subtitle": "subtitles.pasture_pantry.quail.flush",
     "sounds": [
       {
-        "name": "minecraft:entity.parrot.fly",
-        "type": "event",
-        "volume": 1.5,
-        "pitch": 1.2
+        "name": "pasture_pantry:quail/flush1",
+        "volume": 0.125
+      },
+      {
+        "name": "pasture_pantry:quail/flush2",
+        "volume": 0.125
+      },
+      {
+        "name": "pasture_pantry:quail/flush3",
+        "volume": 0.125
       }
     ]
   },
@@ -587,10 +1019,16 @@
     "subtitle": "subtitles.pasture_pantry.quail.hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.hurt",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 1.25
+        "name": "pasture_pantry:quail/hurt1",
+        "volume": 0.2
+      },
+      {
+        "name": "pasture_pantry:quail/hurt2",
+        "volume": 0.2
+      },
+      {
+        "name": "pasture_pantry:quail/hurt3",
+        "volume": 0.2
       }
     ]
   },
@@ -598,10 +1036,16 @@
     "subtitle": "subtitles.pasture_pantry.quail.death",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.death",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 1.25
+        "name": "pasture_pantry:quail/death1",
+        "volume": 0.128
+      },
+      {
+        "name": "pasture_pantry:quail/death2",
+        "volume": 0.128
+      },
+      {
+        "name": "pasture_pantry:quail/death3",
+        "volume": 0.128
       }
     ]
   },
@@ -609,10 +1053,24 @@
     "subtitle": "subtitles.pasture_pantry.quail.step",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.step",
-        "type": "event",
-        "volume": 0.08,
-        "pitch": 1.4
+        "name": "pasture_pantry:quail/step1",
+        "volume": 0.038
+      },
+      {
+        "name": "pasture_pantry:quail/step2",
+        "volume": 0.038
+      },
+      {
+        "name": "pasture_pantry:quail/step3",
+        "volume": 0.038
+      },
+      {
+        "name": "pasture_pantry:quail/step4",
+        "volume": 0.038
+      },
+      {
+        "name": "pasture_pantry:quail/step5",
+        "volume": 0.038
       }
     ]
   },
@@ -620,10 +1078,16 @@
     "subtitle": "subtitles.pasture_pantry.quail.lay_egg",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.egg",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 1.3
+        "name": "pasture_pantry:quail/lay_egg1",
+        "volume": 0.134
+      },
+      {
+        "name": "pasture_pantry:quail/lay_egg2",
+        "volume": 0.134
+      },
+      {
+        "name": "pasture_pantry:quail/lay_egg3",
+        "volume": 0.134
       }
     ]
   },
@@ -631,10 +1095,20 @@
     "subtitle": "subtitles.pasture_pantry.quail_chick.ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.ambient",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.8
+        "name": "pasture_pantry:quail_chick/ambient1",
+        "volume": 0.043
+      },
+      {
+        "name": "pasture_pantry:quail_chick/ambient2",
+        "volume": 0.043
+      },
+      {
+        "name": "pasture_pantry:quail_chick/ambient3",
+        "volume": 0.043
+      },
+      {
+        "name": "pasture_pantry:quail_chick/ambient4",
+        "volume": 0.043
       }
     ]
   },
@@ -642,10 +1116,16 @@
     "subtitle": "subtitles.pasture_pantry.quail_chick.hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.hurt",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.8
+        "name": "pasture_pantry:quail_chick/hurt1",
+        "volume": 0.11
+      },
+      {
+        "name": "pasture_pantry:quail_chick/hurt2",
+        "volume": 0.11
+      },
+      {
+        "name": "pasture_pantry:quail_chick/hurt3",
+        "volume": 0.11
       }
     ]
   },
@@ -653,10 +1133,16 @@
     "subtitle": "subtitles.pasture_pantry.quail_chick.death",
     "sounds": [
       {
-        "name": "minecraft:entity.chicken.death",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 1.8
+        "name": "pasture_pantry:quail_chick/death1",
+        "volume": 0.079
+      },
+      {
+        "name": "pasture_pantry:quail_chick/death2",
+        "volume": 0.079
+      },
+      {
+        "name": "pasture_pantry:quail_chick/death3",
+        "volume": 0.079
       }
     ]
   },
@@ -664,10 +1150,20 @@
     "subtitle": "subtitles.pasture_pantry.deer.ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.goat.ambient",
-        "type": "event",
-        "volume": 0.5,
-        "pitch": 0.8
+        "name": "pasture_pantry:deer/ambient1",
+        "volume": 0.16
+      },
+      {
+        "name": "pasture_pantry:deer/ambient2",
+        "volume": 0.16
+      },
+      {
+        "name": "pasture_pantry:deer/ambient3",
+        "volume": 0.16
+      },
+      {
+        "name": "pasture_pantry:deer/ambient4",
+        "volume": 0.16
       }
     ]
   },
@@ -675,10 +1171,16 @@
     "subtitle": "subtitles.pasture_pantry.deer.alarm",
     "sounds": [
       {
-        "name": "minecraft:entity.goat.prepare_ram",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 1.2
+        "name": "pasture_pantry:deer/alarm1",
+        "volume": 0.27
+      },
+      {
+        "name": "pasture_pantry:deer/alarm2",
+        "volume": 0.27
+      },
+      {
+        "name": "pasture_pantry:deer/alarm3",
+        "volume": 0.27
       }
     ]
   },
@@ -686,10 +1188,16 @@
     "subtitle": "subtitles.pasture_pantry.deer.graze",
     "sounds": [
       {
-        "name": "minecraft:entity.sheep.eat",
-        "type": "event",
-        "volume": 0.4,
-        "pitch": 0.9
+        "name": "pasture_pantry:deer/graze1",
+        "volume": 0.119
+      },
+      {
+        "name": "pasture_pantry:deer/graze2",
+        "volume": 0.119
+      },
+      {
+        "name": "pasture_pantry:deer/graze3",
+        "volume": 0.119
       }
     ]
   },
@@ -697,10 +1205,16 @@
     "subtitle": "subtitles.pasture_pantry.deer.hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.goat.hurt",
-        "type": "event",
-        "volume": 0.8,
-        "pitch": 0.8
+        "name": "pasture_pantry:deer/hurt1",
+        "volume": 0.27
+      },
+      {
+        "name": "pasture_pantry:deer/hurt2",
+        "volume": 0.27
+      },
+      {
+        "name": "pasture_pantry:deer/hurt3",
+        "volume": 0.27
       }
     ]
   },
@@ -708,10 +1222,16 @@
     "subtitle": "subtitles.pasture_pantry.deer.death",
     "sounds": [
       {
-        "name": "minecraft:entity.goat.death",
-        "type": "event",
-        "volume": 0.8,
-        "pitch": 0.8
+        "name": "pasture_pantry:deer/death1",
+        "volume": 0.17
+      },
+      {
+        "name": "pasture_pantry:deer/death2",
+        "volume": 0.17
+      },
+      {
+        "name": "pasture_pantry:deer/death3",
+        "volume": 0.17
       }
     ]
   },
@@ -719,10 +1239,24 @@
     "subtitle": "subtitles.pasture_pantry.deer.step",
     "sounds": [
       {
-        "name": "minecraft:entity.goat.step",
-        "type": "event",
-        "volume": 0.15,
-        "pitch": 0.9
+        "name": "pasture_pantry:deer/step1",
+        "volume": 0.083
+      },
+      {
+        "name": "pasture_pantry:deer/step2",
+        "volume": 0.083
+      },
+      {
+        "name": "pasture_pantry:deer/step3",
+        "volume": 0.083
+      },
+      {
+        "name": "pasture_pantry:deer/step4",
+        "volume": 0.083
+      },
+      {
+        "name": "pasture_pantry:deer/step5",
+        "volume": 0.083
       }
     ]
   },
@@ -730,10 +1264,20 @@
     "subtitle": "subtitles.pasture_pantry.fawn.ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.goat.ambient",
-        "type": "event",
-        "volume": 0.4,
-        "pitch": 1.5
+        "name": "pasture_pantry:fawn/ambient1",
+        "volume": 0.097
+      },
+      {
+        "name": "pasture_pantry:fawn/ambient2",
+        "volume": 0.097
+      },
+      {
+        "name": "pasture_pantry:fawn/ambient3",
+        "volume": 0.097
+      },
+      {
+        "name": "pasture_pantry:fawn/ambient4",
+        "volume": 0.097
       }
     ]
   },
@@ -741,10 +1285,16 @@
     "subtitle": "subtitles.pasture_pantry.fawn.hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.goat.hurt",
-        "type": "event",
-        "volume": 0.6,
-        "pitch": 1.5
+        "name": "pasture_pantry:fawn/hurt1",
+        "volume": 0.17
+      },
+      {
+        "name": "pasture_pantry:fawn/hurt2",
+        "volume": 0.17
+      },
+      {
+        "name": "pasture_pantry:fawn/hurt3",
+        "volume": 0.17
       }
     ]
   },
@@ -752,10 +1302,16 @@
     "subtitle": "subtitles.pasture_pantry.fawn.death",
     "sounds": [
       {
-        "name": "minecraft:entity.goat.death",
-        "type": "event",
-        "volume": 0.6,
-        "pitch": 1.5
+        "name": "pasture_pantry:fawn/death1",
+        "volume": 0.125
+      },
+      {
+        "name": "pasture_pantry:fawn/death2",
+        "volume": 0.125
+      },
+      {
+        "name": "pasture_pantry:fawn/death3",
+        "volume": 0.125
       }
     ]
   },
@@ -763,10 +1319,20 @@
     "subtitle": "subtitles.pasture_pantry.crab.ambient",
     "sounds": [
       {
-        "name": "minecraft:block.bone_block.hit",
-        "type": "event",
-        "volume": 0.3,
-        "pitch": 1.7
+        "name": "pasture_pantry:crab/ambient1",
+        "volume": 0.12
+      },
+      {
+        "name": "pasture_pantry:crab/ambient2",
+        "volume": 0.12
+      },
+      {
+        "name": "pasture_pantry:crab/ambient3",
+        "volume": 0.12
+      },
+      {
+        "name": "pasture_pantry:crab/ambient4",
+        "volume": 0.12
       }
     ]
   },
@@ -774,10 +1340,12 @@
     "subtitle": "subtitles.pasture_pantry.crab.snap",
     "sounds": [
       {
-        "name": "minecraft:block.bamboo.hit",
-        "type": "event",
-        "volume": 0.8,
-        "pitch": 1.5
+        "name": "pasture_pantry:crab/snap1",
+        "volume": 0.26
+      },
+      {
+        "name": "pasture_pantry:crab/snap2",
+        "volume": 0.26
       }
     ]
   },
@@ -785,10 +1353,16 @@
     "subtitle": "subtitles.pasture_pantry.crab.hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.turtle.hurt",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 1.5
+        "name": "pasture_pantry:crab/hurt1",
+        "volume": 0.23
+      },
+      {
+        "name": "pasture_pantry:crab/hurt2",
+        "volume": 0.23
+      },
+      {
+        "name": "pasture_pantry:crab/hurt3",
+        "volume": 0.23
       }
     ]
   },
@@ -796,10 +1370,16 @@
     "subtitle": "subtitles.pasture_pantry.crab.death",
     "sounds": [
       {
-        "name": "minecraft:entity.turtle.death",
-        "type": "event",
-        "volume": 0.7,
-        "pitch": 1.5
+        "name": "pasture_pantry:crab/death1",
+        "volume": 0.17
+      },
+      {
+        "name": "pasture_pantry:crab/death2",
+        "volume": 0.17
+      },
+      {
+        "name": "pasture_pantry:crab/death3",
+        "volume": 0.17
       }
     ]
   },
@@ -807,10 +1387,20 @@
     "subtitle": "subtitles.pasture_pantry.crab.step",
     "sounds": [
       {
-        "name": "minecraft:entity.silverfish.step",
-        "type": "event",
-        "volume": 0.15,
-        "pitch": 1.3
+        "name": "pasture_pantry:crab/step1",
+        "volume": 0.045
+      },
+      {
+        "name": "pasture_pantry:crab/step2",
+        "volume": 0.045
+      },
+      {
+        "name": "pasture_pantry:crab/step3",
+        "volume": 0.045
+      },
+      {
+        "name": "pasture_pantry:crab/step4",
+        "volume": 0.045
       }
     ]
   },
@@ -818,10 +1408,16 @@
     "subtitle": "subtitles.pasture_pantry.crab_trap.bait",
     "sounds": [
       {
-        "name": "minecraft:entity.fishing_bobber.splash",
-        "type": "event",
-        "volume": 0.25,
-        "pitch": 1.2
+        "name": "pasture_pantry:crab_trap/bait1",
+        "volume": 0.19
+      },
+      {
+        "name": "pasture_pantry:crab_trap/bait2",
+        "volume": 0.19
+      },
+      {
+        "name": "pasture_pantry:crab_trap/bait3",
+        "volume": 0.19
       }
     ]
   },
@@ -829,10 +1425,12 @@
     "subtitle": "subtitles.pasture_pantry.crab_trap.catch",
     "sounds": [
       {
-        "name": "minecraft:entity.fishing_bobber.splash",
-        "type": "event",
-        "volume": 0.4,
-        "pitch": 0.9
+        "name": "pasture_pantry:crab_trap/catch1",
+        "volume": 0.27
+      },
+      {
+        "name": "pasture_pantry:crab_trap/catch2",
+        "volume": 0.27
       }
     ]
   },
@@ -840,10 +1438,16 @@
     "subtitle": "subtitles.pasture_pantry.crab_trap.take",
     "sounds": [
       {
-        "name": "minecraft:item.bucket.empty_fish",
-        "type": "event",
-        "volume": 0.6,
-        "pitch": 1
+        "name": "pasture_pantry:crab_trap/take1",
+        "volume": 0.29
+      },
+      {
+        "name": "pasture_pantry:crab_trap/take2",
+        "volume": 0.29
+      },
+      {
+        "name": "pasture_pantry:crab_trap/take3",
+        "volume": 0.29
       }
     ]
   }
