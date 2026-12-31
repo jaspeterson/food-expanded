@@ -121,6 +121,12 @@ public final class ModItems {
 	public static final Item RAW_VENISON = register("raw_venison", Item::new, new Item.Properties().food(food(3, 0.3F)));
 	public static final Item COOKED_VENISON = registerDish("cooked_venison", new Item.Properties().food(food(8, 0.8F)));
 
+	public static final Item CRAB_SPAWN_EGG = register("crab_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.CRAB));
+	public static final Item RAW_CRAB = register("raw_crab", Item::new, new Item.Properties().food(food(2, 0.3F)));
+	public static final Item COOKED_CRAB = registerDish("cooked_crab", new Item.Properties().food(food(6, 0.7F)));
+	public static final Item RAW_SHRIMP = register("raw_shrimp", Item::new, new Item.Properties().food(food(1, 0.3F)));
+	public static final Item COOKED_SHRIMP = registerDish("cooked_shrimp", new Item.Properties().food(food(4, 0.6F)));
+
 	// Meals, served in a bowl
 	public static final Item REEF_PAELLA = registerDish("reef_paella", bowl(food(14, 0.7F), eat(hearty(5))));
 	public static final Item RABBIT_RAGU = registerDish("rabbit_ragu", bowl(food(14, 0.7F), eat(hearty(5))));

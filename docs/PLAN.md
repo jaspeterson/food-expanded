@@ -64,7 +64,7 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] Turkeys, in flocks with toms that show off, and a Roast Turkey to share.
 - [x] Quail, which burst into the air when startled, until they are fed.
 - [x] Deer, which run from anyone who isn't sneaking.
-- [ ] Crabs and shrimp, caught in traps.
+- [x] Crabs and shrimp, caught in traps. Crabs also walk along beaches.
 - [ ] Troughs, nests, and better ways to care for animals.
 
 ### 6. The fields

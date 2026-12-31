@@ -139,6 +139,35 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** Both hang on the hook in the same place as the cow's, they can be told from the cow's by shape and color, and they are neat enough for a cozy kitchen.
   - **Notes:**
 
+- [ ] **ART-081: Crab**
+  - **Make:** A small beach crab with a lot of attitude, and its whole look and movement are yours to design. Read [Animals](STYLE.md#animals) first. A wide, flat shell in warm orange-red with a pale underside, two big claws, short legs on both sides, and two eyes on stalks. The eyes belong to the bone called `head`, a child of the body, which the game never turns on this animal. Young crabs use the same model at half the size. The model faces north like every animal, but the game turns it so that it **walks to its own side**. It needs these animations:
+    - `idle`: always playing, under everything else. Tiny movements of the legs and eyes.
+    - `walk`: one full step with each leg, 1 second long. The legs reach out to the left and right, not forward, because it goes sideways. It should look just as good when it plays in either direction.
+    - `snap`: plays once, and is **exactly 2 seconds** long. It rears up a little, raises both claws, and snaps them two or three times to look dangerous, which it isn't. It starts and ends in the normal pose.
+  - **Files:** `assets/pasture_pantry/animals/crab.geo.json`, `assets/pasture_pantry/animals/crab.animation.json`, `assets/pasture_pantry/textures/entity/crab.png`
+  - **Source:** `art/blockbench/crab.bbmodel`
+  - **Size:** The shell and eyes should fit in 10×6×10 pixels, which is what players can hit. The legs and claws may stick out. The texture is 32×32.
+  - **Reference:** `textures/entity/turtle/` for how much detail vanilla gives a beach animal.
+  - **Done when:** The gallery shows it with no red problems, every animation plays without parts coming loose, and looped ones have no jump. It can be seen from far away on sand, can't be mistaken for a spider, and `snap` is funny more than scary.
+  - **Notes:**
+
+- [ ] **ART-082: Crab, shrimp, and crab spawn egg**
+  - **Make:** Five sprites. *Raw Crab:* a whole crab from above, with a dull, dark blue-green shell and its claws folded in. *Cooked Crab:* the same shape in bright orange-red with a glossy highlight. *Raw Shrimp:* one curled shrimp, gray and slightly see-through in feeling, drawn with solid pixels. *Cooked Shrimp:* the same curl in pink and cream stripes. *Crab Spawn Egg:* a spawn egg like vanilla's, in the colors of the crab in ART-081, with one feature that says crab, such as its claws.
+  - **Files:** `assets/pasture_pantry/textures/item/raw_crab.png`, `assets/pasture_pantry/textures/item/cooked_crab.png`, `assets/pasture_pantry/textures/item/raw_shrimp.png`, `assets/pasture_pantry/textures/item/cooked_shrimp.png`, `assets/pasture_pantry/textures/item/crab_spawn_egg.png`
+  - **Size:** 16×16. The food also lies flat in a skillet and on a plate.
+  - **Reference:** `textures/item/cod.png`, `textures/item/cooked_cod.png`, `textures/item/tropical_fish.png`, and `textures/item/turtle_spawn_egg.png`.
+  - **Done when:** Raw and cooked can be told apart at inventory size by color alone, and the shrimp can't be mistaken for a tropical fish or a prawn cracker.
+  - **Notes:**
+
+- [ ] **ART-083: Crab Trap**
+  - **Make:** A low, handmade trap that stands on the bottom of the sea: a frame of thin sticks with a net of twine around it, a funnel-shaped opening on the front that crabs climb in through, and a loop of rope on top to lift it by. You can see inside through the net. It comes as three models that share one texture and are the same apart from what is inside: *empty*; *baited*, with a small lump of meat hanging in the middle; and *with a catch*, with a crab and a shrimp or two sitting on the bottom.
+  - **Files:** `assets/pasture_pantry/models/block/crab_trap.json`, `assets/pasture_pantry/models/block/crab_trap_bait.json`, `assets/pasture_pantry/models/block/crab_trap_catch.json`, `assets/pasture_pantry/textures/block/crab_trap.png`
+  - **Source:** `art/blockbench/crab_trap.bbmodel`, `art/blockbench/crab_trap_bait.bbmodel`, `art/blockbench/crab_trap_catch.bbmodel`
+  - **Size:** 14×10×14 pixels, from X and Z 1 to 15 and Y 0 to 10. The rope loop may stick out above. The texture is 64×64. The front faces north.
+  - **Reference:** `assets/pasture_pantry/models/block/drying_rack.json`, which is made of the same wood and twine.
+  - **Done when:** The three states can be told apart from a few blocks away under water, and it looks right from every side. The net's holes are fully clear.
+  - **Notes:**
+
 - [ ] **SND-001: Skillet and grill**
   - **Make:** Frying on iron over a campfire. The skillet is hot fat in a heavy pan. The grill is drier and more open, with drips hissing on the coals.
   - **Events:**
@@ -304,6 +333,32 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/deer.py`
   - **Reference:** `sounds/mob/goat/` and `sounds/mob/sheep/`.
   - **Done when:** It can't be mistaken for a goat or a sheep, and the snort makes the player freeze. If the voices don't sound alive when made with a script, mark this `[!]` and say so instead of settling.
+  - **Notes:**
+
+- [ ] **SND-012: Crab**
+  - **Make:** Small, dry, clicking sounds. A crab has no voice, so everything comes from its shell, claws, and feet. Crabs also walk under water, but the same sounds are used there.
+  - **Events:**
+    - `crab.ambient`: a few soft clicks and a tiny bubble. Each crab makes one every 15 seconds or so. Make at least three.
+    - `crab.snap`: two or three quick, hollow snaps of the claws. It plays once at the start of the 2-second `snap` animation, so it must match when the claws close in ART-081. Make two.
+    - `crab.hurt`: a sharp crack on a shell.
+    - `crab.death`: a crack, and legs that go limp with a little rattle. Not gross.
+    - `crab.step`: many tiny taps on sand. Very quiet, played with every step.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/crab/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/crab.py`
+  - **Reference:** `sounds/mob/turtle/` and `sounds/mob/silverfish/`.
+  - **Done when:** It sounds like a small, grumpy crab and not like an insect or a skeleton.
+  - **Notes:**
+
+- [ ] **SND-013: Crab trap**
+  - **Make:** Sounds of a wooden trap in shallow water. The player stands above the water when they hear them.
+  - **Events:**
+    - `crab_trap.bait`: something soft goes through the net, with a small plop. Up to four in a row, so keep it short. Make two.
+    - `crab_trap.catch`: a quick splash and a rattle of the frame, which tells a player nearby that something went in. It happens every few minutes, so it should be nice to notice but never startling. Make two.
+    - `crab_trap.take`: the trap is lifted, water runs out, and wet things tumble into your hands. A small reward. Under 1 second.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/crab_trap/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/crab_trap.py`
+  - **Reference:** `sounds/entity/bobber/` and `sounds/item/bucket/`.
+  - **Done when:** You can tell with your eyes closed whether bait went in or something was caught.
   - **Notes:**
 
 ## Accepted

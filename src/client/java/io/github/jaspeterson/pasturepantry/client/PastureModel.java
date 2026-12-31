@@ -41,9 +41,14 @@ public class PastureModel extends EntityModel<PastureRenderState> {
 			pose.apply(state.pose, state.ageInTicks);
 		}
 		if (!state.pose.isStarted()) {
-			head.xRot += state.xRot * Mth.DEG_TO_RAD;
-			head.yRot += state.yRot * Mth.DEG_TO_RAD;
+			look(state);
 		}
+	}
+
+	/** Turns the head to what the animal is looking at. */
+	protected void look(PastureRenderState state) {
+		head.xRot += state.xRot * Mth.DEG_TO_RAD;
+		head.yRot += state.yRot * Mth.DEG_TO_RAD;
 	}
 
 	/** In milliseconds, for animations that never stop. */

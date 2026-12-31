@@ -58,6 +58,8 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 43 | Duck has no dish of its own yet, and Harvest Pot Pie and Crimson Curry only take chicken, not duck or turkey. | Let both take any poultry, or add a duck dish. |
 | 44 | A quail egg is worth as much as a chicken or duck egg, though it is much smaller. | Leave it, or give quail eggs a dish of their own, such as Scotch eggs. |
 | 46 | Venison has no dish of its own yet, only the plain cooked meat, jerky, and skewers. | A venison stew, or let it replace beef in some dishes. |
+| 48 | Crab and shrimp have no dish of their own yet, only the plain cooked food. | Let Reef Paella take shrimp, or add a crab dish such as crab cakes. |
+| 49 | Rotten flesh works as bait, so a crab trap turns something worthless into good food without any effort. | Leave it as a use for rotten flesh, or only take meat and fish. |
 | 39 | Smoking needs no attention and has no bonus for good timing, unlike the skillet, grill, and oven. | Leave it as the relaxed way to cook, or add a small bonus. |
 
 ## Not tested
@@ -75,6 +77,8 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 42 | A duck's behavior over a long time: swimming in currents and waterfalls, getting out of deep pools with high walls, and ducklings keeping up on water. | Watch some ducks for a while. |
 | 45 | How startled quail feel in real play: whether four blocks is the right distance, and whether they get stuck in trees, fences, or water when they come down. | Walk through a savanna. |
 | 47 | How hard deer are to catch in real play, and whether they run too far, get stuck between trees, or clog up a forest over time, since they can't be farmed. | Go hunting with a bow and by sneaking. |
+| 50 | Whether a wait of 3 to 6 minutes for each catch feels right, and what a crab trap does after its chunk was unloaded for a long time. The tests only skip ahead in time. | Set a few traps, go away, and come back. |
+| 51 | How crabs move in real play: whether walking sideways looks right around corners, and what they do in deep water. | Watch some on a beach. |
 
 ## Settled
 

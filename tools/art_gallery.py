@@ -142,6 +142,7 @@ ANIMATIONS["turkey"] = {"idle": None, "walk": None, "flap": None, "display": 4}
 ANIMATIONS["poult"] = {"idle": None, "walk": None, "flap": None}
 ANIMATIONS["quail"] = ANIMATIONS["quail_chick"] = ANIMATIONS["poult"]
 ANIMATIONS["deer"] = ANIMATIONS["fawn"] = {"idle": None, "walk": None, "graze": 4}
+ANIMATIONS["crab"] = {"idle": None, "walk": None, "snap": 2}
 # Models that come in more than one look. The others have one texture with the same name as the model.
 TEXTURES = {"turkey": ["turkey_tom", "turkey_hen"]}
 

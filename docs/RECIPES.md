@@ -66,8 +66,10 @@ Killing an animal with a cleaver gives its carcass. Big ones are skinned on a ha
 | Cooked Turkey | Skillet, grill, campfire, furnace, or smoker | Raw Turkey | 7 | 0.7 |
 | Sausage | Skillet, grill, campfire, furnace, or smoker | Raw Sausage | 6 | 0.7 |
 | Cooked Quail | Skillet, grill, campfire, furnace, or smoker | Raw Quail | 5 | 0.7 |
+| Cooked Crab | Skillet, grill, campfire, furnace, or smoker | Raw Crab | 6 | 0.7 |
 | Crispy Bacon | Skillet, grill, campfire, furnace, or smoker | Bacon | 5 | 0.8 |
 | Ham Slice (×4) | Counter, 4 cuts with a knife | Smoked Ham | 5 | 0.8 |
+| Cooked Shrimp | Skillet, grill, campfire, furnace, or smoker | Raw Shrimp | 4 | 0.6 |
 | Jerky (×2) | Drying rack, 5 minutes | Raw beef, porkchop, mutton, rabbit, or venison. Quick to eat. | 4 | 0.8 |
 | Bacon (×2) | Drying rack over a campfire, 2 minutes | Pork Belly | 3 | 0.6 |
 | Raw Ribs | Butcher's block | Side of Beef | 3 | 0.3 |
@@ -77,6 +79,8 @@ Killing an animal with a cleaver gives its carcass. Big ones are skinned on a ha
 | Raw Sausage (×3) | Crafting | Raw porkchop, animal fat, garlic | 2 | 0.3 |
 | Raw Duck | From a duck, or its carcass | | 2 | 0.3 |
 | Raw Quail | From a quail | | 2 | 0.3 |
+| Raw Crab | Crab trap, or from a crab | | 2 | 0.3 |
+| Raw Shrimp | Crab trap, 2 or 3 at a time | | 1 | 0.3 |
 | Raw Ham | Butcher's block | Side of Pork | not eaten | |
 | Smoked Ham | Drying rack over a campfire, 2 minutes | Raw Ham | not eaten | |
 

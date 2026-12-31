@@ -3,6 +3,7 @@ package io.github.jaspeterson.pasturepantry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 
 public final class ModTags {
@@ -23,6 +24,12 @@ public final class ModTags {
 
 	/** What quail follow, and eat to calm down and have chicks. */
 	public static final TagKey<Item> QUAIL_FOOD = TagKey.create(Registries.ITEM, PasturePantry.id("quail_food"));
+
+	/** What brings crabs and shrimp into a trap. */
+	public static final TagKey<Item> CRAB_TRAP_BAIT = TagKey.create(Registries.ITEM, PasturePantry.id("crab_trap_bait"));
+
+	/** Where crabs and shrimp can be caught. */
+	public static final TagKey<Biome> HAS_CRABS = TagKey.create(Registries.BIOME, PasturePantry.id("has_crabs"));
 
 	/** Oil, butter, and other fats that grease a skillet. */
 	public static final TagKey<Item> COOKING_FATS = TagKey.create(Registries.ITEM, PasturePantry.id("cooking_fats"));

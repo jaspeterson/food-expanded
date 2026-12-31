@@ -100,6 +100,13 @@ Hoppers fill all three from above and empty them from below. A comparator reads 
 
 **Drying rack.** Hang up four things, and take each one down when it is ready. Hides and jerky dry anywhere in 5 minutes. Ham, bacon, and sausages need smoke from a lit campfire up to four blocks below, and take 2 minutes. Smoke passes through other racks, so they can be stacked, but not through solid blocks. An empty hand says how long is left or what is missing. Sneaking takes back something that isn't ready. A comparator reads 15 when something is.
 
+**Crab trap.** Put it in water at a beach, river, swamp, or ocean, and use raw meat, raw fish, animal fat, or rotten flesh on it as bait.
+
+- It holds four pieces of bait of the same kind. Each one becomes a catch after 3 to 6 minutes, even while nobody is near.
+- A catch is two or three shrimp, or a crab. Crabs are most likely on beaches.
+- It holds four catches, and stops until somebody empties it. An empty hand takes everything out, or says what is missing. Sneaking takes back the bait when nothing is caught yet.
+- What is inside can be seen from outside, and a comparator reads how full it is.
+
 ## How the animals work
 
 **Duck.** At home on land and on water. Groups of two to four live in rivers and swamps.
@@ -131,6 +138,14 @@ Hoppers fill all three from above and empty them from below. A comparator reads 
 - It stops to graze now and then, which doesn't harm the grass.
 - Half of them are bucks, which have antlers once they are grown. Some herds have a fawn.
 - It drops one to three pieces of raw venison and up to two leather. With a cleaver, it leaves a big carcass, which is skinned on a hanging hook and chopped on a butcher's block.
+
+**Crab.** Scuttles sideways along beaches in groups of two to four. It can also walk under water, and doesn't drown.
+
+- It snaps its claws at any player within five blocks who isn't sneaking, and backs away from anyone within three. It never hurts anybody.
+- It is always wild, like the deer. Some groups have a young one, which is just smaller.
+- It drops one raw crab. The trap is the better way to get them.
+
+Shrimp only come out of the trap. They aren't animals in the world.
 
 ## Content
 
@@ -165,6 +180,7 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Hanging Hook | Any chain over an iron ingot | Skinning | ART-054, ART-070 | in progress |
 | Butcher's Block | 2 logs over 2 planks | Chopping carcasses | ART-055 | done |
 | Drying Rack | 5 sticks and 2 string | Drying and smoking | ART-056 | done |
+| Crab Trap | 6 sticks and 2 string | Catching crabs and shrimp | ART-083, SND-013 | in progress |
 
 ### Animals
 
@@ -174,6 +190,7 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Turkey | Forests | Meat, feathers, a whole bird to roast | ART-073, SND-009 | in progress |
 | Quail | Plains, savannas | Eggs, a little meat, feathers | ART-076, SND-010 | in progress |
 | Deer | Forests, taigas | Venison, hides, fat | ART-078, SND-011 | in progress |
+| Crab | Beaches | Crab meat | ART-081, SND-012 | in progress |
 
 ### Crops
 
@@ -282,6 +299,10 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Cooked Venison | ART-079 | in progress |
 | Deer Carcass | ART-080 | in progress |
 | Side of Venison | ART-080 | in progress |
+| Raw Crab | ART-082 | in progress |
+| Cooked Crab | ART-082 | in progress |
+| Raw Shrimp | ART-082 | in progress |
+| Cooked Shrimp | ART-082 | in progress |
 | Raw Hide | ART-060 | done |
 | Animal Fat | ART-060 | done |
 | Lard | ART-060 | done |

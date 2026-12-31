@@ -10,6 +10,8 @@ import io.github.jaspeterson.pasturepantry.farming.PickableCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.RiceBlock;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.WildCropBlock;
+import io.github.jaspeterson.pasturepantry.fishing.CrabTrapBlock;
+import io.github.jaspeterson.pasturepantry.fishing.CrabTrapBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.AgingShelfBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.AgingShelfBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlock;
@@ -106,6 +108,10 @@ public final class ModBlocks {
 	public static final DryingRackBlock DRYING_RACK = register("drying_rack", properties -> new DryingRackBlock(
 			properties.strength(1.5F).noOcclusion().sound(BlockSoundSets.WOOD)));
 
+	/** Catches crabs and shrimp under water. */
+	public static final CrabTrapBlock CRAB_TRAP = register("crab_trap", properties -> new CrabTrapBlock(
+			properties.strength(1.5F).noOcclusion().sound(BlockSoundSets.WOOD)));
+
 	// Crops. Their items are the seeds, in ModItems.
 	public static final Block TOMATOES = registerWithoutItem("tomatoes", properties -> new PickableCropBlock(
 			crop(properties), () -> ModItems.TOMATO_SEEDS, () -> ModItems.TOMATO));
@@ -167,6 +173,10 @@ public final class ModBlocks {
 	public static final BlockEntityType<DryingRackBlockEntity> DRYING_RACK_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("drying_rack"),
 			FabricBlockEntityTypeBuilder.create(DryingRackBlockEntity::new, DRYING_RACK).build());
+
+	public static final BlockEntityType<CrabTrapBlockEntity> CRAB_TRAP_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("crab_trap"),
+			FabricBlockEntityTypeBuilder.create(CrabTrapBlockEntity::new, CRAB_TRAP).build());
 
 	private ModBlocks() {
 	}

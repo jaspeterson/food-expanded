@@ -87,6 +87,16 @@ public final class ModSounds {
 	public static final SoundEvent FAWN_HURT = register("fawn.hurt");
 	public static final SoundEvent FAWN_DEATH = register("fawn.death");
 
+	public static final SoundEvent CRAB_AMBIENT = register("crab.ambient");
+	public static final SoundEvent CRAB_SNAP = register("crab.snap");
+	public static final SoundEvent CRAB_HURT = register("crab.hurt");
+	public static final SoundEvent CRAB_DEATH = register("crab.death");
+	public static final SoundEvent CRAB_STEP = register("crab.step");
+
+	public static final SoundEvent CRAB_TRAP_BAIT = register("crab_trap.bait");
+	public static final SoundEvent CRAB_TRAP_CATCH = register("crab_trap.catch");
+	public static final SoundEvent CRAB_TRAP_TAKE = register("crab_trap.take");
+
 	/** How much the pitch varies, so that repeated sounds don't get tiring. */
 	private static final float PITCH_VARIATION = 0.05F;
 

@@ -8,6 +8,7 @@ import java.util.Set;
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModEntities;
 import io.github.jaspeterson.pasturepantry.ModItems;
+import io.github.jaspeterson.pasturepantry.animals.Crab;
 import io.github.jaspeterson.pasturepantry.animals.Deer;
 import io.github.jaspeterson.pasturepantry.animals.Duck;
 import io.github.jaspeterson.pasturepantry.animals.PastureAnimal;
@@ -15,6 +16,7 @@ import io.github.jaspeterson.pasturepantry.animals.Quail;
 import io.github.jaspeterson.pasturepantry.animals.Turkey;
 import io.github.jaspeterson.pasturepantry.butchery.DryingRackBlockEntity;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
+import io.github.jaspeterson.pasturepantry.fishing.CrabTrapBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.GrillBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.MachineBlockEntity;
@@ -68,6 +70,7 @@ public class TablePhotoTest implements FabricClientGameTest {
 		scenes.put("turkeys", TablePhotoTest::turkeys);
 		scenes.put("quail", TablePhotoTest::quail);
 		scenes.put("deer", TablePhotoTest::deer);
+		scenes.put("crabs", TablePhotoTest::crabs);
 		scenes.put("field", TablePhotoTest::field);
 		scenes.put("tools", TablePhotoTest::tools);
 		Set<String> chosen = CHOSEN == null ? scenes.keySet() : Set.of(CHOSEN.split(","));
@@ -206,6 +209,15 @@ public class TablePhotoTest implements FabricClientGameTest {
 		game.getServer().runOnServer(server -> strikePoses(server.overworld(), true));
 		context.waitTicks(Deer.GRAZE / 2);
 		context.takeScreenshot("deer");
+	}
+
+	private static void crabs(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> gatherCrabs(server.overworld()));
+		game.getServer().runCommand("tp @a 115 -58.9 4 180 25");
+		context.waitTicks(30);
+		game.getServer().runOnServer(server -> strikePoses(server.overworld(), true));
+		context.waitTicks(Crab.SNAP / 2);
+		context.takeScreenshot("crabs");
 	}
 
 	private static void field(ClientGameTestContext context, TestSingleplayerContext game) {
@@ -362,6 +374,19 @@ public class TablePhotoTest implements FabricClientGameTest {
 		Deer grazing = stand(level, new Deer(ModEntities.DEER, level), 108, Y, 0, false);
 		grazing.setBuck(false);
 		grazing.addTag(POSER);
+	}
+
+	/** Crabs on a beach, with an empty, a baited, and a full trap behind them. */
+	private static void gatherCrabs(ServerLevel level) {
+		BlockPos.betweenClosed(111, Y - 1, -4, 119, Y - 1, 2).forEach(pos -> level.setBlockAndUpdate(pos, Blocks.SAND.defaultBlockState()));
+		int x = 113;
+		for (CrabTrapBlock.Contents contents : CrabTrapBlock.Contents.values()) {
+			level.setBlockAndUpdate(new BlockPos(x, Y, -2), ModBlocks.CRAB_TRAP.defaultBlockState().setValue(CrabTrapBlock.CONTENTS, contents));
+			x += 2;
+		}
+		stand(level, new Crab(ModEntities.CRAB, level), 113.5, Y, 0.5, false);
+		stand(level, new Crab(ModEntities.CRAB, level), 115, Y, 1, true);
+		stand(level, new Crab(ModEntities.CRAB, level), 116.5, Y, 0.5, false).addTag(POSER);
 	}
 
 	private static void strikePoses(ServerLevel level, boolean posing) {

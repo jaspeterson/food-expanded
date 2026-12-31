@@ -11,9 +11,9 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WANTED = re.compile(r"assets/minecraft/(textures/(item|block|mob_effect|entity/(chicken|cow|pig|rabbit|sheep))/.*\.png|models/(item|block)/.*\.json)")
+WANTED = re.compile(r"assets/minecraft/(textures/(item|block|mob_effect|entity/(chicken|cow|pig|rabbit|sheep|turtle))/.*\.png|models/(item|block)/.*\.json)")
 
-SOUNDS = re.compile(r"minecraft/(sounds\.json|sounds/(block|dig|entity|fire|item|liquid|random|step)/.*\.ogg)")
+SOUNDS = re.compile(r"minecraft/(sounds\.json|sounds/(block|dig|entity|fire|item|liquid|mob/(chicken|goat|parrot|sheep|silverfish|turtle)|random|step)/.*\.ogg)")
 
 
 def unpack_sounds(version, out):
