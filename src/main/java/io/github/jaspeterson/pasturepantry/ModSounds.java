@@ -58,6 +58,15 @@ public final class ModSounds {
 	public static final SoundEvent DUCKLING_HURT = register("duckling.hurt");
 	public static final SoundEvent DUCKLING_DEATH = register("duckling.death");
 
+	public static final SoundEvent TURKEY_AMBIENT = register("turkey.ambient");
+	public static final SoundEvent TURKEY_GOBBLE = register("turkey.gobble");
+	public static final SoundEvent TURKEY_HURT = register("turkey.hurt");
+	public static final SoundEvent TURKEY_DEATH = register("turkey.death");
+	public static final SoundEvent TURKEY_STEP = register("turkey.step");
+	public static final SoundEvent POULT_AMBIENT = register("poult.ambient");
+	public static final SoundEvent POULT_HURT = register("poult.hurt");
+	public static final SoundEvent POULT_DEATH = register("poult.death");
+
 	/** How much the pitch varies, so that repeated sounds don't get tiring. */
 	private static final float PITCH_VARIATION = 0.05F;
 

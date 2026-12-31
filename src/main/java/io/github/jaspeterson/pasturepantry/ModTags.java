@@ -18,6 +18,9 @@ public final class ModTags {
 	/** What ducks follow, and eat to have ducklings. */
 	public static final TagKey<Item> DUCK_FOOD = TagKey.create(Registries.ITEM, PasturePantry.id("duck_food"));
 
+	/** What turkeys follow, and eat to have poults. */
+	public static final TagKey<Item> TURKEY_FOOD = TagKey.create(Registries.ITEM, PasturePantry.id("turkey_food"));
+
 	/** Oil, butter, and other fats that grease a skillet. */
 	public static final TagKey<Item> COOKING_FATS = TagKey.create(Registries.ITEM, PasturePantry.id("cooking_fats"));
 

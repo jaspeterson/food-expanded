@@ -136,9 +136,9 @@ function sample(channel,time,rest){
   if(!a.smooth&&!b.smooth)return a.post.map((v,k)=>v+(b.pre[k]-v)*s);
   const p=(keys[i-1]||a).post,n=(keys[i+2]||b).post;
   return a.post.map((v,k)=>.5*(2*v+(b.post[k]-p[k])*s+(2*p[k]-5*v+4*b.post[k]-n[k])*s*s+(3*v-p[k]-3*b.post[k]+n[k])*s*s*s))}
-async function animalStage(animal){
+async function animalStage(animal,texture){
   const [box,scene]=turntable(),wrap=el('div'),holders={};wrap.append(box);
-  let img=null;if(animal.texture){img=new Image();img.src=animal.texture;await img.decode()}
+  let img=null;if(texture){img=new Image();img.src=texture;await img.decode()}
   for(const bone of animal.bones)holders[bone.name]=el('div');
   for(const bone of animal.bones){
     const holder=holders[bone.name];(holders[bone.parent]||scene).append(holder);
@@ -194,7 +194,7 @@ function update(){const n=given().length;document.getElementById('count').textCo
       head.append(el('h3','',card.name),el('span','status '+card.status,LABEL[card.status]));box.append(head);
       const info=el('p','soft');
       if(card.clips)box.append(player(card));
-      else if(card.animal){box.append(await animalStage(card.animal));const n=card.animal.bones.reduce((sum,b)=>sum+(b.cubes||[]).length,0);
+      else if(card.animal){for(const look of card.animal.looks){if(card.animal.looks.length>1)box.append(el('p','soft',look.name));box.append(await animalStage(card.animal,look.texture))}const n=card.animal.bones.reduce((sum,b)=>sum+(b.cubes||[]).length,0);
         info.textContent=`${n} cubes, ${card.animal.size.join('×')} texture. Drag to turn.`;
         if(card.animal.problems.length)info.append(el('span','problem',' Problems: '+card.animal.problems.join('; ')))}
       else if(card.model){box.append(await stage(card.model));info.textContent=`${card.model.elements.length} cube${card.model.elements.length===1?"":"s"}. Drag to turn.`;

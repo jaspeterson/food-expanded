@@ -16,6 +16,7 @@ Every food in Pasture & Pantry, and how it is made.
 | Reef Paella (×2) | Stockpot, served in a bowl | Rice, tropical fish, sea pickle, tomato, onion | 14 | 0.7 | Hearty 5:00 |
 | Rabbit Ragù (×2) | Stockpot, served in a bowl | Raw rabbit, raw pasta, 2 tomatoes, garlic, any mushroom | 14 | 0.7 | Hearty 5:00 |
 | Sunday Roast | Brick oven | Uncooked Roast | 14 | 0.7 | Hearty 5:00 |
+| Roast Turkey (×6) | Brick oven | Uncooked Turkey | 14 | 0.7 | Hearty 4:00 |
 | Crimson Curry (×2) | Stockpot, served in a bowl | Raw chicken, crimson fungus, nether wart, rice, onion | 14 | 0.7 | Hearty 4:00, Fire Resistance 0:30 |
 | Bamboo Pork Stir-Fry (×2) | Stockpot, served in a bowl | Raw porkchop, bamboo, carrot, dried kelp, garlic | 12 | 0.7 | Hearty 3:00 |
 | Borscht (×2) | Stockpot, served in a bowl | Beetroot, cabbage, potato, raw mutton | 12 | 0.7 | Hearty 3:00 |
@@ -52,12 +53,14 @@ Killing an animal with a cleaver gives its carcass. Big ones are skinned on a ha
 | Side of Lamb | Butcher's block, 4 chops with a cleaver | 3 raw mutton, animal fat, bone |
 | Chicken Carcass | Butcher's block, 2 chops with a cleaver | 2 raw chicken, 2 feathers, bone |
 | Duck Carcass | Butcher's block, 2 chops with a cleaver | 2 raw duck, 3 feathers, 2 animal fat, bone |
+| Turkey Carcass | Butcher's block, 3 chops with a cleaver | 3 raw turkey, 4 feathers, animal fat, bone. Or keep it whole for an Uncooked Turkey. |
 | Rabbit Carcass | Butcher's block, 2 chops with a cleaver | 2 raw rabbit, rabbit hide, bone |
 
 | Food | Made in | Ingredients | Hunger | Saturation |
 | --- | --- | --- | --- | --- |
 | Smoked Sausage | Drying rack over a campfire, 2 minutes | Raw Sausage | 8 | 0.8 |
 | Cooked Duck | Skillet, grill, campfire, furnace, or smoker | Raw Duck | 7 | 0.7 |
+| Cooked Turkey | Skillet, grill, campfire, furnace, or smoker | Raw Turkey | 7 | 0.7 |
 | Sausage | Skillet, grill, campfire, furnace, or smoker | Raw Sausage | 6 | 0.7 |
 | Crispy Bacon | Skillet, grill, campfire, furnace, or smoker | Bacon | 5 | 0.8 |
 | Ham Slice (×4) | Counter, 4 cuts with a knife | Smoked Ham | 5 | 0.8 |
@@ -65,6 +68,7 @@ Killing an animal with a cleaver gives its carcass. Big ones are skinned on a ha
 | Bacon (×2) | Drying rack over a campfire, 2 minutes | Pork Belly | 3 | 0.6 |
 | Raw Ribs | Butcher's block | Side of Beef | 3 | 0.3 |
 | Pork Belly | Butcher's block | Side of Pork | 3 | 0.3 |
+| Raw Turkey | From a turkey, or its carcass | | 3 | 0.3 |
 | Raw Sausage (×3) | Crafting | Raw porkchop, animal fat, garlic | 2 | 0.3 |
 | Raw Duck | From a duck, or its carcass | | 2 | 0.3 |
 | Raw Ham | Butcher's block | Side of Pork | not eaten | |
@@ -101,6 +105,7 @@ These are put together at a crafting table, then cooked into the food they are n
 | Unbaked Pizza (×2) | Wheat dough, tomato, any cheese, garlic |
 | Unbaked Pot Pie (×2) | Wheat dough, raw chicken, carrot, potato, onion |
 | Uncooked Roast (×2) | Raw mutton, potato, carrot, onion, cooking oil, butter, or lard, 2 bowls |
+| Uncooked Turkey | Turkey carcass, bread, onion, garlic, and cooking oil, butter, or lard |
 
 ## Basic ingredients
 

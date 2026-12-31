@@ -101,7 +101,7 @@ public record AnimalModel(ModelPart root, Map<String, AnimationDefinition> anima
 				addCube(straight, bone, cube, pivot);
 			}
 		}
-		PartDefinition part = parent.addOrReplaceChild(name, straight, pose(pivot, parentPivot, vector(bone, "rotation")));
+		PartDefinition part = parent.addOrReplaceChild(partName(name), straight, pose(pivot, parentPivot, vector(bone, "rotation")));
 		parts.put(name, part);
 		for (int i = 0; i < turned.size(); i++) {
 			// Only whole parts can be turned, so a turned cube becomes a part of its own.
@@ -112,6 +112,11 @@ public record AnimalModel(ModelPart root, Map<String, AnimationDefinition> anima
 			part.addOrReplaceChild(name + "/cube" + i, alone, pose(cubePivot, pivot, vector(cube, "rotation")));
 		}
 		return part;
+	}
+
+	/** The game calls the whole model "root", so a bone with that name needs another one, or animations would move the wrong part. */
+	private static String partName(String bone) {
+		return bone.equals("root") ? "root_bone" : bone;
 	}
 
 	private static PartPose pose(Vector3f pivot, Vector3f parentPivot, Vector3f degrees) {
@@ -182,7 +187,7 @@ public record AnimalModel(ModelPart root, Map<String, AnimationDefinition> anima
 			keyframes[i] = new Keyframe(frame.time, frame.before, frame.after,
 					smooth ? AnimationChannel.Interpolations.CATMULLROM : AnimationChannel.Interpolations.LINEAR);
 		}
-		animation.addAnimation(bone, new AnimationChannel(target, keyframes));
+		animation.addAnimation(partName(bone), new AnimationChannel(target, keyframes));
 	}
 
 	private static Frame frame(float time, JsonElement value, Convert convert) {

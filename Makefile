@@ -6,7 +6,7 @@ JDK ?= /usr/lib/jvm/java-27-openjdk
 GRADLE = JAVA_HOME=$(JDK) choom -n 1000 -- ./gradlew
 
 .DEFAULT_GOAL := help
-.PHONY: help gallery reference build run photos
+.PHONY: help gallery reference build test run photos
 
 help: ## List these commands
 	@awk -F ':.*## ' '/^[a-z]+:.*## / { printf "  make %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
@@ -17,12 +17,20 @@ gallery: ## Open one page with all the mod's art and sounds
 reference: ## Unpack vanilla Minecraft's art and sounds into art/reference/
 	@python3 tools/art_reference.py
 
-build: ## Compile the mod and run the headless tests
+build: ## Compile the mod and run every headless test
 	$(GRADLE) build
+
+test: ## Run one feature's tests, such as: make test FEATURE=duck
+ifndef FEATURE
+	@echo "Say which: make test FEATURE=..."
+	@ls src/gametest/java/io/github/jaspeterson/pasturepantry/test | sed -n 's/Test\.java$$//p' | grep -v TablePhoto | sed 's/\([a-z]\)\([A-Z]\)/\1_\2/g' | tr 'A-Z' 'a-z' | sed 's/^/  /'
+	@exit 1
+endif
+	$(GRADLE) runGameTest -Pfeature=$(FEATURE)
 
 run: ## Play the mod
 	$(GRADLE) runClient
 
-photos: ## Open the game briefly and take pictures of a set table
-	$(GRADLE) runClientGameTest
+photos: ## Open the game and take pictures. Some scenes only: make photos SCENE=ducks,feast
+	$(GRADLE) runClientGameTest $(if $(SCENE),-Pscene=$(SCENE))
 	@echo "Pictures are in build/run/clientGameTest/screenshots/"

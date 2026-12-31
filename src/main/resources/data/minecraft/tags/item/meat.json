@@ -11,6 +11,8 @@
     "pasture_pantry:smoked_sausage",
     "pasture_pantry:jerky",
     "pasture_pantry:raw_duck",
-    "pasture_pantry:cooked_duck"
+    "pasture_pantry:cooked_duck",
+    "pasture_pantry:raw_turkey",
+    "pasture_pantry:cooked_turkey"
   ]
 }

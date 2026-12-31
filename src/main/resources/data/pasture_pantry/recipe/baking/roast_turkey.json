@@ -1,0 +1,8 @@
+{
+  "type": "pasture_pantry:baking",
+  "ingredient": "pasture_pantry:uncooked_turkey",
+  "result": {
+    "count": 6,
+    "id": "pasture_pantry:roast_turkey"
+  }
+}

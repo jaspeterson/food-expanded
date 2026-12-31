@@ -60,6 +60,36 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** None of them can be confused with vanilla's or our own chicken version at inventory size, and the egg isn't mistaken for vanilla's blue egg.
   - **Notes:**
 
+- [ ] **ART-073: Turkey and poult**
+  - **Make:** A plump, proud forest turkey, and its whole look and movement are yours to design. Read [Animals](STYLE.md#animals) first. Toms and hens share **one model** and have a texture each. The *tom* is the showy one: rich dark feathers with a warm shine, and a colorful bare head with a wattle. The *hen* is the same bird in quiet, soft browns, with a plainer head. Both have the same tail, which is folded on their back most of the time. The *poult* is a model of its own: a fluffy, speckled chick, taller and lankier than the duckling. Animations:
+    - `idle`: always playing, under everything else. Breathing, and a small bob of the wattle.
+    - `walk`: one full step with each foot, 1 second long. A slow, stately strut with the head moving back and forth. The game speeds it up and slows it down.
+    - `flap`: plays while it flutters down from a height. Heavy and hurried.
+    - `display`: for the turkey only. It plays once, and is **exactly 4 seconds** long. The tom puffs up its body, drops its wings, pulls its head back, and opens its tail into a wide, upright fan, holds it proudly with a little shake, and folds everything away again. It starts and ends in the normal pose. The fan is what people will remember about this animal, so make it look great from the front.
+  - **Files:** `assets/pasture_pantry/animals/turkey.geo.json`, `assets/pasture_pantry/animals/turkey.animation.json`, `assets/pasture_pantry/textures/entity/turkey_tom.png`, `assets/pasture_pantry/textures/entity/turkey_hen.png`, `assets/pasture_pantry/animals/poult.geo.json`, `assets/pasture_pantry/animals/poult.animation.json`, `assets/pasture_pantry/textures/entity/poult.png`
+  - **Source:** `art/blockbench/turkey.bbmodel`, `art/blockbench/poult.bbmodel`
+  - **Size:** The adult's body should fit in 13×19×13 pixels, which is what players can hit. The tail, open or folded, may stick out. The poult's is 6×8×6. Textures are 64×64 for the adult and 32×32 for the poult.
+  - **Reference:** `textures/entity/chicken/` for how much detail vanilla gives a bird. Don't reuse its shape.
+  - **Done when:** The gallery shows all of them with no red problems, every animation plays without parts coming loose, and looped ones have no jump. The folded tail doesn't poke through the body, toms and hens can be told apart from ten blocks away, and nobody would think of a chicken.
+  - **Notes:**
+
+- [ ] **ART-074: Turkey items**
+  - **Make:** Five sprites, matching the turkey from ART-073, so do that one first. *Raw Turkey:* a thick, pale pink drumstick, bigger than anything chicken has. *Cooked Turkey:* the same drumstick roasted a deep golden brown, with a glossy highlight and a clean bone end. *Turkey Carcass:* the same cream paper bundle tied with twine as our chicken's, but filling the whole sprite, with a banded tail feather under the twine. No head or feet. *Uncooked Turkey:* a whole pale bird in a shallow roasting pan, legs tied together with twine, with bread stuffing and a bit of green showing. *Turkey Spawn Egg:* a spawn egg like vanilla's, in the tom's colors, with one feature that says turkey, such as its fan.
+  - **Files:** `assets/pasture_pantry/textures/item/raw_turkey.png`, `assets/pasture_pantry/textures/item/cooked_turkey.png`, `assets/pasture_pantry/textures/item/turkey_carcass.png`, `assets/pasture_pantry/textures/item/uncooked_turkey.png`, `assets/pasture_pantry/textures/item/turkey_spawn_egg.png`
+  - **Size:** 16×16. The meat also lies flat in a skillet and on a plate, the carcass on a butcher's block, and the pan in the brick oven.
+  - **Reference:** `textures/item/chicken.png`, `textures/item/cooked_chicken.png`, `textures/item/chicken_spawn_egg.png`, and `assets/pasture_pantry/textures/item/chicken_carcass.png`, which is ours.
+  - **Done when:** None of them can be confused with a chicken or duck version at inventory size, and raw and cooked can be told apart at a glance.
+  - **Notes:**
+
+- [ ] **ART-075: Roast Turkey**
+  - **Make:** One serving from a big roast bird, as a model for plates and platters, and a sprite. Two or three thick slices of white meat with crisp golden skin along one edge lean on each other, next to a small mound of herby bread stuffing. No gravy, plate, or bones. It should look like the best meal of the year.
+  - **Files:** `assets/pasture_pantry/models/block/roast_turkey.json`, `assets/pasture_pantry/textures/block/roast_turkey.png`, `assets/pasture_pantry/textures/item/roast_turkey.png`
+  - **Source:** `art/blockbench/roast_turkey.bbmodel`
+  - **Size:** The model fits in 10×6×10 pixels, sits on Y 0, and is centered. The texture is 32×32, and the sprite 16×16.
+  - **Reference:** `assets/pasture_pantry/models/block/glazed_ham.json`, which is ours, for the size and style of a serving.
+  - **Done when:** The skin, meat, and stuffing can be told apart on a plate, up to eight of them look good in a pile on a platter, and it isn't mistaken for the Glazed Ham.
+  - **Notes:**
+
 - [ ] **SND-001: Skillet and grill**
   - **Make:** Frying on iron over a campfire. The skillet is hot fat in a heavy pan. The grill is drier and more open, with drips hissing on the coals.
   - **Events:**
@@ -172,6 +202,23 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/duck.py`
   - **Reference:** `sounds/mob/chicken/`.
   - **Done when:** It is obviously a duck and not a chicken with eyes closed, and six ducks at once aren't annoying. Voices are hard to make with a script, so if they don't sound alive, mark this `[!]` and say so instead of settling.
+  - **Notes:**
+
+- [ ] **SND-009: Turkeys**
+  - **Make:** A small flock of turkeys in a quiet forest. Lower and rounder than chickens or ducks.
+  - **Events:**
+    - `turkey.ambient`: a soft cluck or purr. Each turkey makes one every 10 seconds or so. Make at least four, none of them a gobble. Under 0.6 seconds.
+    - `turkey.gobble`: the famous one: a quick, rolling, falling gobble. It plays when a tom fans its tail, so it should be proud and a little funny. 1 to 1.5 seconds. Make three.
+    - `turkey.hurt`: one short, sharp cluck.
+    - `turkey.death`: a low cluck that sinks and fades. Gentle.
+    - `turkey.step`: a dry, light step of a clawed foot in leaves. Very quiet, and played with every step.
+    - `poult.ambient`: a thin, wavering whistle of a peep. Make at least four and keep them quiet.
+    - `poult.hurt`: a short, surprised peep.
+    - `poult.death`: a fading peep.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/turkey/` and `assets/pasture_pantry/sounds/poult/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/turkey.py`
+  - **Reference:** `sounds/mob/chicken/`.
+  - **Done when:** The gobble is recognized at once with eyes closed, and the quiet sounds could go on all day. If the gobble doesn't sound alive when made with a script, mark this `[!]` and say so instead of settling.
   - **Notes:**
 
 ## Accepted

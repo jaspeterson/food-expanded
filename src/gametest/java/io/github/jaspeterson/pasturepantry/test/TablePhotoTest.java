@@ -1,12 +1,16 @@
 package io.github.jaspeterson.pasturepantry.test;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModEntities;
 import io.github.jaspeterson.pasturepantry.ModItems;
-import io.github.jaspeterson.pasturepantry.animals.DabbleGoal;
 import io.github.jaspeterson.pasturepantry.animals.Duck;
+import io.github.jaspeterson.pasturepantry.animals.PastureAnimal;
+import io.github.jaspeterson.pasturepantry.animals.Turkey;
 import io.github.jaspeterson.pasturepantry.butchery.DryingRackBlockEntity;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlockEntity;
@@ -34,127 +38,179 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.entity.EntityTypeTest;
 
 /** Lays a table, a small kitchen, and a field in a real client and takes pictures of it, saved in build/run/clientGameTest/screenshots. */
 public class TablePhotoTest implements FabricClientGameTest {
 	private static final int Y = -60;
-	/** A dabble plays once, so a picture has to be taken in the middle of it. */
-	private static final int MID_DABBLE = DabbleGoal.LENGTH / 2;
-	private static final String DABBLER = "dabbler";
+	/** A pose plays once, so a picture has to be taken in the middle of it. */
+	private static final int MID_DABBLE = Duck.DABBLE / 2;
+	private static final String POSER = "poser";
+
+	/** The scenes to photograph, separated by commas. All of them when it isn't set. */
+	private static final String CHOSEN = System.getProperty("pasture_pantry.scene");
+
+	private interface Scene {
+		void photograph(ClientGameTestContext context, TestSingleplayerContext game);
+	}
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		Map<String, Scene> scenes = new LinkedHashMap<>();
+		scenes.put("table", TablePhotoTest::table);
+		scenes.put("kitchen", TablePhotoTest::kitchen);
+		scenes.put("hearth", TablePhotoTest::hearth);
+		scenes.put("butchery", TablePhotoTest::butchery);
+		scenes.put("feast", TablePhotoTest::feast);
+		scenes.put("ducks", TablePhotoTest::ducks);
+		scenes.put("turkeys", TablePhotoTest::turkeys);
+		scenes.put("field", TablePhotoTest::field);
+		scenes.put("tools", TablePhotoTest::tools);
+		Set<String> chosen = CHOSEN == null ? scenes.keySet() : Set.of(CHOSEN.split(","));
+		if (!scenes.keySet().containsAll(chosen)) {
+			throw new IllegalArgumentException("The scenes are " + scenes.keySet() + ", not " + chosen);
+		}
 		try (TestSingleplayerContext game = context.worldBuilder().create()) {
-			List<Item> dishes = List.of(ModItems.RABBIT_RAGU, ModItems.CRIMSON_CURRY, ModItems.BORSCHT,
-					ModItems.CACTUS_BEEF_WRAP, ModItems.CHORUS_SORBET);
-			List<Item> shared = List.of(ModItems.REEF_PAELLA, ModItems.POTATO_PANCAKES, Items.APPLE, Items.COOKIE,
-					ModItems.BAMBOO_PORK_STIR_FRY, ModItems.PUMPKIN_SPICE_HOT_CHOCOLATE, ModItems.APPLE_BERRY_COBBLER, Items.SWEET_BERRIES);
-			game.getServer().runOnServer(server -> {
-				ServerLevel level = server.overworld();
-				for (int x = 0; x < 5; x++) {
-					for (int z = 0; z < 2; z++) {
-						level.setBlockAndUpdate(new BlockPos(x, Y, z), Blocks.SPRUCE_PLANKS.defaultBlockState());
-					}
-					put(level, x, 1, ModBlocks.PLATE).setPile(0, new ItemStack(dishes.get(x)));
-				}
-				for (int i = 0; i < 2; i++) {
-					ServingBlockEntity platter = put(level, 1 + i * 2, 0, ModBlocks.SERVING_PLATTER);
-					for (int pile = 0; pile < 4; pile++) {
-						platter.setPile(pile, new ItemStack(shared.get(i * 4 + pile), 1 + pile * 2));
-					}
-				}
-			});
 			game.getServer().runCommand("gamerule send_command_feedback false");
 			game.getServer().runCommand("time set noon");
-			game.getServer().runCommand("gamemode spectator @a");
-			game.getServer().runCommand("tp @a 2.5 -58.6 3.6 180 45");
-			context.waitTicks(60);
-			context.takeScreenshot("table");
-			game.getServer().runCommand("tp @a 1.5 -59.4 1.9 180 55");
-			context.waitTicks(20);
-			context.takeScreenshot("table_close");
-			// The hotbar shows how things look as items.
-			game.getServer().runCommand("gamemode creative @a");
-			game.getServer().runCommand("item replace entity @a hotbar.0 with pasture_pantry:plate");
-			game.getServer().runCommand("item replace entity @a hotbar.1 with pasture_pantry:serving_platter");
-			game.getServer().runCommand("item replace entity @a hotbar.2 with pasture_pantry:reef_paella");
-			context.waitTicks(20);
-			context.takeScreenshot("hotbar");
-
-			game.getServer().runOnServer(server -> layKitchen(server.overworld()));
-			game.getServer().runCommand("gamemode spectator @a");
-			game.getServer().runCommand("tp @a 13 -58.2 3.2 180 45");
-			context.waitTicks(40);
-			context.takeScreenshot("kitchen");
-			game.getServer().runCommand("tp @a 15 -58.6 1.9 180 50");
-			context.waitTicks(20);
-			context.takeScreenshot("skillets");
-
-			game.getServer().runOnServer(server -> buildHearth(server.overworld()));
-			game.getServer().runCommand("tp @a 34 -58.4 3.4 180 35");
-			context.waitTicks(60);
-			context.takeScreenshot("hearth");
-			game.getServer().runCommand("tp @a 32 -59.6 1.7 180 30");
-			context.waitTicks(20);
-			context.takeScreenshot("oven");
-			game.getServer().runCommand("tp @a 35 -58.9 2 180 45");
-			context.waitTicks(20);
-			context.takeScreenshot("dairy");
-
-			game.getServer().runOnServer(server -> buildButchery(server.overworld()));
-			game.getServer().runCommand("tp @a 46 -58.4 4 180 15");
-			context.waitTicks(60);
-			context.takeScreenshot("butchery");
-			game.getServer().runCommand("tp @a 47.5 -58.4 2.6 180 25");
-			context.waitTicks(20);
-			context.takeScreenshot("drying_racks");
-
-			game.getServer().runOnServer(server -> {
-				List<Item> feast = List.of(ModItems.HARVEST_POT_PIE, ModItems.GARDEN_PIZZA, ModItems.SUNDAY_ROAST,
-						ModItems.GLAZED_HAM, ModItems.BACON_AND_EGGS, ModItems.BONE_BROTH);
-				for (int x = 0; x < feast.size(); x++) {
-					server.overworld().setBlockAndUpdate(new BlockPos(55 + x, Y, 0), Blocks.SPRUCE_PLANKS.defaultBlockState());
-					put(server.overworld(), 55 + x, 0, ModBlocks.PLATE).setPile(0, new ItemStack(feast.get(x)));
+			scenes.forEach((name, scene) -> {
+				if (chosen.contains(name)) {
+					game.getServer().runCommand("gamemode spectator @a");
+					scene.photograph(context, game);
 				}
 			});
-			game.getServer().runCommand("tp @a 58 -58.6 2.8 180 42");
-			context.waitTicks(40);
-			context.takeScreenshot("feast");
-
-			game.getServer().runOnServer(server -> fillPond(server.overworld()));
-			game.getServer().runCommand("tp @a 72 -58.4 4.6 180 32");
-			context.waitTicks(30);
-			game.getServer().runOnServer(server -> dabble(server.overworld(), true));
-			context.waitTicks(MID_DABBLE);
-			context.takeScreenshot("ducks");
-			game.getServer().runOnServer(server -> dabble(server.overworld(), false));
-			game.getServer().runCommand("tp @a 72 -59.5 3.4 180 12");
-			context.waitTicks(10);
-			game.getServer().runOnServer(server -> dabble(server.overworld(), true));
-			context.waitTicks(MID_DABBLE);
-			context.takeScreenshot("ducks_close");
-
-			game.getServer().runOnServer(server -> plantField(server.overworld()));
-			game.getServer().runCommand("tp @a 23.5 -57.2 7 180 38");
-			context.waitTicks(40);
-			context.takeScreenshot("field");
-
-			List<Item> tools = List.of(ModBlocks.KITCHEN_COUNTER.asItem(), ModBlocks.STOCKPOT.asItem(), ModBlocks.SKILLET.asItem(),
-					ModBlocks.GRILL.asItem(), ModBlocks.BRICK_OVEN.asItem(), ModBlocks.MILLSTONE.asItem(), ModBlocks.BUTTER_CHURN.asItem(),
-					ModBlocks.CHEESE_PRESS.asItem(), ModBlocks.AGING_SHELF.asItem());
-			List<Item> butchery = List.of(ModBlocks.HANGING_HOOK.asItem(), ModBlocks.BUTCHERS_BLOCK.asItem(), ModBlocks.DRYING_RACK.asItem());
-			game.getServer().runCommand("gamemode creative @a");
-			for (int slot = 0; slot < tools.size(); slot++) {
-				game.getServer().runCommand("item replace entity @a hotbar." + slot + " with " + BuiltInRegistries.ITEM.getKey(tools.get(slot)));
-			}
-			context.waitTicks(20);
-			context.takeScreenshot("field_hotbar");
-			for (int slot = 0; slot < butchery.size(); slot++) {
-				game.getServer().runCommand("item replace entity @a hotbar." + slot + " with " + BuiltInRegistries.ITEM.getKey(butchery.get(slot)));
-			}
-			context.waitTicks(20);
-			context.takeScreenshot("butchery_hotbar");
 		}
+	}
+
+	private static void table(ClientGameTestContext context, TestSingleplayerContext game) {
+		List<Item> dishes = List.of(ModItems.RABBIT_RAGU, ModItems.CRIMSON_CURRY, ModItems.BORSCHT,
+				ModItems.CACTUS_BEEF_WRAP, ModItems.CHORUS_SORBET);
+		List<Item> shared = List.of(ModItems.REEF_PAELLA, ModItems.POTATO_PANCAKES, Items.APPLE, Items.COOKIE,
+				ModItems.BAMBOO_PORK_STIR_FRY, ModItems.PUMPKIN_SPICE_HOT_CHOCOLATE, ModItems.APPLE_BERRY_COBBLER, Items.SWEET_BERRIES);
+		game.getServer().runOnServer(server -> {
+			ServerLevel level = server.overworld();
+			for (int x = 0; x < 5; x++) {
+				for (int z = 0; z < 2; z++) {
+					level.setBlockAndUpdate(new BlockPos(x, Y, z), Blocks.SPRUCE_PLANKS.defaultBlockState());
+				}
+				put(level, x, 1, ModBlocks.PLATE).setPile(0, new ItemStack(dishes.get(x)));
+			}
+			for (int i = 0; i < 2; i++) {
+				ServingBlockEntity platter = put(level, 1 + i * 2, 0, ModBlocks.SERVING_PLATTER);
+				for (int pile = 0; pile < 4; pile++) {
+					platter.setPile(pile, new ItemStack(shared.get(i * 4 + pile), 1 + pile * 2));
+				}
+			}
+		});
+		game.getServer().runCommand("tp @a 2.5 -58.6 3.6 180 45");
+		context.waitTicks(60);
+		context.takeScreenshot("table");
+		game.getServer().runCommand("tp @a 1.5 -59.4 1.9 180 55");
+		context.waitTicks(20);
+		context.takeScreenshot("table_close");
+		// The hotbar shows how things look as items.
+		game.getServer().runCommand("gamemode creative @a");
+		game.getServer().runCommand("item replace entity @a hotbar.0 with pasture_pantry:plate");
+		game.getServer().runCommand("item replace entity @a hotbar.1 with pasture_pantry:serving_platter");
+		game.getServer().runCommand("item replace entity @a hotbar.2 with pasture_pantry:reef_paella");
+		context.waitTicks(20);
+		context.takeScreenshot("hotbar");
+	}
+
+	private static void kitchen(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> layKitchen(server.overworld()));
+		game.getServer().runCommand("tp @a 13 -58.2 3.2 180 45");
+		context.waitTicks(40);
+		context.takeScreenshot("kitchen");
+		game.getServer().runCommand("tp @a 15 -58.6 1.9 180 50");
+		context.waitTicks(20);
+		context.takeScreenshot("skillets");
+	}
+
+	private static void hearth(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> buildHearth(server.overworld()));
+		game.getServer().runCommand("tp @a 34 -58.4 3.4 180 35");
+		context.waitTicks(60);
+		context.takeScreenshot("hearth");
+		game.getServer().runCommand("tp @a 32 -59.6 1.7 180 30");
+		context.waitTicks(20);
+		context.takeScreenshot("oven");
+		game.getServer().runCommand("tp @a 35 -58.9 2 180 45");
+		context.waitTicks(20);
+		context.takeScreenshot("dairy");
+	}
+
+	private static void butchery(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> buildButchery(server.overworld()));
+		game.getServer().runCommand("tp @a 46 -58.4 4 180 15");
+		context.waitTicks(60);
+		context.takeScreenshot("butchery");
+		game.getServer().runCommand("tp @a 47.5 -58.4 2.6 180 25");
+		context.waitTicks(20);
+		context.takeScreenshot("drying_racks");
+	}
+
+	private static void feast(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> {
+			List<Item> feast = List.of(ModItems.HARVEST_POT_PIE, ModItems.GARDEN_PIZZA, ModItems.SUNDAY_ROAST,
+					ModItems.GLAZED_HAM, ModItems.BACON_AND_EGGS, ModItems.BONE_BROTH);
+			for (int x = 0; x < feast.size(); x++) {
+				server.overworld().setBlockAndUpdate(new BlockPos(55 + x, Y, 0), Blocks.SPRUCE_PLANKS.defaultBlockState());
+				put(server.overworld(), 55 + x, 0, ModBlocks.PLATE).setPile(0, new ItemStack(feast.get(x)));
+			}
+		});
+		game.getServer().runCommand("tp @a 58 -58.6 2.8 180 42");
+		context.waitTicks(40);
+		context.takeScreenshot("feast");
+	}
+
+	private static void ducks(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> fillPond(server.overworld()));
+		game.getServer().runCommand("tp @a 72 -58.4 4.6 180 32");
+		context.waitTicks(30);
+		game.getServer().runOnServer(server -> strikePoses(server.overworld(), true));
+		context.waitTicks(MID_DABBLE);
+		context.takeScreenshot("ducks");
+		game.getServer().runOnServer(server -> strikePoses(server.overworld(), false));
+		game.getServer().runCommand("tp @a 72 -59.5 3.4 180 12");
+		context.waitTicks(10);
+		game.getServer().runOnServer(server -> strikePoses(server.overworld(), true));
+		context.waitTicks(MID_DABBLE);
+		context.takeScreenshot("ducks_close");
+	}
+
+	private static void turkeys(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> gatherTurkeys(server.overworld()));
+		game.getServer().runCommand("tp @a 84 -59 4.4 180 15");
+		context.waitTicks(30);
+		game.getServer().runOnServer(server -> strikePoses(server.overworld(), true));
+		context.waitTicks(Turkey.DISPLAY / 2);
+		context.takeScreenshot("turkeys");
+	}
+
+	private static void field(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> plantField(server.overworld()));
+		game.getServer().runCommand("tp @a 23.5 -57.2 7 180 38");
+		context.waitTicks(40);
+		context.takeScreenshot("field");
+	}
+
+	private static void tools(ClientGameTestContext context, TestSingleplayerContext game) {
+		List<Item> tools = List.of(ModBlocks.KITCHEN_COUNTER.asItem(), ModBlocks.STOCKPOT.asItem(), ModBlocks.SKILLET.asItem(),
+				ModBlocks.GRILL.asItem(), ModBlocks.BRICK_OVEN.asItem(), ModBlocks.MILLSTONE.asItem(), ModBlocks.BUTTER_CHURN.asItem(),
+				ModBlocks.CHEESE_PRESS.asItem(), ModBlocks.AGING_SHELF.asItem());
+		List<Item> butchery = List.of(ModBlocks.HANGING_HOOK.asItem(), ModBlocks.BUTCHERS_BLOCK.asItem(), ModBlocks.DRYING_RACK.asItem());
+		game.getServer().runCommand("gamemode creative @a");
+		for (int slot = 0; slot < tools.size(); slot++) {
+			game.getServer().runCommand("item replace entity @a hotbar." + slot + " with " + BuiltInRegistries.ITEM.getKey(tools.get(slot)));
+		}
+		context.waitTicks(20);
+		context.takeScreenshot("field_hotbar");
+		for (int slot = 0; slot < butchery.size(); slot++) {
+			game.getServer().runCommand("item replace entity @a hotbar." + slot + " with " + BuiltInRegistries.ITEM.getKey(butchery.get(slot)));
+		}
+		context.waitTicks(20);
+		context.takeScreenshot("butchery_hotbar");
 	}
 
 	/** A pumpkin and dough to prepare, and four campfires: an empty pot, a full one, steaks in a dry pan, and flipped pancakes in a greased one. */
@@ -255,27 +311,41 @@ public class TablePhotoTest implements FabricClientGameTest {
 		}
 		double surface = Y - 0.36;
 		pose(level, 70, surface, -1, false);
-		pose(level, 71.5, surface, -1, false).addTag(DABBLER);
+		pose(level, 71.5, surface, -1, false).addTag(POSER);
 		pose(level, 73, surface + 0.15, -1, true);
 		pose(level, 70, Y, 0.6, false);
 		pose(level, 71.5, Y, 0.6, true);
 		pose(level, 74, Y + 0.6, 0.6, false);
 	}
 
-	private static void dabble(ServerLevel level, boolean dabbling) {
-		level.getEntities(ModEntities.DUCK, duck -> duck.entityTags().contains(DABBLER)).forEach(duck -> duck.setDabbling(dabbling));
+	/** A hen, a poult, a tom, and a tom that shows off. */
+	private static void gatherTurkeys(ServerLevel level) {
+		stand(level, new Turkey(ModEntities.TURKEY, level), 82, Y, 0, false).setTom(false);
+		stand(level, new Turkey(ModEntities.TURKEY, level), 83.2, Y, 0.6, true);
+		stand(level, new Turkey(ModEntities.TURKEY, level), 84.4, Y, 0, false).setTom(true);
+		Turkey proud = stand(level, new Turkey(ModEntities.TURKEY, level), 86.2, Y, 0, false);
+		proud.setTom(true);
+		proud.addTag(POSER);
+	}
+
+	private static void strikePoses(ServerLevel level, boolean posing) {
+		level.getEntities(EntityTypeTest.forClass(PastureAnimal.class), animal -> animal.entityTags().contains(POSER)).forEach(animal -> animal.setPosing(posing));
 	}
 
 	private static Duck pose(ServerLevel level, double x, double y, double z, boolean baby) {
-		Duck duck = new Duck(ModEntities.DUCK, level);
-		duck.setBaby(baby);
-		duck.setNoAi(true);
-		duck.setNoGravity(true);
-		duck.snapTo(x, y, z, 40, 0);
-		duck.setYBodyRot(40);
-		duck.setYHeadRot(40);
-		level.addFreshEntity(duck);
-		return duck;
+		return stand(level, new Duck(ModEntities.DUCK, level), x, y, z, baby);
+	}
+
+	/** Holds an animal still for its picture. */
+	private static <T extends PastureAnimal> T stand(ServerLevel level, T animal, double x, double y, double z, boolean baby) {
+		animal.setBaby(baby);
+		animal.setNoAi(true);
+		animal.setNoGravity(true);
+		animal.snapTo(x, y, z, 40, 0);
+		animal.setYBodyRot(40);
+		animal.setYHeadRot(40);
+		level.addFreshEntity(animal);
+		return animal;
 	}
 
 	private static void fill(ServerLevel level, BlockPos pos, Block block, Item item) {

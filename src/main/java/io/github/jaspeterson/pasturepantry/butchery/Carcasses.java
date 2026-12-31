@@ -24,11 +24,11 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
 /** Animals killed with a cleaver leave a whole carcass. Anything they drop that isn't part of it still drops. */
 public final class Carcasses {
-	private static final Map<EntityType<?>, Item> CARCASSES = Map.of(
-			EntityTypes.COW, ModItems.COW_CARCASS, EntityTypes.MOOSHROOM, ModItems.COW_CARCASS,
-			EntityTypes.PIG, ModItems.PIG_CARCASS, EntityTypes.SHEEP, ModItems.SHEEP_CARCASS,
-			EntityTypes.CHICKEN, ModItems.CHICKEN_CARCASS, EntityTypes.RABBIT, ModItems.RABBIT_CARCASS,
-			ModEntities.DUCK, ModItems.DUCK_CARCASS);
+	private static final Map<EntityType<?>, Item> CARCASSES = Map.ofEntries(
+			Map.entry(EntityTypes.COW, ModItems.COW_CARCASS), Map.entry(EntityTypes.MOOSHROOM, ModItems.COW_CARCASS),
+			Map.entry(EntityTypes.PIG, ModItems.PIG_CARCASS), Map.entry(EntityTypes.SHEEP, ModItems.SHEEP_CARCASS),
+			Map.entry(EntityTypes.CHICKEN, ModItems.CHICKEN_CARCASS), Map.entry(EntityTypes.RABBIT, ModItems.RABBIT_CARCASS),
+			Map.entry(ModEntities.DUCK, ModItems.DUCK_CARCASS), Map.entry(ModEntities.TURKEY, ModItems.TURKEY_CARCASS));
 
 	private Carcasses() {
 	}

@@ -204,5 +204,20 @@
   "subtitles.pasture_pantry.duck.dabble": "Duck dips under water",
   "subtitles.pasture_pantry.duckling.ambient": "Duckling peeps",
   "subtitles.pasture_pantry.duckling.hurt": "Duckling hurts",
-  "subtitles.pasture_pantry.duckling.death": "Duckling dies"
+  "subtitles.pasture_pantry.duckling.death": "Duckling dies",
+  "item.pasture_pantry.turkey_carcass": "Turkey Carcass",
+  "item.pasture_pantry.turkey_spawn_egg": "Turkey Spawn Egg",
+  "item.pasture_pantry.raw_turkey": "Raw Turkey",
+  "item.pasture_pantry.cooked_turkey": "Cooked Turkey",
+  "item.pasture_pantry.uncooked_turkey": "Uncooked Turkey",
+  "item.pasture_pantry.roast_turkey": "Roast Turkey",
+  "entity.pasture_pantry.turkey": "Turkey",
+  "subtitles.pasture_pantry.turkey.ambient": "Turkey clucks",
+  "subtitles.pasture_pantry.turkey.gobble": "Turkey gobbles",
+  "subtitles.pasture_pantry.turkey.hurt": "Turkey hurts",
+  "subtitles.pasture_pantry.turkey.death": "Turkey dies",
+  "subtitles.pasture_pantry.turkey.step": "Footsteps",
+  "subtitles.pasture_pantry.poult.ambient": "Poult peeps",
+  "subtitles.pasture_pantry.poult.hurt": "Poult hurts",
+  "subtitles.pasture_pantry.poult.death": "Poult dies"
 }

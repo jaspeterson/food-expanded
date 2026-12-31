@@ -80,6 +80,7 @@ public final class ModItems {
 	public static final Item CHICKEN_CARCASS = register("chicken_carcass", Item::new, carcass());
 	public static final Item RABBIT_CARCASS = register("rabbit_carcass", Item::new, carcass());
 	public static final Item DUCK_CARCASS = register("duck_carcass", Item::new, carcass());
+	public static final Item TURKEY_CARCASS = register("turkey_carcass", Item::new, carcass());
 	public static final Item SIDE_OF_BEEF = register("side_of_beef", Item::new, carcass());
 	public static final Item SIDE_OF_PORK = register("side_of_pork", Item::new, carcass());
 	public static final Item SIDE_OF_LAMB = register("side_of_lamb", Item::new, carcass());
@@ -102,6 +103,13 @@ public final class ModItems {
 	public static final Item RAW_DUCK = register("raw_duck", Item::new, new Item.Properties().food(food(2, 0.3F)));
 	public static final Item COOKED_DUCK = registerDish("cooked_duck", new Item.Properties().food(food(7, 0.7F)));
 
+	public static final Item TURKEY_SPAWN_EGG = register("turkey_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.TURKEY));
+	public static final Item RAW_TURKEY = register("raw_turkey", Item::new, new Item.Properties().food(food(3, 0.3F)));
+	public static final Item COOKED_TURKEY = registerDish("cooked_turkey", new Item.Properties().food(food(7, 0.7F)));
+	/** A whole bird, stuffed and ready for the oven. */
+	public static final Item UNCOOKED_TURKEY = register("uncooked_turkey", Item::new, new Item.Properties().stacksTo(16));
+
+
 	// Meals, served in a bowl
 	public static final Item REEF_PAELLA = registerDish("reef_paella", bowl(food(14, 0.7F), eat(hearty(5))));
 	public static final Item RABBIT_RAGU = registerDish("rabbit_ragu", bowl(food(14, 0.7F), eat(hearty(5))));
@@ -118,6 +126,9 @@ public final class ModItems {
 
 	/** A thick slice. One ham makes enough for the whole table. */
 	public static final Item GLAZED_HAM = registerDish("glazed_ham", new Item.Properties().food(food(12, 0.7F), eat(hearty(3))));
+
+	/** A serving. One bird is enough for the whole table. */
+	public static final Item ROAST_TURKEY = registerDish("roast_turkey", new Item.Properties().food(food(14, 0.7F), eat(hearty(4))));
 
 	// Snacks, eaten by hand
 	public static final Item GARDEN_SKEWER = registerDish("garden_skewer",

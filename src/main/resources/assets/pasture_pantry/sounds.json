@@ -472,5 +472,93 @@
         "pitch": 1.6
       }
     ]
+  },
+  "turkey.ambient": {
+    "subtitle": "subtitles.pasture_pantry.turkey.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event",
+        "volume": 1,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "turkey.gobble": {
+    "subtitle": "subtitles.pasture_pantry.turkey.gobble",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event",
+        "volume": 1.2,
+        "pitch": 0.5
+      }
+    ]
+  },
+  "turkey.hurt": {
+    "subtitle": "subtitles.pasture_pantry.turkey.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.hurt",
+        "type": "event",
+        "volume": 1,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "turkey.death": {
+    "subtitle": "subtitles.pasture_pantry.turkey.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.death",
+        "type": "event",
+        "volume": 1,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "turkey.step": {
+    "subtitle": "subtitles.pasture_pantry.turkey.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.step",
+        "type": "event",
+        "volume": 0.2,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "poult.ambient": {
+    "subtitle": "subtitles.pasture_pantry.poult.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "poult.hurt": {
+    "subtitle": "subtitles.pasture_pantry.poult.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.hurt",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "poult.death": {
+    "subtitle": "subtitles.pasture_pantry.poult.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.death",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.4
+      }
+    ]
   }
 }

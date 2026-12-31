@@ -1,6 +1,7 @@
 package io.github.jaspeterson.pasturepantry;
 
 import io.github.jaspeterson.pasturepantry.animals.Duck;
+import io.github.jaspeterson.pasturepantry.animals.Turkey;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
 
@@ -12,6 +13,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class ModEntities {
@@ -19,6 +21,11 @@ public final class ModEntities {
 			duck -> duck.defaultAttributes(Duck::createAttributes)
 					.spawnPlacement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Duck::canSpawn))
 			.sized(0.5F, 0.8F).eyeHeight(0.7F).clientTrackingRange(10));
+
+	public static final EntityType<Turkey> TURKEY = register("turkey", FabricEntityType.Builder.createMob(Turkey::new, MobCategory.CREATURE,
+			turkey -> turkey.defaultAttributes(Turkey::createAttributes)
+					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules))
+			.sized(0.8F, 1.2F).eyeHeight(1.1F).clientTrackingRange(10));
 
 	private ModEntities() {
 	}

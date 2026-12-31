@@ -60,8 +60,10 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 ### 5. The pasture (in progress)
 
 - [x] One new animal first, to learn how models, animation, and behavior work: a duck.
-- [ ] Art and sounds for the duck.
-- [ ] Then turkeys, deer, and quail, with crabs and shrimp caught in traps.
+- [ ] Art and sounds for the animals.
+- [x] Turkeys, in flocks with toms that show off, and a Roast Turkey to share.
+- [ ] Deer.
+- [ ] Crabs and shrimp, caught in traps.
 - [ ] Troughs, nests, and better ways to care for animals.
 
 ### 6. The fields

@@ -2,7 +2,6 @@ package io.github.jaspeterson.pasturepantry.client;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModEntities;
-import io.github.jaspeterson.pasturepantry.animals.Duck;
 
 import net.fabricmc.api.ClientModInitializer;
 
@@ -12,6 +11,8 @@ import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -28,8 +29,12 @@ public class PasturePantryClient implements ClientModInitializer {
 		register(ModBlocks.MACHINE_ENTITY, context -> new MachineRenderer<>(context));
 		register(ModBlocks.DRYING_RACK_ENTITY, context -> new SpotRenderer<>(context, SpotRenderer.Layout.RACK));
 		register(ModBlocks.AGING_SHELF_ENTITY, ServingRenderer::new);
-		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ModEntities.DUCK),
-				(EntityRendererProvider<Duck>) DuckRenderer::new);
+		register(ModEntities.DUCK, DuckRenderer::new);
+		register(ModEntities.TURKEY, TurkeyRenderer::new);
+	}
+
+	private static <T extends Entity> void register(EntityType<T> type, EntityRendererProvider<T> renderer) {
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), renderer);
 	}
 
 	private static <T extends BlockEntity, S extends BlockEntityRenderState> void register(BlockEntityType<T> type,

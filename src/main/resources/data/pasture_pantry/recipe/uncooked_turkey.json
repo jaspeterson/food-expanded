@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "pasture_pantry:turkey_carcass",
+    "#c:foods/bread",
+    "#c:crops/onion",
+    "#c:crops/garlic",
+    "#pasture_pantry:cooking_fats"
+  ],
+  "result": {
+    "id": "pasture_pantry:uncooked_turkey"
+  }
+}

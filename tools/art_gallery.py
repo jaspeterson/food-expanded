@@ -138,6 +138,10 @@ def load_model(path):
 # What the code plays, and how long each one has to be. None means that any length works.
 ANIMATIONS = {"duck": {"idle": None, "walk": None, "swim": None, "flap": None, "dabble": 3}}
 ANIMATIONS["duckling"] = ANIMATIONS["duck"]
+ANIMATIONS["turkey"] = {"idle": None, "walk": None, "flap": None, "display": 4}
+ANIMATIONS["poult"] = {"idle": None, "walk": None, "flap": None}
+# Models that come in more than one look. The others have one texture with the same name as the model.
+TEXTURES = {"turkey": ["turkey_tom", "turkey_hen"]}
 
 
 def load_animal(path):
@@ -158,13 +162,16 @@ def load_animal(path):
             elif any(length % 1 for length in cube["size"]):
                 problems.append(f"{bone['name']} has a cube that isn't a whole number of pixels")
 
-    texture = ASSETS / f"textures/entity/{name}.png"
-    if not texture.exists():
-        problems.append(f"no textures/entity/{name}.png")
-    else:
-        real = [int.from_bytes(texture.read_bytes()[at:at + 4], "big") for at in (16, 20)]
-        if real != size:
-            problems.append(f"the texture is {real[0]}×{real[1]}, but the model expects {size[0]}×{size[1]}")
+    looks = []
+    for look in TEXTURES.get(name, [name]):
+        texture = ASSETS / f"textures/entity/{look}.png"
+        looks.append({"name": look.replace("_", " ").capitalize(), "texture": png(texture) if texture.exists() else ""})
+        if not texture.exists():
+            problems.append(f"no textures/entity/{look}.png")
+        else:
+            real = [int.from_bytes(texture.read_bytes()[at:at + 4], "big") for at in (16, 20)]
+            if real != size:
+                problems.append(f"{look}.png is {real[0]}×{real[1]}, but the model expects {size[0]}×{size[1]}")
 
     file = path.with_name(name + ".animation.json")
     animations = json.loads(file.read_text())["animations"] if file.exists() else {}
@@ -183,7 +190,7 @@ def load_animal(path):
                                                            for channel in channels.values()])):
                 if text not in ("pre", "post", "vector", "lerp_mode", "catmullrom", "linear"):
                     problems.append(f"{title} has a formula, {text}, instead of numbers")
-    return {"bones": bones, "size": size, "animations": animations, "texture": png(texture) if texture.exists() else "",
+    return {"bones": bones, "size": size, "animations": animations, "looks": looks,
             "problems": list(dict.fromkeys(problems))}
 
 
@@ -209,7 +216,8 @@ def collect():
                        for file in owner[card["path"]]["files"] if "/textures/block/" in file}
     for path in sorted((ASSETS / "animals").glob("*.geo.json")):
         add(path, "Animals", animal=load_animal(path))
-        shown_on_models.add((ASSETS / f"textures/entity/{path.name.removesuffix('.geo.json')}.png").relative_to(RESOURCES).as_posix())
+        name = path.name.removesuffix(".geo.json")
+        shown_on_models.update((ASSETS / f"textures/entity/{look}.png").relative_to(RESOURCES).as_posix() for look in TEXTURES.get(name, [name]))
     for path in sorted(ASSETS.rglob("*.png")):
         if path.relative_to(RESOURCES).as_posix() in shown_on_models:
             continue

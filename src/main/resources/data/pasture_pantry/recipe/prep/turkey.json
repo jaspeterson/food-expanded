@@ -1,0 +1,22 @@
+{
+  "type": "pasture_pantry:prep",
+  "ingredient": "pasture_pantry:turkey_carcass",
+  "tool": "cleaver",
+  "clicks": 3,
+  "result": {
+    "count": 3,
+    "id": "pasture_pantry:raw_turkey"
+  },
+  "extras": [
+    {
+      "count": 4,
+      "id": "minecraft:feather"
+    },
+    {
+      "id": "pasture_pantry:animal_fat"
+    },
+    {
+      "id": "minecraft:bone"
+    }
+  ]
+}
