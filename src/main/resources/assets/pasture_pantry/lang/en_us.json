@@ -268,5 +268,18 @@
   "subtitles.pasture_pantry.crab.step": "Footsteps",
   "subtitles.pasture_pantry.crab_trap.bait": "Bait goes into a trap",
   "subtitles.pasture_pantry.crab_trap.catch": "Trap catches something",
-  "subtitles.pasture_pantry.crab_trap.take": "Trap is emptied"
+  "subtitles.pasture_pantry.crab_trap.take": "Trap is emptied",
+  "item.pasture_pantry.grooming_brush": "Grooming Brush",
+  "block.pasture_pantry.trough": "Trough",
+  "block.pasture_pantry.nest_box": "Nest Box",
+  "message.pasture_pantry.trough.full": "There is no room for more feed like this.",
+  "message.pasture_pantry.trough.empty": "The trough is empty. Put in some feed, such as wheat, seeds, or carrots.",
+  "message.pasture_pantry.trough.holds": "%s × %s",
+  "message.pasture_pantry.nest_box.empty": "No eggs yet.",
+  "message.pasture_pantry.grooming_brush.already": "%s was already brushed today.",
+  "subtitles.pasture_pantry.trough.fill": "Trough is filled",
+  "subtitles.pasture_pantry.trough.eat": "Animal eats",
+  "subtitles.pasture_pantry.nest_box.lay": "Egg is laid",
+  "subtitles.pasture_pantry.nest_box.take": "Eggs are gathered",
+  "subtitles.pasture_pantry.grooming_brush.use": "Animal is brushed"
 }

@@ -3,6 +3,8 @@ package io.github.jaspeterson.pasturepantry;
 import java.util.List;
 import java.util.function.Function;
 
+import io.github.jaspeterson.pasturepantry.care.GroomingBrushItem;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -97,6 +99,9 @@ public final class ModItems {
 	public static final Item RAW_SAUSAGE = register("raw_sausage", Item::new, new Item.Properties().food(food(2, 0.3F)));
 	public static final Item SMOKED_HAM = register("smoked_ham", Item::new, new Item.Properties().stacksTo(16));
 	public static final Item UNBAKED_GLAZED_HAM = register("unbaked_glazed_ham", Item::new, new Item.Properties().stacksTo(16));
+
+	/** Brushed once a day, an animal feels better and doesn't have to wait as long. */
+	public static final Item GROOMING_BRUSH = register("grooming_brush", GroomingBrushItem::new, new Item.Properties().durability(128));
 
 	// Animals
 	public static final Item DUCK_SPAWN_EGG = register("duck_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.DUCK));

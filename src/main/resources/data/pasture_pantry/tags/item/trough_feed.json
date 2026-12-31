@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:wheat",
+    "minecraft:carrot",
+    "minecraft:potato",
+    "minecraft:beetroot",
+    "#minecraft:chicken_food",
+    "#pasture_pantry:duck_food",
+    "#pasture_pantry:turkey_food",
+    "#pasture_pantry:quail_food",
+    "minecraft:dandelion",
+    "minecraft:hay_block",
+    "minecraft:sweet_berries",
+    "minecraft:seagrass",
+    "minecraft:cactus",
+    "minecraft:warped_fungus",
+    "minecraft:crimson_fungus"
+  ]
+}

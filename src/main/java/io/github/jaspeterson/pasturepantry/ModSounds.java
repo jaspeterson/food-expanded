@@ -97,6 +97,12 @@ public final class ModSounds {
 	public static final SoundEvent CRAB_TRAP_CATCH = register("crab_trap.catch");
 	public static final SoundEvent CRAB_TRAP_TAKE = register("crab_trap.take");
 
+	public static final SoundEvent TROUGH_FILL = register("trough.fill");
+	public static final SoundEvent TROUGH_EAT = register("trough.eat");
+	public static final SoundEvent NEST_BOX_LAY = register("nest_box.lay");
+	public static final SoundEvent NEST_BOX_TAKE = register("nest_box.take");
+	public static final SoundEvent GROOMING_BRUSH_USE = register("grooming_brush.use");
+
 	/** How much the pitch varies, so that repeated sounds don't get tiring. */
 	private static final float PITCH_VARIATION = 0.05F;
 

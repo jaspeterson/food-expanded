@@ -117,6 +117,32 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** The three states can be told apart from a few blocks away under water, and it looks right from every side. The net's holes are fully clear.
   - **Notes:** All states share crab_trap.png. Use a cutout render layer for the open mesh. Checked the north funnel and catch through the top and sides in the gallery.
 
+- [ ] **ART-085: Trough**
+  - **Make:** A long, low feeding trough made of thick, worn planks on short legs, the kind every old farm has. It comes as four models that share one texture and differ only in the feed: *empty*, *a little*, *half*, and *full*. The feed is a loose, golden mix of straw and grain that suits wheat, seeds, and carrots alike. Several troughs in a row should look like one long one, so the short ends are plain and flush.
+  - **Files:** `assets/pasture_pantry/models/block/trough0.json`, `assets/pasture_pantry/models/block/trough1.json`, `assets/pasture_pantry/models/block/trough2.json`, `assets/pasture_pantry/models/block/trough3.json`, `assets/pasture_pantry/textures/block/trough.png`
+  - **Source:** `art/blockbench/trough.bbmodel`
+  - **Size:** 16×9×10 pixels: X 0 to 16, Y 0 to 9, Z 3 to 13. The texture is 64×64.
+  - **Reference:** `assets/pasture_pantry/models/block/placeholder/trough3.json` shows the space. `assets/pasture_pantry/models/block/drying_rack.json` is made of the same wood.
+  - **Done when:** The four fills can be told apart from ten blocks away, and three in a row have no visible seams.
+  - **Notes:**
+
+- [ ] **ART-086: Nest Box**
+  - **Make:** A cozy, shallow wooden tray with a round nest of straw inside, hollow in the middle, with a few straws sticking out over the edge. It comes as four models that share one texture: *no eggs*, *one*, *two*, and *three eggs*. The eggs are cream with faint speckles, so that they can stand for a chicken's, a duck's, or a quail's. A bird stands on top while it lays.
+  - **Files:** `assets/pasture_pantry/models/block/nest_box0.json`, `assets/pasture_pantry/models/block/nest_box1.json`, `assets/pasture_pantry/models/block/nest_box2.json`, `assets/pasture_pantry/models/block/nest_box3.json`, `assets/pasture_pantry/textures/block/nest_box.png`
+  - **Source:** `art/blockbench/nest_box.bbmodel`
+  - **Size:** 14×6×14 pixels, X and Z 1 to 15. Loose straws may stick out by 1. Eggs are about 3×4×3. The texture is 64×64.
+  - **Reference:** `models/block/turtle_egg.json` for how vanilla shows eggs on the ground.
+  - **Done when:** The number of eggs can be counted from above, and it looks soft enough to sit in.
+  - **Notes:**
+
+- [ ] **ART-087: Grooming Brush**
+  - **Make:** A sprite of an old-fashioned stable brush: an oval wooden back with a leather strap across it, and thick straw bristles. It must not look like vanilla's archaeology brush, which is long and thin.
+  - **Files:** `assets/pasture_pantry/textures/item/grooming_brush.png`
+  - **Size:** 16×16.
+  - **Reference:** `textures/item/brush.png`, to be different from it.
+  - **Done when:** Anyone would say it is for a horse, not for paint.
+  - **Notes:**
+
 ## Paused
 
 The user paused all sound work on December 30, 2026, until they are at their regular workstation. Astra skips these, whatever their mark says, and changes nothing about them. The marks stay as they were, and vanilla stand-ins or drafts are used until then. New sound tasks go here too. Opus moves them back to **To do** when the user says so.
@@ -313,6 +339,20 @@ The user paused all sound work on December 30, 2026, until they are at their reg
   - **Reference:** `sounds/entity/bobber/` and `sounds/item/bucket/`.
   - **Done when:** You can tell with your eyes closed whether bait went in or something was caught.
   - **Notes:** Three bait plops, two splash and frame rattles, three draining takes. Reviewed the three actions in sequence. Underwater balance needs in-game review.
+
+- [ ] **SND-014: Caring for animals**
+  - **Make:** Warm, quiet barn sounds of straw, wood, and grain.
+  - **Events:**
+    - `trough.fill`: grain and hay poured into a wooden trough. Under 1 second. Make two.
+    - `trough.eat`: an animal of any size munching something dry. Under 1 second, and heard often, so keep it quiet. Make at least three.
+    - `nest_box.lay`: a soft plop into straw. Every few minutes. Make two.
+    - `nest_box.take`: straw rustles as eggs are picked up, with a tiny clink. Make two.
+    - `grooming_brush.use`: two or three long strokes of a stiff brush through fur. About 1 second. Make three.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/trough/`, `assets/pasture_pantry/sounds/nest_box/`, and `assets/pasture_pantry/sounds/grooming_brush/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/care.py`
+  - **Reference:** `sounds/mob/sheep/` and `sounds/item/`.
+  - **Done when:** They fit under the voices of the animals without covering them.
+  - **Notes:**
 
 ## Accepted
 

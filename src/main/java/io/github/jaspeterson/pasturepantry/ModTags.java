@@ -2,6 +2,7 @@ package io.github.jaspeterson.pasturepantry;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -30,6 +31,12 @@ public final class ModTags {
 
 	/** Where crabs and shrimp can be caught. */
 	public static final TagKey<Biome> HAS_CRABS = TagKey.create(Registries.BIOME, PasturePantry.id("has_crabs"));
+
+	/** What can be put in a trough. Each animal still only eats its own food. */
+	public static final TagKey<Item> TROUGH_FEED = TagKey.create(Registries.ITEM, PasturePantry.id("trough_feed"));
+
+	/** Animals that never let anyone brush them. */
+	public static final TagKey<EntityType<?>> CANNOT_BE_BRUSHED = TagKey.create(Registries.ENTITY_TYPE, PasturePantry.id("cannot_be_brushed"));
 
 	/** Oil, butter, and other fats that grease a skillet. */
 	public static final TagKey<Item> COOKING_FATS = TagKey.create(Registries.ITEM, PasturePantry.id("cooking_fats"));

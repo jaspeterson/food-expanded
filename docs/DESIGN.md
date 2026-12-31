@@ -32,6 +32,16 @@ A cozy farming and cooking mod that follows food the whole way: raising animals 
 | Code, design, planning | Opus |
 | Models, textures, visuals, sounds | Astra, only through the [art and sound queue](art/QUEUE.md) |
 
+## Decided overnight
+
+Opus decided these alone on the night of December 30, 2026, while the user was asleep, so that the work could go on. Each one is easy to change. Move a row to [Decided](#decided) once the user agrees.
+
+| What | Choice |
+| --- | --- |
+| Trough limit | Animals stop having young once ten of their kind are within eight blocks of the trough. |
+| Nests | Birds lay in them, but eggs don't hatch there. Chicks still come from feeding. |
+| Brushing | Once a day for each animal. It halves the time until it is grown, can have young again, or lays an egg. |
+
 ## Open
 
 - Whether bread can still be crafted from three wheat. Right now it can't: baking dough replaces vanilla's recipe completely.
@@ -147,6 +157,17 @@ Hoppers fill all three from above and empty them from below. A comparator reads 
 
 Shrimp only come out of the trap. They aren't animals in the world.
 
+**Trough.** Holds one stack of feed. Animals within eight blocks that like it walk over to eat when they need something:
+
+- Hurt animals eat to heal.
+- Grown animals eat to have young, two of a kind at a time, until there are ten of that kind around the trough.
+- Wild quail that eat from it become calm.
+- A click with an empty hand says what is in it, sneaking takes it all out, and a comparator reads how full it is.
+
+**Nest box.** Chickens, ducks, and quail within eight blocks walk to it shortly before they lay an egg, and lay it there. It holds twelve eggs. An empty hand takes them all, and a comparator reads how many there are.
+
+**Grooming brush.** Works once a day on every animal that lives on a farm, but not on wild deer or crabs. It heals the animal, and halves the time until it is grown up, can have young again, or lays its next egg.
+
 ## Content
 
 Every piece of content gets a row here before any code or art is started.
@@ -181,6 +202,9 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Butcher's Block | 2 logs over 2 planks | Chopping carcasses | ART-055 | done |
 | Drying Rack | 5 sticks and 2 string | Drying and smoking | ART-056 | done |
 | Crab Trap | 6 sticks and 2 string | Catching crabs and shrimp | ART-083, SND-013 | in progress |
+| Trough | 5 planks over 2 sticks | Feeding animals | ART-085, SND-014 | in progress |
+| Nest Box | 3 wheat and 2 planks | Gathering eggs | ART-086, SND-014 | in progress |
+| Grooming Brush | 3 wheat over a plank | Caring for animals. Lasts 128 uses. | ART-087, SND-014 | in progress |
 
 ### Animals
 

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "minecraft:wheat",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "WWW",
+    " P "
+  ],
+  "result": {
+    "id": "pasture_pantry:grooming_brush"
+  }
+}

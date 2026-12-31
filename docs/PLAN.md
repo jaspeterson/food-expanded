@@ -65,7 +65,7 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] Quail, which burst into the air when startled, until they are fed.
 - [x] Deer, which run from anyone who isn't sneaking.
 - [x] Crabs and shrimp, caught in traps. Crabs also walk along beaches.
-- [ ] Troughs, nests, and better ways to care for animals.
+- [x] Troughs, nest boxes, and a grooming brush to care for animals.
 
 ### 6. The fields
 

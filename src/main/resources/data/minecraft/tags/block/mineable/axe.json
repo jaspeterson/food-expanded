@@ -6,6 +6,8 @@
     "pasture_pantry:aging_shelf",
     "pasture_pantry:butchers_block",
     "pasture_pantry:drying_rack",
-    "pasture_pantry:crab_trap"
+    "pasture_pantry:crab_trap",
+    "pasture_pantry:trough",
+    "pasture_pantry:nest_box"
   ]
 }

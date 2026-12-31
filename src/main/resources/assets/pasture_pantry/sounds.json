@@ -1450,5 +1450,60 @@
         "volume": 0.29
       }
     ]
+  },
+  "trough.fill": {
+    "subtitle": "subtitles.pasture_pantry.trough.fill",
+    "sounds": [
+      {
+        "name": "minecraft:item.crop.plant",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "trough.eat": {
+    "subtitle": "subtitles.pasture_pantry.trough.eat",
+    "sounds": [
+      {
+        "name": "minecraft:entity.horse.eat",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "nest_box.lay": {
+    "subtitle": "subtitles.pasture_pantry.nest_box.lay",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.egg",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "nest_box.take": {
+    "subtitle": "subtitles.pasture_pantry.nest_box.take",
+    "sounds": [
+      {
+        "name": "minecraft:block.grass.hit",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "grooming_brush.use": {
+    "subtitle": "subtitles.pasture_pantry.grooming_brush.use",
+    "sounds": [
+      {
+        "name": "minecraft:item.brush.brushing.generic",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.1
+      }
+    ]
   }
 }

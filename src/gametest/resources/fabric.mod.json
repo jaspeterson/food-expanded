@@ -21,6 +21,7 @@
 			"io.github.jaspeterson.pasturepantry.test.QuailTest",
 			"io.github.jaspeterson.pasturepantry.test.DeerTest",
 			"io.github.jaspeterson.pasturepantry.test.CrabTest",
+			"io.github.jaspeterson.pasturepantry.test.CareTest",
 			"io.github.jaspeterson.pasturepantry.test.CropTest",
 			"io.github.jaspeterson.pasturepantry.test.ServingTest"
 		],

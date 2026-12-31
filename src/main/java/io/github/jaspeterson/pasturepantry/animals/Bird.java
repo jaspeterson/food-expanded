@@ -63,6 +63,24 @@ public abstract class Bird extends PastureAnimal {
 		return LAY_TIME + random.nextInt(LAY_TIME);
 	}
 
+	public boolean laysEggs() {
+		return eggs != null;
+	}
+
+	/** Ticks until the next egg. */
+	public int eggTime() {
+		return eggTime;
+	}
+
+	public void setEggTime(int ticks) {
+		eggTime = ticks;
+	}
+
+	/** Only for birds that lay eggs. */
+	public ResourceKey<LootTable> eggLoot() {
+		return eggs.loot;
+	}
+
 	private boolean isInAir() {
 		return !onGround() && !isInWater();
 	}

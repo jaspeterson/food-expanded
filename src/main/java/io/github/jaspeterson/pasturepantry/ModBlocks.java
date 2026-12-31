@@ -5,6 +5,10 @@ import java.util.function.Function;
 import io.github.jaspeterson.pasturepantry.butchery.DryingRackBlock;
 import io.github.jaspeterson.pasturepantry.butchery.DryingRackBlockEntity;
 import io.github.jaspeterson.pasturepantry.butchery.HangingHookBlock;
+import io.github.jaspeterson.pasturepantry.care.NestBoxBlock;
+import io.github.jaspeterson.pasturepantry.care.NestBoxBlockEntity;
+import io.github.jaspeterson.pasturepantry.care.TroughBlock;
+import io.github.jaspeterson.pasturepantry.care.TroughBlockEntity;
 import io.github.jaspeterson.pasturepantry.farming.PantryCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.PickableCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.RiceBlock;
@@ -112,6 +116,14 @@ public final class ModBlocks {
 	public static final CrabTrapBlock CRAB_TRAP = register("crab_trap", properties -> new CrabTrapBlock(
 			properties.strength(1.5F).noOcclusion().sound(BlockSoundSets.WOOD)));
 
+	/** Feeds the animals around it. */
+	public static final TroughBlock TROUGH = register("trough", properties -> new TroughBlock(
+			properties.strength(1.5F).noOcclusion().sound(BlockSoundSets.WOOD)));
+
+	/** Where birds lay their eggs. */
+	public static final NestBoxBlock NEST_BOX = register("nest_box", properties -> new NestBoxBlock(
+			properties.strength(1).noOcclusion().sound(BlockSoundSets.GRASS)));
+
 	// Crops. Their items are the seeds, in ModItems.
 	public static final Block TOMATOES = registerWithoutItem("tomatoes", properties -> new PickableCropBlock(
 			crop(properties), () -> ModItems.TOMATO_SEEDS, () -> ModItems.TOMATO));
@@ -177,6 +189,14 @@ public final class ModBlocks {
 	public static final BlockEntityType<CrabTrapBlockEntity> CRAB_TRAP_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("crab_trap"),
 			FabricBlockEntityTypeBuilder.create(CrabTrapBlockEntity::new, CRAB_TRAP).build());
+
+	public static final BlockEntityType<TroughBlockEntity> TROUGH_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("trough"),
+			FabricBlockEntityTypeBuilder.create(TroughBlockEntity::new, TROUGH).build());
+
+	public static final BlockEntityType<NestBoxBlockEntity> NEST_BOX_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("nest_box"),
+			FabricBlockEntityTypeBuilder.create(NestBoxBlockEntity::new, NEST_BOX).build());
 
 	private ModBlocks() {
 	}
