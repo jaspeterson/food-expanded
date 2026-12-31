@@ -1,0 +1,7 @@
+{
+  "type": "pasture_pantry:baking",
+  "ingredient": "pasture_pantry:unbaked_cherry_pie",
+  "result": {
+    "id": "pasture_pantry:cherry_pie"
+  }
+}

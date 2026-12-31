@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#c:foods/dough",
+    "#c:crops/cherry",
+    "#c:crops/cherry",
+    "#c:crops/cherry",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "pasture_pantry:unbaked_cherry_pie"
+  }
+}

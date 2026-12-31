@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "rooted=false": {
+      "model": "pasture_pantry:block/placeholder/lemon_trunk"
+    },
+    "rooted=true": {
+      "model": "pasture_pantry:block/placeholder/lemon_trunk_rooted"
+    }
+  }
+}

@@ -19,30 +19,6 @@
     },
     {
       "condition": {
-        "type": "minecraft:match_block",
-        "blocks": "pasture_pantry:olive_leaves",
-        "state": {
-          "fruit": "3"
-        }
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "modifier": {
-            "type": "minecraft:set_count",
-            "count": {
-              "type": "minecraft:uniform",
-              "min": 1,
-              "max": 2
-            }
-          },
-          "name": "pasture_pantry:olives"
-        }
-      ],
-      "rolls": 1
-    },
-    {
-      "condition": {
         "type": "minecraft:inverted",
         "term": {
           "type": "minecraft:any_of",

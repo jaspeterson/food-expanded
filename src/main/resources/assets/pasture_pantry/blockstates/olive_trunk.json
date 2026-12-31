@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "rooted=false": {
+      "model": "pasture_pantry:block/placeholder/olive_trunk"
+    },
+    "rooted=true": {
+      "model": "pasture_pantry:block/placeholder/olive_trunk_rooted"
+    }
+  }
+}

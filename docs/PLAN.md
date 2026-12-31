@@ -74,7 +74,8 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 
 - [ ] Crops whose harvest becomes 3D as it ripens. Tomatoes are done, and the others are queued for Astra. The details are in the [design doc](DESIGN.md#3d-crops-planned).
 - [x] More crops: chili peppers, soybeans, grapes, strawberries.
-- [x] Olive and lemon trees, and grafting.
+- [x] Olive, lemon, apple, and sweet cherry trees, and grafting. They are small, and their fruit hangs below the leaves.
+- [ ] Art for the hanging fruit, the trunks, and the two new trees.
 - [x] Crop rotation, trellises, sprinklers, greenhouses, scarecrows.
 - [x] Fermenting crock and preserves, and dishes that use the new crops.
 - [x] Art for all of it.

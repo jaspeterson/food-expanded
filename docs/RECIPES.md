@@ -98,6 +98,7 @@ Killing an animal with a cleaver gives its carcass. Big ones are skinned on a ha
 | --- | --- | --- | --- | --- | --- |
 | Apple Berry Cobbler | Brick oven | Unbaked Cobbler | 7 | 0.5 | Speed 0:30 |
 | Strawberry Shortcake | Brick oven | Unbaked Shortcake | 7 | 0.5 | Jump Boost 0:30 |
+| Cherry Pie | Brick oven | Unbaked Cherry Pie | 7 | 0.5 | none |
 | Fruit Salad | Crafting | Grapes, strawberry, apple, melon slice, bowl | 7 | 0.5 | none |
 | Lemonade (×3) | Crafting | 2 lemons, sugar, water bucket, 3 glass bottles | none | none | Speed 1:00 |
 | Chorus Sorbet | Crafting | 2 chorus fruit, 2 snowballs, sugar, glass bottle | 5 | 0.4 | Slow Falling 0:10 |
@@ -114,6 +115,7 @@ Killing an animal with a cleaver gives its carcass. Big ones are skinned on a ha
 | Strawberry Jam (×2) | Stockpot, served in a glass bottle | 3 strawberries, sugar | 4 | 0.4 |
 | Grape Jelly (×2) | Stockpot, served in a glass bottle | 3 grapes, sugar | 4 | 0.4 |
 | Lemon Marmalade (×2) | Stockpot, served in a glass bottle | 3 lemons, sugar | 4 | 0.4 |
+| Cherry Jam (×2) | Stockpot, served in a glass bottle | 3 cherries, sugar | 4 | 0.4 |
 
 ## Dairy
 
@@ -133,6 +135,7 @@ These are put together at a crafting table, then cooked into the food they are n
 | Item | Ingredients |
 | --- | --- |
 | Raw Garden Skewer (×2) | Any raw meat, onion, tomato, 2 sticks |
+| Unbaked Cherry Pie | Wheat dough, 3 cherries, sugar |
 | Unbaked Cobbler (×2) | Apple, any berry, wheat dough, honey bottle, 2 bowls |
 | Unbaked Focaccia (×2) | Wheat dough, cured olives, garlic, and cooking oil, butter, or lard |
 | Unbaked Glazed Ham | Smoked ham, honey bottle, apple |
@@ -168,6 +171,7 @@ Eaten raw, or used in the recipes above.
 | Corn | 2 | 0.3 |
 | Strawberry | 2 | 0.3 |
 | Grapes | 2 | 0.3 |
+| Cherries | 2 | 0.3 |
 | Garlic | 1 | 0.3 |
 | Chili Pepper | 1 | 0.3 |
 | Lemon | 1 | 0.3 |

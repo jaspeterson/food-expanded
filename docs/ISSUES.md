@@ -41,8 +41,8 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 17 | Campfire smoke drifts up through skillets and grills, and partly hides the food. | Stop the smoke when there is cookware above the fire. |
 | 18 | The lead comes out of the middle of the millstone, and its knot is hidden inside the stone. | Draw the knot on the outside, or design the model around it. |
 | 19 | Nether brick fences probably connect to a millstone, because it counts as a fence so that leads can be tied to it. Not checked in game. | Tie leads in our own code instead. |
-| 68 | The Olive Tree's fruit is dark in the leaves and in Cured Olives, but Olives in the inventory are green. | Leave it, since olives ripen from green to dark, or ask Astra for darker ones. |
 | 20 | The inventory picture of Apple Berry Cobbler has no ice cream, but the placed one was redesigned. | Ask Astra for a matching sprite. |
+| 72 | Six of Astra's leaf textures for olives and lemons, with painted blossoms and fruit, are no longer used. | Delete them once the hanging fruit is approved. |
 | 36 | A chicken or rabbit carcass lies flat on the butcher's block, but the big ones are solid. | Give them models too. |
 
 ## Balance and early game
@@ -65,6 +65,8 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 49 | Rotten flesh works as bait, so a crab trap turns something worthless into good food without any effort. | Leave it as a use for rotten flesh, or only take meat and fish. |
 | 58 | A sprinkler reaches farther than its drops show, and nothing shows the range of a scarecrow. | Particles at the edge when it is placed. |
 | 54 | Fruit trees and trellises grow at a guessed pace: about 20 minutes from bloom to ripe fruit. A vineyard or orchard might give too much or too little. | Change the pace after playing with it. |
+| 70 | Fruit hangs from about every other free spot under the leaves, and each spot gives one or two. How much that is for a small tree is a guess. | Count a harvest while playing, then change the chance. |
+| 69 | A fruit tree only gives sticks when it is felled, no logs, and its trunk can't be picked up to build with. | Let silk touch give the trunk, or let players craft it. |
 | 53 | A trough with a hopper-fed farm next to it can't be filled by a hopper. | Decide together with 14. |
 | 62 | A player who has tasted 40 dishes has 14 hearts for good, and 18 during a feast. That may make vanilla's fights too easy. | Fewer hearts, or a heart only for every fifteenth dish. |
 | 63 | One of everything is enough for the table bonus, so one person with eight leftovers on plates gets a feast without any company. | Count the people at the table too. |
@@ -88,7 +90,8 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 50 | Whether a wait of 3 to 6 minutes for each catch feels right, and what a crab trap does after its chunk was unloaded for a long time. The tests only skip ahead in time. | Set a few traps, go away, and come back. |
 | 51 | How crabs move in real play: whether walking sideways looks right around corners, and what they do in deep water. | Watch some on a beach. |
 | 52 | Whether animals reach a trough or nest box in a real farm, with fences, doors, and other animals in the way, and whether calling them every second looks natural. | Build a small farm. |
-| 55 | How often wild fruit trees and the new wild crops appear in a new world, and whether the trees look right among vanilla's. | Explore a savanna, a jungle, and a birch forest. |
+| 71 | Whether cherry trees with white flowers stand out in a cherry grove, where everything is pink. | Look at one in a new world. |
+| 55 | How often the four wild fruit trees and the new wild crops appear in a new world, and whether such small trees look right among vanilla's. | Explore a savanna, a jungle, a birch forest, and a taiga. |
 | 56 | Rabbits near a scarecrow. The test covers trampling, but no test watches a rabbit walk past carrots. | Put a rabbit in a carrot field with a scarecrow. |
 | 57 | Whether a large field with sprinklers, scarecrows, and a glass roof slows the game down. | Build one and watch the frame rate. |
 | 61 | Sitting in a chair in real play: getting up between tables and walls, and sitting while the server restarts. | Sit down at a full table. |
@@ -101,3 +104,4 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | --- | --- | --- |
 | 5 | Nothing in the game showed our recipes. | Phase 7 added the cookbook. |
 | 48 | Crab had no dish of its own. | Phase 7 added Crab Boil. |
+| 68 | Olives were dark on the tree but green in the inventory. | The hanging olives in ART-126 are drawn as they turn from green to dark. |

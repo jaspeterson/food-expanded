@@ -21,7 +21,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModItems;
 import io.github.jaspeterson.pasturepantry.PasturePantry;
-import io.github.jaspeterson.pasturepantry.farming.FruitLeavesBlock;
+import io.github.jaspeterson.pasturepantry.farming.FruitTrunkBlock;
+import io.github.jaspeterson.pasturepantry.farming.HangingFruitBlock;
 import io.github.jaspeterson.pasturepantry.farming.TrellisBlock;
 
 public class OrchardTest {
@@ -32,39 +33,61 @@ public class OrchardTest {
 	@GameTest
 	public void fruitIsPickedAndGrowsBack(GameTestHelper helper) {
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-		BlockPos bearing = findLeaves(helper, true);
-		BlockPos barren = findLeaves(helper, false);
-		BlockState leaves = ModBlocks.LEMON_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
-		helper.setBlock(bearing, leaves);
-		helper.setBlock(barren, leaves);
-		tick(helper, bearing);
-		tick(helper, barren);
-		helper.assertBlockProperty(bearing, FruitLeavesBlock.FRUIT, FruitLeavesBlock.RIPE);
-		helper.assertBlockProperty(barren, FruitLeavesBlock.FRUIT, 0);
+		BlockPos branch = PLANT.above();
+		BlockPos covered = branch.offset(2, 0, 0);
+		helper.setBlock(branch, leaves(ModBlocks.LEMON_LEAVES));
+		helper.setBlock(branch.east(), leaves(ModBlocks.LEMON_LEAVES));
+		helper.setBlock(covered, leaves(ModBlocks.LEMON_LEAVES));
+		helper.setBlock(covered.below(), Blocks.STONE);
+		tick(helper, branch);
+		tick(helper, branch.east());
+		tick(helper, covered);
+		helper.assertBlockPresent(ModBlocks.HANGING_LEMON, PLANT);
+		helper.assertBlockPresent(Blocks.AIR, PLANT.east());
+		helper.assertBlockPresent(Blocks.STONE, covered.below());
+		Hands.click(helper, player, PLANT);
+		helper.assertBlockProperty(PLANT, HangingFruitBlock.AGE, HangingFruitBlock.BLOSSOM);
 
-		Hands.click(helper, player, bearing);
-		helper.assertItemEntityPresent(ModItems.LEMON, bearing, 2);
-		helper.assertBlockProperty(bearing, FruitLeavesBlock.FRUIT, 0);
+		ripen(helper, PLANT);
+		Hands.click(helper, player, PLANT);
+		helper.assertItemEntityPresent(ModItems.LEMON, PLANT, 2);
+		helper.assertBlockPresent(Blocks.AIR, PLANT);
+		tick(helper, branch);
+		helper.assertBlockPresent(ModBlocks.HANGING_LEMON, PLANT);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void fruitFallsWithItsLeaves(GameTestHelper helper) {
+		helper.setBlock(PLANT.above(), leaves(ModBlocks.APPLE_LEAVES));
+		tick(helper, PLANT.above());
+		ripen(helper, PLANT);
+		helper.setBlock(PLANT.above(), Blocks.AIR);
+		helper.assertBlockPresent(Blocks.AIR, PLANT);
+		helper.assertItemEntityPresent(Items.APPLE, PLANT, 2);
 		helper.succeed();
 	}
 
 	@GameTest
 	public void cuttingsTurnAnySaplingIntoAFruitTree(GameTestHelper helper) {
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-		graft(helper, player, ModBlocks.OLIVE_LEAVES, ModItems.OLIVE_CUTTING, ModBlocks.OLIVE_SAPLING);
-		graft(helper, player, ModBlocks.LEMON_LEAVES, ModItems.LEMON_CUTTING, ModBlocks.LEMON_SAPLING);
+		graft(helper, player, ModBlocks.OLIVE_LEAVES, ModBlocks.HANGING_OLIVES, ModItems.OLIVE_CUTTING, ModBlocks.OLIVE_SAPLING);
+		graft(helper, player, ModBlocks.LEMON_LEAVES, ModBlocks.HANGING_LEMON, ModItems.LEMON_CUTTING, ModBlocks.LEMON_SAPLING);
+		graft(helper, player, ModBlocks.APPLE_LEAVES, ModBlocks.HANGING_APPLE, ModItems.APPLE_CUTTING, ModBlocks.APPLE_SAPLING);
+		graft(helper, player, ModBlocks.SWEET_CHERRY_LEAVES, ModBlocks.HANGING_CHERRIES, ModItems.SWEET_CHERRY_CUTTING,
+				ModBlocks.SWEET_CHERRY_SAPLING);
 		helper.succeed();
 	}
 
-	private static void graft(GameTestHelper helper, Player player, Block leaves, Item cutting, Block sapling) {
-		BlockPos branch = SOIL.offset(2, 1, 0);
-		helper.setBlock(branch, leaves.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true)
-				.setValue(FruitLeavesBlock.FRUIT, FruitLeavesBlock.IN_BLOOM));
+	private static void graft(GameTestHelper helper, Player player, Block leaves, Block fruit, Item cutting, Block sapling) {
+		BlockPos blossom = SOIL.offset(2, 1, 0);
+		helper.setBlock(blossom.above(), leaves(leaves));
+		helper.setBlock(blossom, fruit);
 		Hands.hold(player, Items.SHEARS, 1);
-		Hands.click(helper, player, branch);
-		helper.assertItemEntityPresent(cutting, branch, 2);
-		helper.assertBlockProperty(branch, FruitLeavesBlock.FRUIT, 0);
-		helper.setBlock(branch, Blocks.AIR);
+		Hands.click(helper, player, blossom);
+		helper.assertItemEntityPresent(cutting, blossom, 2);
+		helper.assertBlockPresent(Blocks.AIR, blossom);
+		helper.setBlock(blossom.above(), Blocks.AIR);
 
 		helper.setBlock(SOIL, Blocks.GRASS_BLOCK);
 		helper.setBlock(PLANT, Blocks.BIRCH_SAPLING);
@@ -75,11 +98,28 @@ public class OrchardTest {
 	}
 
 	@GameTest(maxTicks = 200)
-	public void graftedSaplingsGrow(GameTestHelper helper) {
+	public void graftedSaplingsGrowIntoSmallTrees(GameTestHelper helper) {
 		helper.setBlock(SOIL, Blocks.GRASS_BLOCK);
-		grow(helper, ModBlocks.LEMON_SAPLING, Blocks.OAK_LOG, ModBlocks.LEMON_LEAVES);
-		grow(helper, ModBlocks.OLIVE_SAPLING, Blocks.ACACIA_LOG, ModBlocks.OLIVE_LEAVES);
+		grow(helper, ModBlocks.LEMON_SAPLING, ModBlocks.LEMON_TRUNK, ModBlocks.LEMON_LEAVES);
+		grow(helper, ModBlocks.OLIVE_SAPLING, ModBlocks.OLIVE_TRUNK, ModBlocks.OLIVE_LEAVES);
+		grow(helper, ModBlocks.APPLE_SAPLING, ModBlocks.APPLE_TRUNK, ModBlocks.APPLE_LEAVES);
+		grow(helper, ModBlocks.SWEET_CHERRY_SAPLING, ModBlocks.SWEET_CHERRY_TRUNK, ModBlocks.SWEET_CHERRY_LEAVES);
 		helper.succeed();
+	}
+
+	@GameTest
+	public void cuttingTheBottomFellsTheTrunk(GameTestHelper helper) {
+		helper.setBlock(SOIL, Blocks.GRASS_BLOCK);
+		for (int y = 0; y < 4; y++) {
+			helper.setBlock(PLANT.above(y), ModBlocks.APPLE_TRUNK);
+		}
+		helper.setBlock(PLANT, Blocks.AIR);
+		helper.succeedWhen(() -> {
+			for (int y = 0; y < 4; y++) {
+				helper.assertBlockPresent(Blocks.AIR, PLANT.above(y));
+			}
+			helper.assertItemEntityPresent(Items.STICK, PLANT, 3);
+		});
 	}
 
 	private static void grow(GameTestHelper helper, Block sapling, Block log, Block leaves) {
@@ -91,6 +131,12 @@ public class OrchardTest {
 					helper.getLevel().getRandom());
 		}
 		helper.assertBlockPresent(log, PLANT);
+		helper.assertBlockProperty(PLANT, FruitTrunkBlock.ROOTED, true);
+		helper.assertBlockProperty(PLANT.above(), FruitTrunkBlock.ROOTED, false);
+		// Everybody can walk under it, and reach the lowest leaves.
+		helper.assertTrue(BlockPos.betweenClosedStream(0, 2, 0, 7, 3, 7).noneMatch(pos -> helper.getBlockState(pos).is(leaves)), "The leaves hang too low");
+		helper.assertBlockPresent(leaves, PLANT.above(2).east());
+		helper.assertBlockPresent(Blocks.AIR, PLANT.above(5));
 		long leafCount = BlockPos.betweenClosedStream(0, 1, 0, 7, 7, 7).filter(pos -> helper.getBlockState(pos).is(leaves)).count();
 		helper.assertTrue(leafCount > 15, "The tree should have leaves, but has " + leafCount);
 		clear(helper);
@@ -98,12 +144,14 @@ public class OrchardTest {
 
 	@GameTest
 	public void wildFruitTreesGenerate(GameTestHelper helper) {
-		wildTree(helper, "olive_tree", Biomes.SAVANNA, Blocks.ACACIA_LOG);
-		wildTree(helper, "lemon_tree", Biomes.JUNGLE, Blocks.OAK_LOG);
+		wildTree(helper, "olive_tree", Biomes.SAVANNA, ModBlocks.OLIVE_TRUNK, ModBlocks.HANGING_OLIVES);
+		wildTree(helper, "lemon_tree", Biomes.JUNGLE, ModBlocks.LEMON_TRUNK, ModBlocks.HANGING_LEMON);
+		wildTree(helper, "apple_tree", Biomes.FOREST, ModBlocks.APPLE_TRUNK, ModBlocks.HANGING_APPLE);
+		wildTree(helper, "sweet_cherry_tree", Biomes.CHERRY_GROVE, ModBlocks.SWEET_CHERRY_TRUNK, ModBlocks.HANGING_CHERRIES);
 		helper.succeed();
 	}
 
-	private static void wildTree(GameTestHelper helper, String tree, ResourceKey<Biome> home, Block log) {
+	private static void wildTree(GameTestHelper helper, String tree, ResourceKey<Biome> home, Block trunk, Block fruit) {
 		var level = helper.getLevel();
 		var placed = level.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE)
 				.getOrThrow(ResourceKey.create(Registries.PLACED_FEATURE, PasturePantry.id("patch_wild_" + tree))).value();
@@ -113,7 +161,9 @@ public class OrchardTest {
 		helper.setBlock(SOIL, Blocks.GRASS_BLOCK);
 		helper.assertTrue(placed.feature().value().place(level, level.getChunkSource().getGenerator(), level.getRandom(),
 				helper.absolutePos(PLANT)), tree + " should fit");
-		helper.assertBlockPresent(log, PLANT);
+		helper.assertBlockPresent(trunk, PLANT);
+		long fruits = BlockPos.betweenClosedStream(0, 3, 0, 7, 3, 7).filter(pos -> helper.getBlockState(pos).is(fruit)).count();
+		helper.assertTrue(fruits > 0, tree + " should have fruit within reach");
 		clear(helper);
 	}
 
@@ -145,9 +195,13 @@ public class OrchardTest {
 		helper.succeed();
 	}
 
-	private static BlockPos findLeaves(GameTestHelper helper, boolean bearing) {
-		return BlockPos.betweenClosedStream(1, 2, 1, 6, 4, 6).map(BlockPos::immutable)
-				.filter(pos -> FruitLeavesBlock.bearsAt(helper.absolutePos(pos)) == bearing).findFirst().orElseThrow();
+	private static BlockState leaves(Block leaves) {
+		return leaves.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
+	}
+
+	private static void ripen(GameTestHelper helper, BlockPos fruit) {
+		tick(helper, fruit);
+		helper.assertBlockProperty(fruit, HangingFruitBlock.AGE, HangingFruitBlock.RIPE);
 	}
 
 	private static void tick(GameTestHelper helper, BlockPos pos) {

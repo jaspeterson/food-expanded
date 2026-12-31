@@ -17,7 +17,7 @@ It requires Minecraft 26.4.1 and Fabric API.
 7. Churn milk into butter. For cheese, cook milk into curds, press them, and age the wheel on a shelf.
 8. Hang a carcass on a hook, skin it with a knife, and cut it up on a butcher's block. Dry or smoke the meat on a rack.
 9. Keep ducks, turkeys, and quail, and give them a trough and nest boxes. Hunt deer, and set crab traps in the water.
-10. Change what you plant on a field each time for a bonus. Grow grapes on trellises, and graft olive and lemon trees.
+10. Change what you plant on a field each time for a bonus. Grow grapes on trellises, and graft olive, lemon, apple, and cherry trees.
 11. Ferment vegetables in a crock, and cook fruit into preserves.
 12. Put your food on plates and serving dishes, and eat at the table. The more different foods are out, the longer everyone stays Hearty. Tasting ten different dishes gives you a heart for good.
 

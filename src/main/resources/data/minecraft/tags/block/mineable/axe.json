@@ -12,6 +12,10 @@
     "pasture_pantry:trellis",
     "pasture_pantry:scarecrow",
     "pasture_pantry:dining_table",
-    "pasture_pantry:chair"
+    "pasture_pantry:chair",
+    "pasture_pantry:olive_trunk",
+    "pasture_pantry:lemon_trunk",
+    "pasture_pantry:apple_trunk",
+    "pasture_pantry:sweet_cherry_trunk"
   ]
 }

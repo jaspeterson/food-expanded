@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            }
+          },
+          "name": "minecraft:stick"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "pasture_pantry:blocks/apple_trunk"
+}

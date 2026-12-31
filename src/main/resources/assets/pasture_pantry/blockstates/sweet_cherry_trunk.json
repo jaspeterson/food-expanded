@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "rooted=false": {
+      "model": "pasture_pantry:block/placeholder/sweet_cherry_trunk"
+    },
+    "rooted=true": {
+      "model": "pasture_pantry:block/placeholder/sweet_cherry_trunk_rooted"
+    }
+  }
+}

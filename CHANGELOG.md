@@ -20,7 +20,7 @@ The first version, for Minecraft 26.4.1 with Fabric API.
 ### The farm
 
 - Tomatoes, onions, cabbages, rice, garlic, corn, chili peppers, strawberries, soybeans, and grapes, which all grow wild somewhere.
-- Olive and lemon trees that you can graft.
+- Small olive, lemon, apple, and cherry trees that you can graft, with fruit that hangs below the leaves.
 - Crop rotation, trellises, sprinklers, greenhouses, and scarecrows.
 
 ### Animals

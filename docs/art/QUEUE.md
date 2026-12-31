@@ -77,6 +77,76 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** The berries peek out from under the leaves on every side, read as strawberries from standing height, and the gallery shows no red problems.
   - **Notes:**
 
+- [ ] **ART-125: Fruit tree trunks**
+  - **Make:** Slim trunks for our small fruit trees, about half as thick as vanilla's logs. The trees are five blocks tall: two blocks of bare trunk, and then leaves. There are two models, which all four trees share, and one bark texture for each tree. *Trunk:* a straight piece with a few knots or a slightly thicker spot, that stacks on itself without a visible seam. *Rooted:* the lowest piece, which gets wider at the bottom, with three or four short roots that run into the ground. The barks: *olive* is silvery gray, gnarled, and full of cracks; *lemon* is smooth and gray-brown with a hint of green; *apple* is a warm, scaly brown; *sweet cherry* is dark, shiny red-brown with short, pale, horizontal lines. Use one texture slot named `0`, and fill it with the apple bark. The game swaps in the others, so all four must share one layout.
+  - **Files:** `assets/pasture_pantry/models/block/fruit_trunk.json`, `assets/pasture_pantry/models/block/fruit_trunk_rooted.json`, `assets/pasture_pantry/textures/block/olive_trunk.png`, `assets/pasture_pantry/textures/block/lemon_trunk.png`, `assets/pasture_pantry/textures/block/apple_trunk.png`, `assets/pasture_pantry/textures/block/sweet_cherry_trunk.png`
+  - **Source:** `art/blockbench/fruit_trunk.bbmodel`
+  - **Size:** The trunk is 8×16×8 pixels, X and Z 4 to 12, and exactly that wide at the top and bottom edges so that pieces join. The roots may reach X and Z 1 to 15, no higher than Y 5. At most 8 cubes for each model. Textures are 32×32 or 64×64.
+  - **Reference:** `textures/block/oak_log.png` and `textures/block/cherry_log.png` for bark, and our own `assets/pasture_pantry/textures/block/olive_leaves.png` and `lemon_leaves.png`, which are right above it. `assets/pasture_pantry/models/block/placeholder/apple_trunk_rooted.json` shows the space.
+  - **Done when:** One rooted piece with three trunk pieces on top looks like one small tree trunk, the four trees can be told apart by their bark, and the gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-126: Olives, hanging**
+  - **Make:** What hangs below the leaves of the fruit tree. Players look up at it from below and click it to pick it, so it should look tempting from there. Three models that share one texture. *Bloom:* a loose cluster of tiny, cream-white flowers. *Unripe:* a twig with two or three small, bright green olives. *Ripe:* a twig with four or five plump olives that are turning from green to dark purple, with a slim silvery leaf or two. All three hang from a thin stem or twig that touches the leaves above.
+  - **Files:** `assets/pasture_pantry/models/block/hanging_olives_bloom.json`, `assets/pasture_pantry/models/block/hanging_olives_unripe.json`, `assets/pasture_pantry/models/block/hanging_olives_ripe.json`, `assets/pasture_pantry/textures/block/hanging_olives.png`
+  - **Source:** `art/blockbench/hanging_olives.bbmodel`
+  - **Size:** Centered at X and Z 8, inside X and Z 4 to 12 and Y 6 to 16. The leaves are right above, at Y 16. At most 6 cubes for each model, and leave out every face that can't be seen. Flat crossed planes for leaves and petals don't count as cubes. The texture is 32×32.
+  - **Reference:** `assets/pasture_pantry/models/block/placeholder/hanging_olives_ripe.json` shows the space. `textures/block/mangrove_propagule_hanging.png` for how vanilla hangs things from leaves, and `tomatoes_3d_stage3.json`, your model from ART-095, for solid fruit.
+  - **Done when:** Blossom, unripe, and ripe can be told apart from five blocks below, the ripe one matches the fruit in the inventory, and the gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-127: Lemons, hanging**
+  - **Make:** What hangs below the leaves of the fruit tree. Players look up at it from below and click it to pick it, so it should look tempting from there. Three models that share one texture. *Bloom:* two white flowers with a yellow middle and a touch of pink on the buds. *Unripe:* one small, green lemon. *Ripe:* one or two bright yellow lemons with the typical pointed tip, about 4 pixels wide and 5 tall, with a green leaf at the stem. All three hang from a thin stem or twig that touches the leaves above.
+  - **Files:** `assets/pasture_pantry/models/block/hanging_lemon_bloom.json`, `assets/pasture_pantry/models/block/hanging_lemon_unripe.json`, `assets/pasture_pantry/models/block/hanging_lemon_ripe.json`, `assets/pasture_pantry/textures/block/hanging_lemon.png`
+  - **Source:** `art/blockbench/hanging_lemon.bbmodel`
+  - **Size:** Centered at X and Z 8, inside X and Z 4 to 12 and Y 6 to 16. The leaves are right above, at Y 16. At most 6 cubes for each model, and leave out every face that can't be seen. Flat crossed planes for leaves and petals don't count as cubes. The texture is 32×32.
+  - **Reference:** `assets/pasture_pantry/models/block/placeholder/hanging_lemon_ripe.json` shows the space. `textures/block/mangrove_propagule_hanging.png` for how vanilla hangs things from leaves, and `tomatoes_3d_stage3.json`, your model from ART-095, for solid fruit.
+  - **Done when:** Blossom, unripe, and ripe can be told apart from five blocks below, the ripe one matches the fruit in the inventory, and the gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-128: Apples, hanging**
+  - **Make:** What hangs below the leaves of the fruit tree. Players look up at it from below and click it to pick it, so it should look tempting from there. Three models that share one texture. *Bloom:* a cluster of white flowers with pink edges. *Unripe:* one small, green apple. *Ripe:* one round, shiny red apple, about 5 pixels wide, with a dark stem and a leaf. It has to match vanilla's apple, `textures/item/apple.png`. All three hang from a thin stem or twig that touches the leaves above.
+  - **Files:** `assets/pasture_pantry/models/block/hanging_apple_bloom.json`, `assets/pasture_pantry/models/block/hanging_apple_unripe.json`, `assets/pasture_pantry/models/block/hanging_apple_ripe.json`, `assets/pasture_pantry/textures/block/hanging_apple.png`
+  - **Source:** `art/blockbench/hanging_apple.bbmodel`
+  - **Size:** Centered at X and Z 8, inside X and Z 4 to 12 and Y 6 to 16. The leaves are right above, at Y 16. At most 6 cubes for each model, and leave out every face that can't be seen. Flat crossed planes for leaves and petals don't count as cubes. The texture is 32×32.
+  - **Reference:** `assets/pasture_pantry/models/block/placeholder/hanging_apple_ripe.json` shows the space. `textures/block/mangrove_propagule_hanging.png` for how vanilla hangs things from leaves, and `tomatoes_3d_stage3.json`, your model from ART-095, for solid fruit.
+  - **Done when:** Blossom, unripe, and ripe can be told apart from five blocks below, the ripe one matches the fruit in the inventory, and the gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-129: Cherries, hanging**
+  - **Make:** What hangs below the leaves of the fruit tree. Players look up at it from below and click it to pick it, so it should look tempting from there. Three models that share one texture. *Bloom:* a full bunch of white flowers. Keep them white and not pink, so that nobody takes the tree for vanilla's cherry tree. *Unripe:* two small, yellow-green cherries on long stems. *Ripe:* two or three dark red cherries, 2 to 3 pixels wide, on long, thin stems that meet at the top. All three hang from a thin stem or twig that touches the leaves above.
+  - **Files:** `assets/pasture_pantry/models/block/hanging_cherries_bloom.json`, `assets/pasture_pantry/models/block/hanging_cherries_unripe.json`, `assets/pasture_pantry/models/block/hanging_cherries_ripe.json`, `assets/pasture_pantry/textures/block/hanging_cherries.png`
+  - **Source:** `art/blockbench/hanging_cherries.bbmodel`
+  - **Size:** Centered at X and Z 8, inside X and Z 4 to 12 and Y 6 to 16. The leaves are right above, at Y 16. At most 6 cubes for each model, and leave out every face that can't be seen. Flat crossed planes for leaves and petals don't count as cubes. The texture is 32×32.
+  - **Reference:** `assets/pasture_pantry/models/block/placeholder/hanging_cherries_ripe.json` shows the space. `textures/block/mangrove_propagule_hanging.png` for how vanilla hangs things from leaves, and `tomatoes_3d_stage3.json`, your model from ART-095, for solid fruit.
+  - **Done when:** Blossom, unripe, and ripe can be told apart from five blocks below, the ripe one matches the fruit in the inventory, and the gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-130: Apple and sweet cherry trees**
+  - **Make:** The rest of the two new trees, in the same style as the olive and lemon trees from ART-093 and ART-094. *Leaves:* a full block of leaves without any fruit or flowers. Apple is a medium, slightly warm green with round leaves; sweet cherry is darker and glossier, with longer, pointed leaves. Neither may look like vanilla's oak or pink cherry leaves. *Saplings:* a tiny apple tree with a round top, and a slimmer, taller sweet cherry. The block and the item use the same picture. *Cuttings:* a twig cut at an angle, with a few leaves and one blossom: white and pink for apple, white for sweet cherry.
+  - **Files:** `assets/pasture_pantry/textures/block/apple_leaves.png`, `assets/pasture_pantry/textures/block/apple_sapling.png`, `assets/pasture_pantry/textures/block/sweet_cherry_leaves.png`, `assets/pasture_pantry/textures/block/sweet_cherry_sapling.png`, `assets/pasture_pantry/textures/item/apple_sapling.png`, `assets/pasture_pantry/textures/item/apple_cutting.png`, `assets/pasture_pantry/textures/item/sweet_cherry_sapling.png`, `assets/pasture_pantry/textures/item/sweet_cherry_cutting.png`
+  - **Size:** 16×16 each. The leaves tile on all sides and have small, fully transparent holes. The others have a transparent background.
+  - **Reference:** Our own `assets/pasture_pantry/textures/block/lemon_leaves.png`, `assets/pasture_pantry/textures/block/lemon_sapling.png`, and `assets/pasture_pantry/textures/item/lemon_cutting.png`.
+  - **Done when:** All four fruit trees can be told apart by their leaves alone, and a wall of 3×3 leaves shows no seams.
+  - **Notes:**
+
+- [ ] **ART-131: Cherries and what is made from them**
+  - **Make:** Four sprites. *Cherries:* two or three dark red cherries on long green stems that meet at a small leaf. *Cherry Jam:* the jar from ART-100 with deep, dark red jam and a checked cloth in dark red and white, clearly darker than Strawberry Jam. *Unbaked Cherry Pie:* a round pie with a pale lattice of raw dough over dark red cherries. *Cherry Pie:* the same pie, baked golden brown, with shiny filling between the lattice.
+  - **Files:** `assets/pasture_pantry/textures/item/cherries.png`, `assets/pasture_pantry/textures/item/cherry_jam.png`, `assets/pasture_pantry/textures/item/unbaked_cherry_pie.png`, `assets/pasture_pantry/textures/item/cherry_pie.png`
+  - **Size:** 16×16 each, with a transparent background.
+  - **Reference:** Our own `assets/pasture_pantry/textures/item/strawberry_jam.png`, `assets/pasture_pantry/textures/item/unbaked_pot_pie.png`, and `assets/pasture_pantry/textures/item/harvest_pot_pie.png`, and `textures/item/pumpkin_pie.png`.
+  - **Done when:** Cherry Jam and Strawberry Jam can be told apart side by side, and so can the baked and the unbaked pie.
+  - **Notes:**
+
+- [ ] **ART-132: Cherry Pie, placed**
+  - **Make:** The pie from ART-131 as a 3D model in a shallow ceramic pie dish: a golden, crimped edge, a woven lattice on top, and dark red cherries that show between the strips.
+  - **Files:** `assets/pasture_pantry/models/block/cherry_pie.json`, `assets/pasture_pantry/textures/block/cherry_pie.png`
+  - **Source:** `art/blockbench/cherry_pie.bbmodel`
+  - **Size:** About 12×5×12 pixels, standing on the ground in the middle of the block. The texture is 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/models/block/harvest_pot_pie.json`, which should look like it came from the same kitchen.
+  - **Done when:** It matches its sprite, can't be mistaken for Harvest Pot Pie, and looks good on a plate and on the Cake Stand. The gallery shows no red problems.
+  - **Notes:**
+
 ## Paused
 
 The user paused all sound work on December 30, 2026, until they are at their regular workstation. Astra skips these, whatever their mark says, and changes nothing about them. The marks stay as they were, and vanilla stand-ins or drafts are used until then. New sound tasks go here too. Opus moves them back to **To do** when the user says so.
@@ -289,7 +359,7 @@ The user paused all sound work on December 30, 2026, until they are at their reg
   - **Notes:**
 
 - [ ] **SND-015: Vines, fruit trees, and the sprinkler**
-  - **Make:** Light, leafy garden sounds. They sit next to `crop.pick`, which is also used for picking grapes, olives, and lemons.
+  - **Make:** Light, leafy garden sounds. They sit next to `crop.pick`, which is also used for picking grapes and the fruit that hangs from trees.
   - **Events:**
     - `trellis.plant`: a seed is pressed into soil at the foot of a wooden trellis. Under 0.6 seconds. Make two.
     - `tree.cut`: garden shears snip a thin green twig, with a small rustle. Under 0.5 seconds. Make two.

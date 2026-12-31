@@ -28,6 +28,7 @@ A cozy farming and cooking mod that follows food the whole way: raising animals 
 | Butchery | Never gory. Carcasses are neat bundles tied with string, with no heads, faces, or blood. |
 | Smoked food | Made on a drying rack over a campfire. Our block isn't called a smoker, because vanilla has one. |
 | Placeable food | A core feature. Almost anything can go on a plate, and shared dishes can be grabbed from. |
+| Fruit trees | Small, with slim trunks of their own, and fruit that hangs below the leaves and is picked by hand. |
 | Hot drinks | No coffee anywhere in the mod: no coffee items, ingredients, names (latte, mocha, espresso), or art. Use hot chocolate instead. |
 | Code, design, planning | Opus |
 | Models, textures, visuals, sounds | Astra, only through the [art and sound queue](art/QUEUE.md) |
@@ -41,8 +42,7 @@ Opus decided these alone on the night of December 30, 2026, while the user was a
 | Trough limit | Animals stop having young once ten of their kind are within eight blocks of the trough. |
 | Nests | Birds lay in them, but eggs don't hatch there. Chicks still come from feeding. |
 | Brushing | Once a day for each animal. It halves the time until it is grown, can have young again, or lays an egg. |
-| Trees | Olive and lemon trees use vanilla's acacia and oak logs. Only their leaves and saplings are new. |
-| Grafting | The only way to farm fruit trees, because their leaves don't drop saplings. Shears take a cutting from leaves in bloom, and it can be grafted onto any sapling. |
+| Grafting | The only way to farm fruit trees, because their leaves don't drop saplings. Shears take a cutting from a blossom, and it can be grafted onto any sapling. |
 | Olives | Too bitter to eat fresh, as in real life. Three make three bottles of cooking oil, the same amount as two sunflowers. |
 | Trellis | Only for grapes for now. The vine doesn't need its roots once it has spread. |
 | Crop rotation | Only ever a bonus: one extra when the last crop harvested from that farmland was a different one. The same crop again costs nothing. |
@@ -190,10 +190,13 @@ Shrimp only come out of the trap. They aren't animals in the world.
 
 ## How the fields work
 
-**Fruit trees.** Olive trees stand alone in savannas and plains, and lemon trees in jungles, flower forests, and meadows.
+**Fruit trees.** Olive trees stand alone in savannas and plains, lemon trees in jungles, flower forests, and meadows, apple trees in forests and birch forests, and sweet cherry trees in cherry groves, taigas, and windswept forests. Vanilla's oak and cherry trees stay as they are.
 
-- About a quarter of the leaves bear fruit, always in the same places. They bloom, set unripe fruit, and ripen, which takes about 20 minutes. Picking is done with a click, and gives one or two. Then it starts over.
-- Leaves in bloom give a cutting when clicked with shears, which costs that fruit.
+- They are small: five blocks tall, with a slim trunk. Players can walk under the leaves and pick everything from the ground.
+
+- Fruit hangs below the leaves, wherever there is open air and no other fruit right beside it. First there is a blossom, then unripe fruit, and then ripe fruit, about seven minutes for each. A click picks ripe fruit and gives one or two. Then a new blossom grows.
+- A blossom gives a cutting when clicked with shears, which costs that fruit.
+- Cutting the bottom of the trunk brings all of it down, and gives sticks. Ripe fruit falls when its leaves are gone.
 - A cutting used on any sapling turns it into that kind of fruit tree. A sapling that is broken before it has grown can be planted again.
 
 **Trellis.** A thin wall of lattice that can be built as long and high as you like. Grape seeds are planted on one that stands on soil. Once it has leaves, the vine spreads to bare trellises beside and above it. Ripe grapes are picked with a click, one to three at a time, and the vine stays. Bone meal helps.
@@ -293,8 +296,10 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Strawberry | Seeds | Farmland | Forests, meadows | Picked by hand, and the plant keeps growing | ART-089 | done |
 | Soybeans | Soybeans | Farmland | Plains, savannas | | ART-090 | done |
 | Grapes | Seeds | A trellis on soil | Birch and flower forests, plains | Climbs, and is picked by hand | ART-091, ART-092 | done |
-| Olives | A cutting on any sapling | Soil | Savannas, plains | A tree | ART-093 | done |
-| Lemon | A cutting on any sapling | Soil | Jungles, flower forests, meadows | A tree | ART-094 | done |
+| Olives | A cutting on any sapling | Soil | Savannas, plains | A small tree | ART-093, ART-125, ART-126 | in progress |
+| Lemon | A cutting on any sapling | Soil | Jungles, flower forests, meadows | A small tree | ART-094, ART-125, ART-127 | in progress |
+| Apple | A cutting on any sapling | Soil | Forests, birch forests | A small tree | ART-125, ART-128, ART-130 | in progress |
+| Cherries | A cutting on any sapling | Soil | Cherry groves, taigas, windswept forests | A small tree | ART-125, ART-129, ART-130, ART-131 | in progress |
 
 | Item | Made from | Use | Art | Status |
 | --- | --- | --- | --- | --- |
@@ -445,3 +450,6 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Fruit Salad | ART-101 | done |
 | Lemonade | ART-101 | done |
 | Crab Boil | ART-113, ART-114 | done |
+| Cherry Jam | ART-131 | in progress |
+| Unbaked Cherry Pie | ART-131 | in progress |
+| Cherry Pie | ART-131, ART-132 | in progress |

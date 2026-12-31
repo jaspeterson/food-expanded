@@ -19,7 +19,6 @@ import io.github.jaspeterson.pasturepantry.care.NestBoxBlock;
 import io.github.jaspeterson.pasturepantry.care.TroughBlock;
 import io.github.jaspeterson.pasturepantry.client.CookbookScreen;
 import io.github.jaspeterson.pasturepantry.cookbook.Cookbook;
-import io.github.jaspeterson.pasturepantry.farming.FruitLeavesBlock;
 import io.github.jaspeterson.pasturepantry.farming.ScarecrowBlock;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.TrellisBlock;
@@ -54,7 +53,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
-import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -91,6 +89,7 @@ public class TablePhotoTest implements FabricClientGameTest {
 		scenes.put("crabs", TablePhotoTest::crabs);
 		scenes.put("field", TablePhotoTest::field);
 		scenes.put("farm", TablePhotoTest::farm);
+		scenes.put("orchard", TablePhotoTest::orchard);
 		scenes.put("dining", TablePhotoTest::dining);
 		scenes.put("cookbook", TablePhotoTest::cookbook);
 		scenes.put("furniture", TablePhotoTest::furniture);
@@ -262,6 +261,25 @@ public class TablePhotoTest implements FabricClientGameTest {
 		game.getServer().runCommand("tp @a 204.5 -58.4 5.5 180 28");
 		context.waitTicks(20);
 		context.takeScreenshot("farm_close");
+	}
+
+	/** One of each fruit tree, as they grow in the wild. */
+	private static void orchard(ClientGameTestContext context, TestSingleplayerContext game) {
+		// Trees can only be placed where the world is loaded, so go there first.
+		game.getServer().runCommand("tp @a 390.5 -57.5 10 180 8");
+		context.waitTicks(40);
+		game.getServer().runCommand("fill 378 -61 -4 402 -61 4 grass_block");
+		int x = 381;
+		for (String tree : List.of("olive", "lemon", "apple", "sweet_cherry")) {
+			game.getServer().runCommand("place feature pasture_pantry:wild_" + tree + "_tree " + x + " -60 0");
+			x += 6;
+		}
+		context.waitTicks(60);
+		context.takeScreenshot("orchard");
+		// What a player sees from below.
+		game.getServer().runCommand("tp @a 390.5 -60 4.5 160 -8");
+		context.waitTicks(20);
+		context.takeScreenshot("orchard_close");
 	}
 
 	private static void dining(ClientGameTestContext context, TestSingleplayerContext game) {
@@ -572,17 +590,13 @@ public class TablePhotoTest implements FabricClientGameTest {
 		}
 	}
 
-	/** In front, every fill of the trough and nest box, and the crocks. Behind them a sprinkler, a scarecrow, the trellises, and leaves. */
+	/** In front, every fill of the trough and nest box, and the crocks. Behind them a sprinkler, a scarecrow, and the trellises. */
 	private static void buildFarm(ServerLevel level) {
 		for (int fill = 0; fill < 4; fill++) {
 			BlockPos front = new BlockPos(200 + fill, Y, 2);
 			level.setBlockAndUpdate(front, ModBlocks.TROUGH.defaultBlockState().setValue(TroughBlock.FACING, Direction.SOUTH).setValue(TroughBlock.FILL, fill));
 			level.setBlockAndUpdate(front.east(5), ModBlocks.NEST_BOX.defaultBlockState().setValue(NestBoxBlock.FACING, Direction.SOUTH)
 					.setValue(NestBoxBlock.EGGS, fill));
-			level.setBlockAndUpdate(new BlockPos(199 + fill, Y + 2, -3), ModBlocks.OLIVE_LEAVES.defaultBlockState().setValue(FruitLeavesBlock.FRUIT, fill)
-					.setValue(LeavesBlock.PERSISTENT, true));
-			level.setBlockAndUpdate(new BlockPos(206 + fill, Y + 2, -3), ModBlocks.LEMON_LEAVES.defaultBlockState().setValue(FruitLeavesBlock.FRUIT, fill)
-					.setValue(LeavesBlock.PERSISTENT, true));
 		}
 		for (int growth = 0; growth <= TrellisBlock.RIPE; growth++) {
 			for (int y = 0; y < 2; y++) {

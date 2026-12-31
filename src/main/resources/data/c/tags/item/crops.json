@@ -11,6 +11,7 @@
     "#c:crops/soybean",
     "#c:crops/grape",
     "#c:crops/lemon",
-    "#c:crops/olive"
+    "#c:crops/olive",
+    "#c:crops/cherry"
   ]
 }

@@ -63,8 +63,12 @@ public final class ModItems {
 	/** Too bitter to eat until they are cured. */
 	public static final Item OLIVES = register("olives", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 	public static final Item LEMON = register("lemon", Item::new, produce(1, 0.3F));
+	public static final Item CHERRIES = register("cherries", Item::new, produce(2, 0.3F));
 	public static final Item OLIVE_CUTTING = register("olive_cutting", properties -> new CuttingItem(ModBlocks.OLIVE_SAPLING, properties), seed());
 	public static final Item LEMON_CUTTING = register("lemon_cutting", properties -> new CuttingItem(ModBlocks.LEMON_SAPLING, properties), seed());
+	public static final Item APPLE_CUTTING = register("apple_cutting", properties -> new CuttingItem(ModBlocks.APPLE_SAPLING, properties), seed());
+	public static final Item SWEET_CHERRY_CUTTING = register("sweet_cherry_cutting",
+			properties -> new CuttingItem(ModBlocks.SWEET_CHERRY_SAPLING, properties), seed());
 
 	// Prepared by hand
 	public static final Item FLOUR = register("flour", Item::new, new Item.Properties());
@@ -86,6 +90,7 @@ public final class ModItems {
 			new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
 
 	public static final Item UNBAKED_FOCACCIA = register("unbaked_focaccia", Item::new, new Item.Properties());
+	public static final Item UNBAKED_CHERRY_PIE = register("unbaked_cherry_pie", Item::new, new Item.Properties());
 	public static final Item UNBAKED_SHORTCAKE = register("unbaked_shortcake", Item::new, new Item.Properties());
 
 	// Fermented in a crock
@@ -99,6 +104,7 @@ public final class ModItems {
 	public static final Item STRAWBERRY_JAM = registerDish("strawberry_jam", preserve());
 	public static final Item GRAPE_JELLY = registerDish("grape_jelly", preserve());
 	public static final Item LEMON_MARMALADE = registerDish("lemon_marmalade", preserve());
+	public static final Item CHERRY_JAM = registerDish("cherry_jam", preserve());
 
 	// Dairy
 	public static final Item BUTTER = register("butter", Item::new, new Item.Properties());
@@ -223,6 +229,7 @@ public final class ModItems {
 	// Sweets and drinks
 	public static final Item APPLE_BERRY_COBBLER = registerDish("apple_berry_cobbler", bowl(food(7, 0.5F),
 			eat(effect(MobEffects.SPEED, 600))));
+	public static final Item CHERRY_PIE = registerDish("cherry_pie", new Item.Properties().food(food(7, 0.5F)));
 	public static final Item STRAWBERRY_SHORTCAKE = registerDish("strawberry_shortcake", new Item.Properties().food(food(7, 0.5F),
 			eat(effect(MobEffects.JUMP_BOOST, 600))));
 	public static final Item FRUIT_SALAD = registerDish("fruit_salad", bowl(food(7, 0.5F), Consumables.DEFAULT_FOOD));

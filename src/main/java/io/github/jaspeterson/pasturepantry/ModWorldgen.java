@@ -19,7 +19,7 @@ public final class ModWorldgen {
 			"chili_pepper", "strawberry", "soybean", "grape");
 
 	/** Fruit trees that stand alone here and there, set up the same way as the crops. */
-	private static final List<String> WILD_TREES = List.of("olive_tree", "lemon_tree");
+	private static final List<String> WILD_TREES = List.of("olive_tree", "lemon_tree", "apple_tree", "sweet_cherry_tree");
 
 	private ModWorldgen() {
 	}

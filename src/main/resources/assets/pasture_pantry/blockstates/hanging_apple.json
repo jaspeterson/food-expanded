@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "pasture_pantry:block/placeholder/hanging_apple_bloom"
+    },
+    "age=1": {
+      "model": "pasture_pantry:block/placeholder/hanging_apple_unripe"
+    },
+    "age=2": {
+      "model": "pasture_pantry:block/placeholder/hanging_apple_ripe"
+    }
+  }
+}

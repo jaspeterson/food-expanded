@@ -1,0 +1,100 @@
+{
+  "type": "minecraft:tree",
+  "below_trunk_provider": "minecraft:soil_beneath_tree",
+  "decorators": [
+    {
+      "type": "minecraft:attached_to_leaves",
+      "block_provider": {
+        "type": "minecraft:weighted",
+        "entries": [
+          {
+            "data": {
+              "id": "pasture_pantry:hanging_apple",
+              "properties": {
+                "age": "0"
+              }
+            },
+            "weight": 1
+          },
+          {
+            "data": {
+              "id": "pasture_pantry:hanging_apple",
+              "properties": {
+                "age": "1"
+              }
+            },
+            "weight": 1
+          },
+          {
+            "data": {
+              "id": "pasture_pantry:hanging_apple",
+              "properties": {
+                "age": "2"
+              }
+            },
+            "weight": 2
+          }
+        ]
+      },
+      "directions": [
+        "down"
+      ],
+      "exclusion_radius_xz": 1,
+      "exclusion_radius_y": 0,
+      "probability": 0.5,
+      "required_empty_blocks": 1
+    }
+  ],
+  "foliage_placer": {
+    "type": "minecraft:blob_foliage_placer",
+    "height": 2,
+    "offset": 0,
+    "radius": 2
+  },
+  "ignore_vines": true,
+  "minimum_size": {
+    "type": "minecraft:two_layers_feature_size"
+  },
+  "trunk_placer": {
+    "type": "minecraft:straight_trunk_placer",
+    "base_height": 4,
+    "height_rand_a": 0,
+    "height_rand_b": 0
+  },
+  "trunk_provider": {
+    "type": "minecraft:rule_based",
+    "fallback": {
+      "id": "pasture_pantry:apple_trunk",
+      "properties": {
+        "rooted": "true"
+      }
+    },
+    "rules": [
+      {
+        "if_true": {
+          "type": "minecraft:matching_blocks",
+          "blocks": "pasture_pantry:apple_trunk",
+          "offset": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "then": {
+          "id": "pasture_pantry:apple_trunk",
+          "properties": {
+            "rooted": "false"
+          }
+        }
+      }
+    ]
+  },
+  "foliage_provider": {
+    "id": "pasture_pantry:apple_leaves",
+    "properties": {
+      "distance": "7",
+      "persistent": "false",
+      "waterlogged": "false"
+    }
+  }
+}
