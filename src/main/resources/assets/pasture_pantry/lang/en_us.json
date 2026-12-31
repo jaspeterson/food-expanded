@@ -307,5 +307,9 @@
   "block.pasture_pantry.olive_leaves": "Olive Leaves",
   "block.pasture_pantry.olive_sapling": "Olive Sapling",
   "block.pasture_pantry.lemon_leaves": "Lemon Leaves",
-  "block.pasture_pantry.lemon_sapling": "Lemon Sapling"
+  "block.pasture_pantry.lemon_sapling": "Lemon Sapling",
+  "subtitles.pasture_pantry.sprinkler.spray": "Sprinkler sprays",
+  "message.pasture_pantry.crop_rotation.rested": "The soil liked the change: one extra!",
+  "block.pasture_pantry.sprinkler": "Sprinkler",
+  "block.pasture_pantry.scarecrow": "Scarecrow"
 }

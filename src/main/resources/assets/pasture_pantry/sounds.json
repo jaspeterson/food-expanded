@@ -1538,5 +1538,16 @@
         "pitch": 0.9
       }
     ]
+  },
+  "sprinkler.spray": {
+    "subtitle": "subtitles.pasture_pantry.sprinkler.spray",
+    "sounds": [
+      {
+        "name": "minecraft:block.bubble_column.upwards_ambient",
+        "type": "event",
+        "volume": 0.15,
+        "pitch": 1.6
+      }
+    ]
   }
 }

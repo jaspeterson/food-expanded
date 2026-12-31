@@ -209,6 +209,24 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** The plant looks like the flat one from ten blocks away, and clearly better up close. The gallery shows no red problems.
   - **Notes:**
 
+- [ ] **ART-096: Sprinkler**
+  - **Make:** A small copper garden sprinkler that stands in the middle of a field: a round foot, a short pipe, and a head with four little arms that end in nozzles. Warm, bright copper with a few darker seams, and one small iron ring. The game adds the water drops, so don't draw any.
+  - **Files:** `assets/pasture_pantry/models/block/sprinkler.json`, `assets/pasture_pantry/textures/block/sprinkler.png`
+  - **Source:** `art/blockbench/sprinkler.bbmodel`
+  - **Size:** At most 12×12×12 pixels, centered, standing on the ground. The texture is 32×32 or 64×64.
+  - **Reference:** `textures/block/copper_block.png` and `textures/block/lightning_rod.png` for the copper. `assets/pasture_pantry/models/block/placeholder/sprinkler.json` shows the space.
+  - **Done when:** It reads as a sprinkler from five blocks away and can't be mistaken for a lightning rod.
+  - **Notes:**
+
+- [ ] **ART-097: Scarecrow**
+  - **Make:** A friendly scarecrow, two blocks tall, that a farmer made from what was lying around. It stands on a wooden pole with its arms stretched out to both sides. It has a pumpkin or sackcloth head with a crooked, kind smile, a floppy straw hat, a patched old shirt in faded red or blue, and straw sticking out of the sleeves, the collar, and under the hat. Cozy and a little silly, never creepy. The whole figure is one model that starts at the ground and reaches into the block above.
+  - **Files:** `assets/pasture_pantry/models/block/scarecrow.json`, `assets/pasture_pantry/textures/block/scarecrow.png`, `assets/pasture_pantry/textures/item/scarecrow.png`. The last one is a flat 16×16 picture for the inventory, because the model is too tall for it.
+  - **Source:** `art/blockbench/scarecrow.bbmodel`
+  - **Size:** Up to 32 pixels tall: Y 0 to 32. The arms may reach from X -6 to 22. The front faces north. The texture is 64×64.
+  - **Reference:** `textures/block/hay_block_side.png` for the straw. `assets/pasture_pantry/models/block/placeholder/scarecrow.json` shows the space.
+  - **Done when:** It is clearly a scarecrow from 20 blocks away, and nobody would be scared to have it next to their house.
+  - **Notes:**
+
 ## Paused
 
 The user paused all sound work on December 30, 2026, until they are at their regular workstation. Astra skips these, whatever their mark says, and changes nothing about them. The marks stay as they were, and vanilla stand-ins or drafts are used until then. New sound tasks go here too. Opus moves them back to **To do** when the user says so.
@@ -420,13 +438,14 @@ The user paused all sound work on December 30, 2026, until they are at their reg
   - **Done when:** They fit under the voices of the animals without covering them.
   - **Notes:**
 
-- [ ] **SND-015: Vines and fruit trees**
+- [ ] **SND-015: Vines, fruit trees, and the sprinkler**
   - **Make:** Light, leafy garden sounds. They sit next to `crop.pick`, which is also used for picking grapes, olives, and lemons.
   - **Events:**
     - `trellis.plant`: a seed is pressed into soil at the foot of a wooden trellis. Under 0.6 seconds. Make two.
     - `tree.cut`: garden shears snip a thin green twig, with a small rustle. Under 0.5 seconds. Make two.
     - `tree.graft`: a twig is pushed into a slit in a sapling and tied tight. Under 0.8 seconds. Make two.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/trellis/` and `assets/pasture_pantry/sounds/tree/`, and their entries in `sounds.json`
+    - `sprinkler.spray`: a soft, steady spray of water. It plays every 2 seconds for as long as the sprinkler runs, so it has to be exactly 2 seconds long, without a clear start or end, and very quiet. Make at least three.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/trellis/`, `assets/pasture_pantry/sounds/tree/`, and `assets/pasture_pantry/sounds/sprinkler/`, and their entries in `sounds.json`
   - **Source:** `art/sounds/orchard.py`
   - **Reference:** `sounds/item/` and `sounds/block/`.
   - **Done when:** Cutting and grafting can be told apart with eyes closed, and both sound like something small and green.

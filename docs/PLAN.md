@@ -72,8 +72,7 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [ ] Crops whose harvest becomes 3D as it ripens. The details are in the [design doc](DESIGN.md#3d-crops-planned).
 - [x] More crops: chili peppers, soybeans, grapes, strawberries.
 - [x] Olive and lemon trees, and grafting.
-- [x] Trellises.
-- [ ] Crop rotation, sprinklers, greenhouses, scarecrows.
+- [x] Crop rotation, trellises, sprinklers, greenhouses, scarecrows.
 - [ ] Fermenting crock and preserves.
 - [ ] Art and sounds for all of it. (sounds paused)
 

@@ -45,6 +45,9 @@ Opus decided these alone on the night of December 30, 2026, while the user was a
 | Grafting | The only way to farm fruit trees, because their leaves don't drop saplings. Shears take a cutting from leaves in bloom, and it can be grafted onto any sapling. |
 | Olives | Too bitter to eat fresh, as in real life. Three make three bottles of cooking oil, the same amount as two sunflowers. |
 | Trellis | Only for grapes for now. The vine doesn't need its roots once it has spread. |
+| Crop rotation | Only ever a bonus: one extra when the last crop harvested from that farmland was a different one. The same crop again costs nothing. |
+| Greenhouse | A roof of glass is enough, with no walls. Crops grow half again as fast under it. |
+| Scarecrow | Protects against trampling, also by players, and against rabbits. |
 | 3D crops | Only the tomato test is queued for Astra, as the first step below asks for. |
 
 ## Open
@@ -183,6 +186,14 @@ Shrimp only come out of the trap. They aren't animals in the world.
 
 **Trellis.** A thin wall of lattice that can be built as long and high as you like. Grape seeds are planted on one that stands on soil. Once it has leaves, the vine spreads to bare trellises beside and above it. Ripe grapes are picked with a click, one to three at a time, and the vine stays. Bone meal helps.
 
+**Crop rotation.** Farmland remembers the last ripe crop that was harvested from it. When the next one is different, it gives one extra, with a green sparkle and a message. Picking tomatoes, chilies, and strawberries counts as a harvest, and so does breaking any ripe crop on farmland. Crops harvested by machines don't get it.
+
+**Greenhouse.** Crops grow half again as fast when the first solid thing above them is glass, up to 12 blocks up. Any color works, and so do vanilla's and other mods' crops. Trees and trellises don't get faster.
+
+**Sprinkler.** Put it above or beside water. It keeps all farmland within 8 blocks wet, at its own height and up to 3 blocks lower, which is twice as far as water reaches by itself. A redstone signal turns it off.
+
+**Scarecrow.** Within 8 blocks of it, nobody tramples farmland, and rabbits leave the carrots alone. It is two blocks tall.
+
 ## Content
 
 Every piece of content gets a row here before any code or art is started.
@@ -251,6 +262,8 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Item | Made from | Use | Art | Status |
 | --- | --- | --- | --- | --- |
 | Trellis (×4) | 6 sticks and 3 string | Growing grapes | ART-092, SND-015 | in progress |
+| Sprinkler | 3 copper ingots and an iron ingot | Watering a field | ART-096, SND-015 | in progress |
+| Scarecrow | Carved pumpkin, 3 sticks, and a hay bale | Guarding a field | ART-097 | in progress |
 
 #### 3D crops (planned)
 

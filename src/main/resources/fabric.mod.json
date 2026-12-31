@@ -21,6 +21,9 @@
 			"io.github.jaspeterson.pasturepantry.client.PasturePantryClient"
 		]
 	},
+	"mixins": [
+		"pasture_pantry.mixins.json"
+	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.4.1",

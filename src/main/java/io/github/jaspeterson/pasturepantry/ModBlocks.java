@@ -15,6 +15,8 @@ import io.github.jaspeterson.pasturepantry.farming.PantryCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.PickableCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.RiceBlock;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
+import io.github.jaspeterson.pasturepantry.farming.ScarecrowBlock;
+import io.github.jaspeterson.pasturepantry.farming.SprinklerBlock;
 import io.github.jaspeterson.pasturepantry.farming.TrellisBlock;
 import io.github.jaspeterson.pasturepantry.farming.WildCropBlock;
 import io.github.jaspeterson.pasturepantry.fishing.CrabTrapBlock;
@@ -163,6 +165,13 @@ public final class ModBlocks {
 	/** What grapes climb. */
 	public static final TrellisBlock TRELLIS = register("trellis", properties -> new TrellisBlock(
 			properties.strength(1).noOcclusion().randomTicks().sound(BlockSoundSets.LADDER), () -> ModItems.GRAPE_SEEDS, () -> ModItems.GRAPES));
+
+	/** Waters a field. */
+	public static final SprinklerBlock SPRINKLER = register("sprinkler", properties -> new SprinklerBlock(
+			properties.strength(1.5F, 6.0F).noOcclusion().sound(BlockSoundSets.LANTERN)));
+	/** Guards a field. */
+	public static final ScarecrowBlock SCARECROW = register("scarecrow", properties -> new ScarecrowBlock(
+			properties.strength(1).noOcclusion().ignitedByLava().sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED)));
 
 	// Fruit trees. Their trunks are vanilla's logs.
 	public static final Block OLIVE_LEAVES = register("olive_leaves", properties -> new FruitLeavesBlock(

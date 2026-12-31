@@ -50,6 +50,7 @@ public final class ModSounds {
 	public static final SoundEvent TRELLIS_PLANT = register("trellis.plant");
 	public static final SoundEvent TREE_CUT = register("tree.cut");
 	public static final SoundEvent TREE_GRAFT = register("tree.graft");
+	public static final SoundEvent SPRINKLER_SPRAY = register("sprinkler.spray");
 
 	public static final SoundEvent DUCK_AMBIENT = register("duck.ambient");
 	public static final SoundEvent DUCK_HURT = register("duck.hurt");

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "minecraft:carved_pumpkin",
+    "/": "minecraft:stick",
+    "H": "minecraft:hay_block"
+  },
+  "pattern": [
+    " P ",
+    "/H/",
+    " / "
+  ],
+  "result": {
+    "id": "pasture_pantry:scarecrow"
+  }
+}
