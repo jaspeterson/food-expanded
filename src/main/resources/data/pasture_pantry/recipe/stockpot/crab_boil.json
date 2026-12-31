@@ -1,0 +1,15 @@
+{
+  "type": "pasture_pantry:stockpot",
+  "ingredients": [
+    "pasture_pantry:raw_crab",
+    "pasture_pantry:raw_crab",
+    "pasture_pantry:raw_shrimp",
+    "#c:crops/corn",
+    "#c:crops/potato",
+    "#c:crops/lemon"
+  ],
+  "result": {
+    "count": 4,
+    "id": "pasture_pantry:crab_boil"
+  }
+}

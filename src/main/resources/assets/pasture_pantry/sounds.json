@@ -1593,5 +1593,38 @@
         "pitch": 0.9
       }
     ]
+  },
+  "table.shared": {
+    "subtitle": "subtitles.pasture_pantry.table.shared",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "table.feast": {
+    "subtitle": "subtitles.pasture_pantry.table.feast",
+    "sounds": [
+      {
+        "name": "minecraft:block.bell.resonate",
+        "type": "event",
+        "volume": 0.4,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "tasted.heart": {
+    "subtitle": "subtitles.pasture_pantry.tasted.heart",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.levelup",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.3
+      }
+    ]
   }
 }

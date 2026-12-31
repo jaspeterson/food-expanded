@@ -38,6 +38,12 @@ public final class ModTags {
 	/** Animals that never let anyone brush them. */
 	public static final TagKey<EntityType<?>> CANNOT_BE_BRUSHED = TagKey.create(Registries.ENTITY_TYPE, PasturePantry.id("cannot_be_brushed"));
 
+	/** What food is served on. Everything on it counts toward the variety of a shared table. */
+	public static final TagKey<Block> TABLEWARE = TagKey.create(Registries.BLOCK, PasturePantry.id("tableware"));
+
+	/** Big, festive food that makes a table count for more. */
+	public static final TagKey<Item> CENTERPIECES = TagKey.create(Registries.ITEM, PasturePantry.id("centerpieces"));
+
 	/** Oil, butter, and other fats that grease a skillet. */
 	public static final TagKey<Item> COOKING_FATS = TagKey.create(Registries.ITEM, PasturePantry.id("cooking_fats"));
 

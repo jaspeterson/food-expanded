@@ -2,6 +2,7 @@ package io.github.jaspeterson.pasturepantry;
 
 import io.github.jaspeterson.pasturepantry.butchery.Carcasses;
 import io.github.jaspeterson.pasturepantry.farming.CropRotation;
+import io.github.jaspeterson.pasturepantry.feast.TastedDishes;
 
 import net.fabricmc.api.ModInitializer;
 
@@ -27,6 +28,7 @@ public class PasturePantry implements ModInitializer {
 		ModWorldgen.init();
 		Carcasses.init();
 		CropRotation.init();
+		TastedDishes.init();
 		LOGGER.info("Pasture & Pantry loaded");
 	}
 

@@ -346,5 +346,12 @@
   "block.pasture_pantry.mug": "Mug",
   "block.pasture_pantry.dining_table": "Dining Table",
   "block.pasture_pantry.chair": "Chair",
-  "entity.pasture_pantry.seat": "Seat"
+  "entity.pasture_pantry.seat": "Seat",
+  "subtitles.pasture_pantry.table.shared": "Shared meal",
+  "subtitles.pasture_pantry.table.feast": "Feast",
+  "subtitles.pasture_pantry.tasted.heart": "Heart gained",
+  "message.pasture_pantry.shared_table.shared": "Good company! Hearty for %s more minutes.",
+  "message.pasture_pantry.shared_table.feast": "What a feast! Twice as Hearty, and for %s more minutes.",
+  "message.pasture_pantry.tasted.heart": "%s different dishes tasted. You feel healthier for good!",
+  "item.pasture_pantry.crab_boil": "Crab Boil"
 }

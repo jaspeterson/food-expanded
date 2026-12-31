@@ -1,10 +1,12 @@
 package io.github.jaspeterson.pasturepantry.serving;
 
 import io.github.jaspeterson.pasturepantry.ModSounds;
+import io.github.jaspeterson.pasturepantry.feast.SharedTable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -120,6 +122,7 @@ public class ServingBlock extends BaseEntityBlock {
 			if (!level.isClientSide()) {
 				// Whatever is left over, such as a bowl, stays on the plate.
 				ItemStack leftover = food.copy().finishUsingItem(level, player);
+				SharedTable.reward((ServerLevel) level, pos, player, food);
 				if (!player.hasInfiniteMaterials()) {
 					serving.setPile(pile, leftover);
 				}

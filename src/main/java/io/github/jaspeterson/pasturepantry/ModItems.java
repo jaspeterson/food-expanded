@@ -184,6 +184,9 @@ public final class ModItems {
 	/** A serving. One bird is enough for the whole table. */
 	public static final Item ROAST_TURKEY = registerDish("roast_turkey", new Item.Properties().food(food(14, 0.7F), eat(hearty(4))));
 
+	/** A heap for the whole table, eaten with the fingers. */
+	public static final Item CRAB_BOIL = registerDish("crab_boil", new Item.Properties().food(food(12, 0.7F), eat(hearty(4))));
+
 	// Snacks, eaten by hand
 	public static final Item GARDEN_SKEWER = registerDish("garden_skewer",
 			new Item.Properties().food(food(8, 0.7F)).usingConvertsTo(Items.STICK));
