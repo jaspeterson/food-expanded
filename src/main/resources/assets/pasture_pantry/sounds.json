@@ -560,5 +560,104 @@
         "pitch": 1.4
       }
     ]
+  },
+  "quail.ambient": {
+    "subtitle": "subtitles.pasture_pantry.quail.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.25
+      }
+    ]
+  },
+  "quail.flush": {
+    "subtitle": "subtitles.pasture_pantry.quail.flush",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.fly",
+        "type": "event",
+        "volume": 1.5,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "quail.hurt": {
+    "subtitle": "subtitles.pasture_pantry.quail.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.hurt",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.25
+      }
+    ]
+  },
+  "quail.death": {
+    "subtitle": "subtitles.pasture_pantry.quail.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.death",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.25
+      }
+    ]
+  },
+  "quail.step": {
+    "subtitle": "subtitles.pasture_pantry.quail.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.step",
+        "type": "event",
+        "volume": 0.08,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "quail.lay_egg": {
+    "subtitle": "subtitles.pasture_pantry.quail.lay_egg",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.egg",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "quail_chick.ambient": {
+    "subtitle": "subtitles.pasture_pantry.quail_chick.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.8
+      }
+    ]
+  },
+  "quail_chick.hurt": {
+    "subtitle": "subtitles.pasture_pantry.quail_chick.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.hurt",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.8
+      }
+    ]
+  },
+  "quail_chick.death": {
+    "subtitle": "subtitles.pasture_pantry.quail_chick.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.death",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 1.8
+      }
+    ]
   }
 }

@@ -10,6 +10,7 @@ import io.github.jaspeterson.pasturepantry.ModEntities;
 import io.github.jaspeterson.pasturepantry.ModItems;
 import io.github.jaspeterson.pasturepantry.animals.Duck;
 import io.github.jaspeterson.pasturepantry.animals.PastureAnimal;
+import io.github.jaspeterson.pasturepantry.animals.Quail;
 import io.github.jaspeterson.pasturepantry.animals.Turkey;
 import io.github.jaspeterson.pasturepantry.butchery.DryingRackBlockEntity;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
@@ -64,6 +65,7 @@ public class TablePhotoTest implements FabricClientGameTest {
 		scenes.put("feast", TablePhotoTest::feast);
 		scenes.put("ducks", TablePhotoTest::ducks);
 		scenes.put("turkeys", TablePhotoTest::turkeys);
+		scenes.put("quail", TablePhotoTest::quail);
 		scenes.put("field", TablePhotoTest::field);
 		scenes.put("tools", TablePhotoTest::tools);
 		Set<String> chosen = CHOSEN == null ? scenes.keySet() : Set.of(CHOSEN.split(","));
@@ -186,6 +188,13 @@ public class TablePhotoTest implements FabricClientGameTest {
 		game.getServer().runOnServer(server -> strikePoses(server.overworld(), true));
 		context.waitTicks(Turkey.DISPLAY / 2);
 		context.takeScreenshot("turkeys");
+	}
+
+	private static void quail(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> gatherQuail(server.overworld()));
+		game.getServer().runCommand("tp @a 95 -59.6 3 180 15");
+		context.waitTicks(30);
+		context.takeScreenshot("quail");
 	}
 
 	private static void field(ClientGameTestContext context, TestSingleplayerContext game) {
@@ -326,6 +335,12 @@ public class TablePhotoTest implements FabricClientGameTest {
 		Turkey proud = stand(level, new Turkey(ModEntities.TURKEY, level), 86.2, Y, 0, false);
 		proud.setTom(true);
 		proud.addTag(POSER);
+	}
+
+	private static void gatherQuail(ServerLevel level) {
+		stand(level, new Quail(ModEntities.QUAIL, level), 94, Y, 0, false);
+		stand(level, new Quail(ModEntities.QUAIL, level), 95, Y, 0.4, true);
+		stand(level, new Quail(ModEntities.QUAIL, level), 96, Y + 0.7, 0, false);
 	}
 
 	private static void strikePoses(ServerLevel level, boolean posing) {

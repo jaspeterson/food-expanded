@@ -90,6 +90,26 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** The skin, meat, and stuffing can be told apart on a plate, up to eight of them look good in a pile on a platter, and it isn't mistaken for the Glazed Ham.
   - **Notes:**
 
+- [ ] **ART-076: Quail and chick**
+  - **Make:** A tiny, round, nervous ground bird, and its whole look and movement are yours to design. Read [Animals](STYLE.md#animals) first. All we ask is that it is almost a ball, streaked in warm browns and creams that suit dry grass, and has a curled plume on its forehead. There is one look for all adults. The *chick* is a model of its own: a striped ball of fluff the size of a walnut. Each of the two needs these animations:
+    - `idle`: always playing, under everything else. Quick, light breathing, and a small, alert twitch of the plume.
+    - `walk`: one full step with each foot, 1 second long. A scurry: the body stays level while the legs blur. The game speeds it up and slows it down.
+    - `flap`: plays while it is in the air. The adult bursts up from the grass when startled, so its wings should whir, faster than any other bird's.
+  - **Files:** `assets/pasture_pantry/animals/quail.geo.json`, `assets/pasture_pantry/animals/quail.animation.json`, `assets/pasture_pantry/textures/entity/quail.png`, `assets/pasture_pantry/animals/quail_chick.geo.json`, `assets/pasture_pantry/animals/quail_chick.animation.json`, `assets/pasture_pantry/textures/entity/quail_chick.png`
+  - **Source:** `art/blockbench/quail.bbmodel`, `art/blockbench/quail_chick.bbmodel`
+  - **Size:** The adult's body should fit in 6×8×6 pixels, which is what players can hit. The plume, tail, and wing tips may stick out. The chick's is 3×4×3. Textures are 32×32 for both.
+  - **Reference:** `textures/entity/chicken/` for how much detail vanilla gives a bird. Don't reuse its shape.
+  - **Done when:** The gallery shows both with no red problems, every animation plays without parts coming loose, and looped ones have no jump. The plume can be seen from ten blocks away, and it can't be mistaken for a baby chicken.
+  - **Notes:**
+
+- [ ] **ART-077: Quail items**
+  - **Make:** Four sprites, matching the quail from ART-076, so do that one first. *Quail Egg:* clearly smaller than vanilla's egg, cream with bold, dark brown speckles. *Raw Quail:* one tiny whole bird, pale pink, with its legs tucked in. *Cooked Quail:* the same little bird roasted golden brown and glossy. *Quail Spawn Egg:* a spawn egg like vanilla's, in the quail's colors, with one feature that says quail, such as its plume.
+  - **Files:** `assets/pasture_pantry/textures/item/quail_egg.png`, `assets/pasture_pantry/textures/item/raw_quail.png`, `assets/pasture_pantry/textures/item/cooked_quail.png`, `assets/pasture_pantry/textures/item/quail_spawn_egg.png`
+  - **Size:** 16×16. The meat also lies flat in a skillet and on a plate.
+  - **Reference:** `textures/item/egg.png`, `textures/item/brown_egg.png`, `textures/item/chicken.png`, and `textures/item/chicken_spawn_egg.png`.
+  - **Done when:** The egg stands out from every other egg by its size and speckles, and the meat is obviously a whole, small bird, not a chicken.
+  - **Notes:**
+
 - [ ] **SND-001: Skillet and grill**
   - **Make:** Frying on iron over a campfire. The skillet is hot fat in a heavy pan. The grill is drier and more open, with drips hissing on the coals.
   - **Events:**
@@ -219,6 +239,24 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/turkey.py`
   - **Reference:** `sounds/mob/chicken/`.
   - **Done when:** The gobble is recognized at once with eyes closed, and the quiet sounds could go on all day. If the gobble doesn't sound alive when made with a script, mark this `[!]` and say so instead of settling.
+  - **Notes:**
+
+- [ ] **SND-010: Quail**
+  - **Make:** Small, shy birds in dry grass, light and clear.
+  - **Events:**
+    - `quail.ambient`: a soft, liquid call of two or three notes, or a tiny chuckle. Each quail makes one every 10 seconds or so, and they live in groups, so make at least four and keep them quiet. Under 0.8 seconds.
+    - `quail.flush`: a sudden whir of small wings as it bursts out of the grass, which makes the player jump a little, and then fades as it gets away. Up to six play within half a second. About 0.8 seconds. Make three.
+    - `quail.hurt`: a short, thin chirp.
+    - `quail.death`: a chirp that falls and fades. Gentle.
+    - `quail.step`: tiny feet in dry grass. Barely there, and played with every step.
+    - `quail.lay_egg`: a very small pop with a content chuckle.
+    - `quail_chick.ambient`: the tiniest peep in the mod. Make at least four.
+    - `quail_chick.hurt`: a short, surprised peep.
+    - `quail_chick.death`: a fading peep.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/quail/` and `assets/pasture_pantry/sounds/quail_chick/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/quail.py`
+  - **Reference:** `sounds/mob/chicken/` and `sounds/mob/parrot/`.
+  - **Done when:** Six flushes at once sound like a covey taking off and not like noise, and a farm full of quail is pleasant to stand in. If the voices don't sound alive when made with a script, mark this `[!]` and say so instead of settling.
   - **Notes:**
 
 ## Accepted

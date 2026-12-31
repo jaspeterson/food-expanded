@@ -219,5 +219,19 @@
   "subtitles.pasture_pantry.turkey.step": "Footsteps",
   "subtitles.pasture_pantry.poult.ambient": "Poult peeps",
   "subtitles.pasture_pantry.poult.hurt": "Poult hurts",
-  "subtitles.pasture_pantry.poult.death": "Poult dies"
+  "subtitles.pasture_pantry.poult.death": "Poult dies",
+  "item.pasture_pantry.quail_spawn_egg": "Quail Spawn Egg",
+  "item.pasture_pantry.quail_egg": "Quail Egg",
+  "item.pasture_pantry.raw_quail": "Raw Quail",
+  "item.pasture_pantry.cooked_quail": "Cooked Quail",
+  "entity.pasture_pantry.quail": "Quail",
+  "subtitles.pasture_pantry.quail.ambient": "Quail calls",
+  "subtitles.pasture_pantry.quail.flush": "Quail bursts into the air",
+  "subtitles.pasture_pantry.quail.hurt": "Quail hurts",
+  "subtitles.pasture_pantry.quail.death": "Quail dies",
+  "subtitles.pasture_pantry.quail.step": "Footsteps",
+  "subtitles.pasture_pantry.quail.lay_egg": "Quail lays an egg",
+  "subtitles.pasture_pantry.quail_chick.ambient": "Quail chick peeps",
+  "subtitles.pasture_pantry.quail_chick.hurt": "Quail chick hurts",
+  "subtitles.pasture_pantry.quail_chick.death": "Quail chick dies"
 }

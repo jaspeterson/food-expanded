@@ -13,6 +13,8 @@
     "pasture_pantry:raw_duck",
     "pasture_pantry:cooked_duck",
     "pasture_pantry:raw_turkey",
-    "pasture_pantry:cooked_turkey"
+    "pasture_pantry:cooked_turkey",
+    "pasture_pantry:raw_quail",
+    "pasture_pantry:cooked_quail"
   ]
 }

@@ -56,6 +56,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 37 | Cow and pig hides give more leather than a normal kill: two for each cow, and one for each pig, which normally has none. | Two hides for one leather. |
 | 38 | Lard is easy to get and as good as cooking oil, which makes oil even less useful (see 23). | Settle it together with 23. |
 | 43 | Duck has no dish of its own yet, and Harvest Pot Pie and Crimson Curry only take chicken, not duck or turkey. | Let both take any poultry, or add a duck dish. |
+| 44 | A quail egg is worth as much as a chicken or duck egg, though it is much smaller. | Leave it, or give quail eggs a dish of their own, such as Scotch eggs. |
 | 39 | Smoking needs no attention and has no bonus for good timing, unlike the skillet, grill, and oven. | Leave it as the relaxed way to cook, or add a small bonus. |
 
 ## Not tested
@@ -69,8 +70,9 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 31 | Other food mods installed next to ours, such as whether their tomatoes and flour work in our recipes. | Try it with one or two. |
 | 32 | How the sounds feel together. They were vanilla stand-ins picked by name, and neither Opus nor Astra can listen the way a person can. | Listen in the gallery and in the game. |
 | 40 | Animals killed with a cleaver by something other than a direct hit, such as sweeping or thorns, and animals from other mods. | Try it in the game. |
-| 41 | How often ducks and turkeys appear in a new world, and whether ducks stay near the water over time. | Explore some rivers, swamps, and forests. |
+| 41 | How often our animals appear in a new world, and whether ducks stay near the water over time. | Explore some rivers, swamps, forests, plains, and savannas. |
 | 42 | A duck's behavior over a long time: swimming in currents and waterfalls, getting out of deep pools with high walls, and ducklings keeping up on water. | Watch some ducks for a while. |
+| 45 | How startled quail feel in real play: whether four blocks is the right distance, and whether they get stuck in trees, fences, or water when they come down. | Walk through a savanna. |
 
 ## Settled
 

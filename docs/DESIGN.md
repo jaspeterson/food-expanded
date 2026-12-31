@@ -117,6 +117,14 @@ Hoppers fill all three from above and empty them from below. A comparator reads 
 - It flutters down from heights without getting hurt.
 - It drops one or two pieces of raw turkey and up to three feathers. With a cleaver, it leaves a carcass, which can be chopped, or stuffed whole and roasted for the table.
 
+**Quail.** Lives in coveys of four to six on plains and savannas, and stays close to the others.
+
+- A wild one bursts into the air when a player comes within four blocks, and startles the others around it a moment later. They scatter, flutter down, and run on. Sneaking or holding food keeps them on the ground.
+- Feeding one calms it for good, and chicks that hatch on a farm are calm from the start.
+- It eats seeds, corn kernels, and rice. Feeding two gives a chick.
+- It lays an egg every 5 to 10 minutes, which works in every recipe that takes an egg. They can't be thrown.
+- It drops one raw quail and up to one feather. It is too small for a carcass, so a cleaver changes nothing.
+
 ## Content
 
 Every piece of content gets a row here before any code or art is started.
@@ -157,6 +165,7 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | --- | --- | --- | --- | --- |
 | Duck | Rivers, swamps | Eggs, meat, feathers, fat | ART-071, SND-008 | in progress |
 | Turkey | Forests | Meat, feathers, a whole bird to roast | ART-073, SND-009 | in progress |
+| Quail | Plains, savannas | Eggs, a little meat, feathers | ART-076, SND-010 | in progress |
 
 ### Crops
 
@@ -258,6 +267,9 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Turkey Carcass | ART-074 | in progress |
 | Uncooked Turkey | ART-074 | in progress |
 | Roast Turkey | ART-075 | in progress |
+| Quail Egg | ART-077 | in progress |
+| Raw Quail | ART-077 | in progress |
+| Cooked Quail | ART-077 | in progress |
 | Raw Hide | ART-060 | done |
 | Animal Fat | ART-060 | done |
 | Lard | ART-060 | done |

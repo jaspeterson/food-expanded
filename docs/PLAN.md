@@ -62,6 +62,7 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] One new animal first, to learn how models, animation, and behavior work: a duck.
 - [ ] Art and sounds for the animals.
 - [x] Turkeys, in flocks with toms that show off, and a Roast Turkey to share.
+- [x] Quail, which burst into the air when startled, until they are fed.
 - [ ] Deer.
 - [ ] Crabs and shrimp, caught in traps.
 - [ ] Troughs, nests, and better ways to care for animals.

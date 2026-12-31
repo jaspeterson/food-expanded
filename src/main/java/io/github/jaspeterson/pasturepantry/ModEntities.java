@@ -1,6 +1,7 @@
 package io.github.jaspeterson.pasturepantry;
 
 import io.github.jaspeterson.pasturepantry.animals.Duck;
+import io.github.jaspeterson.pasturepantry.animals.Quail;
 import io.github.jaspeterson.pasturepantry.animals.Turkey;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
@@ -26,6 +27,11 @@ public final class ModEntities {
 			turkey -> turkey.defaultAttributes(Turkey::createAttributes)
 					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules))
 			.sized(0.8F, 1.2F).eyeHeight(1.1F).clientTrackingRange(10));
+
+	public static final EntityType<Quail> QUAIL = register("quail", FabricEntityType.Builder.createMob(Quail::new, MobCategory.CREATURE,
+			quail -> quail.defaultAttributes(Quail::createAttributes)
+					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules))
+			.sized(0.4F, 0.5F).eyeHeight(0.4F).clientTrackingRange(10));
 
 	private ModEntities() {
 	}

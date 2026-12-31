@@ -109,6 +109,11 @@ public final class ModItems {
 	/** A whole bird, stuffed and ready for the oven. */
 	public static final Item UNCOOKED_TURKEY = register("uncooked_turkey", Item::new, new Item.Properties().stacksTo(16));
 
+	public static final Item QUAIL_SPAWN_EGG = register("quail_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.QUAIL));
+	/** Small, but as good as any other egg. */
+	public static final Item QUAIL_EGG = register("quail_egg", Item::new, new Item.Properties().stacksTo(16));
+	public static final Item RAW_QUAIL = register("raw_quail", Item::new, new Item.Properties().food(food(2, 0.3F)));
+	public static final Item COOKED_QUAIL = registerDish("cooked_quail", new Item.Properties().food(food(5, 0.7F)));
 
 	// Meals, served in a bowl
 	public static final Item REEF_PAELLA = registerDish("reef_paella", bowl(food(14, 0.7F), eat(hearty(5))));

@@ -62,6 +62,7 @@ Killing an animal with a cleaver gives its carcass. Big ones are skinned on a ha
 | Cooked Duck | Skillet, grill, campfire, furnace, or smoker | Raw Duck | 7 | 0.7 |
 | Cooked Turkey | Skillet, grill, campfire, furnace, or smoker | Raw Turkey | 7 | 0.7 |
 | Sausage | Skillet, grill, campfire, furnace, or smoker | Raw Sausage | 6 | 0.7 |
+| Cooked Quail | Skillet, grill, campfire, furnace, or smoker | Raw Quail | 5 | 0.7 |
 | Crispy Bacon | Skillet, grill, campfire, furnace, or smoker | Bacon | 5 | 0.8 |
 | Ham Slice (×4) | Counter, 4 cuts with a knife | Smoked Ham | 5 | 0.8 |
 | Jerky (×2) | Drying rack, 5 minutes | Raw beef, porkchop, mutton, or rabbit. Quick to eat. | 4 | 0.8 |
@@ -71,6 +72,7 @@ Killing an animal with a cleaver gives its carcass. Big ones are skinned on a ha
 | Raw Turkey | From a turkey, or its carcass | | 3 | 0.3 |
 | Raw Sausage (×3) | Crafting | Raw porkchop, animal fat, garlic | 2 | 0.3 |
 | Raw Duck | From a duck, or its carcass | | 2 | 0.3 |
+| Raw Quail | From a quail | | 2 | 0.3 |
 | Raw Ham | Butcher's block | Side of Pork | not eaten | |
 | Smoked Ham | Drying rack over a campfire, 2 minutes | Raw Ham | not eaten | |
 
@@ -112,6 +114,7 @@ These are put together at a crafting table, then cooked into the food they are n
 | Item | Made in | From | Hunger | Saturation |
 | --- | --- | --- | --- | --- |
 | Duck Egg | Laid by a duck every 5 to 10 minutes | Counts as any egg, also in vanilla recipes | not eaten | |
+| Quail Egg | Laid by a quail every 5 to 10 minutes | Counts as any egg, also in vanilla recipes | not eaten | |
 | Flour | Millstone, 4 turns | Wheat | not eaten | |
 | Wheat Dough | Counter, 4 kneads by hand | 2 flour | not eaten | |
 | Raw Pasta (×2) | Counter, 3 cuts with a knife | Wheat dough | not eaten | |
