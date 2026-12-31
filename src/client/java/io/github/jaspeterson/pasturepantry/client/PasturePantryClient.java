@@ -32,6 +32,7 @@ public class PasturePantryClient implements ClientModInitializer {
 		register(ModEntities.DUCK, DuckRenderer::new);
 		register(ModEntities.TURKEY, TurkeyRenderer::new);
 		register(ModEntities.QUAIL, QuailRenderer::new);
+		register(ModEntities.DEER, DeerRenderer::new);
 	}
 
 	private static <T extends Entity> void register(EntityType<T> type, EntityRendererProvider<T> renderer) {

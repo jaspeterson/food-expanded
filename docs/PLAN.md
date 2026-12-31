@@ -63,7 +63,7 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [ ] Art and sounds for the animals.
 - [x] Turkeys, in flocks with toms that show off, and a Roast Turkey to share.
 - [x] Quail, which burst into the air when startled, until they are fed.
-- [ ] Deer.
+- [x] Deer, which run from anyone who isn't sneaking.
 - [ ] Crabs and shrimp, caught in traps.
 - [ ] Troughs, nests, and better ways to care for animals.
 

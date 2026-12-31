@@ -25,6 +25,7 @@ final class Visitor extends ServerPlayer {
 		var connection = new net.minecraft.network.Connection(PacketFlow.SERVERBOUND);
 		new EmbeddedChannel(connection);
 		helper.getLevel().getServer().getPlayerList().placeNewPlayer(connection, visitor, cookie);
+		GameType.SURVIVAL.updatePlayerAbilities(visitor.getAbilities());
 		visitor.snapTo(helper.absoluteVec(pos));
 		return visitor;
 	}

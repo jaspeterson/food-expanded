@@ -659,5 +659,104 @@
         "pitch": 1.8
       }
     ]
+  },
+  "deer.ambient": {
+    "subtitle": "subtitles.pasture_pantry.deer.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.ambient",
+        "type": "event",
+        "volume": 0.5,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "deer.alarm": {
+    "subtitle": "subtitles.pasture_pantry.deer.alarm",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.prepare_ram",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "deer.graze": {
+    "subtitle": "subtitles.pasture_pantry.deer.graze",
+    "sounds": [
+      {
+        "name": "minecraft:entity.sheep.eat",
+        "type": "event",
+        "volume": 0.4,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "deer.hurt": {
+    "subtitle": "subtitles.pasture_pantry.deer.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.hurt",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "deer.death": {
+    "subtitle": "subtitles.pasture_pantry.deer.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.death",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "deer.step": {
+    "subtitle": "subtitles.pasture_pantry.deer.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.step",
+        "type": "event",
+        "volume": 0.15,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "fawn.ambient": {
+    "subtitle": "subtitles.pasture_pantry.fawn.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.ambient",
+        "type": "event",
+        "volume": 0.4,
+        "pitch": 1.5
+      }
+    ]
+  },
+  "fawn.hurt": {
+    "subtitle": "subtitles.pasture_pantry.fawn.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.hurt",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 1.5
+      }
+    ]
+  },
+  "fawn.death": {
+    "subtitle": "subtitles.pasture_pantry.fawn.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.death",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 1.5
+      }
+    ]
   }
 }

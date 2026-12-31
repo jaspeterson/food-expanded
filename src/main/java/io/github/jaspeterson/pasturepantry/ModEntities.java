@@ -1,5 +1,6 @@
 package io.github.jaspeterson.pasturepantry;
 
+import io.github.jaspeterson.pasturepantry.animals.Deer;
 import io.github.jaspeterson.pasturepantry.animals.Duck;
 import io.github.jaspeterson.pasturepantry.animals.Quail;
 import io.github.jaspeterson.pasturepantry.animals.Turkey;
@@ -32,6 +33,11 @@ public final class ModEntities {
 			quail -> quail.defaultAttributes(Quail::createAttributes)
 					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules))
 			.sized(0.4F, 0.5F).eyeHeight(0.4F).clientTrackingRange(10));
+
+	public static final EntityType<Deer> DEER = register("deer", FabricEntityType.Builder.createMob(Deer::new, MobCategory.CREATURE,
+			deer -> deer.defaultAttributes(Deer::createAttributes)
+					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules))
+			.sized(0.9F, 1.4F).eyeHeight(1.3F).clientTrackingRange(10));
 
 	private ModEntities() {
 	}

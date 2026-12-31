@@ -4,7 +4,8 @@
     "minecraft:beef",
     "minecraft:porkchop",
     "minecraft:mutton",
-    "minecraft:rabbit"
+    "minecraft:rabbit",
+    "pasture_pantry:raw_venison"
   ],
   "result": {
     "count": 2,

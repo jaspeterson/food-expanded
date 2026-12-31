@@ -1,0 +1,19 @@
+{
+  "type": "pasture_pantry:prep",
+  "ingredient": "pasture_pantry:side_of_venison",
+  "tool": "cleaver",
+  "clicks": 5,
+  "result": {
+    "count": 4,
+    "id": "pasture_pantry:raw_venison"
+  },
+  "extras": [
+    {
+      "id": "pasture_pantry:animal_fat"
+    },
+    {
+      "count": 2,
+      "id": "minecraft:bone"
+    }
+  ]
+}

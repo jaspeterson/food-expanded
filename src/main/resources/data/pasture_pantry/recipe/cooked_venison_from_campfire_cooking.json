@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.35,
+  "ingredient": "pasture_pantry:raw_venison",
+  "result": {
+    "id": "pasture_pantry:cooked_venison"
+  }
+}

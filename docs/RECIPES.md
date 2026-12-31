@@ -48,9 +48,11 @@ Killing an animal with a cleaver gives its carcass. Big ones are skinned on a ha
 | Cow Carcass | Hanging hook, 4 cuts with a knife | Side of Beef, 2 raw hides |
 | Pig Carcass | Hanging hook, 4 cuts with a knife | Side of Pork, raw hide |
 | Sheep Carcass | Hanging hook, 4 cuts with a knife | Side of Lamb, and 2 wool in the sheep's color. A sheared sheep gives a raw hide instead. |
+| Deer Carcass | Hanging hook, 4 cuts with a knife | Side of Venison, 2 raw hides |
 | Side of Beef | Butcher's block, 5 chops with a cleaver | 3 raw beef, 2 raw ribs, 2 animal fat, 2 bones |
 | Side of Pork | Butcher's block, 5 chops with a cleaver | 2 raw porkchops, raw ham, 2 pork belly, 2 animal fat, bone |
 | Side of Lamb | Butcher's block, 4 chops with a cleaver | 3 raw mutton, animal fat, bone |
+| Side of Venison | Butcher's block, 5 chops with a cleaver | 4 raw venison, animal fat, 2 bones |
 | Chicken Carcass | Butcher's block, 2 chops with a cleaver | 2 raw chicken, 2 feathers, bone |
 | Duck Carcass | Butcher's block, 2 chops with a cleaver | 2 raw duck, 3 feathers, 2 animal fat, bone |
 | Turkey Carcass | Butcher's block, 3 chops with a cleaver | 3 raw turkey, 4 feathers, animal fat, bone. Or keep it whole for an Uncooked Turkey. |
@@ -58,6 +60,7 @@ Killing an animal with a cleaver gives its carcass. Big ones are skinned on a ha
 
 | Food | Made in | Ingredients | Hunger | Saturation |
 | --- | --- | --- | --- | --- |
+| Cooked Venison | Skillet, grill, campfire, furnace, or smoker | Raw Venison | 8 | 0.8 |
 | Smoked Sausage | Drying rack over a campfire, 2 minutes | Raw Sausage | 8 | 0.8 |
 | Cooked Duck | Skillet, grill, campfire, furnace, or smoker | Raw Duck | 7 | 0.7 |
 | Cooked Turkey | Skillet, grill, campfire, furnace, or smoker | Raw Turkey | 7 | 0.7 |
@@ -65,10 +68,11 @@ Killing an animal with a cleaver gives its carcass. Big ones are skinned on a ha
 | Cooked Quail | Skillet, grill, campfire, furnace, or smoker | Raw Quail | 5 | 0.7 |
 | Crispy Bacon | Skillet, grill, campfire, furnace, or smoker | Bacon | 5 | 0.8 |
 | Ham Slice (×4) | Counter, 4 cuts with a knife | Smoked Ham | 5 | 0.8 |
-| Jerky (×2) | Drying rack, 5 minutes | Raw beef, porkchop, mutton, or rabbit. Quick to eat. | 4 | 0.8 |
+| Jerky (×2) | Drying rack, 5 minutes | Raw beef, porkchop, mutton, rabbit, or venison. Quick to eat. | 4 | 0.8 |
 | Bacon (×2) | Drying rack over a campfire, 2 minutes | Pork Belly | 3 | 0.6 |
 | Raw Ribs | Butcher's block | Side of Beef | 3 | 0.3 |
 | Pork Belly | Butcher's block | Side of Pork | 3 | 0.3 |
+| Raw Venison | From a deer, or its carcass | | 3 | 0.3 |
 | Raw Turkey | From a turkey, or its carcass | | 3 | 0.3 |
 | Raw Sausage (×3) | Crafting | Raw porkchop, animal fat, garlic | 2 | 0.3 |
 | Raw Duck | From a duck, or its carcass | | 2 | 0.3 |

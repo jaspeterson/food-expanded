@@ -77,6 +77,16 @@ public final class ModSounds {
 	public static final SoundEvent QUAIL_CHICK_HURT = register("quail_chick.hurt");
 	public static final SoundEvent QUAIL_CHICK_DEATH = register("quail_chick.death");
 
+	public static final SoundEvent DEER_AMBIENT = register("deer.ambient");
+	public static final SoundEvent DEER_ALARM = register("deer.alarm");
+	public static final SoundEvent DEER_GRAZE = register("deer.graze");
+	public static final SoundEvent DEER_HURT = register("deer.hurt");
+	public static final SoundEvent DEER_DEATH = register("deer.death");
+	public static final SoundEvent DEER_STEP = register("deer.step");
+	public static final SoundEvent FAWN_AMBIENT = register("fawn.ambient");
+	public static final SoundEvent FAWN_HURT = register("fawn.hurt");
+	public static final SoundEvent FAWN_DEATH = register("fawn.death");
+
 	/** How much the pitch varies, so that repeated sounds don't get tiring. */
 	private static final float PITCH_VARIATION = 0.05F;
 

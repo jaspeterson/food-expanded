@@ -11,6 +11,8 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
+import org.jspecify.annotations.Nullable;
+
 /** What all of our animals share: a pose of their own that they strike now and then, such as a duck's dabble. */
 public abstract class PastureAnimal extends Animal {
 	private static final EntityDataAccessor<Boolean> POSING = SynchedEntityData.defineId(PastureAnimal.class, EntityDataSerializers.BOOLEAN);
@@ -47,6 +49,11 @@ public abstract class PastureAnimal extends Animal {
 	/** Shy animals only let people come close who sneak up on them or bring food. */
 	public boolean isScaredOf(Player player) {
 		return !player.isCreative() && !player.isSpectator() && !player.isDiscrete() && !player.isHolding(this::isFood);
+	}
+
+	/** The nearest player that it is scared of. */
+	@Nullable Player findScaryPlayer(double distance) {
+		return level().getNearestPlayer(getX(), getY(), getZ(), distance, entity -> entity instanceof Player player && isScaredOf(player));
 	}
 
 	/** Young animals have sounds of their own, so they don't need a raised pitch. */

@@ -233,5 +233,20 @@
   "subtitles.pasture_pantry.quail.lay_egg": "Quail lays an egg",
   "subtitles.pasture_pantry.quail_chick.ambient": "Quail chick peeps",
   "subtitles.pasture_pantry.quail_chick.hurt": "Quail chick hurts",
-  "subtitles.pasture_pantry.quail_chick.death": "Quail chick dies"
+  "subtitles.pasture_pantry.quail_chick.death": "Quail chick dies",
+  "item.pasture_pantry.deer_carcass": "Deer Carcass",
+  "item.pasture_pantry.side_of_venison": "Side of Venison",
+  "item.pasture_pantry.deer_spawn_egg": "Deer Spawn Egg",
+  "item.pasture_pantry.raw_venison": "Raw Venison",
+  "item.pasture_pantry.cooked_venison": "Cooked Venison",
+  "entity.pasture_pantry.deer": "Deer",
+  "subtitles.pasture_pantry.deer.ambient": "Deer bleats",
+  "subtitles.pasture_pantry.deer.alarm": "Deer runs away",
+  "subtitles.pasture_pantry.deer.graze": "Deer grazes",
+  "subtitles.pasture_pantry.deer.hurt": "Deer hurts",
+  "subtitles.pasture_pantry.deer.death": "Deer dies",
+  "subtitles.pasture_pantry.deer.step": "Footsteps",
+  "subtitles.pasture_pantry.fawn.ambient": "Fawn bleats",
+  "subtitles.pasture_pantry.fawn.hurt": "Fawn hurts",
+  "subtitles.pasture_pantry.fawn.death": "Fawn dies"
 }

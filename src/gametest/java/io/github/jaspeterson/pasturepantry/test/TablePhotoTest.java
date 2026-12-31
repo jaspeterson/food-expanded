@@ -8,6 +8,7 @@ import java.util.Set;
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModEntities;
 import io.github.jaspeterson.pasturepantry.ModItems;
+import io.github.jaspeterson.pasturepantry.animals.Deer;
 import io.github.jaspeterson.pasturepantry.animals.Duck;
 import io.github.jaspeterson.pasturepantry.animals.PastureAnimal;
 import io.github.jaspeterson.pasturepantry.animals.Quail;
@@ -66,6 +67,7 @@ public class TablePhotoTest implements FabricClientGameTest {
 		scenes.put("ducks", TablePhotoTest::ducks);
 		scenes.put("turkeys", TablePhotoTest::turkeys);
 		scenes.put("quail", TablePhotoTest::quail);
+		scenes.put("deer", TablePhotoTest::deer);
 		scenes.put("field", TablePhotoTest::field);
 		scenes.put("tools", TablePhotoTest::tools);
 		Set<String> chosen = CHOSEN == null ? scenes.keySet() : Set.of(CHOSEN.split(","));
@@ -195,6 +197,15 @@ public class TablePhotoTest implements FabricClientGameTest {
 		game.getServer().runCommand("tp @a 95 -59.6 3 180 15");
 		context.waitTicks(30);
 		context.takeScreenshot("quail");
+	}
+
+	private static void deer(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> gatherDeer(server.overworld()));
+		game.getServer().runCommand("tp @a 105 -58.6 5.4 180 12");
+		context.waitTicks(30);
+		game.getServer().runOnServer(server -> strikePoses(server.overworld(), true));
+		context.waitTicks(Deer.GRAZE / 2);
+		context.takeScreenshot("deer");
 	}
 
 	private static void field(ClientGameTestContext context, TestSingleplayerContext game) {
@@ -341,6 +352,16 @@ public class TablePhotoTest implements FabricClientGameTest {
 		stand(level, new Quail(ModEntities.QUAIL, level), 94, Y, 0, false);
 		stand(level, new Quail(ModEntities.QUAIL, level), 95, Y, 0.4, true);
 		stand(level, new Quail(ModEntities.QUAIL, level), 96, Y + 0.7, 0, false);
+	}
+
+	/** A doe, a fawn, a buck, and a doe that grazes. */
+	private static void gatherDeer(ServerLevel level) {
+		stand(level, new Deer(ModEntities.DEER, level), 102.5, Y, 0, false).setBuck(false);
+		stand(level, new Deer(ModEntities.DEER, level), 104, Y, 1, true);
+		stand(level, new Deer(ModEntities.DEER, level), 105.5, Y, 0, false).setBuck(true);
+		Deer grazing = stand(level, new Deer(ModEntities.DEER, level), 108, Y, 0, false);
+		grazing.setBuck(false);
+		grazing.addTag(POSER);
 	}
 
 	private static void strikePoses(ServerLevel level, boolean posing) {

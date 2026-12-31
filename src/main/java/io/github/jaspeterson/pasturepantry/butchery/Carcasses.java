@@ -28,7 +28,8 @@ public final class Carcasses {
 			Map.entry(EntityTypes.COW, ModItems.COW_CARCASS), Map.entry(EntityTypes.MOOSHROOM, ModItems.COW_CARCASS),
 			Map.entry(EntityTypes.PIG, ModItems.PIG_CARCASS), Map.entry(EntityTypes.SHEEP, ModItems.SHEEP_CARCASS),
 			Map.entry(EntityTypes.CHICKEN, ModItems.CHICKEN_CARCASS), Map.entry(EntityTypes.RABBIT, ModItems.RABBIT_CARCASS),
-			Map.entry(ModEntities.DUCK, ModItems.DUCK_CARCASS), Map.entry(ModEntities.TURKEY, ModItems.TURKEY_CARCASS));
+			Map.entry(ModEntities.DUCK, ModItems.DUCK_CARCASS), Map.entry(ModEntities.TURKEY, ModItems.TURKEY_CARCASS),
+			Map.entry(ModEntities.DEER, ModItems.DEER_CARCASS));
 
 	private Carcasses() {
 	}

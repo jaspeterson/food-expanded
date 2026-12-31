@@ -1,0 +1,9 @@
+{
+  "type": "pasture_pantry:skillet",
+  "ingredients": [
+    "pasture_pantry:raw_venison"
+  ],
+  "result": {
+    "id": "pasture_pantry:cooked_venison"
+  }
+}

@@ -92,9 +92,9 @@ Hoppers fill all three from above and empty them from below. A comparator reads 
 
 **Aging shelf.** Holds four wheels of cheese, and can be stacked. A fresh wheel is aged after one day, even while nobody is near.
 
-**Cleaver.** A cow, mooshroom, pig, sheep, chicken, duck, turkey, or rabbit killed with a cleaver drops its carcass instead of the usual meat, leather, wool, and feathers. Anything else it drops, such as a rabbit's foot, still drops. Killing them any other way doesn't change. Young animals drop nothing, as always.
+**Cleaver.** A cow, mooshroom, pig, sheep, deer, chicken, duck, turkey, or rabbit killed with a cleaver drops its carcass instead of the usual meat, leather, wool, and feathers. Anything else it drops, such as a rabbit's foot, still drops. Killing them any other way doesn't change. Young animals drop nothing, as always.
 
-**Hanging hook.** It hangs from a ceiling and holds one carcass of a cow, pig, or sheep. Use a knife on it four times to take off the hide or wool. What is left stays on the hook until you take it down with an empty hand.
+**Hanging hook.** It hangs from a ceiling and holds one carcass of a cow, pig, sheep, or deer. Use a knife on it four times to take off the hide or wool. What is left stays on the hook until you take it down with an empty hand.
 
 **Butcher's block.** Works like the kitchen counter, but with a cleaver. It takes skinned sides, and whole chickens, ducks, turkeys, and rabbits. A carcass always gives more than a normal kill would on average, to make the extra work worth it.
 
@@ -124,6 +124,13 @@ Hoppers fill all three from above and empty them from below. A comparator reads 
 - It eats seeds, corn kernels, and rice. Feeding two gives a chick.
 - It lays an egg every 5 to 10 minutes, which works in every recipe that takes an egg. They can't be thrown.
 - It drops one raw quail and up to one feather. It is too small for a carcass, so a cleaver changes nothing.
+
+**Deer.** Lives in herds of two to four in forests and taigas. It is always wild: it can't be fed, led by food, or bred.
+
+- It runs from any player within 12 blocks who isn't sneaking, and gives an alarm call as it goes. Somebody who sneaks can walk right up to it.
+- It stops to graze now and then, which doesn't harm the grass.
+- Half of them are bucks, which have antlers once they are grown. Some herds have a fawn.
+- It drops one to three pieces of raw venison and up to two leather. With a cleaver, it leaves a big carcass, which is skinned on a hanging hook and chopped on a butcher's block.
 
 ## Content
 
@@ -166,6 +173,7 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Duck | Rivers, swamps | Eggs, meat, feathers, fat | ART-071, SND-008 | in progress |
 | Turkey | Forests | Meat, feathers, a whole bird to roast | ART-073, SND-009 | in progress |
 | Quail | Plains, savannas | Eggs, a little meat, feathers | ART-076, SND-010 | in progress |
+| Deer | Forests, taigas | Venison, hides, fat | ART-078, SND-011 | in progress |
 
 ### Crops
 
@@ -270,6 +278,10 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Quail Egg | ART-077 | in progress |
 | Raw Quail | ART-077 | in progress |
 | Cooked Quail | ART-077 | in progress |
+| Raw Venison | ART-079 | in progress |
+| Cooked Venison | ART-079 | in progress |
+| Deer Carcass | ART-080 | in progress |
+| Side of Venison | ART-080 | in progress |
 | Raw Hide | ART-060 | done |
 | Animal Fat | ART-060 | done |
 | Lard | ART-060 | done |

@@ -110,6 +110,35 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** The egg stands out from every other egg by its size and speckles, and the meat is obviously a whole, small bird, not a chicken.
   - **Notes:**
 
+- [ ] **ART-078: Deer and fawn**
+  - **Make:** A slim, graceful forest deer that always looks ready to run, and its whole look and movement are yours to design. Read [Animals](STYLE.md#animals) first. Bucks and does share **one model and one texture**. The antlers are in a bone called `antlers`, a child of `head`, which the game hides on does, so the head must look finished without them. Warm brown with a pale belly and throat, large ears, and a short tail with a white underside. The *fawn* is a model of its own: long, unsure legs, big ears, white spots, and no antlers. Each of the two needs these animations:
+    - `idle`: always playing, under everything else. Breathing, and an ear that flicks now and then.
+    - `walk`: one full step with each foot, 1 second long. Light and careful. The game plays it much faster when the deer runs, so make sure it also looks right at three times the speed.
+    - `graze`: plays once, and is **exactly 4 seconds** long. The neck bends down until the mouth is in the grass, it nibbles a few times, and comes back up. It starts and ends in the normal pose. If the neck is a bone of its own, keep `head` as its child.
+  - **Files:** `assets/pasture_pantry/animals/deer.geo.json`, `assets/pasture_pantry/animals/deer.animation.json`, `assets/pasture_pantry/textures/entity/deer.png`, `assets/pasture_pantry/animals/fawn.geo.json`, `assets/pasture_pantry/animals/fawn.animation.json`, `assets/pasture_pantry/textures/entity/fawn.png`
+  - **Source:** `art/blockbench/deer.bbmodel`, `art/blockbench/fawn.bbmodel`
+  - **Size:** The adult's body and head should fit in 14×22×14 pixels, which is what players can hit. The head, tail, and antlers may stick out. The fawn's is 8×13×8. Textures are 64×64 for the adult and 32×32 for the fawn.
+  - **Reference:** `textures/entity/cow/` and `textures/entity/sheep/` for how much detail vanilla gives a farm animal.
+  - **Done when:** The gallery shows both with no red problems, every animation plays without parts coming loose, and looped ones have no jump. The mouth reaches the ground in `graze`, a doe doesn't look like a buck that lost something, and it can be told from a cow or a goat across a field.
+  - **Notes:**
+
+- [ ] **ART-079: Venison and deer spawn egg**
+  - **Make:** Three sprites. *Raw Venison:* a lean, thick, round-cut steak, a deeper, darker red than beef, with only a thin edge of fat. *Cooked Venison:* the same steak, seared dark brown with two grill marks and a glossy highlight. *Deer Spawn Egg:* a spawn egg like vanilla's, in the deer's colors, with one feature that says deer, such as its antlers.
+  - **Files:** `assets/pasture_pantry/textures/item/raw_venison.png`, `assets/pasture_pantry/textures/item/cooked_venison.png`, `assets/pasture_pantry/textures/item/deer_spawn_egg.png`
+  - **Size:** 16×16. The meat also lies flat in a skillet and on a plate.
+  - **Reference:** `textures/item/beef.png`, `textures/item/cooked_beef.png`, `textures/item/mutton.png`, and `textures/item/cow_spawn_egg.png`.
+  - **Done when:** Raw and cooked venison can't be confused with beef or mutton at inventory size.
+  - **Notes:**
+
+- [ ] **ART-080: Deer Carcass and Side of Venison**
+  - **Make:** The same kind of bundles as ART-057 and ART-058, for a deer. Never gory: no head, face, antlers, hooves, or blood. *Deer Carcass:* a long, slim bundle in the deer's brown hide with a pale belly, tied with twine at the top, which hangs on the hanging hook. *Side of Venison:* the same shape without its hide: clean, dark red meat with a little cream fat, tied with twine. Each needs a model and a sprite.
+  - **Files:** `assets/pasture_pantry/models/block/deer_carcass.json`, `assets/pasture_pantry/textures/block/deer_carcass.png`, `assets/pasture_pantry/textures/item/deer_carcass.png`, `assets/pasture_pantry/models/block/side_of_venison.json`, `assets/pasture_pantry/textures/block/side_of_venison.png`, `assets/pasture_pantry/textures/item/side_of_venison.png`
+  - **Source:** `art/blockbench/deer_carcass.bbmodel`, `art/blockbench/side_of_venison.bbmodel`
+  - **Size:** The same position and texture size as `cow_carcass.json` and `side_of_beef.json`, which are ours, but a little slimmer. Sprites are 16×16.
+  - **Reference:** `assets/pasture_pantry/models/block/cow_carcass.json` and `assets/pasture_pantry/models/block/side_of_beef.json`.
+  - **Done when:** Both hang on the hook in the same place as the cow's, they can be told from the cow's by shape and color, and they are neat enough for a cozy kitchen.
+  - **Notes:**
+
 - [ ] **SND-001: Skillet and grill**
   - **Make:** Frying on iron over a campfire. The skillet is hot fat in a heavy pan. The grill is drier and more open, with drips hissing on the coals.
   - **Events:**
@@ -257,6 +286,24 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/quail.py`
   - **Reference:** `sounds/mob/chicken/` and `sounds/mob/parrot/`.
   - **Done when:** Six flushes at once sound like a covey taking off and not like noise, and a farm full of quail is pleasant to stand in. If the voices don't sound alive when made with a script, mark this `[!]` and say so instead of settling.
+  - **Notes:**
+
+- [ ] **SND-011: Deer**
+  - **Make:** Shy animals in a quiet forest. They are heard rarely, so each sound should feel like a small discovery.
+  - **Events:**
+    - `deer.ambient`: a soft, low, breathy bleat. Each deer makes one every 25 seconds or so. Make at least three.
+    - `deer.alarm`: a sharp snort through the nose as it starts to run, which tells the player that they have been noticed. Under 0.5 seconds. Up to four play at once. Make three.
+    - `deer.graze`: grass being torn and slowly chewed. It plays once at the start of a 4-second animation, so 2 to 3 seconds. Quiet.
+    - `deer.hurt`: a short, startled bleat.
+    - `deer.death`: a bleat that sinks and fades. Sad, but gentle.
+    - `deer.step`: a light hoof on soft forest ground. Quiet, played with every step, and very fast when it runs.
+    - `fawn.ambient`: a tiny, high, questioning bleat. Make at least three.
+    - `fawn.hurt`: a short, surprised bleat.
+    - `fawn.death`: a fading bleat.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/deer/` and `assets/pasture_pantry/sounds/fawn/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/deer.py`
+  - **Reference:** `sounds/mob/goat/` and `sounds/mob/sheep/`.
+  - **Done when:** It can't be mistaken for a goat or a sheep, and the snort makes the player freeze. If the voices don't sound alive when made with a script, mark this `[!]` and say so instead of settling.
   - **Notes:**
 
 ## Accepted

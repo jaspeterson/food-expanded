@@ -29,6 +29,7 @@ public final class ModWorldgen {
 		addSpawn("spawns_ducks", ModEntities.DUCK, 10, 2, 4);
 		addSpawn("spawns_turkeys", ModEntities.TURKEY, 8, 3, 5);
 		addSpawn("spawns_quail", ModEntities.QUAIL, 8, 4, 6);
+		addSpawn("spawns_deer", ModEntities.DEER, 6, 2, 4);
 	}
 
 	private static void addSpawn(String biomes, EntityType<?> animal, int weight, int smallest, int largest) {

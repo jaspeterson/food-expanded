@@ -5,6 +5,8 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
+import org.jspecify.annotations.Nullable;
+
 /** Decides when an animal's animations play. What they look like is in the animation file. */
 public class PastureModel extends EntityModel<PastureRenderState> {
 	private static final int MILLIS_PER_TICK = 50;
@@ -16,8 +18,10 @@ public class PastureModel extends EntityModel<PastureRenderState> {
 	private final ModelPart head;
 	private final KeyframeAnimation idle;
 	private final KeyframeAnimation walk;
+	private final @Nullable KeyframeAnimation pose;
 
-	public PastureModel(AnimalModel model) {
+	/** @param pose the animation for the pose it strikes now and then, if it has one */
+	public PastureModel(AnimalModel model, @Nullable String pose) {
 		super(model.root());
 		head = model.root().createPartLookup().apply("head");
 		if (head == null) {
@@ -25,6 +29,7 @@ public class PastureModel extends EntityModel<PastureRenderState> {
 		}
 		idle = model.animation("idle");
 		walk = model.animation("walk");
+		this.pose = pose == null ? null : model.animation(pose);
 	}
 
 	@Override
@@ -32,6 +37,9 @@ public class PastureModel extends EntityModel<PastureRenderState> {
 		super.setupAnim(state);
 		idle.apply(time(state), 1);
 		walk.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, WALK_PACE, WALK_STRENGTH * (1 - state.swim) * (1 - state.flap));
+		if (pose != null) {
+			pose.apply(state.pose, state.ageInTicks);
+		}
 		if (!state.pose.isStarted()) {
 			head.xRot += state.xRot * Mth.DEG_TO_RAD;
 			head.yRot += state.yRot * Mth.DEG_TO_RAD;

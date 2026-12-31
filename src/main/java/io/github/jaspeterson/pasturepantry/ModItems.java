@@ -81,9 +81,11 @@ public final class ModItems {
 	public static final Item RABBIT_CARCASS = register("rabbit_carcass", Item::new, carcass());
 	public static final Item DUCK_CARCASS = register("duck_carcass", Item::new, carcass());
 	public static final Item TURKEY_CARCASS = register("turkey_carcass", Item::new, carcass());
+	public static final Item DEER_CARCASS = register("deer_carcass", Item::new, carcass());
 	public static final Item SIDE_OF_BEEF = register("side_of_beef", Item::new, carcass());
 	public static final Item SIDE_OF_PORK = register("side_of_pork", Item::new, carcass());
 	public static final Item SIDE_OF_LAMB = register("side_of_lamb", Item::new, carcass());
+	public static final Item SIDE_OF_VENISON = register("side_of_venison", Item::new, carcass());
 	/** Dries into leather. */
 	public static final Item RAW_HIDE = register("raw_hide", Item::new, new Item.Properties());
 	public static final Item ANIMAL_FAT = register("animal_fat", Item::new, new Item.Properties());
@@ -114,6 +116,10 @@ public final class ModItems {
 	public static final Item QUAIL_EGG = register("quail_egg", Item::new, new Item.Properties().stacksTo(16));
 	public static final Item RAW_QUAIL = register("raw_quail", Item::new, new Item.Properties().food(food(2, 0.3F)));
 	public static final Item COOKED_QUAIL = registerDish("cooked_quail", new Item.Properties().food(food(5, 0.7F)));
+
+	public static final Item DEER_SPAWN_EGG = register("deer_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.DEER));
+	public static final Item RAW_VENISON = register("raw_venison", Item::new, new Item.Properties().food(food(3, 0.3F)));
+	public static final Item COOKED_VENISON = registerDish("cooked_venison", new Item.Properties().food(food(8, 0.8F)));
 
 	// Meals, served in a bowl
 	public static final Item REEF_PAELLA = registerDish("reef_paella", bowl(food(14, 0.7F), eat(hearty(5))));

@@ -41,8 +41,7 @@ public class FlushGoal extends Goal {
 		}
 		danger = quail.takeAlarm();
 		if (danger == null) {
-			Player player = quail.level().getNearestPlayer(quail.getX(), quail.getY(), quail.getZ(), TOO_CLOSE,
-					entity -> entity instanceof Player someone && quail.isScaredOf(someone));
+			Player player = quail.findScaryPlayer(TOO_CLOSE);
 			danger = player == null ? null : player.position();
 		}
 		return danger != null;
