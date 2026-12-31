@@ -9,6 +9,7 @@ import io.github.jaspeterson.pasturepantry.care.NestBoxBlock;
 import io.github.jaspeterson.pasturepantry.care.NestBoxBlockEntity;
 import io.github.jaspeterson.pasturepantry.care.TroughBlock;
 import io.github.jaspeterson.pasturepantry.care.TroughBlockEntity;
+import io.github.jaspeterson.pasturepantry.cookbook.CookbookBlock;
 import io.github.jaspeterson.pasturepantry.farming.FruitLeavesBlock;
 import io.github.jaspeterson.pasturepantry.farming.FruitSaplingBlock;
 import io.github.jaspeterson.pasturepantry.farming.PantryCropBlock;
@@ -90,6 +91,9 @@ public final class ModBlocks {
 			properties.strength(2.0F, 3.0F).noOcclusion().ignitedByLava().sound(BlockSoundSets.WOOD)));
 	public static final ChairBlock CHAIR = register("chair", properties -> new ChairBlock(
 			properties.strength(1.5F, 3.0F).noOcclusion().ignitedByLava().sound(BlockSoundSets.WOOD)));
+	/** Its item is in ModItems, because it can also be read without putting it down. */
+	public static final CookbookBlock COOKBOOK = registerWithoutItem("cookbook", properties -> new CookbookBlock(
+			properties.instabreak().noOcclusion().sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED)));
 	/** Where food is cut and kneaded. */
 	public static final PrepBlock KITCHEN_COUNTER = register("kitchen_counter", properties -> new PrepBlock(
 			properties.strength(2.0F, 3.0F).noOcclusion().sound(BlockSoundSets.WOOD), "kitchen_counter",

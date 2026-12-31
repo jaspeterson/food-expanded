@@ -28,6 +28,7 @@
 			"io.github.jaspeterson.pasturepantry.test.LarderTest",
 			"io.github.jaspeterson.pasturepantry.test.DiningTest",
 			"io.github.jaspeterson.pasturepantry.test.FeastTest",
+			"io.github.jaspeterson.pasturepantry.test.CookbookTest",
 			"io.github.jaspeterson.pasturepantry.test.ServingTest"
 		],
 		"fabric-client-gametest": [

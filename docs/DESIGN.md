@@ -55,6 +55,11 @@ Opus decided these alone on the night of December 30, 2026, while the user was a
 | Mug | Holds any drink, also from other mods, and looks the same for all of them. |
 | Dining furniture | One kind of wood for now. Tables join, and chairs stay single. Sitting has no bonus until phase 7. |
 | 3D crops | Only the tomato test is queued for Astra, as the first step below asks for. |
+| Table bonus | Counts how many different foods are out, not how much of each. It works when you eat from a plate, so a set table matters and food from the hand doesn't get it. |
+| Centerpieces | Roast Turkey, Glazed Ham, Sunday Roast, Crab Boil, and vanilla's cake. Each counts as three foods. |
+| Varied diet | Every tenth different dish gives a heart that stays for good, four at most. Dying doesn't take them away. |
+| Crab Boil | A new centerpiece, because crab had no dish. It is taken from the pot by hand, without a bowl. |
+| Cookbook | Shows everything from the start, instead of filling up as you cook. It is made from a book and any crop, fruit, vegetable, or bread. |
 
 ## Open
 
@@ -202,6 +207,18 @@ Shrimp only come out of the trap. They aren't animals in the world.
 
 **Scarecrow.** Within 8 blocks of it, nobody tramples farmland, and rabbits leave the carrots alone. It is two blocks tall.
 
+## How the feast works
+
+**Shared table.** Eating from a plate looks at all the tableware within 5 blocks of it, and up to 2 blocks higher or lower. Each different food or drink counts as one, and a [centerpiece](#decided-overnight) as three.
+
+- From 3 on, the meal makes you Hearty for one minute more per point, 12 at most, on top of what the food gives by itself.
+- From 8 on it is a feast, and Hearty is at its second level: four extra hearts instead of two.
+- What is on the plate you eat from counts too. Everyone who eats gets their own bonus, for what is out at that moment.
+
+**Varied diet.** The game remembers which of our dishes each player has eaten, from the hand or from a plate. Every tenth different one gives a heart for good, up to four hearts. The cookbook marks the dishes you have tasted.
+
+**Cookbook.** Click with it in hand to read it, or sneak and click to put it on a counter, where a click opens it for anyone. The left page shows every food, dishes first. The right page shows where the chosen one is made, what goes in, what it is served in, and one tip. Ingredients that can be swapped take turns, and a button leads to other ways to make the same thing. It reads the real recipes, so changes from data packs show up too. Furnaces and smokers aren't listed separately, because they cook the same things as the grill.
+
 ## Content
 
 Every piece of content gets a row here before any code or art is started.
@@ -251,6 +268,7 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Trough | 5 planks over 2 sticks | Feeding animals | ART-085, SND-014 | in progress |
 | Nest Box | 3 wheat and 2 planks | Gathering eggs | ART-086, SND-014 | in progress |
 | Grooming Brush | 3 wheat over a plank | Caring for animals. Lasts 128 uses. | ART-087, SND-014 | in progress |
+| Cookbook | Book and any crop, fruit, vegetable, or bread | Looking up recipes | ART-115, ART-116, ART-117, SND-017 | in progress |
 
 ### Animals
 
@@ -424,3 +442,4 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Strawberry Shortcake | ART-102, ART-106 | in progress |
 | Fruit Salad | ART-101 | in progress |
 | Lemonade | ART-101 | in progress |
+| Crab Boil | ART-113, ART-114 | in progress |

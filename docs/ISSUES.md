@@ -18,7 +18,8 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 
 | # | What happens | Possible fix |
 | --- | --- | --- |
-| 5 | Nothing in the game shows our recipes for the counter, stockpot, skillet, oven, or millstone. Players have to read the docs or guess. | The cookbook, now planned for phase 7. Hints in item tooltips could help until then. |
+| 64 | The cookbook doesn't say where wild crops grow, which animals give what, or how to make the tools and cookware. | Pages for crops, animals, and tools. |
+| 65 | The cookbook has no search. It shows 36 foods at a time, so finding one means turning pages and reading tooltips. | A search box, or tabs for meals, snacks, sweets, and ingredients. |
 | 6 | Adding another steak to a skillet starts that side over for all of them. | Keep the progress, or let each piece cook separately as on the grill. |
 | 7 | A lit oven keeps burning wood when it is empty, for up to 6 minutes, and can't be put out. | Put it out with a shovel or water bucket, as with a campfire. |
 | 8 | When food in the oven stops sparkling, the steam looks the same as while baking. Only the food's own look says it is done. | Give finished food its own sign. |
@@ -58,13 +59,14 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 43 | Duck now has Teriyaki Duck, but Harvest Pot Pie and Crimson Curry only take chicken, not duck or turkey. | Let both take any poultry. |
 | 44 | A quail egg is worth as much as a chicken or duck egg, though it is much smaller. | Leave it, or give quail eggs a dish of their own, such as Scotch eggs. |
 | 46 | Venison can replace beef in Farmhouse Chili, but has no dish of its own. | A venison stew, or leave it. |
-| 48 | Shrimp now has Lemon Shrimp Pasta, but crab has no dish of its own yet. | A crab dish such as crab cakes. |
 | 60 | "Chairs that connect" in the plan could also mean benches. Only the tables join for now. | A bench, or chairs that join when they stand side by side. |
 | 59 | Clay is easier to get than anything else in the kitchen, so the crock is available very early. That may be good, because fermenting takes a day. | Fired bricks instead of clay. |
 | 49 | Rotten flesh works as bait, so a crab trap turns something worthless into good food without any effort. | Leave it as a use for rotten flesh, or only take meat and fish. |
 | 58 | A sprinkler reaches farther than its drops show, and nothing shows the range of a scarecrow. | Particles at the edge when it is placed. |
 | 54 | Fruit trees and trellises grow at a guessed pace: about 20 minutes from bloom to ripe fruit. A vineyard or orchard might give too much or too little. | Change the pace after playing with it. |
 | 53 | A trough with a hopper-fed farm next to it can't be filled by a hopper. | Decide together with 14. |
+| 62 | A player who has tasted 40 dishes has 14 hearts for good, and 18 during a feast. That may make vanilla's fights too easy. | Fewer hearts, or a heart only for every fifteenth dish. |
+| 63 | One of everything is enough for the table bonus, so one person with eight leftovers on plates gets a feast without any company. | Count the people at the table too. |
 | 39 | Smoking needs no attention and has no bonus for good timing, unlike the skillet, grill, and oven. | Leave it as the relaxed way to cook, or add a small bonus. |
 
 ## Not tested
@@ -89,7 +91,12 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 56 | Rabbits near a scarecrow. The test covers trampling, but no test watches a rabbit walk past carrots. | Put a rabbit in a carrot field with a scarecrow. |
 | 57 | Whether a large field with sprinklers, scarecrows, and a glass roof slows the game down. | Build one and watch the frame rate. |
 | 61 | Sitting in a chair in real play: getting up between tables and walls, and sitting while the server restarts. | Sit down at a full table. |
+| 66 | The cookbook on a real server, with recipes from data packs, and in other languages, where names may be too long for the page. | Open it on a server, and switch the language. |
+| 67 | Whether players understand the table bonus without reading about it. Only the message and the sparkle explain it. | Have a meal with somebody who hasn't seen it. |
 
 ## Settled
 
-Nothing yet.
+| # | What it was | Outcome |
+| --- | --- | --- |
+| 5 | Nothing in the game showed our recipes. | Phase 7 added the cookbook. |
+| 48 | Crab had no dish of its own. | Phase 7 added Crab Boil. |

@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.function.Function;
 
 import io.github.jaspeterson.pasturepantry.care.GroomingBrushItem;
+import io.github.jaspeterson.pasturepantry.cookbook.CookbookItem;
 import io.github.jaspeterson.pasturepantry.farming.CuttingItem;
 
 import net.minecraft.core.Holder;
@@ -31,6 +32,9 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 public final class ModItems {
 	private static final int MINUTE = 1200;
 
+	/** Shows every dish and how to make it. */
+	public static final Item COOKBOOK = register("cookbook", properties -> new CookbookItem(ModBlocks.COOKBOOK, properties),
+			new Item.Properties().stacksTo(1));
 	public static final Item KITCHEN_KNIFE = register("kitchen_knife", Item::new,
 			new Item.Properties().sword(ToolMaterial.IRON, 1.0F, -2.0F));
 

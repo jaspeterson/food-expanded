@@ -23,6 +23,7 @@ Every food in Pasture & Pantry, and how it is made.
 | Bamboo Pork Stir-Fry (×2) | Stockpot, served in a bowl | Raw porkchop, bamboo, carrot, dried kelp, garlic | 12 | 0.7 | Hearty 3:00 |
 | Borscht (×2) | Stockpot, served in a bowl | Beetroot, cabbage, potato, raw mutton | 12 | 0.7 | Hearty 3:00 |
 | Kimchi Fried Rice (×2) | Stockpot, served in a bowl | 2 rice, kimchi, any egg, soy sauce | 12 | 0.7 | Hearty 3:00 |
+| Crab Boil (×4) | Stockpot, taken by hand | 2 raw crab, raw shrimp, corn, potato, lemon | 12 | 0.7 | Hearty 4:00 |
 | Harvest Pot Pie | Brick oven | Unbaked Pot Pie | 12 | 0.7 | Hearty 3:00 |
 | Glazed Ham (×6) | Brick oven | Unbaked Glazed Ham | 12 | 0.7 | Hearty 3:00 |
 | Bone Broth (×3) | Stockpot, served in a bowl | 2 bones, carrot, onion, garlic | 6 | 0.8 | Regeneration 0:10 |
@@ -197,6 +198,15 @@ Their hunger and saturation are the same as always.
 | Skillet | Flip within 4 seconds, with oil, lard, or butter in the pan | Golden Brown: 2 more hunger and a quarter more saturation |
 | Grill | Flip within 4 seconds | Flame-Grilled: the same as Golden Brown |
 | Brick oven | Take the food out within 6 seconds of it sparkling | Golden Brown |
+
+## Bonuses for sharing
+
+| What | Bonus |
+| --- | --- |
+| Eat from a plate with at least 3 different foods on the table | Hearty for one more minute per food, 12 at most |
+| The same with 8 or more | A feast: four extra hearts instead of two |
+| A centerpiece on the table: Roast Turkey, Glazed Ham, Sunday Roast, Crab Boil, or a cake | Counts as 3 foods |
+| Taste 10, 20, 30, and 40 different dishes | One heart each time, for good |
 
 ## Changes and ideas
 

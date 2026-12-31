@@ -2,8 +2,10 @@ package io.github.jaspeterson.pasturepantry.client;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModEntities;
+import io.github.jaspeterson.pasturepantry.cookbook.Cookbook;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -20,6 +22,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 public class PasturePantryClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		ClientPlayNetworking.registerGlobalReceiver(Cookbook.OpenPayload.TYPE,
+				(payload, context) -> context.client().gui.setScreen(new CookbookScreen(payload.pages())));
 		register(ModBlocks.SERVING_ENTITY, ServingRenderer::new);
 		register(ModBlocks.PREP_ENTITY, ServingRenderer::new);
 		register(ModBlocks.STOCKPOT_ENTITY, context -> new StockpotRenderer<>(context, 8 / 16F));

@@ -20,6 +20,7 @@ public final class ModSounds {
 	public static final SoundEvent TABLE_SHARED = register("table.shared");
 	public static final SoundEvent TABLE_FEAST = register("table.feast");
 	public static final SoundEvent TASTED_HEART = register("tasted.heart");
+	public static final SoundEvent COOKBOOK_OPEN = register("cookbook.open");
 	public static final SoundEvent COUNTER_CUT = register("kitchen_counter.cut");
 	public static final SoundEvent COUNTER_KNEAD = register("kitchen_counter.knead");
 	public static final SoundEvent STOCKPOT_ADD = register("stockpot.add");

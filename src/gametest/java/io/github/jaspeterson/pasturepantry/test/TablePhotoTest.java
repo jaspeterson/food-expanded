@@ -17,10 +17,13 @@ import io.github.jaspeterson.pasturepantry.animals.Turkey;
 import io.github.jaspeterson.pasturepantry.butchery.DryingRackBlockEntity;
 import io.github.jaspeterson.pasturepantry.care.NestBoxBlock;
 import io.github.jaspeterson.pasturepantry.care.TroughBlock;
+import io.github.jaspeterson.pasturepantry.client.CookbookScreen;
+import io.github.jaspeterson.pasturepantry.cookbook.Cookbook;
 import io.github.jaspeterson.pasturepantry.farming.FruitLeavesBlock;
 import io.github.jaspeterson.pasturepantry.farming.ScarecrowBlock;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.TrellisBlock;
+import io.github.jaspeterson.pasturepantry.feast.TastedDishes;
 import io.github.jaspeterson.pasturepantry.fishing.CrabTrapBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.FermentingCrockBlock;
@@ -43,6 +46,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -87,6 +91,7 @@ public class TablePhotoTest implements FabricClientGameTest {
 		scenes.put("field", TablePhotoTest::field);
 		scenes.put("farm", TablePhotoTest::farm);
 		scenes.put("dining", TablePhotoTest::dining);
+		scenes.put("cookbook", TablePhotoTest::cookbook);
 		scenes.put("tools", TablePhotoTest::tools);
 		Set<String> chosen = CHOSEN == null ? scenes.keySet() : Set.of(CHOSEN.split(","));
 		if (!scenes.keySet().containsAll(chosen)) {
@@ -270,6 +275,28 @@ public class TablePhotoTest implements FabricClientGameTest {
 		context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
 		game.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().stopRiding());
 		game.getServer().runCommand("gamemode spectator @a");
+	}
+
+	/** The cookbook on a counter, and open at a dish and at something with more than one way to make it. */
+	private static void cookbook(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> {
+			ServerLevel level = server.overworld();
+			level.setBlockAndUpdate(new BlockPos(240, Y, 0), ModBlocks.KITCHEN_COUNTER.defaultBlockState());
+			level.setBlockAndUpdate(new BlockPos(240, Y + 1, 0), ModBlocks.COOKBOOK.defaultBlockState()
+					.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
+			ServerPlayer reader = server.getPlayerList().getPlayers().getFirst();
+			List.of(ModItems.REEF_PAELLA, ModItems.BORSCHT, ModItems.RABBIT_RAGU).forEach(dish -> TastedDishes.taste(reader, dish));
+		});
+		game.getServer().runCommand("tp @a 240.5 -59.4 2.3 180 40");
+		context.waitTicks(40);
+		context.takeScreenshot("cookbook_block");
+		game.getServer().runOnServer(server -> Cookbook.open(server.getPlayerList().getPlayers().getFirst()));
+		context.waitForScreen(CookbookScreen.class);
+		context.takeScreenshot("cookbook");
+		context.runOnClient(client -> ((CookbookScreen) client.gui.screen()).show(ModItems.COOKING_OIL));
+		context.waitTicks(2);
+		context.takeScreenshot("cookbook_ways");
+		context.setScreen(() -> null);
 	}
 
 	private static void tools(ClientGameTestContext context, TestSingleplayerContext game) {

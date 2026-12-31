@@ -77,9 +77,10 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] Fermenting crock and preserves, and dishes that use the new crops.
 - [ ] Art and sounds for all of it. (sounds paused)
 
-### 7. The feast
+### 7. The feast (waiting for art)
 
-- [ ] A bonus for everyone at the table that grows with the variety on it.
-- [ ] Centerpiece feasts, and rewards for a varied diet.
-- [ ] A cookbook: an item that shows every dish, its ingredients, where it is made, and what it is served in. It can also sit open on a counter. It waits until the core mechanics are built; until then, recipes are in [Foods and recipes](RECIPES.md).
-- [ ] The first public release.
+- [x] A bonus for everyone at the table that grows with the variety on it.
+- [x] Centerpiece feasts, and rewards for a varied diet.
+- [x] A cookbook: an item that shows every dish, its ingredients, where it is made, and what it is served in. It can also sit open on a counter.
+- [ ] Art and sounds for all of it. (sounds paused)
+- [ ] The first public release. The [changelog](../CHANGELOG.md) and README are ready. It waits for the art and sounds of every phase, a full test run, and the user's go-ahead.

@@ -358,6 +358,48 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** It looks right next to the table from ART-111, and from behind in a row of six.
   - **Notes:**
 
+- [ ] **ART-113: Crab Boil**
+  - **Make:** A generous heap of seafood without a bowl: two orange-red crab claws, a pink shrimp, a piece of corn on the cob, half a red potato, and a lemon wedge.
+  - **Files:** `assets/pasture_pantry/textures/item/crab_boil.png`
+  - **Size:** 16×16, with a transparent background.
+  - **Reference:** Our own `assets/pasture_pantry/textures/item/cooked_crab.png` and `cooked_shrimp.png`, which it must match.
+  - **Done when:** Claw, corn, and lemon can each be recognized in the inventory, and it isn't mistaken for Cooked Crab.
+  - **Notes:**
+
+- [ ] **ART-114: Crab Boil, placed**
+  - **Make:** The heap from ART-113 as a 3D model, spread out on a sheet of brown paper: crab claws, shrimp, corn, potatoes, and lemon wedges. It is a centerpiece, so make it the most tempting thing on the table.
+  - **Files:** `assets/pasture_pantry/models/block/crab_boil.json`, `assets/pasture_pantry/textures/block/crab_boil.png`
+  - **Source:** `art/blockbench/crab_boil.bbmodel`
+  - **Size:** About 14×6×14 pixels, standing on the ground in the middle of the block. The texture is 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/models/block/roast_turkey.json`, which is another centerpiece.
+  - **Done when:** It matches its sprite, and looks good on a plate, on a serving platter, and extra large in the Roasting Dish from ART-109. The gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-115: Cookbook**
+  - **Make:** A thick, well-used, closed cookbook: a warm red-brown leather cover with a small wooden spoon or a wheat ear on it, cream pages with a few stains, and a ribbon that sticks out at the bottom.
+  - **Files:** `assets/pasture_pantry/textures/item/cookbook.png`
+  - **Size:** 16×16, with a transparent background.
+  - **Reference:** `textures/item/book.png` and `textures/item/enchanted_book.png` for the shape and angle.
+  - **Done when:** It can't be mistaken for vanilla's book in a full inventory.
+  - **Notes:**
+
+- [ ] **ART-116: Cookbook, open on a counter**
+  - **Make:** The book from ART-115 lying open: the leather cover underneath, two thick, slightly curved stacks of cream pages with hints of writing and a small drawing of a dish, and the ribbon hanging out at the front. The writing must not be readable.
+  - **Files:** `assets/pasture_pantry/models/block/cookbook.json`, `assets/pasture_pantry/textures/block/cookbook.png`
+  - **Source:** `art/blockbench/cookbook.bbmodel`
+  - **Size:** 14×3×10 pixels at most, lying on the ground in the middle of the block, with the bottom of the pages toward the north, where the reader stands. The texture is 64×64.
+  - **Reference:** `assets/pasture_pantry/models/block/placeholder/cookbook.json` shows the space.
+  - **Done when:** It is clearly an open book from standing height on a Kitchen Counter, and the gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-117: Cookbook, the pages**
+  - **Make:** The background of the cookbook's screen: the open book from ART-116 seen straight from above, with a red-brown leather cover showing 4 pixels all around, two cream pages, and a soft shadow at the fold in the middle. The pages are worn at the edges, with one or two faint stains near the outer corners. Keep the middle of both pages calm and light, because small dark text and food icons are drawn on top. No words, no lines, and no boxes. Until it is accepted the game draws plain rectangles there.
+  - **Files:** `assets/pasture_pantry/textures/gui/cookbook.png`
+  - **Size:** The texture is 512×256. The book is in the top left corner, 300×188 pixels with its cover. Each page is 146×180, the left one from X 4 and the right one from X 150, both from Y 4. Everything else is transparent.
+  - **Reference:** `textures/item/book.png` for the colors. The size and layout above are ours, so nothing in vanilla matches them exactly.
+  - **Done when:** Text in `#46301F` and `#8E7656` is easy to read everywhere on both pages, apart from the outer 10 pixels.
+  - **Notes:**
+
 ## Paused
 
 The user paused all sound work on December 30, 2026, until they are at their regular workstation. Astra skips these, whatever their mark says, and changes nothing about them. The marks stay as they were, and vanilla stand-ins or drafts are used until then. New sound tasks go here too. Opus moves them back to **To do** when the user says so.
@@ -593,6 +635,19 @@ The user paused all sound work on December 30, 2026, until they are at their reg
   - **Source:** `art/sounds/fermenting_crock.py`
   - **Reference:** `sounds/block/decorated_pot/`.
   - **Done when:** The lid sounds like stone and not like wood or glass, and `done` makes you want to look inside.
+  - **Notes:**
+
+- [ ] **SND-017: The feast and the cookbook**
+  - **Make:** Warmth and company: a wooden table, good dishes, and friends. The first three are rewards, so they should feel related, each one a bit grander than the last.
+  - **Events:**
+    - `table.shared`: somebody eats at a table with a good variety on it. It plays with every such meal, so keep it small and soft: a gentle clink of dishes with a warm note. Under 1 second. Make three.
+    - `table.feast`: the same at a table with a real feast. Fuller and happier, such as mugs that meet. Under 1.5 seconds. Make two.
+    - `tasted.heart`: a player has tasted ten more dishes and gets a heart for good. This happens four times at most, so it may be special: a short, rising, homely tune. 1.5 to 2 seconds. Make one.
+    - `cookbook.open`: a thick book is opened and a page turns. Under 0.7 seconds. Make two.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/table/`, `sounds/tasted/`, and `sounds/cookbook/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/feast.py`
+  - **Reference:** `sounds/block/amethyst/`, `sounds/random/levelup.ogg`, and `sounds/item/book/`.
+  - **Done when:** The three rewards clearly belong together, and `table.shared` is still pleasant the tenth time in a row.
   - **Notes:**
 
 ## Accepted
