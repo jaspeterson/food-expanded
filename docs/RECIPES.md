@@ -51,11 +51,13 @@ Killing an animal with a cleaver gives its carcass. Big ones are skinned on a ha
 | Side of Pork | Butcher's block, 5 chops with a cleaver | 2 raw porkchops, raw ham, 2 pork belly, 2 animal fat, bone |
 | Side of Lamb | Butcher's block, 4 chops with a cleaver | 3 raw mutton, animal fat, bone |
 | Chicken Carcass | Butcher's block, 2 chops with a cleaver | 2 raw chicken, 2 feathers, bone |
+| Duck Carcass | Butcher's block, 2 chops with a cleaver | 2 raw duck, 3 feathers, 2 animal fat, bone |
 | Rabbit Carcass | Butcher's block, 2 chops with a cleaver | 2 raw rabbit, rabbit hide, bone |
 
 | Food | Made in | Ingredients | Hunger | Saturation |
 | --- | --- | --- | --- | --- |
 | Smoked Sausage | Drying rack over a campfire, 2 minutes | Raw Sausage | 8 | 0.8 |
+| Cooked Duck | Skillet, grill, campfire, furnace, or smoker | Raw Duck | 7 | 0.7 |
 | Sausage | Skillet, grill, campfire, furnace, or smoker | Raw Sausage | 6 | 0.7 |
 | Crispy Bacon | Skillet, grill, campfire, furnace, or smoker | Bacon | 5 | 0.8 |
 | Ham Slice (×4) | Counter, 4 cuts with a knife | Smoked Ham | 5 | 0.8 |
@@ -64,6 +66,7 @@ Killing an animal with a cleaver gives its carcass. Big ones are skinned on a ha
 | Raw Ribs | Butcher's block | Side of Beef | 3 | 0.3 |
 | Pork Belly | Butcher's block | Side of Pork | 3 | 0.3 |
 | Raw Sausage (×3) | Crafting | Raw porkchop, animal fat, garlic | 2 | 0.3 |
+| Raw Duck | From a duck, or its carcass | | 2 | 0.3 |
 | Raw Ham | Butcher's block | Side of Pork | not eaten | |
 | Smoked Ham | Drying rack over a campfire, 2 minutes | Raw Ham | not eaten | |
 
@@ -103,6 +106,7 @@ These are put together at a crafting table, then cooked into the food they are n
 
 | Item | Made in | From | Hunger | Saturation |
 | --- | --- | --- | --- | --- |
+| Duck Egg | Laid by a duck every 5 to 10 minutes | Counts as any egg, also in vanilla recipes | not eaten | |
 | Flour | Millstone, 4 turns | Wheat | not eaten | |
 | Wheat Dough | Counter, 4 kneads by hand | 2 flour | not eaten | |
 | Raw Pasta (×2) | Counter, 3 cuts with a knife | Wheat dough | not eaten | |

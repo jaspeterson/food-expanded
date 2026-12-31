@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import io.github.jaspeterson.pasturepantry.ModComponents;
+import io.github.jaspeterson.pasturepantry.ModEntities;
 import io.github.jaspeterson.pasturepantry.ModItems;
 import io.github.jaspeterson.pasturepantry.ModTags;
 
@@ -26,7 +27,8 @@ public final class Carcasses {
 	private static final Map<EntityType<?>, Item> CARCASSES = Map.of(
 			EntityTypes.COW, ModItems.COW_CARCASS, EntityTypes.MOOSHROOM, ModItems.COW_CARCASS,
 			EntityTypes.PIG, ModItems.PIG_CARCASS, EntityTypes.SHEEP, ModItems.SHEEP_CARCASS,
-			EntityTypes.CHICKEN, ModItems.CHICKEN_CARCASS, EntityTypes.RABBIT, ModItems.RABBIT_CARCASS);
+			EntityTypes.CHICKEN, ModItems.CHICKEN_CARCASS, EntityTypes.RABBIT, ModItems.RABBIT_CARCASS,
+			ModEntities.DUCK, ModItems.DUCK_CARCASS);
 
 	private Carcasses() {
 	}

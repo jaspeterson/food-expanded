@@ -1,12 +1,15 @@
 package io.github.jaspeterson.pasturepantry.client;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
+import io.github.jaspeterson.pasturepantry.ModEntities;
+import io.github.jaspeterson.pasturepantry.animals.Duck;
 
 import net.fabricmc.api.ClientModInitializer;
 
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -25,6 +28,8 @@ public class PasturePantryClient implements ClientModInitializer {
 		register(ModBlocks.MACHINE_ENTITY, context -> new MachineRenderer<>(context));
 		register(ModBlocks.DRYING_RACK_ENTITY, context -> new SpotRenderer<>(context, SpotRenderer.Layout.RACK));
 		register(ModBlocks.AGING_SHELF_ENTITY, ServingRenderer::new);
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ModEntities.DUCK),
+				(EntityRendererProvider<Duck>) DuckRenderer::new);
 	}
 
 	private static <T extends BlockEntity, S extends BlockEntityRenderState> void register(BlockEntityType<T> type,

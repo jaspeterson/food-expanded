@@ -38,6 +38,28 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** It is obviously a hook at inventory size, and can't be mistaken for vanilla's chain or fishing rod.
   - **Notes:**
 
+- [ ] **ART-071: Duck and duckling**
+  - **Make:** Our first animal, and its whole look and movement are yours to design: the shape, the plumage, the colors, and its character. All we ask is that it is cozy and a little round, belongs in a pond on a small farm, and can't be mistaken for vanilla's chicken. There is one look for all adults. The *duckling* is a model of its own, not a small copy: fluffy, with a big head for its size. Read [Animals](STYLE.md#animals) first, because these files are different from our block models. Each of the two needs these animations:
+    - `idle`: always playing, on land and on water, under everything else. Breathing, a small shake of the tail. Keep it subtle.
+    - `walk`: one full step with each foot, 1 second long. The game speeds it up and slows it down with the duck. A waddle would suit it.
+    - `swim`: always playing while it floats, on top of `idle`. The feet paddle slowly, about 1 second for each round. The game plays it up to a few times faster when the duck is going somewhere. If the body should sit differently on water than on land, set that here.
+    - `flap`: plays while it flutters down from a height. Fast.
+    - `dabble`: plays once, and is **exactly 3 seconds** long. The duck tips forward until its head and neck are under water and its tail points up, roots around, and comes back up. It starts and ends in the normal pose. The feet keep paddling, because `swim` is still playing.
+  - **Files:** `assets/pasture_pantry/animals/duck.geo.json`, `assets/pasture_pantry/animals/duck.animation.json`, `assets/pasture_pantry/textures/entity/duck.png`, `assets/pasture_pantry/animals/duckling.geo.json`, `assets/pasture_pantry/animals/duckling.animation.json`, `assets/pasture_pantry/textures/entity/duckling.png`
+  - **Source:** `art/blockbench/duck.bbmodel`, `art/blockbench/duckling.bbmodel`
+  - **Size:** The adult's body should fit in 8×13×8 pixels, which is what players can hit. The bill, tail, and wing tips may stick out. The duckling's is 5×6×5. Textures are 64×64 for the adult and 32×32 for the duckling. On water, the surface is 4 pixels above Y 0 for the adult, and 2 for the duckling, and the game doesn't move the model, so plan the legs and belly around that.
+  - **Reference:** `textures/entity/chicken/` for how much detail vanilla gives a small bird. Don't reuse its shape.
+  - **Done when:** The gallery shows both with no red problems, every animation plays without parts coming loose, and looped ones have no jump. It is obviously a duck from the front, the side, and above.
+  - **Notes:**
+
+- [ ] **ART-072: Duck items**
+  - **Make:** Five sprites, matching the duck from ART-071, so do that one first. *Duck Egg:* larger and rounder than vanilla's egg, in a pale blue-green. *Raw Duck:* two pieces or one plump breast, darker and redder than raw chicken, with a thick edge of cream fat. *Cooked Duck:* the same cut roasted deep golden brown, with crisp, glossy, scored skin. *Duck Carcass:* the same cream paper bundle tied with twine as our chicken's, with a plump, slightly darker breast showing, and a feather in the duck's own colors under the twine. No head or feet. *Duck Spawn Egg:* a spawn egg like vanilla's, in the duck's colors, with one feature that says duck, such as its bill.
+  - **Files:** `assets/pasture_pantry/textures/item/duck_egg.png`, `assets/pasture_pantry/textures/item/raw_duck.png`, `assets/pasture_pantry/textures/item/cooked_duck.png`, `assets/pasture_pantry/textures/item/duck_carcass.png`, `assets/pasture_pantry/textures/item/duck_spawn_egg.png`
+  - **Size:** 16×16. The meat also lies flat in a skillet and on a plate, and the carcass on a butcher's block.
+  - **Reference:** `textures/item/egg.png`, `textures/item/blue_egg.png`, `textures/item/chicken.png`, `textures/item/chicken_spawn_egg.png`, and `assets/pasture_pantry/textures/item/chicken_carcass.png`, which is ours.
+  - **Done when:** None of them can be confused with vanilla's or our own chicken version at inventory size, and the egg isn't mistaken for vanilla's blue egg.
+  - **Notes:**
+
 - [ ] **SND-001: Skillet and grill**
   - **Make:** Frying on iron over a campfire. The skillet is hot fat in a heavy pan. The grill is drier and more open, with drips hissing on the coals.
   - **Events:**
@@ -132,6 +154,24 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/butchery.py`
   - **Reference:** `sounds/block/chain/`, `sounds/dig/`, and `sounds/item/armor/`.
   - **Done when:** Nothing about it is unpleasant, and the cleaver can't be confused with the kitchen knife.
+  - **Notes:**
+
+- [ ] **SND-008: Ducks**
+  - **Make:** Calm farm ducks on a pond. Several may live next to a player's kitchen, so they should be pleasant all day long: soft and low rather than loud and comical.
+  - **Events:**
+    - `duck.ambient`: a quiet quack or a short, contented mutter. Each duck makes one every 10 seconds or so. Make at least four, and only one of them a full quack. Under 0.8 seconds.
+    - `duck.hurt`: one short, startled quack.
+    - `duck.death`: a low quack that trails off. Sad, but gentle.
+    - `duck.step`: a soft, flat, webbed foot on the ground. Very quiet, and played with every step.
+    - `duck.lay_egg`: a small pop with a pleased mutter.
+    - `duck.dabble`: the head dips under water: a small plop and a few bubbles. No big splash.
+    - `duckling.ambient`: a tiny, high peep, or two. Every 10 seconds or so for each duckling, and they come in groups, so make at least four and keep them quiet.
+    - `duckling.hurt`: a short, surprised peep.
+    - `duckling.death`: a fading peep.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/duck/` and `assets/pasture_pantry/sounds/duckling/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/duck.py`
+  - **Reference:** `sounds/mob/chicken/`.
+  - **Done when:** It is obviously a duck and not a chicken with eyes closed, and six ducks at once aren't annoying. Voices are hard to make with a script, so if they don't sound alive, mark this `[!]` and say so instead of settling.
   - **Notes:**
 
 ## Accepted

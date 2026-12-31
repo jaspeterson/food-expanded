@@ -135,6 +135,58 @@ def load_model(path):
     return {"elements": elements, "textures": images, "missing": sorted(set(missing))}
 
 
+# What the code plays, and how long each one has to be. None means that any length works.
+ANIMATIONS = {"duck": {"idle": None, "walk": None, "swim": None, "flap": None, "dabble": 3}}
+ANIMATIONS["duckling"] = ANIMATIONS["duck"]
+
+
+def load_animal(path):
+    """Reads an animal's shape, movements, and texture, and checks them for anything that the game can't show."""
+    name = path.name.removesuffix(".geo.json")
+    geometry = json.loads(path.read_text())["minecraft:geometry"][0]
+    size = [geometry["description"]["texture_width"], geometry["description"]["texture_height"]]
+    bones, problems = geometry["bones"], []
+    names = [bone["name"] for bone in bones]
+    if "head" not in names:
+        problems.append("no bone called head")
+    for bone in bones:
+        if bone.get("parent", names[0]) not in names:
+            problems.append(f"{bone['name']} has a missing parent")
+        for cube in bone.get("cubes", []):
+            if not isinstance(cube.get("uv"), list):
+                problems.append(f"{bone['name']} doesn't use box UV")
+            elif any(length % 1 for length in cube["size"]):
+                problems.append(f"{bone['name']} has a cube that isn't a whole number of pixels")
+
+    texture = ASSETS / f"textures/entity/{name}.png"
+    if not texture.exists():
+        problems.append(f"no textures/entity/{name}.png")
+    else:
+        real = [int.from_bytes(texture.read_bytes()[at:at + 4], "big") for at in (16, 20)]
+        if real != size:
+            problems.append(f"the texture is {real[0]}×{real[1]}, but the model expects {size[0]}×{size[1]}")
+
+    file = path.with_name(name + ".animation.json")
+    animations = json.loads(file.read_text())["animations"] if file.exists() else {}
+    for wanted, length in ANIMATIONS.get(name, {}).items():
+        if wanted not in animations:
+            problems.append(f"no {wanted} animation")
+        elif length and animations[wanted].get("animation_length") != length:
+            problems.append(f"{wanted} should last {length} seconds")
+    for title, animation in animations.items():
+        if "animation_length" not in animation:
+            problems.append(f"{title} has no length")
+        for bone, channels in animation.get("bones", {}).items():
+            if bone not in names:
+                problems.append(f"{title} moves {bone}, which isn't in the model")
+            for text in re.findall(r'"([^"]*)"', json.dumps([list(channel.values()) if isinstance(channel, dict) else channel
+                                                           for channel in channels.values()])):
+                if text not in ("pre", "post", "vector", "lerp_mode", "catmullrom", "linear"):
+                    problems.append(f"{title} has a formula, {text}, instead of numbers")
+    return {"bones": bones, "size": size, "animations": animations, "texture": png(texture) if texture.exists() else "",
+            "problems": list(dict.fromkeys(problems))}
+
+
 def collect():
     tasks = read_queue()
     owner = {file: task for task in tasks for file in task["files"]}
@@ -155,6 +207,9 @@ def collect():
             add(path, "3D models", model=load_model(path))
     shown_on_models = {file for card in cards if card["task"]
                        for file in owner[card["path"]]["files"] if "/textures/block/" in file}
+    for path in sorted((ASSETS / "animals").glob("*.geo.json")):
+        add(path, "Animals", animal=load_animal(path))
+        shown_on_models.add((ASSETS / f"textures/entity/{path.name.removesuffix('.geo.json')}.png").relative_to(RESOURCES).as_posix())
     for path in sorted(ASSETS.rglob("*.png")):
         if path.relative_to(RESOURCES).as_posix() in shown_on_models:
             continue
@@ -180,11 +235,11 @@ def collect():
     for card in cards:
         if card["task"] and "clips" not in card and sum(other["task"] == card["task"] for other in cards) > 1:
             kind = " picture" if "/textures/item/" in card["path"] else ""
-            card["name"] += " (" + Path(card["path"]).stem.replace("_", " ") + kind + ")"
+            card["name"] += " (" + Path(card["path"]).name.split(".")[0].replace("_", " ") + kind + ")"
 
     waiting = [task for task in tasks if task["status"] in ("todo", "blocked")
                and (task["events"] or not all((RESOURCES / file).exists() for file in task["files"]))]
-    order = ["3D models", "Item sprites", "Block textures", "Animal textures", "Sounds", "Other"]
+    order = ["Animals", "3D models", "Item sprites", "Block textures", "Animal textures", "Sounds", "Other"]
     cards.sort(key=lambda card: (order.index(card["group"]), card["task"] or "Z", card["name"]))
     return {"cards": cards, "waiting": waiting}
 

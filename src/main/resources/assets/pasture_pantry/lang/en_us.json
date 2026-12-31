@@ -189,5 +189,20 @@
   "subtitles.pasture_pantry.hanging_hook.hang": "Carcass is hung",
   "subtitles.pasture_pantry.hanging_hook.skin": "Hide is cut away",
   "subtitles.pasture_pantry.butchers_block.chop": "Cleaver chops",
-  "subtitles.pasture_pantry.drying_rack.done": "Rack is ready"
+  "subtitles.pasture_pantry.drying_rack.done": "Rack is ready",
+  "entity.pasture_pantry.duck": "Duck",
+  "item.pasture_pantry.duck_spawn_egg": "Duck Spawn Egg",
+  "item.pasture_pantry.duck_egg": "Duck Egg",
+  "item.pasture_pantry.raw_duck": "Raw Duck",
+  "item.pasture_pantry.cooked_duck": "Cooked Duck",
+  "item.pasture_pantry.duck_carcass": "Duck Carcass",
+  "subtitles.pasture_pantry.duck.ambient": "Duck quacks",
+  "subtitles.pasture_pantry.duck.hurt": "Duck hurts",
+  "subtitles.pasture_pantry.duck.death": "Duck dies",
+  "subtitles.pasture_pantry.duck.step": "Footsteps",
+  "subtitles.pasture_pantry.duck.lay_egg": "Duck lays an egg",
+  "subtitles.pasture_pantry.duck.dabble": "Duck dips under water",
+  "subtitles.pasture_pantry.duckling.ambient": "Duckling peeps",
+  "subtitles.pasture_pantry.duckling.hurt": "Duckling hurts",
+  "subtitles.pasture_pantry.duckling.death": "Duckling dies"
 }

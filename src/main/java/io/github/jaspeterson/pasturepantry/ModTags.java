@@ -15,6 +15,9 @@ public final class ModTags {
 	/** What animals usually drop that stays on the carcass instead. */
 	public static final TagKey<Item> CARCASS_PARTS = TagKey.create(Registries.ITEM, PasturePantry.id("carcass_parts"));
 
+	/** What ducks follow, and eat to have ducklings. */
+	public static final TagKey<Item> DUCK_FOOD = TagKey.create(Registries.ITEM, PasturePantry.id("duck_food"));
+
 	/** Oil, butter, and other fats that grease a skillet. */
 	public static final TagKey<Item> COOKING_FATS = TagKey.create(Registries.ITEM, PasturePantry.id("cooking_fats"));
 

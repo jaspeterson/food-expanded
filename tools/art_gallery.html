@@ -91,8 +91,22 @@ function faceImage(img,uv,rot,w,h){
   const sw=Math.abs(u2-u1)*k,sh=Math.abs(v2-v1)*k;
   if(sw&&sh)g.drawImage(img,Math.min(u1,u2)*k,Math.min(v1,v2)*k,sw,sh,-W/2,-H/2,W,H);
   return c}
-async function stage(model){
+// Puts the six sides of a box into a holder. Positions are in model pixels, with x 8 and z 8 in the middle.
+function addSides(holder,from,to,side){
+  for(const dir of Object.keys(DIRS)){
+    const [w,h,x,y,z,rx,ry]=DIRS[dir](from,to);if(!(w>0&&h>0))continue;
+    const c=side(dir,w,h);if(!c)continue;
+    c.className='face';c.style.cssText=`position:absolute;transform-origin:0 0;width:${w*UNIT}px;height:${h*UNIT}px;filter:brightness(${SHADE[dir]});transform:translate3d(${(x-8)*UNIT}px,${-y*UNIT}px,${(z-8)*UNIT}px) rotateY(${ry}deg) rotateX(${rx}deg)`;
+    holder.append(c)}}
+function turntable(){
   const box=el('div','slot stage'),scene=el('div','scene');box.append(scene);box.title='Drag to turn';
+  let yaw=-35,pitch=-30,drag=null;const paint=()=>scene.style.transform=`rotateX(${pitch}deg) rotateY(${yaw}deg) translateY(${4*UNIT}px)`;paint();
+  box.onpointerdown=e=>{drag=[e.clientX,e.clientY];box.setPointerCapture(e.pointerId)};
+  box.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.6;pitch=Math.max(-90,Math.min(90,pitch-(e.clientY-drag[1])*.6));drag=[e.clientX,e.clientY];paint()};
+  box.onpointerup=box.onpointercancel=()=>drag=null;
+  return [box,scene]}
+async function stage(model){
+  const [box,scene]=turntable();
   const images={};
   await Promise.all(Object.entries(model.textures).map(async([k,src])=>{const i=new Image();i.src=src;await i.decode();images[k]=i}));
   for(const e of model.elements){
@@ -101,17 +115,50 @@ async function stage(model){
       const r=e.rotation,o=r.origin||[8,8,8],p=[(o[0]-8)*UNIT,-o[1]*UNIT,(o[2]-8)*UNIT].map(v=>v+'px').join(',');
       const a=r.axis?{[r.axis]:r.angle}:r;
       holder.style.transform=`translate3d(${p}) rotateZ(${-(a.z||0)}deg) rotateY(${a.y||0}deg) rotateX(${-(a.x||0)}deg) translate3d(${p.split(',').map(v=>-parseFloat(v)+'px').join(',')})`}
-    for(const [dir,face] of Object.entries(e.faces||{})){
-      const [w,h,x,y,z,rx,ry]=DIRS[dir](e.from,e.to);if(!w||!h)continue;
-      const c=faceImage(images[(face.texture||'').replace('#','')],face.uv||AUTO[dir](e.from,e.to),face.rotation,w,h);
-      c.className='face';c.style.cssText=`position:absolute;transform-origin:0 0;width:${w*UNIT}px;height:${h*UNIT}px;filter:brightness(${SHADE[dir]});transform:translate3d(${(x-8)*UNIT}px,${-y*UNIT}px,${(z-8)*UNIT}px) rotateY(${ry}deg) rotateX(${rx}deg)`;
-      holder.append(c)}
+    addSides(holder,e.from,e.to,(dir,w,h)=>{const face=(e.faces||{})[dir];
+      return face&&faceImage(images[(face.texture||'').replace('#','')],face.uv||AUTO[dir](e.from,e.to),face.rotation,w,h)});
     scene.append(holder)}
-  let yaw=-35,pitch=-30,drag=null;const paint=()=>scene.style.transform=`rotateX(${pitch}deg) rotateY(${yaw}deg) translateY(${4*UNIT}px)`;paint();
-  box.onpointerdown=e=>{drag=[e.clientX,e.clientY];box.setPointerCapture(e.pointerId)};
-  box.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.6;pitch=Math.max(-90,Math.min(90,pitch-(e.clientY-drag[1])*.6));drag=[e.clientX,e.clientY];paint()};
-  box.onpointerup=box.onpointercancel=()=>drag=null;
   return box}
+
+// Draws an animal from a Bedrock model and plays its animations. The file counts x the other way around from the game's blocks.
+const px=v=>v*UNIT+'px',spin=r=>`rotateZ(${-r[2]}deg) rotateY(${-r[1]}deg) rotateX(${r[0]}deg)`;
+const around=(pivot,rest)=>`translate3d(${px(-pivot[0])},${px(-pivot[1])},${px(pivot[2])}) ${rest} translate3d(${px(pivot[0])},${px(pivot[1])},${px(-pivot[2])})`;
+const BOX_UV={east:(w,h,d)=>[0,d,d,d+h],north:(w,h,d)=>[d,d,d+w,d+h],west:(w,h,d)=>[d+w,d,2*d+w,d+h],south:(w,h,d)=>[2*d+w,d,2*d+2*w,d+h],
+  up:(w,h,d)=>[d+w,d,d,0],down:(w,h,d)=>[d+2*w,0,d+w,d]};
+const vec=v=>{v=v&&v.vector||v;return Array.isArray(v)?v.map(Number):[+v,+v,+v]};
+function sample(channel,time,rest){
+  if(channel==null)return rest;
+  if(typeof channel!=='object'||Array.isArray(channel)||channel.vector)return vec(channel);
+  const keys=Object.entries(channel).map(([t,v])=>({t:+t,pre:vec(v.pre??v.post??v),post:vec(v.post??v),smooth:v.lerp_mode==='catmullrom'})).sort((a,b)=>a.t-b.t);
+  let i=0;while(i<keys.length-1&&keys[i+1].t<time)i++;
+  const a=keys[i],b=keys[i+1];if(!b||time<=a.t)return a.post;
+  const s=Math.min(1,(time-a.t)/(b.t-a.t));
+  if(!a.smooth&&!b.smooth)return a.post.map((v,k)=>v+(b.pre[k]-v)*s);
+  const p=(keys[i-1]||a).post,n=(keys[i+2]||b).post;
+  return a.post.map((v,k)=>.5*(2*v+(b.post[k]-p[k])*s+(2*p[k]-5*v+4*b.post[k]-n[k])*s*s+(3*v-p[k]-3*b.post[k]+n[k])*s*s*s))}
+async function animalStage(animal){
+  const [box,scene]=turntable(),wrap=el('div'),holders={};wrap.append(box);
+  let img=null;if(animal.texture){img=new Image();img.src=animal.texture;await img.decode()}
+  for(const bone of animal.bones)holders[bone.name]=el('div');
+  for(const bone of animal.bones){
+    const holder=holders[bone.name];(holders[bone.parent]||scene).append(holder);
+    for(const cube of bone.cubes||[]){
+      const [ox,oy,oz]=cube.origin,[w,h,d]=cube.size,g=cube.inflate||0,part=el('div'),mirror=cube.mirror??bone.mirror;
+      if(cube.rotation)part.style.transform=around(cube.pivot||[0,0,0],spin(cube.rotation));
+      if(Array.isArray(cube.uv))addSides(part,[8-ox-w-g,oy-g,8+oz-g],[8-ox+g,oy+h+g,8+oz+d+g],(dir,W,H)=>{
+        let [a,b,c,e]=BOX_UV[mirror&&{east:'west',west:'east'}[dir]||dir](w,h,d);if(mirror)[a,c]=[c,a];
+        const k=16/animal.size[0],[u,v]=cube.uv;return faceImage(img,[(u+a)*k,(v+b)*k,(u+c)*k,(v+e)*k],0,W,H)});
+      holder.append(part)}}
+  let playing=null,start=0,queued=0;const frame=f=>{cancelAnimationFrame(queued);queued=requestAnimationFrame(f)};
+  const pose=time=>{for(const bone of animal.bones){
+    const move=playing&&playing.bones&&playing.bones[bone.name]||{},at=sample(move.position,time,[0,0,0]),turn=sample(move.rotation,time,[0,0,0]),size=sample(move.scale,time,[1,1,1]);
+    holders[bone.name].style.transform=`translate3d(${px(-at[0])},${px(-at[1])},${px(at[2])}) `+around(bone.pivot||[0,0,0],spin((bone.rotation||[0,0,0]).map((r,k)=>r+turn[k]))+` scale3d(${size})`)}};
+  const buttons=['Still',...Object.keys(animal.animations)].map(name=>{const b=el('button','',name);b.setAttribute('aria-pressed',name==='Still');
+    b.onclick=()=>{playing=animal.animations[name]||null;start=performance.now();buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));if(playing)frame(tick);else pose(0)};return b});
+  // Anything that plays once starts over after a short pause.
+  const tick=now=>{if(!playing)return;const length=playing.animation_length||1,once=playing.loop!==true,t=(now-start)/1000;
+    pose(Math.min(length,t%(length+(once?1:0))));frame(tick)};
+  const row=el('div','bar');row.append(...buttons);wrap.append(row);pose(0);return wrap}
 
 // Plays one of a sound's recordings at random, at the volume and pitch the game would use.
 function player(card){
@@ -147,6 +194,9 @@ function update(){const n=given().length;document.getElementById('count').textCo
       head.append(el('h3','',card.name),el('span','status '+card.status,LABEL[card.status]));box.append(head);
       const info=el('p','soft');
       if(card.clips)box.append(player(card));
+      else if(card.animal){box.append(await animalStage(card.animal));const n=card.animal.bones.reduce((sum,b)=>sum+(b.cubes||[]).length,0);
+        info.textContent=`${n} cubes, ${card.animal.size.join('×')} texture. Drag to turn.`;
+        if(card.animal.problems.length)info.append(el('span','problem',' Problems: '+card.animal.problems.join('; ')))}
       else if(card.model){box.append(await stage(card.model));info.textContent=`${card.model.elements.length} cube${card.model.elements.length===1?"":"s"}. Drag to turn.`;
         if(card.model.missing.length)info.append(el('span','problem',' Missing textures: '+card.model.missing.join(', ')))}
       else{const views=el('div','views');for(const size of ['big','small']){const s=el('div','slot '+size),i=new Image();i.alt=size==='big'?card.name:card.name+' at inventory size';

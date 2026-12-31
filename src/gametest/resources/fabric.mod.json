@@ -16,6 +16,7 @@
 			"io.github.jaspeterson.pasturepantry.test.MachineTest",
 			"io.github.jaspeterson.pasturepantry.test.CheeseTest",
 			"io.github.jaspeterson.pasturepantry.test.ButcheryTest",
+			"io.github.jaspeterson.pasturepantry.test.DuckTest",
 			"io.github.jaspeterson.pasturepantry.test.CropTest",
 			"io.github.jaspeterson.pasturepantry.test.ServingTest"
 		],

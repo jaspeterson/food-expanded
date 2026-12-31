@@ -373,5 +373,104 @@
         "pitch": 0.9
       }
     ]
+  },
+  "duck.ambient": {
+    "subtitle": "subtitles.pasture_pantry.duck.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event",
+        "volume": 1,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "duck.hurt": {
+    "subtitle": "subtitles.pasture_pantry.duck.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.hurt",
+        "type": "event",
+        "volume": 1,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "duck.death": {
+    "subtitle": "subtitles.pasture_pantry.duck.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.death",
+        "type": "event",
+        "volume": 1,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "duck.step": {
+    "subtitle": "subtitles.pasture_pantry.duck.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.step",
+        "type": "event",
+        "volume": 0.15,
+        "pitch": 1
+      }
+    ]
+  },
+  "duck.lay_egg": {
+    "subtitle": "subtitles.pasture_pantry.duck.lay_egg",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.egg",
+        "type": "event",
+        "volume": 1,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "duck.dabble": {
+    "subtitle": "subtitles.pasture_pantry.duck.dabble",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.swim",
+        "type": "event",
+        "volume": 0.3,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "duckling.ambient": {
+    "subtitle": "subtitles.pasture_pantry.duckling.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.6
+      }
+    ]
+  },
+  "duckling.hurt": {
+    "subtitle": "subtitles.pasture_pantry.duckling.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.hurt",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.6
+      }
+    ]
+  },
+  "duckling.death": {
+    "subtitle": "subtitles.pasture_pantry.duckling.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.death",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.6
+      }
+    ]
   }
 }

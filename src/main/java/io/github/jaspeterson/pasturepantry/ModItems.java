@@ -16,6 +16,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
@@ -78,6 +79,7 @@ public final class ModItems {
 	public static final Item SHEEP_CARCASS = register("sheep_carcass", Item::new, carcass());
 	public static final Item CHICKEN_CARCASS = register("chicken_carcass", Item::new, carcass());
 	public static final Item RABBIT_CARCASS = register("rabbit_carcass", Item::new, carcass());
+	public static final Item DUCK_CARCASS = register("duck_carcass", Item::new, carcass());
 	public static final Item SIDE_OF_BEEF = register("side_of_beef", Item::new, carcass());
 	public static final Item SIDE_OF_PORK = register("side_of_pork", Item::new, carcass());
 	public static final Item SIDE_OF_LAMB = register("side_of_lamb", Item::new, carcass());
@@ -92,6 +94,13 @@ public final class ModItems {
 	public static final Item RAW_SAUSAGE = register("raw_sausage", Item::new, new Item.Properties().food(food(2, 0.3F)));
 	public static final Item SMOKED_HAM = register("smoked_ham", Item::new, new Item.Properties().stacksTo(16));
 	public static final Item UNBAKED_GLAZED_HAM = register("unbaked_glazed_ham", Item::new, new Item.Properties().stacksTo(16));
+
+	// Animals
+	public static final Item DUCK_SPAWN_EGG = register("duck_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.DUCK));
+	/** Works in every recipe that takes an egg. */
+	public static final Item DUCK_EGG = register("duck_egg", Item::new, new Item.Properties().stacksTo(16));
+	public static final Item RAW_DUCK = register("raw_duck", Item::new, new Item.Properties().food(food(2, 0.3F)));
+	public static final Item COOKED_DUCK = registerDish("cooked_duck", new Item.Properties().food(food(7, 0.7F)));
 
 	// Meals, served in a bowl
 	public static final Item REEF_PAELLA = registerDish("reef_paella", bowl(food(14, 0.7F), eat(hearty(5))));

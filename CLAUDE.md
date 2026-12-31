@@ -23,7 +23,7 @@ make photos      # opens a game window and saves pictures in build/run/clientGam
 
 The system's default Java is 8. The Makefile picks the right one, but if you call `./gradlew` directly, first run `export JAVA_HOME=/usr/lib/jvm/java-27-openjdk`. To rebuild the gallery without opening a browser, run `python3 tools/art_gallery.py`.
 
-Versions are in `gradle.properties`. Code targets Java 25. This computer has 8 GB of memory, so don't run two Minecraft or Gradle jobs at once.
+Versions are in `gradle.properties`. Code targets Java 25. This computer has 8 GB of memory, so don't run two Minecraft or Gradle jobs at once. It has no swap either: a game window once used up the memory and took VS Code down with it. Start jobs with `make`, which has Linux stop them first when memory runs out, and check `free -h` before `make photos`.
 
 ## Git
 
@@ -40,6 +40,7 @@ The mod needs only Fabric API, and must stay that way. Don't read the code, art,
 1. Agree on it with the user and add a row to the content table in `docs/DESIGN.md`. Foods also get a row in `docs/RECIPES.md`.
 2. Add its art tasks to the queue in the same change, using the template there. Give exact file paths, because the code will refer to them. Astra sees only the task and the style guide, so describe the look in full.
 3. Write the code, recipes, tags, language entries, blockstates, `items/*.json`, and flat item models. Don't make placeholder art at a path that Astra will fill; a missing texture is expected until the task is done. If a block can't be tested without a model, put a simple stand-in made of vanilla textures in `models/block/placeholder/`, and switch the blockstate and item over when Astra's is accepted.
+   Animals work the same way: the renderer reads a stand-in from `animals/placeholder/` until Astra's model and animations in `animals/` are accepted. List the animations the code plays in `ANIMATIONS` in `tools/art_gallery.py`, so that the gallery checks for them.
    A food gets a 3D model on plates by selecting on `minecraft:display_context` `none` in its `items/*.json`; no code is needed.
 4. Add a game test when there is behavior to check. New test classes must be listed in `src/gametest/resources/fabric.mod.json`, or they silently don't run; check that the test count in the build output went up.
 

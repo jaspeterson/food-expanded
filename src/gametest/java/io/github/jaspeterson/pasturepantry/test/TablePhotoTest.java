@@ -3,7 +3,10 @@ package io.github.jaspeterson.pasturepantry.test;
 import java.util.List;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
+import io.github.jaspeterson.pasturepantry.ModEntities;
 import io.github.jaspeterson.pasturepantry.ModItems;
+import io.github.jaspeterson.pasturepantry.animals.DabbleGoal;
+import io.github.jaspeterson.pasturepantry.animals.Duck;
 import io.github.jaspeterson.pasturepantry.butchery.DryingRackBlockEntity;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlockEntity;
@@ -35,6 +38,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 /** Lays a table, a small kitchen, and a field in a real client and takes pictures of it, saved in build/run/clientGameTest/screenshots. */
 public class TablePhotoTest implements FabricClientGameTest {
 	private static final int Y = -60;
+	/** A dabble plays once, so a picture has to be taken in the middle of it. */
+	private static final int MID_DABBLE = DabbleGoal.LENGTH / 2;
+	private static final String DABBLER = "dabbler";
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
@@ -114,6 +120,19 @@ public class TablePhotoTest implements FabricClientGameTest {
 			game.getServer().runCommand("tp @a 58 -58.6 2.8 180 42");
 			context.waitTicks(40);
 			context.takeScreenshot("feast");
+
+			game.getServer().runOnServer(server -> fillPond(server.overworld()));
+			game.getServer().runCommand("tp @a 72 -58.4 4.6 180 32");
+			context.waitTicks(30);
+			game.getServer().runOnServer(server -> dabble(server.overworld(), true));
+			context.waitTicks(MID_DABBLE);
+			context.takeScreenshot("ducks");
+			game.getServer().runOnServer(server -> dabble(server.overworld(), false));
+			game.getServer().runCommand("tp @a 72 -59.5 3.4 180 12");
+			context.waitTicks(10);
+			game.getServer().runOnServer(server -> dabble(server.overworld(), true));
+			context.waitTicks(MID_DABBLE);
+			context.takeScreenshot("ducks_close");
 
 			game.getServer().runOnServer(server -> plantField(server.overworld()));
 			game.getServer().runCommand("tp @a 23.5 -57.2 7 180 38");
@@ -225,6 +244,38 @@ public class TablePhotoTest implements FabricClientGameTest {
 				rack.put(spot, stack, DryingRackBlockEntity.recipe(level, stack).orElseThrow());
 			}
 		}
+	}
+
+	/** Ducks held still in every pose: standing, floating, dabbling, and flying, with ducklings. */
+	private static void fillPond(ServerLevel level) {
+		for (int x = 69; x < 76; x++) {
+			for (int z = -3; z < 0; z++) {
+				level.setBlockAndUpdate(new BlockPos(x, Y - 1, z), Blocks.WATER.defaultBlockState());
+			}
+		}
+		double surface = Y - 0.36;
+		pose(level, 70, surface, -1, false);
+		pose(level, 71.5, surface, -1, false).addTag(DABBLER);
+		pose(level, 73, surface + 0.15, -1, true);
+		pose(level, 70, Y, 0.6, false);
+		pose(level, 71.5, Y, 0.6, true);
+		pose(level, 74, Y + 0.6, 0.6, false);
+	}
+
+	private static void dabble(ServerLevel level, boolean dabbling) {
+		level.getEntities(ModEntities.DUCK, duck -> duck.entityTags().contains(DABBLER)).forEach(duck -> duck.setDabbling(dabbling));
+	}
+
+	private static Duck pose(ServerLevel level, double x, double y, double z, boolean baby) {
+		Duck duck = new Duck(ModEntities.DUCK, level);
+		duck.setBaby(baby);
+		duck.setNoAi(true);
+		duck.setNoGravity(true);
+		duck.snapTo(x, y, z, 40, 0);
+		duck.setYBodyRot(40);
+		duck.setYHeadRot(40);
+		level.addFreshEntity(duck);
+		return duck;
 	}
 
 	private static void fill(ServerLevel level, BlockPos pos, Block block, Item item) {

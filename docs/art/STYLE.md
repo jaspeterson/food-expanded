@@ -42,6 +42,21 @@ Shared colors, darkest to lightest:
 - Food models sit on Y 0 and are centered, so they rest on a plate correctly.
 - Food that is eaten in portions gets one model per stage: `<name>_stage0` is full, higher numbers have more eaten, and `<name>_empty` is just the dish.
 
+## Animals
+
+An animal is a model with moving parts, a texture, and a set of animations. The code only decides when each animation plays. The shape and all of the movement are yours.
+
+- Use Blockbench's **Bedrock Entity** format. It works for our Java mod, because the game reads its files directly. Don't use Modded Entity, which exports Java code.
+- Export the model with **Export Bedrock Geometry** as `<name>.geo.json`, and the animations with **Save All Animations** as `<name>.animation.json`. Name the animations exactly as in the task, with no prefix.
+- **Box UV only.** Cubes have whole-number sizes. They may be turned, and may use inflate and mirror.
+- It faces north, like our blocks, and stands on Y 0 in the middle of the grid.
+- One bone must be called `head`, with its pivot where the neck bends. The game turns it to look around, on top of the animations. Name and arrange the other bones as you like.
+- Every bone's pivot goes where the part would really bend. Overlap parts a little at the joints, so that no gaps open when they move.
+- Keyframes use plain numbers and linear or smooth (catmull-rom) curves. No formulas, bezier curves, sounds, or particles.
+- Animations that play at the same time add up, so only move what each one needs, and start from the normal pose.
+- Textures may be any size the task gives, with hard pixel edges, and fully clear or fully solid pixels only.
+- The gallery plays every animation, and lists anything the game can't show in red.
+
 ## Names and locations
 
 Use lowercase `snake_case`.
@@ -52,8 +67,11 @@ Use lowercase `snake_case`.
 | Item texture | `src/main/resources/assets/pasture_pantry/textures/item/<name>.png` |
 | Block or placed food texture | `src/main/resources/assets/pasture_pantry/textures/block/<name>.png` |
 | Block or placed food model | `src/main/resources/assets/pasture_pantry/models/block/<name>.json` |
+| Animal model | `src/main/resources/assets/pasture_pantry/animals/<name>.geo.json` |
+| Animal animations | `src/main/resources/assets/pasture_pantry/animals/<name>.animation.json` |
+| Animal texture | `src/main/resources/assets/pasture_pantry/textures/entity/<name>.png` |
 
-Models in `models/block/placeholder/` are Opus's temporary stand-ins. Leave them alone; Opus swaps them for yours.
+Models in `models/block/placeholder/` and `animals/placeholder/` are Opus's temporary stand-ins. Leave them alone; Opus swaps them for yours.
 
 Opus writes the JSON for flat item sprites, so those tasks need only a texture.
 

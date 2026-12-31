@@ -6,6 +6,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
 /**
@@ -47,6 +48,16 @@ public final class ModSounds {
 	public static final SoundEvent DRYING_DONE = register("drying_rack.done");
 	public static final SoundEvent CROP_PICK = register("crop.pick");
 
+	public static final SoundEvent DUCK_AMBIENT = register("duck.ambient");
+	public static final SoundEvent DUCK_HURT = register("duck.hurt");
+	public static final SoundEvent DUCK_DEATH = register("duck.death");
+	public static final SoundEvent DUCK_STEP = register("duck.step");
+	public static final SoundEvent DUCK_LAY_EGG = register("duck.lay_egg");
+	public static final SoundEvent DUCK_DABBLE = register("duck.dabble");
+	public static final SoundEvent DUCKLING_AMBIENT = register("duckling.ambient");
+	public static final SoundEvent DUCKLING_HURT = register("duckling.hurt");
+	public static final SoundEvent DUCKLING_DEATH = register("duckling.death");
+
 	/** How much the pitch varies, so that repeated sounds don't get tiring. */
 	private static final float PITCH_VARIATION = 0.05F;
 
@@ -60,9 +71,13 @@ public final class ModSounds {
 	/** Plays a sound for everyone near a block. Does nothing on the client, since the server tells everyone. */
 	public static void play(Level level, BlockPos pos, SoundEvent sound) {
 		if (!level.isClientSide()) {
-			float pitch = 1 + (level.getRandom().nextFloat() * 2 - 1) * PITCH_VARIATION;
-			level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, pitch);
+			level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, pitch(level.getRandom()));
 		}
+	}
+
+	/** A slightly different pitch each time. */
+	public static float pitch(RandomSource random) {
+		return 1 + (random.nextFloat() * 2 - 1) * PITCH_VARIATION;
 	}
 
 	private static SoundEvent register(String name) {

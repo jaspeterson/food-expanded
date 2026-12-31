@@ -92,13 +92,23 @@ Hoppers fill all three from above and empty them from below. A comparator reads 
 
 **Aging shelf.** Holds four wheels of cheese, and can be stacked. A fresh wheel is aged after one day, even while nobody is near.
 
-**Cleaver.** A cow, mooshroom, pig, sheep, chicken, or rabbit killed with a cleaver drops its carcass instead of the usual meat, leather, wool, and feathers. Anything else it drops, such as a rabbit's foot, still drops. Killing them any other way doesn't change. Young animals drop nothing, as always.
+**Cleaver.** A cow, mooshroom, pig, sheep, chicken, duck, or rabbit killed with a cleaver drops its carcass instead of the usual meat, leather, wool, and feathers. Anything else it drops, such as a rabbit's foot, still drops. Killing them any other way doesn't change. Young animals drop nothing, as always.
 
 **Hanging hook.** It hangs from a ceiling and holds one carcass of a cow, pig, or sheep. Use a knife on it four times to take off the hide or wool. What is left stays on the hook until you take it down with an empty hand.
 
-**Butcher's block.** Works like the kitchen counter, but with a cleaver. It takes skinned sides, and whole chickens and rabbits. A carcass always gives more than a normal kill would on average, to make the extra work worth it.
+**Butcher's block.** Works like the kitchen counter, but with a cleaver. It takes skinned sides, and whole chickens, ducks, and rabbits. A carcass always gives more than a normal kill would on average, to make the extra work worth it.
 
 **Drying rack.** Hang up four things, and take each one down when it is ready. Hides and jerky dry anywhere in 5 minutes. Ham, bacon, and sausages need smoke from a lit campfire up to four blocks below, and take 2 minutes. Smoke passes through other racks, so they can be stacked, but not through solid blocks. An empty hand says how long is left or what is missing. Sneaking takes back something that isn't ready. A comparator reads 15 when something is.
+
+## How the animals work
+
+**Duck.** At home on land and on water. Groups of two to four live in rivers and swamps.
+
+- It floats high on the water and paddles around, and mostly stays there. Now and then it tips over to dabble. On land it wanders like a chicken and looks for water nearby.
+- It eats seeds, corn, and rice. Feeding two gives a duckling, which follows its parents.
+- It lays an egg every 5 to 10 minutes, as a chicken does. Duck eggs work in every recipe that takes an egg. They can't be thrown.
+- It flutters down from heights without getting hurt.
+- It drops raw duck and up to two feathers. With a cleaver, it leaves a carcass, which also gives fat.
 
 ## Content
 
@@ -133,6 +143,12 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Hanging Hook | Any chain over an iron ingot | Skinning | ART-054, ART-070 | in progress |
 | Butcher's Block | 2 logs over 2 planks | Chopping carcasses | ART-055 | done |
 | Drying Rack | 5 sticks and 2 string | Drying and smoking | ART-056 | done |
+
+### Animals
+
+| Animal | Found in | Gives | Art and sounds | Status |
+| --- | --- | --- | --- | --- |
+| Duck | Rivers, swamps | Eggs, meat, feathers, fat | ART-071, SND-008 | in progress |
 
 ### Crops
 
@@ -225,6 +241,10 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Cow, Pig, and Sheep Carcass | ART-057 | done |
 | Side of Beef, Pork, and Lamb | ART-058 | done |
 | Chicken and Rabbit Carcass | ART-059 | done |
+| Duck Egg | ART-072 | in progress |
+| Raw Duck | ART-072 | in progress |
+| Cooked Duck | ART-072 | in progress |
+| Duck Carcass | ART-072 | in progress |
 | Raw Hide | ART-060 | done |
 | Animal Fat | ART-060 | done |
 | Lard | ART-060 | done |

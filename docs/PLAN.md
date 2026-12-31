@@ -57,9 +57,10 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [ ] Art and sounds for all of it.
 - [ ] **A carcass for every kind of animal.** Warm and cold cows, pigs, and chickens, mooshrooms, sheep in every color, and all the rabbits. See [the list](DESIGN.md#more-carcasses-planned).
 
-### 5. The pasture
+### 5. The pasture (in progress)
 
-- [ ] One new animal first, to learn how models, animation, and behavior work: a duck.
+- [x] One new animal first, to learn how models, animation, and behavior work: a duck.
+- [ ] Art and sounds for the duck.
 - [ ] Then turkeys, deer, and quail, with crabs and shrimp caught in traps.
 - [ ] Troughs, nests, and better ways to care for animals.
 

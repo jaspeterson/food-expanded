@@ -3,6 +3,7 @@ package io.github.jaspeterson.pasturepantry.test;
 import java.util.Map;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
+import io.github.jaspeterson.pasturepantry.ModEntities;
 import io.github.jaspeterson.pasturepantry.ModItems;
 import io.github.jaspeterson.pasturepantry.butchery.DryingRackBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.PrepBlockEntity;
@@ -33,11 +34,12 @@ public class ButcheryTest {
 	public void cleaverTakesTheWholeAnimal(GameTestHelper helper) {
 		Map<EntityType<? extends Mob>, Item> animals = Map.of(EntityTypes.COW, ModItems.COW_CARCASS, EntityTypes.MOOSHROOM, ModItems.COW_CARCASS,
 				EntityTypes.PIG, ModItems.PIG_CARCASS, EntityTypes.SHEEP, ModItems.SHEEP_CARCASS,
-				EntityTypes.CHICKEN, ModItems.CHICKEN_CARCASS, EntityTypes.RABBIT, ModItems.RABBIT_CARCASS);
+				EntityTypes.CHICKEN, ModItems.CHICKEN_CARCASS, EntityTypes.RABBIT, ModItems.RABBIT_CARCASS,
+				ModEntities.DUCK, ModItems.DUCK_CARCASS);
 		animals.forEach((animal, carcass) -> {
 			kill(helper, helper.spawn(animal, BLOCK), ModItems.CLEAVER);
 			helper.assertValueEqual(dropped(helper, carcass), 1, "carcasses from " + animal);
-			for (Item usual : new Item[] {Items.BEEF, Items.LEATHER, Items.PORKCHOP, Items.MUTTON, Items.WOOL.white(), Items.CHICKEN, Items.FEATHER, Items.RABBIT, Items.RABBIT_HIDE}) {
+			for (Item usual : new Item[] {Items.BEEF, Items.LEATHER, Items.PORKCHOP, Items.MUTTON, Items.WOOL.white(), Items.CHICKEN, Items.FEATHER, Items.RABBIT, Items.RABBIT_HIDE, ModItems.RAW_DUCK}) {
 				helper.assertValueEqual(dropped(helper, usual), 0, usual + " from " + animal);
 			}
 			helper.killAllEntitiesOfClass(ItemEntity.class);
