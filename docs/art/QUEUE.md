@@ -14,14 +14,6 @@ Paths starting with `assets/` are inside `src/main/resources/`.
 
 ## To do
 
-- [x] **ART-102: Unbaked Shortcake**
-  - **Make:** Three sprites. *Strawberry Shortcake:* a round biscuit cut in half, with whipped cream and strawberries in the middle and one berry on top. *Unbaked Shortcake:* a pale round of dough with pieces of strawberry pressed into it. *Unbaked Focaccia:* a pale, flat square of dough with dimples, oil, and olives, the raw version of the one in ART-101.
-  - **Files:** `assets/pasture_pantry/textures/item/unbaked_shortcake.png`
-  - **Size:** 16×16 each, with a transparent background.
-  - **Reference:** Our own `assets/pasture_pantry/textures/item/unbaked_pizza.png` and `unbaked_cobbler.png`.
-  - **Done when:** Baked and unbaked can be told apart by color alone, and the shortcake looks like a treat.
-  - **Notes:** Pale dough versions keep the same inclusions. The finished biscuit has a thick cream layer and a capped berry.
-
 - [ ] **ART-118: Onions in 3D**
   - **Make:** Ripening onions whose bulbs become solid, as with the tomatoes from ART-095. Keep the green, tubular leaves flat, from your textures for ART-029, and add the bulbs as cubes that push up out of the soil under the leaves. *Stage 2:* the upright leaves with small, pale bulbs that only just show. *Stage 3:* the bent, yellowing leaves over four plump, golden-brown bulbs, 3 to 4 pixels wide, that stand halfway out of the soil. Give them a papery skin with a few darker stripes and a lighter tip. Paint out the flat bulbs, so that they aren't there twice.
   - **Files:** `assets/pasture_pantry/models/block/onions_3d_stage2.json`, `assets/pasture_pantry/models/block/onions_3d_stage3.json`, `assets/pasture_pantry/textures/block/onions_3d.png`. These are new files. Don't change the flat ones. Stages 0 and 1 stay as they are.
@@ -65,6 +57,24 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Size:** Two double-sided planes of 16×16 that cross on the diagonals, from Y 0 to 16. This is the shape of vanilla's `block/cross`, which the bottom half uses, so match its planes and its scale exactly. Shade the planes like vanilla's: `"ambientocclusion": false` in the model and `"shade_direction_override": "up"` on each plane, or they look darker than the bottom half. At most 6 cubes, which may be tilted. Leave out every face that can't be seen. The texture is 32×32 or 64×64.
   - **Reference:** Our own `assets/pasture_pantry/textures/block/rice_crop_stage2_top.png`, `rice_crop_stage3_top.png`, and `rice_crop_stage3_bottom.png`, which is right below it. `tomatoes_3d_stage3.json`, your model from ART-095, is the example for how much is solid and how much stays flat.
   - **Done when:** The stalks continue into the flat bottom half without a jump, the heads look heavy, and the gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-123: Chili Peppers in 3D**
+  - **Make:** The bush from ART-088 with solid peppers, as with the tomatoes from ART-095. Leaves, stems, and flowers stay flat. *Stage 2:* the bush with its white flowers and two or three small, thin, green peppers. *Stage 3:* five or six slim, shiny red peppers that hang point down at different heights and on all sides, about 2 pixels wide and 4 to 5 long, each with a tiny green cap in the texture. Some may be tilted a little. After picking, the plant goes back to stage 2, so the leaves of the two must match exactly. Paint out the flat peppers, so that they aren't there twice.
+  - **Files:** `assets/pasture_pantry/models/block/chili_peppers_3d_stage2.json`, `assets/pasture_pantry/models/block/chili_peppers_3d_stage3.json`, `assets/pasture_pantry/textures/block/chili_peppers_3d.png`. These are new files. Don't change the flat ones. The other stages stay as they are.
+  - **Source:** `art/blockbench/chili_peppers_3d.bbmodel`
+  - **Size:** The planes keep vanilla's crop shape, as in the flat stages: four upright planes of 16×16, at X 4 and 12 and at Z 4 and 12, from Y -1 to 15. The soil is at Y -1. Shade the planes like vanilla's: `"ambientocclusion": false` in the model and `"shade_direction_override": "up"` on each plane, or they look darker than the flat stages. At most 6 cubes, one for each pepper. Leave out every face that can't be seen. The texture is 32×32 or 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/textures/block/chili_peppers_stage2.png` and `chili_peppers_stage3.png`. `tomatoes_3d_stage3.json`, your model from ART-095, is the example for how much is solid and how much stays flat.
+  - **Done when:** The peppers look slim and pointed, not like red blocks, they can't be mistaken for tomatoes at ten blocks, and the gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-124: Strawberries in 3D**
+  - **Make:** The low plant from ART-089 with solid berries. The leaves stay flat. Only the ripe stage changes: *stage 3* has four to six plump red strawberries, about 3 pixels wide and 3 tall, that lie on the soil or hang just above it around the edge of the leaves. Each has a green cap on top and a few pale seeds in the texture. After picking, the plant goes back to the flat stage 2, so the leaves must match that one exactly. Paint out the flat berries.
+  - **Files:** `assets/pasture_pantry/models/block/strawberries_3d_stage3.json`, `assets/pasture_pantry/textures/block/strawberries_3d.png`. These are new files. Don't change the flat ones. The other stages stay as they are.
+  - **Source:** `art/blockbench/strawberries_3d.bbmodel`
+  - **Size:** The planes keep vanilla's crop shape, as in the flat stages: four upright planes of 16×16, at X 4 and 12 and at Z 4 and 12, from Y -1 to 15. The soil is at Y -1. Shade the planes like vanilla's: `"ambientocclusion": false` in the model and `"shade_direction_override": "up"` on each plane, or they look darker than the flat stages. At most 6 cubes, one for each berry. Leave out every face that can't be seen. The texture is 32×32 or 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/textures/block/strawberries_stage2.png` and `strawberries_stage3.png`. `tomatoes_3d_stage3.json`, your model from ART-095, is the example for how much is solid and how much stays flat.
+  - **Done when:** The berries peek out from under the leaves on every side, read as strawberries from standing height, and the gallery shows no red problems.
   - **Notes:**
 
 ## Paused
@@ -423,7 +433,7 @@ Opus moves tasks here, one line each, after checking them in the mod. Format: `-
 - **ART-099: From the crock** `assets/pasture_pantry/textures/item/sauerkraut.png`, `assets/pasture_pantry/textures/item/kimchi.png`, `assets/pasture_pantry/textures/item/soy_sauce.png`, `assets/pasture_pantry/textures/item/cured_olives.png`
 - **ART-100: Preserves** `assets/pasture_pantry/textures/item/strawberry_jam.png`, `assets/pasture_pantry/textures/item/grape_jelly.png`, `assets/pasture_pantry/textures/item/lemon_marmalade.png`
 - **ART-101: Dishes from the fields** `assets/pasture_pantry/textures/item/farmhouse_chili.png`, `assets/pasture_pantry/textures/item/lemon_shrimp_pasta.png`, `assets/pasture_pantry/textures/item/kimchi_fried_rice.png`, `assets/pasture_pantry/textures/item/teriyaki_duck.png`, `assets/pasture_pantry/textures/item/sausage_and_sauerkraut.png`, `assets/pasture_pantry/textures/item/olive_focaccia.png`, `assets/pasture_pantry/textures/item/jam_toast.png`, `assets/pasture_pantry/textures/item/fruit_salad.png`, `assets/pasture_pantry/textures/item/lemonade.png`
-- **ART-102: Strawberry Shortcake and Unbaked Focaccia** `assets/pasture_pantry/textures/item/strawberry_shortcake.png`, `assets/pasture_pantry/textures/item/unbaked_focaccia.png`
+- **ART-102: Strawberry Shortcake, and two things to bake** `assets/pasture_pantry/textures/item/unbaked_shortcake.png`, `assets/pasture_pantry/textures/item/strawberry_shortcake.png`, `assets/pasture_pantry/textures/item/unbaked_focaccia.png`
 - **ART-103: Farmhouse Chili, placed** `assets/pasture_pantry/models/block/farmhouse_chili.json`, `assets/pasture_pantry/textures/block/farmhouse_chili.png`
 - **ART-104: Lemon Shrimp Pasta, placed** `assets/pasture_pantry/models/block/lemon_shrimp_pasta.json`, `assets/pasture_pantry/textures/block/lemon_shrimp_pasta.png`
 - **ART-105: Kimchi Fried Rice, placed** `assets/pasture_pantry/models/block/kimchi_fried_rice.json`, `assets/pasture_pantry/textures/block/kimchi_fried_rice.png`

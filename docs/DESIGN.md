@@ -304,7 +304,7 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 
 #### 3D crops (planned)
 
-Tomatoes are done (ART-095) and in the game. Onions, garlic, cabbages, corn, and rice are queued as ART-118 to ART-122, and keep their flat art until then.
+Tomatoes are done (ART-095) and in the game. Onions, garlic, cabbages, corn, rice, chili peppers, and strawberries are queued as ART-118 to ART-124, and keep their flat art until then. Soybeans stay flat, because their pods are too small.
 
 - **Leaves and stems** stay on flat crossed planes, as they are now.
 - **The harvest** becomes solid as it ripens, in the third and fourth stages:
@@ -316,6 +316,8 @@ Tomatoes are done (ART-095) and in the game. Onions, garlic, cabbages, corn, and
 | Cabbage | A solid head that swells inside open leaves |
 | Corn | Chunky ears on the stalk |
 | Rice | Drooping, heavy heads of grain |
+| Chili pepper | Slim red peppers that hang point down |
+| Strawberry | Berries around the edge of the leaves, only when ripe |
 
 - **Sprouts**, the first two stages, stay flat.
 - **When they are accepted:** name the new models in the blockstates, and add each crop to the `crop_speed` scene to measure it. Rice only gets new top halves.
@@ -438,7 +440,7 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Unbaked Focaccia | ART-102 | done |
 | Olive Focaccia | ART-101 | done |
 | Jam Toast | ART-101 | done |
-| Unbaked Shortcake | ART-102 | in progress |
+| Unbaked Shortcake | ART-102 | done |
 | Strawberry Shortcake | ART-102, ART-106 | done |
 | Fruit Salad | ART-101 | done |
 | Lemonade | ART-101 | done |
