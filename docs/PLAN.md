@@ -72,7 +72,7 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 
 ### 6. The fields (waiting for sounds and 3D crops)
 
-- [ ] Crops whose harvest becomes 3D as it ripens. Tomatoes are done. The details are in the [design doc](DESIGN.md#3d-crops-planned).
+- [ ] Crops whose harvest becomes 3D as it ripens. Tomatoes are done, and the others are queued for Astra. The details are in the [design doc](DESIGN.md#3d-crops-planned).
 - [x] More crops: chili peppers, soybeans, grapes, strawberries.
 - [x] Olive and lemon trees, and grafting.
 - [x] Crop rotation, trellises, sprinklers, greenhouses, scarecrows.

@@ -304,7 +304,7 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 
 #### 3D crops (planned)
 
-Tomatoes are done (ART-095) and in the game. The other crops keep their flat art. Don't queue them until the user agrees.
+Tomatoes are done (ART-095) and in the game. Onions, garlic, cabbages, corn, and rice are queued as ART-118 to ART-122, and keep their flat art until then.
 
 - **Leaves and stems** stay on flat crossed planes, as they are now.
 - **The harvest** becomes solid as it ripens, in the third and fourth stages:
@@ -318,6 +318,7 @@ Tomatoes are done (ART-095) and in the game. The other crops keep their flat art
 | Rice | Drooping, heavy heads of grain |
 
 - **Sprouts**, the first two stages, stay flat.
+- **When they are accepted:** name the new models in the blockstates, and add each crop to the `crop_speed` scene to measure it. Rice only gets new top halves.
 - **Limits:** at most 6 cubes for each plant, counting both halves of corn and rice, and no faces that can't be seen.
 - **Tomatoes went first, as a test.** On December 31, 2026, a field of 64×64 ripe tomatoes ran at 44 and 30 frames a second, and the same field of vanilla carrots at 34 and 30. The computer was short on memory, so the numbers jump around, but there is no sign that 3D is slower. `make photos SCENE=crop_speed` measures it again.
 - **Code:** the blockstates name one model for each stage. Our own, such as `models/block/onions_stage3.json`, only put a texture on a vanilla shape. When Astra's model is accepted, the blockstate names that one instead, such as `tomatoes_3d_stage3`.

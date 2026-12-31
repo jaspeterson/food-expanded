@@ -22,6 +22,51 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** Baked and unbaked can be told apart by color alone, and the shortcake looks like a treat.
   - **Notes:** Pale dough versions keep the same inclusions. The finished biscuit has a thick cream layer and a capped berry.
 
+- [ ] **ART-118: Onions in 3D**
+  - **Make:** Ripening onions whose bulbs become solid, as with the tomatoes from ART-095. Keep the green, tubular leaves flat, from your textures for ART-029, and add the bulbs as cubes that push up out of the soil under the leaves. *Stage 2:* the upright leaves with small, pale bulbs that only just show. *Stage 3:* the bent, yellowing leaves over four plump, golden-brown bulbs, 3 to 4 pixels wide, that stand halfway out of the soil. Give them a papery skin with a few darker stripes and a lighter tip. Paint out the flat bulbs, so that they aren't there twice.
+  - **Files:** `assets/pasture_pantry/models/block/onions_3d_stage2.json`, `assets/pasture_pantry/models/block/onions_3d_stage3.json`, `assets/pasture_pantry/textures/block/onions_3d.png`. These are new files. Don't change the flat ones. Stages 0 and 1 stay as they are.
+  - **Source:** `art/blockbench/onions_3d.bbmodel`
+  - **Size:** The planes keep vanilla's crop shape, as in the flat stages: four upright planes of 16×16, at X 4 and 12 and at Z 4 and 12, from Y -1 to 15. The soil is at Y -1. Shade the planes like vanilla's: `"ambientocclusion": false` in the model and `"shade_direction_override": "up"` on each plane, or they look darker than the flat stages. At most 4 cubes, one for each bulb, placed where the planes cross so that the leaves grow out of them. Sink them into the soil by going a little below Y -1. Leave out every face that can't be seen, such as the bottoms. The texture is 32×32 or 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/textures/block/onions_stage2.png` and `onions_stage3.png`. `tomatoes_3d_stage3.json`, your model from ART-095, is the example for how much is solid and how much stays flat.
+  - **Done when:** The bulbs clearly sit in the soil and don't float on it, ripe onions can be told from stage 2 at ten blocks, and the gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-119: Garlic in 3D**
+  - **Make:** The same for garlic, from your textures for ART-031. *Stage 2:* the blue-green leaves with small, white bulbs that only just show. *Stage 3:* the leaves with dry, yellow tips over four white bulbs with a touch of purple, 3 pixels wide and narrower at the top. Hint at the cloves with darker lines in the texture. Paint out the flat bulbs.
+  - **Files:** `assets/pasture_pantry/models/block/garlic_crop_3d_stage2.json`, `assets/pasture_pantry/models/block/garlic_crop_3d_stage3.json`, `assets/pasture_pantry/textures/block/garlic_crop_3d.png`. These are new files. Don't change the flat ones. Stages 0 and 1 stay as they are.
+  - **Source:** `art/blockbench/garlic_crop_3d.bbmodel`
+  - **Size:** The planes keep vanilla's crop shape, as in the flat stages: four upright planes of 16×16, at X 4 and 12 and at Z 4 and 12, from Y -1 to 15. The soil is at Y -1. Shade the planes like vanilla's: `"ambientocclusion": false` in the model and `"shade_direction_override": "up"` on each plane, or they look darker than the flat stages. At most 4 cubes, one for each bulb, placed where the planes cross. Sink them into the soil by going a little below Y -1. Leave out every face that can't be seen, such as the bottoms. The texture is 32×32 or 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/textures/block/garlic_crop_stage2.png` and `garlic_crop_stage3.png`, and the onions from ART-118, which grow in the next row. `tomatoes_3d_stage3.json`, your model from ART-095, is the example for how much is solid and how much stays flat.
+  - **Done when:** It can't be mistaken for the onions from ART-118 at ten blocks, and the gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-120: Cabbages in 3D**
+  - **Make:** A cabbage with a solid head that swells inside open leaves, from your textures for ART-030. *Stage 2:* a small, tight head, about 5 pixels wide, deep inside upright leaves. *Stage 3:* a big, round head, about 8 pixels wide and 7 tall, that fills the plant. Outer leaves with pale veins stay on the flat planes and hug it from all four sides. Round the head by stacking or crossing two or three cubes, and give it the light green, veined leaves of the flat one. Paint out the flat head.
+  - **Files:** `assets/pasture_pantry/models/block/cabbages_3d_stage2.json`, `assets/pasture_pantry/models/block/cabbages_3d_stage3.json`, `assets/pasture_pantry/textures/block/cabbages_3d.png`. These are new files. Don't change the flat ones. Stages 0 and 1 stay as they are.
+  - **Source:** `art/blockbench/cabbages_3d.bbmodel`
+  - **Size:** The planes keep vanilla's crop shape, as in the flat stages: four upright planes of 16×16, at X 4 and 12 and at Z 4 and 12, from Y -1 to 15. The soil is at Y -1. Shade the planes like vanilla's: `"ambientocclusion": false` in the model and `"shade_direction_override": "up"` on each plane, or they look darker than the flat stages. At most 3 cubes for the head, which stands on the soil in the middle. It may reach through the planes a little, but no face of it may lie exactly in one, because that flickers. Leave out every face that can't be seen, such as the bottoms. The texture is 32×32 or 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/textures/block/cabbages_stage2.png`, `cabbages_stage3.png`, and `assets/pasture_pantry/textures/item/cabbage.png`. `tomatoes_3d_stage3.json`, your model from ART-095, is the example for how much is solid and how much stays flat.
+  - **Done when:** It reads as a round cabbage from above and from the side, not as a box, and the gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-121: Corn in 3D**
+  - **Make:** A stalk two blocks tall with chunky ears, from your textures for ART-032. Instead of vanilla's four planes, use two that cross in the middle, as with the tomatoes, so that there is one sturdy stalk that the ears can hang on. *Stage 2:* the green stalk and leaves with two slim ears that are still wrapped in green husks. *Stage 3:* the same with a brown tassel at the top and two or three fat ears, each 3 pixels wide and 5 to 6 tall, at different heights and sides. The husk is peeled back to show golden kernels, and a little brown silk sticks out at the tip. Paint out the flat ears.
+  - **Files:** `assets/pasture_pantry/models/block/corn_crop_3d_stage2_bottom.json`, `assets/pasture_pantry/models/block/corn_crop_3d_stage2_top.json`, `assets/pasture_pantry/models/block/corn_crop_3d_stage3_bottom.json`, `assets/pasture_pantry/models/block/corn_crop_3d_stage3_top.json`, `assets/pasture_pantry/textures/block/corn_crop_3d.png`. These are new files. Don't change the flat ones. Stages 0 and 1 stay as they are.
+  - **Source:** `art/blockbench/corn_crop_3d.bbmodel`
+  - **Size:** Each half has two double-sided planes of 16×16 that cross on the diagonals, from Y -1 to 15, and the top half continues the bottom one without a gap. Shade the planes like vanilla's: `"ambientocclusion": false` in the model and `"shade_direction_override": "up"` on each plane, or they look darker than the flat stages. At most 6 cubes for the two halves together, so 3 ears of 2 cubes each. Each ear stays inside its own half and touches the stalk. Leave out every face that can't be seen. The texture is 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/textures/block/corn_crop_stage3_bottom.png`, `corn_crop_stage3_top.png`, and `assets/pasture_pantry/textures/item/corn.png`. `tomatoes_3d_stage3.json`, your model from ART-095, is the example for how much is solid and how much stays flat.
+  - **Done when:** Nothing shifts where the halves meet, the ears look like corn from ten blocks away, a field of it is still easy to look into, and the gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-122: Rice in 3D**
+  - **Make:** Rice stands two blocks tall in shallow water, and only its top half changes. Keep the thin stalks flat, from your textures for ART-033, and make the grain solid. *Stage 2, top:* green stalks with two or three small, thin, green heads that still point up. *Stage 3, top:* golden stalks that bend under heavy heads of grain. Each head is a slim, drooping cluster, about 2 pixels wide and 4 to 5 long, at different heights and sides, with single grains drawn in the texture. Paint out the flat grain. The bottom halves stay as they are.
+  - **Files:** `assets/pasture_pantry/models/block/rice_crop_3d_stage2_top.json`, `assets/pasture_pantry/models/block/rice_crop_3d_stage3_top.json`, `assets/pasture_pantry/textures/block/rice_crop_3d.png`. These are new files. Don't change the flat ones. Stages 0 and 1 stay as they are.
+  - **Source:** `art/blockbench/rice_crop_3d.bbmodel`
+  - **Size:** Two double-sided planes of 16×16 that cross on the diagonals, from Y 0 to 16. This is the shape of vanilla's `block/cross`, which the bottom half uses, so match its planes and its scale exactly. Shade the planes like vanilla's: `"ambientocclusion": false` in the model and `"shade_direction_override": "up"` on each plane, or they look darker than the bottom half. At most 6 cubes, which may be tilted. Leave out every face that can't be seen. The texture is 32×32 or 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/textures/block/rice_crop_stage2_top.png`, `rice_crop_stage3_top.png`, and `rice_crop_stage3_bottom.png`, which is right below it. `tomatoes_3d_stage3.json`, your model from ART-095, is the example for how much is solid and how much stays flat.
+  - **Done when:** The stalks continue into the flat bottom half without a jump, the heads look heavy, and the gallery shows no red problems.
+  - **Notes:**
+
 ## Paused
 
 The user paused all sound work on December 30, 2026, until they are at their regular workstation. Astra skips these, whatever their mark says, and changes nothing about them. The marks stay as they were, and vanilla stand-ins or drafts are used until then. New sound tasks go here too. Opus moves them back to **To do** when the user says so.
