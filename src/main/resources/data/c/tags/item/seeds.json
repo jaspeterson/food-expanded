@@ -3,6 +3,9 @@
     "#c:seeds/tomato",
     "#c:seeds/cabbage",
     "#c:seeds/corn",
-    "#c:seeds/rice"
+    "#c:seeds/rice",
+    "#c:seeds/chili_pepper",
+    "#c:seeds/strawberry",
+    "#c:seeds/grape"
   ]
 }

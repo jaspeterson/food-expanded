@@ -5,6 +5,9 @@
     "pasture_pantry:cabbages",
     "pasture_pantry:garlic_crop",
     "pasture_pantry:corn_crop",
-    "pasture_pantry:rice_crop"
+    "pasture_pantry:rice_crop",
+    "pasture_pantry:chili_peppers",
+    "pasture_pantry:strawberries",
+    "pasture_pantry:soybean_crop"
   ]
 }

@@ -41,6 +41,11 @@ Opus decided these alone on the night of December 30, 2026, while the user was a
 | Trough limit | Animals stop having young once ten of their kind are within eight blocks of the trough. |
 | Nests | Birds lay in them, but eggs don't hatch there. Chicks still come from feeding. |
 | Brushing | Once a day for each animal. It halves the time until it is grown, can have young again, or lays an egg. |
+| Trees | Olive and lemon trees use vanilla's acacia and oak logs. Only their leaves and saplings are new. |
+| Grafting | The only way to farm fruit trees, because their leaves don't drop saplings. Shears take a cutting from leaves in bloom, and it can be grafted onto any sapling. |
+| Olives | Too bitter to eat fresh, as in real life. Three make three bottles of cooking oil, the same amount as two sunflowers. |
+| Trellis | Only for grapes for now. The vine doesn't need its roots once it has spread. |
+| 3D crops | Only the tomato test is queued for Astra, as the first step below asks for. |
 
 ## Open
 
@@ -168,6 +173,16 @@ Shrimp only come out of the trap. They aren't animals in the world.
 
 **Grooming brush.** Works once a day on every animal that lives on a farm, but not on wild deer or crabs. It heals the animal, and halves the time until it is grown up, can have young again, or lays its next egg.
 
+## How the fields work
+
+**Fruit trees.** Olive trees stand alone in savannas and plains, and lemon trees in jungles, flower forests, and meadows.
+
+- About a quarter of the leaves bear fruit, always in the same places. They bloom, set unripe fruit, and ripen, which takes about 20 minutes. Picking is done with a click, and gives one or two. Then it starts over.
+- Leaves in bloom give a cutting when clicked with shears, which costs that fruit.
+- A cutting used on any sapling turns it into that kind of fruit tree. A sapling that is broken before it has grown can be planted again.
+
+**Trellis.** A thin wall of lattice that can be built as long and high as you like. Grape seeds are planted on one that stands on soil. Once it has leaves, the vine spreads to bare trellises beside and above it. Ripe grapes are picked with a click, one to three at a time, and the vine stays. Bone meal helps.
+
 ## Content
 
 Every piece of content gets a row here before any code or art is started.
@@ -226,10 +241,20 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Garlic | Garlic | Farmland | Forests | | ART-031 | done |
 | Corn | Kernels | Farmland | Plains, savannas | Two blocks tall | ART-032 | done |
 | Rice | Rice | Dirt or mud under one block of still water | Swamps, rivers | Two blocks tall, needs no farmland | ART-033 | done |
+| Chili Pepper | Seeds | Farmland | Savannas, jungles, wooded badlands | Picked by hand, and the plant keeps growing | ART-088 | in progress |
+| Strawberry | Seeds | Farmland | Forests, meadows | Picked by hand, and the plant keeps growing | ART-089 | in progress |
+| Soybeans | Soybeans | Farmland | Plains, savannas | | ART-090 | in progress |
+| Grapes | Seeds | A trellis on soil | Birch and flower forests, plains | Climbs, and is picked by hand | ART-091, ART-092 | in progress |
+| Olives | A cutting on any sapling | Soil | Savannas, plains | A tree | ART-093 | in progress |
+| Lemon | A cutting on any sapling | Soil | Jungles, flower forests, meadows | A tree | ART-094 | in progress |
+
+| Item | Made from | Use | Art | Status |
+| --- | --- | --- | --- | --- |
+| Trellis (×4) | 6 sticks and 3 string | Growing grapes | ART-092, SND-015 | in progress |
 
 #### 3D crops (planned)
 
-Decided, but not started. The flat crop art is finished and stays in use until then. Don't queue any of this for Astra until the user says to begin.
+The tomato test is queued as ART-095. The flat crop art is finished and stays in use until then. Don't queue the other crops until the test is done and the user agrees.
 
 - **Leaves and stems** stay on flat crossed planes, as they are now.
 - **The harvest** becomes solid as it ripens, in the third and fourth stages:

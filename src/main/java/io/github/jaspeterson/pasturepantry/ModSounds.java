@@ -47,6 +47,9 @@ public final class ModSounds {
 	public static final SoundEvent BUTCHER_CHOP = register("butchers_block.chop");
 	public static final SoundEvent DRYING_DONE = register("drying_rack.done");
 	public static final SoundEvent CROP_PICK = register("crop.pick");
+	public static final SoundEvent TRELLIS_PLANT = register("trellis.plant");
+	public static final SoundEvent TREE_CUT = register("tree.cut");
+	public static final SoundEvent TREE_GRAFT = register("tree.graft");
 
 	public static final SoundEvent DUCK_AMBIENT = register("duck.ambient");
 	public static final SoundEvent DUCK_HURT = register("duck.hurt");

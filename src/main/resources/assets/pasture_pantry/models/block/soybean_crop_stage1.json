@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "pasture_pantry:block/soybean_crop_stage1"
+  }
+}

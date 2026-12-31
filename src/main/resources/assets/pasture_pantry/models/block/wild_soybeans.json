@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "pasture_pantry:block/wild_soybeans"
+  }
+}

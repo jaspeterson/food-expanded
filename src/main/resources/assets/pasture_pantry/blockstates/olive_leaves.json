@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "fruit=0": {
+      "model": "pasture_pantry:block/placeholder/olive_leaves0"
+    },
+    "fruit=1": {
+      "model": "pasture_pantry:block/placeholder/olive_leaves1"
+    },
+    "fruit=2": {
+      "model": "pasture_pantry:block/placeholder/olive_leaves2"
+    },
+    "fruit=3": {
+      "model": "pasture_pantry:block/placeholder/olive_leaves3"
+    }
+  }
+}

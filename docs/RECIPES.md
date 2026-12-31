@@ -126,7 +126,7 @@ These are put together at a crafting table, then cooked into the food they are n
 | Flour | Millstone, 4 turns | Wheat | not eaten | |
 | Wheat Dough | Counter, 4 kneads by hand | 2 flour | not eaten | |
 | Raw Pasta (×2) | Counter, 3 cuts with a knife | Wheat dough | not eaten | |
-| Cooking Oil (×3) | Stockpot, served in a glass bottle | 2 sunflowers | not eaten | |
+| Cooking Oil (×3) | Stockpot, served in a glass bottle | 2 sunflowers, or 3 olives | not eaten | |
 | Lard (×3) | Stockpot | 2 animal fat | not eaten | |
 | Pumpkin Slice (×4) | Counter, 4 cuts with a knife | Pumpkin | 2 | 0.3 |
 | Corn Kernels (×2) | Counter, 2 cuts with a knife | Corn | not eaten | |
@@ -141,8 +141,14 @@ Eaten raw, or used in the recipes above.
 | Tomato | 2 | 0.3 |
 | Onion | 2 | 0.3 |
 | Corn | 2 | 0.3 |
+| Strawberry | 2 | 0.3 |
+| Grapes | 2 | 0.3 |
 | Garlic | 1 | 0.3 |
+| Chili Pepper | 1 | 0.3 |
+| Lemon | 1 | 0.3 |
 | Rice | not eaten | |
+| Soybeans | not eaten | |
+| Olives | not eaten | |
 
 ## Vanilla foods with new recipes
 

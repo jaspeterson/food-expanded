@@ -5,6 +5,12 @@
     "#c:crops/cabbage",
     "#c:crops/garlic",
     "#c:crops/corn",
-    "#c:crops/rice"
+    "#c:crops/rice",
+    "#c:crops/chili_pepper",
+    "#c:crops/strawberry",
+    "#c:crops/soybean",
+    "#c:crops/grape",
+    "#c:crops/lemon",
+    "#c:crops/olive"
   ]
 }

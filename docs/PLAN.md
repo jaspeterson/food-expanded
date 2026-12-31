@@ -67,13 +67,15 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] Crabs and shrimp, caught in traps. Crabs also walk along beaches.
 - [x] Troughs, nest boxes, and a grooming brush to care for animals.
 
-### 6. The fields
+### 6. The fields (in progress)
 
 - [ ] Crops whose harvest becomes 3D as it ripens. The details are in the [design doc](DESIGN.md#3d-crops-planned).
-- [ ] More crops: chili peppers, soybeans, grapes, strawberries.
-- [ ] Olive and lemon trees, and grafting.
-- [ ] Crop rotation, trellises, sprinklers, greenhouses, scarecrows.
+- [x] More crops: chili peppers, soybeans, grapes, strawberries.
+- [x] Olive and lemon trees, and grafting.
+- [x] Trellises.
+- [ ] Crop rotation, sprinklers, greenhouses, scarecrows.
 - [ ] Fermenting crock and preserves.
+- [ ] Art and sounds for all of it. (sounds paused)
 
 ### 7. The feast
 

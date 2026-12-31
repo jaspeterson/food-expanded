@@ -2,6 +2,9 @@
   "values": [
     "pasture_pantry:tomato_seeds",
     "pasture_pantry:cabbage_seeds",
-    "pasture_pantry:corn_kernels"
+    "pasture_pantry:corn_kernels",
+    "pasture_pantry:chili_pepper_seeds",
+    "pasture_pantry:strawberry_seeds",
+    "pasture_pantry:grape_seeds"
   ]
 }

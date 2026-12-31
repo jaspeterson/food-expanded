@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.function.Function;
 
 import io.github.jaspeterson.pasturepantry.care.GroomingBrushItem;
+import io.github.jaspeterson.pasturepantry.farming.CuttingItem;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -47,6 +48,19 @@ public final class ModItems {
 	public static final Item CORN = register("corn", Item::new, produce(2, 0.3F));
 	public static final Item CORN_KERNELS = registerSeed("corn_kernels", ModBlocks.CORN, seed());
 	public static final Item RICE = registerSeed("rice", ModBlocks.RICE, seed());
+	public static final Item CHILI_PEPPER = register("chili_pepper", Item::new, produce(1, 0.3F));
+	public static final Item CHILI_PEPPER_SEEDS = registerSeed("chili_pepper_seeds", ModBlocks.CHILI_PEPPERS, seed());
+	public static final Item STRAWBERRY = register("strawberry", Item::new, produce(2, 0.3F));
+	public static final Item STRAWBERRY_SEEDS = registerSeed("strawberry_seeds", ModBlocks.STRAWBERRIES, seed());
+	public static final Item SOYBEANS = registerSeed("soybeans", ModBlocks.SOYBEANS, seed());
+	public static final Item GRAPES = register("grapes", Item::new, produce(2, 0.3F));
+	/** Planted at the foot of a trellis. */
+	public static final Item GRAPE_SEEDS = register("grape_seeds", Item::new, seed());
+	/** Too bitter to eat until they are cured. */
+	public static final Item OLIVES = register("olives", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+	public static final Item LEMON = register("lemon", Item::new, produce(1, 0.3F));
+	public static final Item OLIVE_CUTTING = register("olive_cutting", properties -> new CuttingItem(ModBlocks.OLIVE_SAPLING, properties), seed());
+	public static final Item LEMON_CUTTING = register("lemon_cutting", properties -> new CuttingItem(ModBlocks.LEMON_SAPLING, properties), seed());
 
 	// Prepared by hand
 	public static final Item FLOUR = register("flour", Item::new, new Item.Properties());

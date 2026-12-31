@@ -143,6 +143,72 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** Anyone would say it is for a horse, not for paint.
   - **Notes:**
 
+- [ ] **ART-088: Chili Peppers**
+  - **Make:** A low, bushy plant with narrow, dark green leaves that is picked by hand and keeps growing. Seven sprites. *Stage 0:* two small sprouts. *Stage 1:* a leafy little bush. *Stage 2:* the full bush with a few white flowers and small green peppers. *Stage 3:* the same bush with many slim, shiny red peppers that point down. After picking it goes back to stage 2, so the leaves of those two must match exactly. *Wild:* a looser, scruffier plant with two or three red peppers. *Chili Pepper:* one curved red pepper with a green stem and a small highlight. *Seeds:* a few flat, pale yellow seeds.
+  - **Files:** `assets/pasture_pantry/textures/block/chili_peppers_stage0.png`, `assets/pasture_pantry/textures/block/chili_peppers_stage1.png`, `assets/pasture_pantry/textures/block/chili_peppers_stage2.png`, `assets/pasture_pantry/textures/block/chili_peppers_stage3.png`, `assets/pasture_pantry/textures/block/wild_chili_peppers.png`, `assets/pasture_pantry/textures/item/chili_pepper.png`, `assets/pasture_pantry/textures/item/chili_pepper_seeds.png`
+  - **Size:** 16×16 each, with a transparent background. The crop textures are drawn on vanilla's crop shape, four upright planes, so they must look right when repeated side by side. The wild plant is drawn on two crossed planes.
+  - **Reference:** `textures/block/carrots_stage0.png` to `carrots_stage3.png` for how vanilla draws crops, and our own `assets/pasture_pantry/textures/block/tomatoes_stage3.png` for our style.
+  - **Done when:** A ripe field is clearly red from ten blocks away, and can't be mistaken for tomatoes or sweet berries. The pepper can't be mistaken for a carrot.
+  - **Notes:**
+
+- [ ] **ART-089: Strawberries**
+  - **Make:** A plant that stays low to the ground, with round leaves in threes, and is picked by hand. Seven sprites. *Stage 0:* one or two tiny leaves. *Stage 1:* a small mound of leaves. *Stage 2:* the full mound with white flowers that have yellow middles, and a few pale green berries. *Stage 3:* the same mound with plump red berries that hang over the edge. After picking it goes back to stage 2, so the leaves must match exactly. Keep all stages in the lower 9 pixels. *Wild:* a smaller, looser plant with a few little berries. *Strawberry:* one big heart-shaped berry with seeds and a green cap. *Seeds:* a few tiny tan seeds.
+  - **Files:** `assets/pasture_pantry/textures/block/strawberries_stage0.png`, `assets/pasture_pantry/textures/block/strawberries_stage1.png`, `assets/pasture_pantry/textures/block/strawberries_stage2.png`, `assets/pasture_pantry/textures/block/strawberries_stage3.png`, `assets/pasture_pantry/textures/block/wild_strawberries.png`, `assets/pasture_pantry/textures/item/strawberry.png`, `assets/pasture_pantry/textures/item/strawberry_seeds.png`
+  - **Size:** 16×16 each, with a transparent background. The crop textures are drawn on vanilla's crop shape, four upright planes, so they must look right when repeated side by side. The wild plant is drawn on two crossed planes.
+  - **Reference:** `textures/block/carrots_stage0.png` to `carrots_stage3.png` for how vanilla draws crops, and our own `assets/pasture_pantry/textures/block/tomatoes_stage3.png` for our style. `textures/item/sweet_berries.png` shows what the berry must not look like.
+  - **Done when:** It reads as strawberries at a glance, both in the field and in the inventory, and not as sweet berries.
+  - **Notes:**
+
+- [ ] **ART-090: Soybeans**
+  - **Make:** A knee-high plant with soft, oval leaves in threes. It is broken to harvest it. Six sprites. *Stage 0:* two sprouts. *Stage 1:* a small leafy plant. *Stage 2:* a full, green plant with a few fuzzy green pods. *Stage 3:* the leaves have turned golden yellow, and the plant is full of plump, tan pods. *Wild:* a thinner plant, half green and half yellow, with a few pods. *Soybeans:* a small handful of round, cream-colored beans, with one open pod. They are also what you plant.
+  - **Files:** `assets/pasture_pantry/textures/block/soybean_crop_stage0.png`, `assets/pasture_pantry/textures/block/soybean_crop_stage1.png`, `assets/pasture_pantry/textures/block/soybean_crop_stage2.png`, `assets/pasture_pantry/textures/block/soybean_crop_stage3.png`, `assets/pasture_pantry/textures/block/wild_soybeans.png`, `assets/pasture_pantry/textures/item/soybeans.png`
+  - **Size:** 16×16 each, with a transparent background. The crop textures are drawn on vanilla's crop shape, four upright planes, so they must look right when repeated side by side. The wild plant is drawn on two crossed planes.
+  - **Reference:** `textures/block/carrots_stage0.png` to `carrots_stage3.png` for how vanilla draws crops, and our own `assets/pasture_pantry/textures/block/tomatoes_stage3.png` for our style.
+  - **Done when:** You can tell a ripe plant from an unripe one by color alone, and a ripe field can't be mistaken for wheat.
+  - **Notes:**
+
+- [ ] **ART-091: Grapes**
+  - **Make:** Three sprites. *Wild Grapes:* a small, tangled vine that sprawls over the ground, with a bunch or two of purple grapes. It is drawn on two crossed planes. *Grapes:* one full bunch of round purple grapes with a short stem and one leaf. *Grape Seeds:* a few small, brown, teardrop-shaped seeds.
+  - **Files:** `assets/pasture_pantry/textures/block/wild_grapes.png`, `assets/pasture_pantry/textures/item/grapes.png`, `assets/pasture_pantry/textures/item/grape_seeds.png`
+  - **Size:** 16×16 each, with a transparent background.
+  - **Reference:** `textures/item/glow_berries.png` and `textures/item/sweet_berries.png` for how vanilla draws small fruit.
+  - **Done when:** The bunch reads as grapes at inventory size, and can't be mistaken for chorus fruit.
+  - **Notes:**
+
+- [ ] **ART-092: Trellis**
+  - **Make:** A light wooden lattice that a grapevine climbs, as in a small vineyard: two or three thin upright poles and a few crossbars tied with string. It comes as five models that share one texture. *0:* bare. *1:* a young vine winds up the lowest third. *2:* leaves cover most of it. *3:* the same, with small, pale green bunches. *4:* the same, with full purple bunches of the grapes in ART-091. The bunches hang on both sides. After picking it goes back to 2, so the leaves in 2, 3, and 4 must be the same. Players put many together, both next to and on top of each other, so the lattice and the leaves have to continue across the edges without a visible seam.
+  - **Files:** `assets/pasture_pantry/models/block/trellis0.json`, `assets/pasture_pantry/models/block/trellis1.json`, `assets/pasture_pantry/models/block/trellis2.json`, `assets/pasture_pantry/models/block/trellis3.json`, `assets/pasture_pantry/models/block/trellis4.json`, `assets/pasture_pantry/textures/block/trellis.png`
+  - **Source:** `art/blockbench/trellis.bbmodel`
+  - **Size:** 16×16 pixels wide and tall, and at most 8 deep: Z 4 to 12. It runs along X. The texture is 64×64. At most 40 cubes in the fullest model, because vineyards can be big.
+  - **Reference:** `assets/pasture_pantry/models/block/placeholder/trellis4.json` shows the space. `textures/block/ladder.png` for thin wood, and `textures/block/vine.png` for leaves.
+  - **Done when:** A wall of 3×3 trellises looks like one vine, all five can be told apart from ten blocks away, and you can still see through the bare one.
+  - **Notes:**
+
+- [ ] **ART-093: Olive Tree**
+  - **Make:** Leaves, a sapling, and two items. The trunk uses vanilla's logs. *Leaves:* small, narrow, silvery gray-green leaves. Four textures for whole blocks of leaves, which are the same except for what grows on them: *plain*, *in bloom*, *with unripe fruit*, and *with ripe fruit*. In bloom it has tiny cream flowers. Unripe olives are pale green, and ripe ones are deep green with a few that turn purple. The leaves themselves must not change between the four, because one block goes through all of them. Leaves have see-through gaps, as in vanilla, and are drawn in their final color, because the game doesn't tint them. *Sapling:* a small, slightly crooked tree with silvery leaves. *Olives:* three plump green olives on a short stem with two narrow leaves. *Cutting:* a short twig with narrow, silvery leaves and one cream flower. The lower end is cut at an angle.
+  - **Files:** `assets/pasture_pantry/textures/block/olive_leaves.png`, `assets/pasture_pantry/textures/block/olive_leaves_bloom.png`, `assets/pasture_pantry/textures/block/olive_leaves_unripe.png`, `assets/pasture_pantry/textures/block/olive_leaves_ripe.png`, `assets/pasture_pantry/textures/block/olive_sapling.png`, `assets/pasture_pantry/textures/item/olive_sapling.png`, `assets/pasture_pantry/textures/item/olives.png`, `assets/pasture_pantry/textures/item/olive_cutting.png`
+  - **Size:** 16×16 each. The leaves must repeat without a visible seam. `textures/item/olive_sapling.png` can be the same picture as the block's.
+  - **Reference:** `textures/block/cherry_leaves.png` and `textures/block/flowering_azalea_leaves.png` for leaves in their final color, and `textures/block/oak_sapling.png`.
+  - **Done when:** A tree with ripe fruit stands out from the oaks and acacias around it, the four stages can be told apart from ten blocks away, and the cutting looks like a twig and not like a sapling.
+  - **Notes:**
+
+- [ ] **ART-094: Lemon Tree**
+  - **Make:** Leaves, a sapling, and two items. The trunk uses vanilla's logs. *Leaves:* broad, glossy, fresh green leaves. Four textures for whole blocks of leaves, which are the same except for what grows on them: *plain*, *in bloom*, *with unripe fruit*, and *with ripe fruit*. In bloom it has white, star-shaped flowers. Unripe lemons are small and lime green, and ripe ones are big and bright yellow. The leaves themselves must not change between the four, because one block goes through all of them. Leaves have see-through gaps, as in vanilla, and are drawn in their final color, because the game doesn't tint them. *Sapling:* a small, round tree with glossy leaves. *Lemon:* one bright yellow lemon with a pointed end, a highlight, and a small leaf. *Cutting:* a short twig with glossy green leaves and one white flower. The lower end is cut at an angle.
+  - **Files:** `assets/pasture_pantry/textures/block/lemon_leaves.png`, `assets/pasture_pantry/textures/block/lemon_leaves_bloom.png`, `assets/pasture_pantry/textures/block/lemon_leaves_unripe.png`, `assets/pasture_pantry/textures/block/lemon_leaves_ripe.png`, `assets/pasture_pantry/textures/block/lemon_sapling.png`, `assets/pasture_pantry/textures/item/lemon_sapling.png`, `assets/pasture_pantry/textures/item/lemon.png`, `assets/pasture_pantry/textures/item/lemon_cutting.png`
+  - **Size:** 16×16 each. The leaves must repeat without a visible seam. `textures/item/lemon_sapling.png` can be the same picture as the block's.
+  - **Reference:** `textures/block/cherry_leaves.png` and `textures/block/flowering_azalea_leaves.png` for leaves in their final color, and `textures/block/oak_sapling.png`.
+  - **Done when:** A tree with ripe fruit stands out from the oaks and acacias around it, the four stages can be told apart from ten blocks away, and the cutting looks like a twig and not like a sapling.
+  - **Notes:**
+
+- [ ] **ART-095: Ripe tomatoes in 3D, a test**
+  - **Make:** The first crop with a harvest that becomes solid as it ripens. This is a test with tomatoes only: we compare the frame rate of a big field before any other crop is drawn. Keep the flat crossed planes with the leaves and stake from your textures for ART-028, and add round tomatoes as small cubes. *Stage 2:* two small, green tomatoes. *Stage 3:* four red tomatoes, each 3 to 4 pixels wide, hanging at different heights and sides, with a tiny green cap in the texture. Paint out the flat tomatoes on the planes, so that they aren't there twice. Stages 0 and 1 stay as they are.
+  - **Files:** `assets/pasture_pantry/models/block/tomatoes_3d_stage2.json`, `assets/pasture_pantry/models/block/tomatoes_3d_stage3.json`, `assets/pasture_pantry/textures/block/tomatoes_3d.png`. These are new files. Don't change the ones from ART-028, which stay in use until the test is done.
+  - **Source:** `art/blockbench/tomatoes_3d.bbmodel`
+  - **Size:** The planes keep the size of vanilla's crop shape. At most 6 cubes for each model, and leave out every face that can't be seen. The texture is 32×32 or 64×64.
+  - **Reference:** `assets/pasture_pantry/textures/block/tomatoes_stage2.png` and `tomatoes_stage3.png`.
+  - **Done when:** The plant looks like the flat one from ten blocks away, and clearly better up close. The gallery shows no red problems.
+  - **Notes:**
+
 ## Paused
 
 The user paused all sound work on December 30, 2026, until they are at their regular workstation. Astra skips these, whatever their mark says, and changes nothing about them. The marks stay as they were, and vanilla stand-ins or drafts are used until then. New sound tasks go here too. Opus moves them back to **To do** when the user says so.
@@ -352,6 +418,18 @@ The user paused all sound work on December 30, 2026, until they are at their reg
   - **Source:** `art/sounds/care.py`
   - **Reference:** `sounds/mob/sheep/` and `sounds/item/`.
   - **Done when:** They fit under the voices of the animals without covering them.
+  - **Notes:**
+
+- [ ] **SND-015: Vines and fruit trees**
+  - **Make:** Light, leafy garden sounds. They sit next to `crop.pick`, which is also used for picking grapes, olives, and lemons.
+  - **Events:**
+    - `trellis.plant`: a seed is pressed into soil at the foot of a wooden trellis. Under 0.6 seconds. Make two.
+    - `tree.cut`: garden shears snip a thin green twig, with a small rustle. Under 0.5 seconds. Make two.
+    - `tree.graft`: a twig is pushed into a slit in a sapling and tied tight. Under 0.8 seconds. Make two.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/trellis/` and `assets/pasture_pantry/sounds/tree/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/orchard.py`
+  - **Reference:** `sounds/item/` and `sounds/block/`.
+  - **Done when:** Cutting and grafting can be told apart with eyes closed, and both sound like something small and green.
   - **Notes:**
 
 ## Accepted

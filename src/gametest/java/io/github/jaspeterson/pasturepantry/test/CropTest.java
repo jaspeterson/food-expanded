@@ -35,7 +35,9 @@ public class CropTest {
 	public void cropsArePlantedGrownAndHarvested(GameTestHelper helper) {
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		Map<Item, Item> crops = Map.of(ModItems.TOMATO_SEEDS, ModItems.TOMATO, ModItems.ONION, ModItems.ONION,
-				ModItems.CABBAGE_SEEDS, ModItems.CABBAGE, ModItems.GARLIC, ModItems.GARLIC, ModItems.CORN_KERNELS, ModItems.CORN);
+				ModItems.CABBAGE_SEEDS, ModItems.CABBAGE, ModItems.GARLIC, ModItems.GARLIC, ModItems.CORN_KERNELS, ModItems.CORN,
+				ModItems.CHILI_PEPPER_SEEDS, ModItems.CHILI_PEPPER, ModItems.STRAWBERRY_SEEDS, ModItems.STRAWBERRY,
+				ModItems.SOYBEANS, ModItems.SOYBEANS);
 		crops.forEach((seed, crop) -> {
 			helper.setBlock(SOIL, Blocks.FARMLAND);
 			Hands.hold(player, seed, 1);
@@ -106,10 +108,12 @@ public class CropTest {
 	@GameTest
 	public void wildCropsGenerate(GameTestHelper helper) {
 		Map<String, ResourceKey<Biome>> homes = Map.of("tomato", Biomes.SAVANNA, "onion", Biomes.PLAINS,
-				"cabbage", Biomes.TAIGA, "garlic", Biomes.FOREST, "corn", Biomes.SUNFLOWER_PLAINS, "rice", Biomes.SWAMP);
+				"cabbage", Biomes.TAIGA, "garlic", Biomes.FOREST, "corn", Biomes.SUNFLOWER_PLAINS, "rice", Biomes.SWAMP,
+				"chili_pepper", Biomes.JUNGLE, "strawberry", Biomes.FOREST, "soybean", Biomes.PLAINS, "grape", Biomes.BIRCH_FOREST);
 		Map<String, Block> blocks = Map.of("tomato", ModBlocks.WILD_TOMATOES, "onion", ModBlocks.WILD_ONIONS,
 				"cabbage", ModBlocks.WILD_CABBAGES, "garlic", ModBlocks.WILD_GARLIC, "corn", ModBlocks.WILD_CORN,
-				"rice", ModBlocks.RICE);
+				"rice", ModBlocks.RICE, "chili_pepper", ModBlocks.WILD_CHILI_PEPPERS, "strawberry", ModBlocks.WILD_STRAWBERRIES,
+				"soybean", ModBlocks.WILD_SOYBEANS, "grape", ModBlocks.WILD_GRAPES);
 		var level = helper.getLevel();
 		var features = level.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE);
 		var biomes = level.registryAccess().lookupOrThrow(Registries.BIOME);

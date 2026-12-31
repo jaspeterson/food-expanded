@@ -1505,5 +1505,38 @@
         "pitch": 1.1
       }
     ]
+  },
+  "trellis.plant": {
+    "subtitle": "subtitles.pasture_pantry.trellis.plant",
+    "sounds": [
+      {
+        "name": "minecraft:item.crop.plant",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "tree.cut": {
+    "subtitle": "subtitles.pasture_pantry.tree.cut",
+    "sounds": [
+      {
+        "name": "minecraft:entity.sheep.shear",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "tree.graft": {
+    "subtitle": "subtitles.pasture_pantry.tree.graft",
+    "sounds": [
+      {
+        "name": "minecraft:block.sweet_berry_bush.place",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.9
+      }
+    ]
   }
 }

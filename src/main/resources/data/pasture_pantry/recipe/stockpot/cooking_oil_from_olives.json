@@ -1,0 +1,13 @@
+{
+  "type": "pasture_pantry:stockpot",
+  "ingredients": [
+    "#c:crops/olive",
+    "#c:crops/olive",
+    "#c:crops/olive"
+  ],
+  "container": "minecraft:glass_bottle",
+  "result": {
+    "count": 3,
+    "id": "pasture_pantry:cooking_oil"
+  }
+}

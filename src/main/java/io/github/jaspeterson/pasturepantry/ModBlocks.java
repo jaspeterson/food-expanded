@@ -9,10 +9,13 @@ import io.github.jaspeterson.pasturepantry.care.NestBoxBlock;
 import io.github.jaspeterson.pasturepantry.care.NestBoxBlockEntity;
 import io.github.jaspeterson.pasturepantry.care.TroughBlock;
 import io.github.jaspeterson.pasturepantry.care.TroughBlockEntity;
+import io.github.jaspeterson.pasturepantry.farming.FruitLeavesBlock;
+import io.github.jaspeterson.pasturepantry.farming.FruitSaplingBlock;
 import io.github.jaspeterson.pasturepantry.farming.PantryCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.PickableCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.RiceBlock;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
+import io.github.jaspeterson.pasturepantry.farming.TrellisBlock;
 import io.github.jaspeterson.pasturepantry.farming.WildCropBlock;
 import io.github.jaspeterson.pasturepantry.fishing.CrabTrapBlock;
 import io.github.jaspeterson.pasturepantry.fishing.CrabTrapBlockEntity;
@@ -139,11 +142,35 @@ public final class ModBlocks {
 	public static final Block RICE = registerWithoutItem("rice_crop", properties -> new RiceBlock(
 			crop(properties), () -> ModItems.RICE));
 
+	public static final Block CHILI_PEPPERS = registerWithoutItem("chili_peppers", properties -> new PickableCropBlock(
+			crop(properties), () -> ModItems.CHILI_PEPPER_SEEDS, () -> ModItems.CHILI_PEPPER));
+	public static final Block STRAWBERRIES = registerWithoutItem("strawberries", properties -> new PickableCropBlock(
+			crop(properties), () -> ModItems.STRAWBERRY_SEEDS, () -> ModItems.STRAWBERRY));
+	public static final Block SOYBEANS = registerWithoutItem("soybean_crop", properties -> new PantryCropBlock(
+			crop(properties), () -> ModItems.SOYBEANS));
+
 	public static final Block WILD_TOMATOES = register("wild_tomatoes", ModBlocks::wildCrop);
 	public static final Block WILD_ONIONS = register("wild_onions", ModBlocks::wildCrop);
 	public static final Block WILD_CABBAGES = register("wild_cabbages", ModBlocks::wildCrop);
 	public static final Block WILD_GARLIC = register("wild_garlic", ModBlocks::wildCrop);
 	public static final Block WILD_CORN = register("wild_corn", ModBlocks::wildCrop);
+	public static final Block WILD_CHILI_PEPPERS = register("wild_chili_peppers", ModBlocks::wildCrop);
+	public static final Block WILD_STRAWBERRIES = register("wild_strawberries", ModBlocks::wildCrop);
+	public static final Block WILD_SOYBEANS = register("wild_soybeans", ModBlocks::wildCrop);
+
+	public static final Block WILD_GRAPES = register("wild_grapes", ModBlocks::wildCrop);
+
+	/** What grapes climb. */
+	public static final TrellisBlock TRELLIS = register("trellis", properties -> new TrellisBlock(
+			properties.strength(1).noOcclusion().randomTicks().sound(BlockSoundSets.LADDER), () -> ModItems.GRAPE_SEEDS, () -> ModItems.GRAPES));
+
+	// Fruit trees. Their trunks are vanilla's logs.
+	public static final Block OLIVE_LEAVES = register("olive_leaves", properties -> new FruitLeavesBlock(
+			leaves(properties), () -> ModItems.OLIVES, () -> ModItems.OLIVE_CUTTING));
+	public static final Block LEMON_LEAVES = register("lemon_leaves", properties -> new FruitLeavesBlock(
+			leaves(properties), () -> ModItems.LEMON, () -> ModItems.LEMON_CUTTING));
+	public static final Block OLIVE_SAPLING = register("olive_sapling", properties -> new FruitSaplingBlock(crop(properties), "olive_tree"));
+	public static final Block LEMON_SAPLING = register("lemon_sapling", properties -> new FruitSaplingBlock(crop(properties), "lemon_tree"));
 
 	public static final BlockEntityType<ServingBlockEntity> SERVING_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("serving"),
@@ -212,6 +239,12 @@ public final class ModBlocks {
 	private static Block wildCrop(BlockBehaviour.Properties properties) {
 		return new WildCropBlock(properties.noCollision().instabreak().ignitedByLava().sound(BlockSoundSets.GRASS)
 				.offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED));
+	}
+
+	private static BlockBehaviour.Properties leaves(BlockBehaviour.Properties properties) {
+		return properties.strength(0.2F).randomTicks().noOcclusion().sound(BlockSoundSets.AZALEA_LEAVES).ignitedByLava()
+				.isSuffocating((state, level, pos) -> false).isRedstoneConductor((state, level, pos) -> false)
+				.pushReaction(PushReaction.POPPED);
 	}
 
 	private static <T extends Block> T register(String name, Function<BlockBehaviour.Properties, T> factory) {
