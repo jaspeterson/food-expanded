@@ -59,6 +59,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 44 | A quail egg is worth as much as a chicken or duck egg, though it is much smaller. | Leave it, or give quail eggs a dish of their own, such as Scotch eggs. |
 | 46 | Venison can replace beef in Farmhouse Chili, but has no dish of its own. | A venison stew, or leave it. |
 | 48 | Shrimp now has Lemon Shrimp Pasta, but crab has no dish of its own yet. | A crab dish such as crab cakes. |
+| 60 | "Chairs that connect" in the plan could also mean benches. Only the tables join for now. | A bench, or chairs that join when they stand side by side. |
 | 59 | Clay is easier to get than anything else in the kitchen, so the crock is available very early. That may be good, because fermenting takes a day. | Fired bricks instead of clay. |
 | 49 | Rotten flesh works as bait, so a crab trap turns something worthless into good food without any effort. | Leave it as a use for rotten flesh, or only take meat and fish. |
 | 58 | A sprinkler reaches farther than its drops show, and nothing shows the range of a scarecrow. | Particles at the edge when it is placed. |
@@ -87,6 +88,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 55 | How often wild fruit trees and the new wild crops appear in a new world, and whether the trees look right among vanilla's. | Explore a savanna, a jungle, and a birch forest. |
 | 56 | Rabbits near a scarecrow. The test covers trampling, but no test watches a rabbit walk past carrots. | Put a rabbit in a carrot field with a scarecrow. |
 | 57 | Whether a large field with sprinklers, scarecrows, and a glass roof slows the game down. | Build one and watch the frame rate. |
+| 61 | Sitting in a chair in real play: getting up between tables and walls, and sitting while the server restarts. | Sit down at a full table. |
 
 ## Settled
 

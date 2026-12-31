@@ -97,6 +97,11 @@ public class ServingBlockEntity extends SyncedBlockEntity {
 	}
 
 	@Override
+	protected BlockState updatedState(BlockState state) {
+		return state.trySetValue(MugBlock.FILLED, !this.piles.getFirst().isEmpty());
+	}
+
+	@Override
 	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
 		super.preRemoveSideEffects(pos, state);
 		if (this.level != null) {

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "pasture_pantry:cake_stand"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "pasture_pantry:blocks/cake_stand"
+}

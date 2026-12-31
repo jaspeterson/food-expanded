@@ -1,0 +1,51 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/dining_table"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/dining_table_leg"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/dining_table_leg",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/dining_table_leg",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/dining_table_leg",
+        "y": 270,
+        "uvlock": true
+      }
+    }
+  ]
+}

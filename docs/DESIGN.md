@@ -51,6 +51,9 @@ Opus decided these alone on the night of December 30, 2026, while the user was a
 | Crock | Ferments for one day, like the aging shelf, with no skill needed. There is no salt, because it would only be one more thing to collect. |
 | Preserves | Cooked in the stockpot and kept in glass bottles, so they need no jar of their own. |
 | Dishes | Each new crop is used in at least two foods. Duck, shrimp, venison, and sausage got dishes too. |
+| Tableware | One big bowl instead of small soup bowls, because plates already hold food in a bowl. |
+| Mug | Holds any drink, also from other mods, and looks the same for all of them. |
+| Dining furniture | One kind of wood for now. Tables join, and chairs stay single. Sitting has no bonus until phase 7. |
 | 3D crops | Only the tomato test is queued for Astra, as the first step below asks for. |
 
 ## Open
@@ -211,8 +214,19 @@ Status: `planned` → `in progress` → `done`. "Done" means the code works, the
 | --- | --- | --- | --- | --- | --- |
 | Plate (×3) | 3 bricks | 1 of anything | Eats the food, or picks up what isn't food | ART-012 | done |
 | Serving Platter | Any wooden slab between 2 sticks | 4 piles of 8 | Takes one serving | ART-013 | done |
+| Serving Bowl | 5 bricks | 1 pile of 16 | Takes one serving | ART-107 | in progress |
+| Cake Stand | Plate over 2 bricks | 1 pile of 8, held up high | Takes one serving | ART-108 | in progress |
+| Roasting Dish | 5 copper ingots | 1 pile of 16, drawn extra large | Takes one serving | ART-109 | in progress |
+| Mug (×2) | 3 bricks | 1 drink | Drinks it. The bottle goes to whoever drank. | ART-110 | in progress |
 
 Sneaking with empty hands takes a whole pile. Tableware needs something under it, and drops what it holds when broken. A comparator reads how full it is.
+
+### Furniture
+
+| Item | Made from | Use | Art | Status |
+| --- | --- | --- | --- | --- |
+| Dining Table (×2) | 3 planks over 2 sticks | Tables next to each other join into one, with legs only at the corners. | ART-111 | in progress |
+| Chair (×2) | 4 planks and 2 sticks | A click sits down, and sneaking gets up. One person fits. | ART-112 | in progress |
 
 ### Kitchen
 

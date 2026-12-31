@@ -5,6 +5,7 @@ import io.github.jaspeterson.pasturepantry.animals.Deer;
 import io.github.jaspeterson.pasturepantry.animals.Duck;
 import io.github.jaspeterson.pasturepantry.animals.Quail;
 import io.github.jaspeterson.pasturepantry.animals.Turkey;
+import io.github.jaspeterson.pasturepantry.serving.Seat;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
 
@@ -44,6 +45,10 @@ public final class ModEntities {
 			crab -> crab.defaultAttributes(Crab::createAttributes)
 					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Crab::canSpawn))
 			.sized(0.6F, 0.4F).eyeHeight(0.35F).clientTrackingRange(8));
+
+	/** Holds up whoever sits in a chair. */
+	public static final EntityType<Seat> SEAT = register("seat", EntityType.Builder.<Seat>of(Seat::new, MobCategory.MISC)
+			.sized(0, 0).noSummon().fireImmune().clientTrackingRange(10));
 
 	private ModEntities() {
 	}

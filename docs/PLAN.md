@@ -11,7 +11,7 @@ Pasture & Pantry started as a Farmer's Delight expansion. It is now a mod of its
 
 ## Phases
 
-### 1. The table (in progress)
+### 1. The table (waiting for art)
 
 Food you can set out and share.
 
@@ -19,8 +19,9 @@ Food you can set out and share.
 - [x] Serving platter: four piles of up to eight servings that anyone can take from.
 - [x] Any item works right away: flat items lie down, and 3D ones stand up.
 - [x] 3D placed models for our dishes.
-- [ ] More tableware: bowls, mugs, a cake stand, a big roast dish.
-- [ ] A dining table and chairs that connect.
+- [x] More tableware: a serving bowl, mugs, a cake stand, a big roasting dish.
+- [x] A dining table that connects, and chairs to sit in.
+- [ ] Art for the new pieces.
 
 ### 2. Standing on our own (waiting for art)
 

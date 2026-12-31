@@ -29,6 +29,8 @@ import io.github.jaspeterson.pasturepantry.kitchen.MachineBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.SkilletBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.StockpotBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.TimedRecipe;
+import io.github.jaspeterson.pasturepantry.serving.ChairBlock;
+import io.github.jaspeterson.pasturepantry.serving.DiningTableBlock;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlockEntity;
 
@@ -36,6 +38,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 
+import net.minecraft.client.CameraType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -51,6 +54,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.entity.EntityTypeTest;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 /** Lays a table, a small kitchen, and a field in a real client and takes pictures of it, saved in build/run/clientGameTest/screenshots. */
 public class TablePhotoTest implements FabricClientGameTest {
@@ -81,6 +86,7 @@ public class TablePhotoTest implements FabricClientGameTest {
 		scenes.put("crabs", TablePhotoTest::crabs);
 		scenes.put("field", TablePhotoTest::field);
 		scenes.put("farm", TablePhotoTest::farm);
+		scenes.put("dining", TablePhotoTest::dining);
 		scenes.put("tools", TablePhotoTest::tools);
 		Set<String> chosen = CHOSEN == null ? scenes.keySet() : Set.of(CHOSEN.split(","));
 		if (!scenes.keySet().containsAll(chosen)) {
@@ -244,6 +250,26 @@ public class TablePhotoTest implements FabricClientGameTest {
 		game.getServer().runCommand("tp @a 204.5 -58.4 5.5 180 28");
 		context.waitTicks(20);
 		context.takeScreenshot("farm_close");
+	}
+
+	private static void dining(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> setDiningTable(server.overworld()));
+		game.getServer().runCommand("tp @a 222.5 -57.9 5.5 180 27");
+		context.waitTicks(60);
+		context.takeScreenshot("dining");
+		// Sit down, and look back at whoever is in the chair.
+		BlockPos chair = new BlockPos(222, Y, 1);
+		game.getServer().runCommand("gamemode creative @a");
+		game.getServer().runCommand("tp @a 222.5 -60 2.5 180 0");
+		context.waitTicks(5);
+		game.getServer().runOnServer(server -> server.overworld().getBlockState(chair).useWithoutItem(server.overworld(),
+				server.getPlayerList().getPlayers().getFirst(), new BlockHitResult(Vec3.atCenterOf(chair), Direction.UP, chair, false)));
+		context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+		context.waitTicks(20);
+		context.takeScreenshot("dining_seated");
+		context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
+		game.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().stopRiding());
+		game.getServer().runCommand("gamemode spectator @a");
 	}
 
 	private static void tools(ClientGameTestContext context, TestSingleplayerContext game) {
@@ -488,6 +514,33 @@ public class TablePhotoTest implements FabricClientGameTest {
 		BlockState scarecrow = ModBlocks.SCARECROW.defaultBlockState().setValue(ScarecrowBlock.FACING, Direction.SOUTH);
 		level.setBlock(stand, scarecrow, Block.UPDATE_CLIENTS);
 		level.setBlockAndUpdate(stand.above(), scarecrow.setValue(ScarecrowBlock.HALF, DoubleBlockHalf.UPPER));
+	}
+
+	/** A table of five by two with chairs around it, and one of each piece of tableware. */
+	private static void setDiningTable(ServerLevel level) {
+		for (int x = 220; x < 225; x++) {
+			for (int z = -1; z <= 0; z++) {
+				BlockPos pos = new BlockPos(x, Y, z);
+				level.setBlockAndUpdate(pos, ModBlocks.DINING_TABLE.defaultBlockState());
+				for (Direction side : List.of(Direction.EAST, Direction.WEST, Direction.NORTH, Direction.SOUTH)) {
+					BlockState state = level.getBlockState(pos.relative(side));
+					if (state.is(ModBlocks.DINING_TABLE)) {
+						level.setBlockAndUpdate(pos, level.getBlockState(pos).setValue(DiningTableBlock.CONNECTED.get(side), true));
+						level.setBlockAndUpdate(pos.relative(side), state.setValue(DiningTableBlock.CONNECTED.get(side.getOpposite()), true));
+					}
+				}
+			}
+		}
+		BlockState chair = ModBlocks.CHAIR.defaultBlockState();
+		for (int x = 220; x < 225; x += 2) {
+			level.setBlockAndUpdate(new BlockPos(x, Y, 1), chair.setValue(ChairBlock.FACING, Direction.NORTH));
+			level.setBlockAndUpdate(new BlockPos(x, Y, -2), chair.setValue(ChairBlock.FACING, Direction.SOUTH));
+		}
+		put(level, 220, 0, ModBlocks.SERVING_BOWL).setPile(0, new ItemStack(Items.APPLE, 6));
+		put(level, 221, -1, ModBlocks.CAKE_STAND).setPile(0, new ItemStack(Items.CAKE));
+		put(level, 222, -1, ModBlocks.ROASTING_DISH).setPile(0, new ItemStack(ModItems.HARVEST_POT_PIE, 4));
+		put(level, 223, 0, ModBlocks.MUG);
+		put(level, 224, 0, ModBlocks.MUG).setPile(0, new ItemStack(ModItems.PUMPKIN_SPICE_HOT_CHOCOLATE));
 	}
 
 	private static ServingBlockEntity put(ServerLevel level, int x, int z, Block block) {

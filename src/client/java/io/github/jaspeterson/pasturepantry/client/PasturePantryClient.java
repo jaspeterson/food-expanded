@@ -9,6 +9,7 @@ import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
@@ -35,6 +36,7 @@ public class PasturePantryClient implements ClientModInitializer {
 		register(ModEntities.QUAIL, QuailRenderer::new);
 		register(ModEntities.DEER, DeerRenderer::new);
 		register(ModEntities.CRAB, CrabRenderer::new);
+		register(ModEntities.SEAT, NoopRenderer::new);
 	}
 
 	private static <T extends Entity> void register(EntityType<T> type, EntityRendererProvider<T> renderer) {

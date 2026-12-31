@@ -68,7 +68,8 @@ public class ServingRenderer<T extends ServingBlockEntity> implements BlockEntit
 		int seed = (int) serving.getBlockPos().asLong();
 		for (int index = 0; index < state.layout.piles(); index++) {
 			ItemStack stack = serving.getPile(index);
-			if (!stack.isEmpty()) {
+			// A mug shows its drink in its own model.
+			if (!stack.isEmpty() && !serving.getBlockState().is(ModBlocks.MUG)) {
 				ItemStackRenderState item = new ItemStackRenderState();
 				this.itemModels.updateForTopItem(item, stack, ItemDisplayContext.NONE, serving.getLevel(), null, seed + index);
 				state.piles.add(new Pile(index, stack.getCount(), item));

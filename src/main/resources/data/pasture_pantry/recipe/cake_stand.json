@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "pasture_pantry:plate",
+    "B": "minecraft:brick"
+  },
+  "pattern": [
+    "P",
+    "B",
+    "B"
+  ],
+  "result": {
+    "id": "pasture_pantry:cake_stand"
+  }
+}

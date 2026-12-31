@@ -40,6 +40,9 @@ import io.github.jaspeterson.pasturepantry.kitchen.SkilletBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.SkilletBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.StockpotBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.StockpotBlockEntity;
+import io.github.jaspeterson.pasturepantry.serving.ChairBlock;
+import io.github.jaspeterson.pasturepantry.serving.DiningTableBlock;
+import io.github.jaspeterson.pasturepantry.serving.MugBlock;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlockEntity;
 
@@ -68,6 +71,25 @@ public final class ModBlocks {
 			properties.instabreak().noOcclusion().sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED),
 			new ServingBlock.Layout(4, 8, 1, 0.42F, ServingBlock.Use.GRAB), Block.column(16, 0, 2)));
 
+	/** One big pile, such as fruit or rolls. */
+	public static final ServingBlock SERVING_BOWL = register("serving_bowl", properties -> new ServingBlock(
+			properties.instabreak().noOcclusion().sound(BlockSoundSets.DECORATED_POT).pushReaction(PushReaction.POPPED),
+			new ServingBlock.Layout(1, 16, 3, 0.5F, ServingBlock.Use.GRAB), Block.column(12, 0, 6)));
+	/** Lifts something sweet above the rest of the table. */
+	public static final ServingBlock CAKE_STAND = register("cake_stand", properties -> new ServingBlock(
+			properties.instabreak().noOcclusion().sound(BlockSoundSets.DECORATED_POT).pushReaction(PushReaction.POPPED),
+			new ServingBlock.Layout(1, 8, 8, 0.7F, ServingBlock.Use.GRAB), Block.column(14, 0, 8)));
+	/** For a whole roast. */
+	public static final ServingBlock ROASTING_DISH = register("roasting_dish", properties -> new ServingBlock(
+			properties.strength(0.5F).noOcclusion().sound(BlockSoundSets.LANTERN).pushReaction(PushReaction.POPPED),
+			new ServingBlock.Layout(1, 16, 2, 0.8F, ServingBlock.Use.GRAB), Block.column(16, 0, 4)));
+	/** Holds one drink. */
+	public static final MugBlock MUG = register("mug", properties -> new MugBlock(
+			properties.instabreak().noOcclusion().sound(BlockSoundSets.DECORATED_POT).pushReaction(PushReaction.POPPED)));
+	public static final DiningTableBlock DINING_TABLE = register("dining_table", properties -> new DiningTableBlock(
+			properties.strength(2.0F, 3.0F).noOcclusion().ignitedByLava().sound(BlockSoundSets.WOOD)));
+	public static final ChairBlock CHAIR = register("chair", properties -> new ChairBlock(
+			properties.strength(1.5F, 3.0F).noOcclusion().ignitedByLava().sound(BlockSoundSets.WOOD)));
 	/** Where food is cut and kneaded. */
 	public static final PrepBlock KITCHEN_COUNTER = register("kitchen_counter", properties -> new PrepBlock(
 			properties.strength(2.0F, 3.0F).noOcclusion().sound(BlockSoundSets.WOOD), "kitchen_counter",
@@ -188,7 +210,8 @@ public final class ModBlocks {
 
 	public static final BlockEntityType<ServingBlockEntity> SERVING_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("serving"),
-			FabricBlockEntityTypeBuilder.create(ServingBlockEntity::new, PLATE, SERVING_PLATTER).build());
+			FabricBlockEntityTypeBuilder.create(ServingBlockEntity::new, PLATE, SERVING_PLATTER, SERVING_BOWL, CAKE_STAND, ROASTING_DISH,
+					MUG).build());
 
 	public static final BlockEntityType<PrepBlockEntity> PREP_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("kitchen_counter"),

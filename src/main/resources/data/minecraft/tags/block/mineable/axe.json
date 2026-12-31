@@ -10,6 +10,8 @@
     "pasture_pantry:trough",
     "pasture_pantry:nest_box",
     "pasture_pantry:trellis",
-    "pasture_pantry:scarecrow"
+    "pasture_pantry:scarecrow",
+    "pasture_pantry:dining_table",
+    "pasture_pantry:chair"
   ]
 }

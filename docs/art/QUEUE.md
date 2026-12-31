@@ -304,6 +304,60 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** It matches its sprite, and looks good on a plate and on a serving platter. The gallery shows no red problems.
   - **Notes:**
 
+- [ ] **ART-107: Serving Bowl**
+  - **Make:** A wide, open bowl for the middle of the table, in the same pottery and colors as the Plate from ART-012, so that they look like one set. It has a small foot and a slightly flared rim. It is empty, because the game puts the food in it.
+  - **Files:** `assets/pasture_pantry/models/block/serving_bowl.json`, `assets/pasture_pantry/textures/block/serving_bowl.png`
+  - **Source:** `art/blockbench/serving_bowl.bbmodel`
+  - **Size:** At most 12×6×12 pixels, centered, standing on the ground. The hollow is about 10 pixels wide, and its floor is at Y 3. The texture is 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/models/block/plate.json`, which it stands next to. `assets/pasture_pantry/models/block/placeholder/serving_bowl.json` shows the space.
+  - **Done when:** It is clearly a bowl and clearly from the same set as the plate.
+  - **Notes:**
+
+- [ ] **ART-108: Cake Stand**
+  - **Make:** A round cake stand on a slim foot, in the same pottery as the Plate from ART-012, with a gently scalloped edge. It lifts a cake above everything else on the table.
+  - **Files:** `assets/pasture_pantry/models/block/cake_stand.json`, `assets/pasture_pantry/textures/block/cake_stand.png`
+  - **Source:** `art/blockbench/cake_stand.bbmodel`
+  - **Size:** At most 14×8×14 pixels, centered. The top is flat, at Y 8. The texture is 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/models/block/plate.json`, which it stands next to. `assets/pasture_pantry/models/block/placeholder/cake_stand.json` shows the space.
+  - **Done when:** It looks light and a little fancy, and a vanilla cake sits well on it.
+  - **Notes:**
+
+- [ ] **ART-109: Roasting Dish**
+  - **Make:** A big, oval copper roasting dish with low sides and a handle at each end, for a whole turkey or ham. Warm, polished copper on the outside, darker and a little worn on the inside.
+  - **Files:** `assets/pasture_pantry/models/block/roasting_dish.json`, `assets/pasture_pantry/textures/block/roasting_dish.png`
+  - **Source:** `art/blockbench/roasting_dish.bbmodel`
+  - **Size:** At most 16×4×12 pixels, centered. The floor inside is at Y 2. The handles are on the east and west sides. The texture is 64×64.
+  - **Reference:** `textures/block/copper_block.png`. `assets/pasture_pantry/models/block/placeholder/roasting_dish.json` shows the space.
+  - **Done when:** The Roast Turkey from ART-075 looks at home in it, and it can't be mistaken for the skillet.
+  - **Notes:**
+
+- [ ] **ART-110: Mug**
+  - **Make:** A chunky, cozy mug with a handle, in the same pottery as the Plate from ART-012. It comes as two models that share one texture: *empty*, and *filled* with a warm brown drink just below the rim. The drink stands for any kind, so make it look like hot chocolate, and never like coffee.
+  - **Files:** `assets/pasture_pantry/models/block/mug.json`, `assets/pasture_pantry/models/block/mug_filled.json`, `assets/pasture_pantry/textures/block/mug.png`
+  - **Source:** `art/blockbench/mug.bbmodel`
+  - **Size:** At most 6×7×6 pixels, centered, plus the handle, which may stick out 2 pixels to the east. The texture is 32×32.
+  - **Reference:** Our own `assets/pasture_pantry/models/block/plate.json`, which it stands next to. `assets/pasture_pantry/models/block/placeholder/mug_filled.json` shows the space.
+  - **Done when:** You can see whether it is full while standing at the table.
+  - **Notes:**
+
+- [ ] **ART-111: Dining Table**
+  - **Make:** A sturdy farmhouse table of warm, well-used wood. Tables next to each other join into one big table, so it comes in parts: *the top*, a full block wide, whose planks continue across the edges on all four sides without a visible seam; *one leg*, which the game turns and puts only at the outer corners; and *the item*, one whole table with a top and four legs for the inventory.
+  - **Files:** `assets/pasture_pantry/models/block/dining_table.json`, `assets/pasture_pantry/models/block/dining_table_leg.json`, `assets/pasture_pantry/models/block/dining_table_item.json`, `assets/pasture_pantry/textures/block/dining_table.png`
+  - **Source:** `art/blockbench/dining_table.bbmodel`
+  - **Size:** The top is 16×3×16, from Y 13 to 16. The leg goes at the north-east corner: X 12 to 15, Y 0 to 13, Z 1 to 4. The texture is 64×64. The planks run from west to east.
+  - **Reference:** `textures/block/spruce_planks.png`, and our own `assets/pasture_pantry/models/block/kitchen_counter.json` for wood that it goes with. `assets/pasture_pantry/models/block/placeholder/dining_table_item.json` shows the space.
+  - **Done when:** A table of 4×2 looks like one big table, and food on it stands out from the wood.
+  - **Notes:**
+
+- [ ] **ART-112: Chair**
+  - **Make:** A simple farmhouse chair that belongs to the table from ART-111: the same wood, four legs, a seat with a soft cushion in a warm, faded red, and a back with two crossbars.
+  - **Files:** `assets/pasture_pantry/models/block/chair.json`, `assets/pasture_pantry/textures/block/chair.png`
+  - **Source:** `art/blockbench/chair.bbmodel`
+  - **Size:** The seat is 12×2×12 pixels with its top at Y 9, where the player sits, so keep that height exactly. The back is on the south side, at Z 12 to 14, and reaches up to Y 20. The front faces north. The texture is 64×64.
+  - **Reference:** `assets/pasture_pantry/models/block/placeholder/chair.json` shows the space.
+  - **Done when:** It looks right next to the table from ART-111, and from behind in a row of six.
+  - **Notes:**
+
 ## Paused
 
 The user paused all sound work on December 30, 2026, until they are at their regular workstation. Astra skips these, whatever their mark says, and changes nothing about them. The marks stay as they were, and vanilla stand-ins or drafts are used until then. New sound tasks go here too. Opus moves them back to **To do** when the user says so.

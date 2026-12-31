@@ -339,5 +339,12 @@
   "item.pasture_pantry.strawberry_shortcake": "Strawberry Shortcake",
   "item.pasture_pantry.fruit_salad": "Fruit Salad",
   "item.pasture_pantry.jam_toast": "Jam Toast",
-  "item.pasture_pantry.lemonade": "Lemonade"
+  "item.pasture_pantry.lemonade": "Lemonade",
+  "block.pasture_pantry.serving_bowl": "Serving Bowl",
+  "block.pasture_pantry.cake_stand": "Cake Stand",
+  "block.pasture_pantry.roasting_dish": "Roasting Dish",
+  "block.pasture_pantry.mug": "Mug",
+  "block.pasture_pantry.dining_table": "Dining Table",
+  "block.pasture_pantry.chair": "Chair",
+  "entity.pasture_pantry.seat": "Seat"
 }
