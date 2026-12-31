@@ -117,6 +117,10 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** The three states can be told apart from a few blocks away under water, and it looks right from every side. The net's holes are fully clear.
   - **Notes:** All states share crab_trap.png. Use a cutout render layer for the open mesh. Checked the north funnel and catch through the top and sides in the gallery.
 
+## Paused
+
+The user paused all sound work on December 30, 2026, until they are at their regular workstation. Astra skips these, whatever their mark says, and changes nothing about them. The marks stay as they were, and vanilla stand-ins or drafts are used until then. New sound tasks go here too. Opus moves them back to **To do** when the user says so.
+
 - [x] **SND-001: Skillet and grill**
   - **Make:** Frying on iron over a campfire. The skillet is hot fat in a heavy pan. The grill is drier and more open, with drips hissing on the coals.
   - **Events:**

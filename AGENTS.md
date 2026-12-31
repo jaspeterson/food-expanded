@@ -6,9 +6,9 @@ You make the models, textures, visuals, and sounds for Pasture & Pantry, a cozy 
 
 ## Each session
 
-1. Check that the `blockbench` MCP tools are available. If they aren't, tell the user that Blockbench must be open with its MCP plugin loaded. Until then, you can only work on sound tasks.
+1. Check that the `blockbench` MCP tools are available. If they aren't, tell the user that Blockbench must be open with its MCP plugin loaded. Until then, you can only work on sound tasks, unless they are paused.
 2. If `art/reference/assets/minecraft/sounds.json` doesn't exist, run `python3 tools/art_reference.py`.
-3. Take the first unchecked task under **To do**, working top to bottom.
+3. Take the first unchecked task under **To do**, working top to bottom. Leave everything under **Paused** alone, whatever its mark says.
 4. Make it.
    - **`ART` tasks:** use Blockbench through the MCP. Export to the exact paths listed in the task, and save the `.bbmodel` if the task lists a Source.
    - **`SND` tasks:** follow the [sound rules](docs/art/STYLE.md#sounds).

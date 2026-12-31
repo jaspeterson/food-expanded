@@ -84,12 +84,13 @@ def read_queue():
     text = (ROOT / "docs/art/QUEUE.md").read_text().split("## Task template")[0]
     todo, _, accepted = text.partition("\n## Accepted")
     tasks = []
-    for mark, number, name, body in TASK.findall(todo):
+    todo, _, paused = todo.partition("\n## Paused")
+    for (mark, number, name, body), waits in [(task, False) for task in TASK.findall(todo)] + [(task, True) for task in TASK.findall(paused)]:
         make = re.search(r"\*\*Make:\*\* (.*)", body)
         notes = re.search(r"\*\*Notes:\*\* *(.*)", body)
         # Other lines may mention another task's files, such as a reference.
         files = re.search(r"\*\*Files:\*\* (.*)", body)
-        tasks.append({"id": number, "name": name, "status": STATUS[mark], "files": FILE.findall(files[1]) if files else [],
+        tasks.append({"id": number, "name": name, "status": "paused" if waits else STATUS[mark], "files": FILE.findall(files[1]) if files else [],
                       "events": EVENT.findall(body) if number.startswith("SND") else [],
                       "make": make[1] if make else "", "notes": notes[1] if notes else ""})
     for number, name, rest in ACCEPTED.findall(accepted):
