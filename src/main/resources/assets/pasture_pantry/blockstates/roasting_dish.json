@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "pasture_pantry:block/placeholder/roasting_dish"
+      "model": "pasture_pantry:block/roasting_dish"
     },
     "facing=east": {
-      "model": "pasture_pantry:block/placeholder/roasting_dish",
+      "model": "pasture_pantry:block/roasting_dish",
       "y": 90
     },
     "facing=south": {
-      "model": "pasture_pantry:block/placeholder/roasting_dish",
+      "model": "pasture_pantry:block/roasting_dish",
       "y": 180
     },
     "facing=west": {
-      "model": "pasture_pantry:block/placeholder/roasting_dish",
+      "model": "pasture_pantry:block/roasting_dish",
       "y": 270
     }
   }

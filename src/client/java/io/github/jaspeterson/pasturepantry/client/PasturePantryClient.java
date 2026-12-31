@@ -26,8 +26,8 @@ public class PasturePantryClient implements ClientModInitializer {
 				(payload, context) -> context.client().gui.setScreen(new CookbookScreen(payload.pages())));
 		register(ModBlocks.SERVING_ENTITY, ServingRenderer::new);
 		register(ModBlocks.PREP_ENTITY, ServingRenderer::new);
-		register(ModBlocks.STOCKPOT_ENTITY, context -> new StockpotRenderer<>(context, 8 / 16F));
-		register(ModBlocks.FERMENTING_CROCK_ENTITY, context -> new StockpotRenderer<>(context, 11 / 16F));
+		register(ModBlocks.STOCKPOT_ENTITY, context -> new StockpotRenderer<>(context, StockpotRenderer.Shape.STOCKPOT));
+		register(ModBlocks.FERMENTING_CROCK_ENTITY, context -> new StockpotRenderer<>(context, StockpotRenderer.Shape.CROCK));
 		register(ModBlocks.SKILLET_ENTITY, SkilletRenderer::new);
 		register(ModBlocks.GRILL_ENTITY, context -> new SpotRenderer<>(context, SpotRenderer.Layout.GRILL));
 		register(ModBlocks.BRICK_OVEN_ENTITY, context -> new SpotRenderer<>(context, SpotRenderer.Layout.OVEN));

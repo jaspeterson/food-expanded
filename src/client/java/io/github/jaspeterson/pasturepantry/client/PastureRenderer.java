@@ -28,8 +28,13 @@ public abstract class PastureRenderer<T extends PastureAnimal> extends MobRender
 
 	@Override
 	public void submit(PastureRenderState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
-		model = state.isBaby ? baby : adult;
+		model = state.isBaby ? baby : adult(state);
 		super.submit(state, pose, collector, camera);
+	}
+
+	/** For animals whose males and females have different models. */
+	protected PastureModel adult(PastureRenderState state) {
+		return adult;
 	}
 
 	@Override

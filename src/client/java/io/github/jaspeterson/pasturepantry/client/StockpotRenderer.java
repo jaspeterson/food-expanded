@@ -23,15 +23,24 @@ import net.minecraft.world.phys.Vec3;
 
 /** Draws the ingredients in a ring inside a pot or crock. */
 public class StockpotRenderer<T extends CookwareBlockEntity<?>> implements BlockEntityRenderer<T, StockpotRenderer.State> {
-	private static final float RING_RADIUS = 0.2F;
-	private static final float SCALE = 0.26F;
+	/**
+	 * Where the ingredients lie, with 1 as the width of a block.
+	 *
+	 * @param surface how high up
+	 * @param radius  how far from the middle
+	 * @param scale   the size of each ingredient
+	 * @param back    how far the middle of the pot is from the middle of the block, away from its front
+	 */
+	public record Shape(float surface, float radius, float scale, float back) {
+		public static final Shape STOCKPOT = new Shape(8 / 16F, 0.2F, 0.26F, 0);
+		public static final Shape CROCK = new Shape(10 / 16F, 0.1F, 0.2F, 1.6F / 16);
+	}
 
 	private final ItemModelResolver itemModels;
-	private final float surface;
+	private final Shape shape;
 
-	/** @param surface how high up the ingredients lie, from 0 to 1 */
-	public StockpotRenderer(BlockEntityRendererProvider.Context context, float surface) {
-		this.surface = surface;
+	public StockpotRenderer(BlockEntityRendererProvider.Context context, Shape shape) {
+		this.shape = shape;
 		this.itemModels = context.itemModelResolver();
 	}
 
@@ -66,10 +75,12 @@ public class StockpotRenderer<T extends CookwareBlockEntity<?>> implements Block
 		int count = state.ingredients.size();
 		for (int i = 0; i < count; i++) {
 			pose.pushPose();
-			pose.translate(0.5F, this.surface, 0.5F);
-			pose.rotateDegrees(Axis.YP, state.rotation + 360F * i / count);
-			pose.translate(0, 0, count == 1 ? 0 : RING_RADIUS);
-			ServingRenderer.layDown(state.ingredients.get(i), pose, collector, state.lightCoords, 25, SCALE, i % 2);
+			pose.translate(0.5F, this.shape.surface(), 0.5F);
+			pose.rotateDegrees(Axis.YP, state.rotation);
+			pose.translate(0, 0, -this.shape.back());
+			pose.rotateDegrees(Axis.YP, 360F * i / count);
+			pose.translate(0, 0, count == 1 ? 0 : this.shape.radius());
+			ServingRenderer.layDown(state.ingredients.get(i), pose, collector, state.lightCoords, 25, this.shape.scale(), i % 2);
 			pose.popPose();
 		}
 	}

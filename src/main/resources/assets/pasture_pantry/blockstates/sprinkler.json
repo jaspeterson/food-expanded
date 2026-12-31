@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "pasture_pantry:block/placeholder/sprinkler"
+      "model": "pasture_pantry:block/sprinkler"
     }
   }
 }

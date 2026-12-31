@@ -27,6 +27,7 @@ import io.github.jaspeterson.pasturepantry.feast.TastedDishes;
 import io.github.jaspeterson.pasturepantry.fishing.CrabTrapBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.FermentingCrockBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.FermentingCrockBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.GrillBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.MachineBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.SkilletBlockEntity;
@@ -92,6 +93,8 @@ public class TablePhotoTest implements FabricClientGameTest {
 		scenes.put("farm", TablePhotoTest::farm);
 		scenes.put("dining", TablePhotoTest::dining);
 		scenes.put("cookbook", TablePhotoTest::cookbook);
+		scenes.put("furniture", TablePhotoTest::furniture);
+		scenes.put("crop_speed", TablePhotoTest::cropSpeed);
 		scenes.put("tools", TablePhotoTest::tools);
 		Set<String> chosen = CHOSEN == null ? scenes.keySet() : Set.of(CHOSEN.split(","));
 		if (!scenes.keySet().containsAll(chosen)) {
@@ -181,12 +184,16 @@ public class TablePhotoTest implements FabricClientGameTest {
 		game.getServer().runOnServer(server -> {
 			List<Item> feast = List.of(ModItems.HARVEST_POT_PIE, ModItems.GARDEN_PIZZA, ModItems.SUNDAY_ROAST,
 					ModItems.GLAZED_HAM, ModItems.BACON_AND_EGGS, ModItems.BONE_BROTH);
+			List<Item> newer = List.of(ModItems.ROAST_TURKEY, ModItems.CRAB_BOIL, ModItems.FARMHOUSE_CHILI,
+					ModItems.LEMON_SHRIMP_PASTA, ModItems.KIMCHI_FRIED_RICE, ModItems.STRAWBERRY_SHORTCAKE);
 			for (int x = 0; x < feast.size(); x++) {
-				server.overworld().setBlockAndUpdate(new BlockPos(55 + x, Y, 0), Blocks.SPRUCE_PLANKS.defaultBlockState());
-				put(server.overworld(), 55 + x, 0, ModBlocks.PLATE).setPile(0, new ItemStack(feast.get(x)));
+				for (int z = 0; z < 2; z++) {
+					server.overworld().setBlockAndUpdate(new BlockPos(55 + x, Y, z), Blocks.SPRUCE_PLANKS.defaultBlockState());
+					put(server.overworld(), 55 + x, z, ModBlocks.PLATE).setPile(0, new ItemStack((z == 0 ? feast : newer).get(x)));
+				}
 			}
 		});
-		game.getServer().runCommand("tp @a 58 -58.6 2.8 180 42");
+		game.getServer().runCommand("tp @a 58 -58.2 3.9 180 45");
 		context.waitTicks(40);
 		context.takeScreenshot("feast");
 	}
@@ -297,6 +304,59 @@ public class TablePhotoTest implements FabricClientGameTest {
 		context.waitTicks(2);
 		context.takeScreenshot("cookbook_ways");
 		context.setScreen(() -> null);
+	}
+
+	/** How the furniture, cookware, and tools of the farm look as items. */
+	private static void furniture(ClientGameTestContext context, TestSingleplayerContext game) {
+		List<Item> items = List.of(ModBlocks.SERVING_BOWL.asItem(), ModBlocks.CAKE_STAND.asItem(), ModBlocks.ROASTING_DISH.asItem(),
+				ModBlocks.MUG.asItem(), ModBlocks.DINING_TABLE.asItem(), ModBlocks.CHAIR.asItem(), ModBlocks.CRAB_TRAP.asItem(),
+				ModBlocks.TROUGH.asItem(), ModBlocks.NEST_BOX.asItem(), ModBlocks.FERMENTING_CROCK.asItem(), ModBlocks.TRELLIS.asItem(),
+				ModBlocks.SPRINKLER.asItem(), ModBlocks.SCARECROW.asItem(), ModBlocks.OLIVE_LEAVES.asItem(), ModBlocks.LEMON_LEAVES.asItem(),
+				ModItems.COOKBOOK, ModItems.GROOMING_BRUSH);
+		game.getServer().runCommand("gamemode creative @a");
+		for (int first = 0; first < items.size(); first += 9) {
+			for (int slot = 0; slot < 9; slot++) {
+				Item item = first + slot < items.size() ? items.get(first + slot) : Items.AIR;
+				game.getServer().runCommand("item replace entity @a hotbar." + slot + " with " + BuiltInRegistries.ITEM.getKey(item));
+			}
+			context.waitTicks(20);
+			context.takeScreenshot("furniture_hotbar");
+		}
+	}
+
+	/**
+	 * Prints how fast the game draws a big, ripe field of each crop, to compare 3D crops with flat ones. The carrots come
+	 * first and last, and have to be about as fast both times, or something else slowed the game down.
+	 */
+	private static void cropSpeed(ClientGameTestContext context, TestSingleplayerContext game) {
+		int seconds = 5;
+		context.runOnClient(client -> {
+			client.options.enableVsync().set(false);
+			client.options.framerateLimit().set(260);
+		});
+		// Dry farmland would turn to dirt and drop its crops, and thousands of items slow everything down.
+		game.getServer().runCommand("gamerule random_tick_speed 0");
+		game.getServer().runCommand("tp @a 332 -52 40 180 35");
+		for (Block crop : List.of(Blocks.CARROTS, ModBlocks.TOMATOES, ModBlocks.ONIONS, ModBlocks.TOMATOES, Blocks.CARROTS)) {
+			game.getServer().runOnServer(server -> BlockPos.betweenClosed(300, Y - 1, -32, 363, Y - 1, 31).forEach(pos -> {
+				int quietly = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+				server.overworld().setBlock(pos, Blocks.FARMLAND.defaultBlockState(), quietly);
+				server.overworld().setBlock(pos.above(), crop.defaultBlockState().setValue(BlockStateProperties.AGE_7, 7), quietly);
+			}));
+			game.getServer().runCommand("kill @e[type=item]");
+			context.waitTicks(60);
+			int total = 0;
+			for (int second = 0; second < seconds; second++) {
+				long start = System.nanoTime();
+				while (System.nanoTime() - start < 1_000_000_000L) {
+					context.waitTick();
+				}
+				total += context.computeOnClient(client -> client.getFps());
+			}
+			System.out.println("CROP SPEED " + BuiltInRegistries.BLOCK.getKey(crop) + ": " + total / seconds + " fps");
+			context.takeScreenshot("crop_speed");
+		}
+		game.getServer().runCommand("gamerule random_tick_speed 3");
 	}
 
 	private static void tools(ClientGameTestContext context, TestSingleplayerContext game) {
@@ -534,6 +594,10 @@ public class TablePhotoTest implements FabricClientGameTest {
 			level.setBlockAndUpdate(new BlockPos(203 + i, Y, 3), ModBlocks.FERMENTING_CROCK.defaultBlockState()
 					.setValue(FermentingCrockBlock.FACING, Direction.SOUTH).setValue(FermentingCrockBlock.STAGE, stages[i]));
 		}
+		FermentingCrockBlockEntity filling = (FermentingCrockBlockEntity) level.getBlockEntity(new BlockPos(203, Y, 3));
+		// A third one would close the lid.
+		filling.add(new ItemStack(ModItems.CABBAGE));
+		filling.add(new ItemStack(ModItems.CABBAGE));
 		BlockPos well = new BlockPos(209, Y - 1, 0);
 		level.setBlockAndUpdate(well, Blocks.WATER.defaultBlockState());
 		level.setBlockAndUpdate(well.above(), ModBlocks.SPRINKLER.defaultBlockState());
@@ -565,7 +629,7 @@ public class TablePhotoTest implements FabricClientGameTest {
 		}
 		put(level, 220, 0, ModBlocks.SERVING_BOWL).setPile(0, new ItemStack(Items.APPLE, 6));
 		put(level, 221, -1, ModBlocks.CAKE_STAND).setPile(0, new ItemStack(Items.CAKE));
-		put(level, 222, -1, ModBlocks.ROASTING_DISH).setPile(0, new ItemStack(ModItems.HARVEST_POT_PIE, 4));
+		put(level, 222, -1, ModBlocks.ROASTING_DISH).setPile(0, new ItemStack(ModItems.CRAB_BOIL, 4));
 		put(level, 223, 0, ModBlocks.MUG);
 		put(level, 224, 0, ModBlocks.MUG).setPile(0, new ItemStack(ModItems.PUMPKIN_SPICE_HOT_CHOCOLATE));
 	}

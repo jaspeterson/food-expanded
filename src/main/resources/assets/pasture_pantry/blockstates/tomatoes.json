@@ -13,16 +13,16 @@
       "model": "pasture_pantry:block/tomatoes_stage1"
     },
     "age=4": {
-      "model": "pasture_pantry:block/tomatoes_stage2"
+      "model": "pasture_pantry:block/tomatoes_3d_stage2"
     },
     "age=5": {
-      "model": "pasture_pantry:block/tomatoes_stage2"
+      "model": "pasture_pantry:block/tomatoes_3d_stage2"
     },
     "age=6": {
-      "model": "pasture_pantry:block/tomatoes_stage2"
+      "model": "pasture_pantry:block/tomatoes_3d_stage2"
     },
     "age=7": {
-      "model": "pasture_pantry:block/tomatoes_stage3"
+      "model": "pasture_pantry:block/tomatoes_3d_stage3"
     }
   }
 }

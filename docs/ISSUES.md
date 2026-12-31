@@ -41,6 +41,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 17 | Campfire smoke drifts up through skillets and grills, and partly hides the food. | Stop the smoke when there is cookware above the fire. |
 | 18 | The lead comes out of the middle of the millstone, and its knot is hidden inside the stone. | Draw the knot on the outside, or design the model around it. |
 | 19 | Nether brick fences probably connect to a millstone, because it counts as a fence so that leads can be tied to it. Not checked in game. | Tie leads in our own code instead. |
+| 68 | The Olive Tree's fruit is dark in the leaves and in Cured Olives, but Olives in the inventory are green. | Leave it, since olives ripen from green to dark, or ask Astra for darker ones. |
 | 20 | The inventory picture of Apple Berry Cobbler has no ice cream, but the placed one was redesigned. | Ask Astra for a matching sprite. |
 | 36 | A chicken or rabbit carcass lies flat on the butcher's block, but the big ones are solid. | Give them models too. |
 

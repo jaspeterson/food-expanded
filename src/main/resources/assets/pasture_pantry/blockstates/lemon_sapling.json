@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "pasture_pantry:block/placeholder/lemon_sapling"
+      "model": "pasture_pantry:block/lemon_sapling"
     }
   }
 }

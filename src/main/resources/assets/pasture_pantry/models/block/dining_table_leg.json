@@ -1,0 +1,203 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"texture_size": [
+		64,
+		64
+	],
+	"textures": {
+		"0": "pasture_pantry:block/dining_table",
+		"particle": "pasture_pantry:block/dining_table"
+	},
+	"elements": [
+		{
+			"name": "Foot",
+			"from": [
+				12,
+				0,
+				1
+			],
+			"to": [
+				15,
+				1.05,
+				4
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					13.5,
+					0.525,
+					2.5
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						3.5,
+						11.5,
+						4.5
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						10,
+						3.5,
+						11.5,
+						4.5
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						10,
+						3.5,
+						11.5,
+						4.5
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						10,
+						3.5,
+						11.5,
+						4.5
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						10,
+						3.5,
+						11.5,
+						4.5
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "Leg",
+			"from": [
+				12,
+				1.05,
+				1
+			],
+			"to": [
+				15,
+				11.5,
+				4
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					13.5,
+					6.2749999999999995,
+					2.5
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.25,
+						3.5,
+						9.75,
+						9.5
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						8.25,
+						3.5,
+						9.75,
+						9.5
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						8.25,
+						3.5,
+						9.75,
+						9.5
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						8.25,
+						3.5,
+						9.75,
+						9.5
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "Mortise",
+			"from": [
+				12,
+				11.5,
+				1
+			],
+			"to": [
+				15,
+				13,
+				4
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					13.5,
+					12.25,
+					2.5
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						3.5,
+						11.5,
+						4.5
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						10,
+						3.5,
+						11.5,
+						4.5
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						10,
+						3.5,
+						11.5,
+						4.5
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						10,
+						3.5,
+						11.5,
+						4.5
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

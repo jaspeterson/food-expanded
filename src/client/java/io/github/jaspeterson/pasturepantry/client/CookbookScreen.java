@@ -4,10 +4,12 @@ import java.util.List;
 import java.util.Set;
 
 import io.github.jaspeterson.pasturepantry.DishItem;
+import io.github.jaspeterson.pasturepantry.PasturePantry;
 import io.github.jaspeterson.pasturepantry.cookbook.Page;
 import io.github.jaspeterson.pasturepantry.feast.TastedDishes;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
@@ -24,6 +26,9 @@ import net.minecraft.world.item.ItemStack;
 
 /** The cookbook, open on two pages: every food on the left, and how to make the chosen one on the right. */
 public class CookbookScreen extends Screen {
+	private static final Identifier BOOK = PasturePantry.id("textures/gui/cookbook.png");
+	/** How far the cover sticks out around the pages. */
+	private static final int COVER = 4;
 	private static final int WIDTH = 292;
 	private static final int HEIGHT = 180;
 	private static final int MARGIN = 14;
@@ -36,9 +41,6 @@ public class CookbookScreen extends Screen {
 	private static final int BUTTONS_TOP = HEIGHT - 24;
 	private static final int TICKS_PER_CHOICE = 25;
 
-	private static final int COVER = 0xFF6B3F24;
-	private static final int PAPER = 0xFFF3E6C8;
-	private static final int FOLD = 0xFFD9C59B;
 	private static final int INK = 0xFF46301F;
 	private static final int FAINT_INK = 0xFF8E7656;
 	private static final int CHOSEN = 0x60C9562F;
@@ -144,11 +146,7 @@ public class CookbookScreen extends Screen {
 	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics) {
 		super.extractBackground(graphics);
-		int right = this.left + WIDTH;
-		int bottom = this.top + HEIGHT;
-		graphics.fill(this.left - 4, this.top - 4, right + 4, bottom + 4, COVER);
-		graphics.fill(this.left, this.top, right, bottom, PAPER);
-		graphics.fill(this.left + HALF - 1, this.top, this.left + HALF + 1, bottom, FOLD);
+		graphics.blit(GuiPipeline.TEXTURED, BOOK, this.left - COVER, this.top - COVER, 0, 0, WIDTH + 2 * COVER, HEIGHT + 2 * COVER, 512, 256);
 	}
 
 	@Override

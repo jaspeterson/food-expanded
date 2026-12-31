@@ -1,16 +1,16 @@
 {
   "variants": {
     "fruit=0": {
-      "model": "pasture_pantry:block/placeholder/lemon_leaves0"
+      "model": "pasture_pantry:block/lemon_leaves"
     },
     "fruit=1": {
-      "model": "pasture_pantry:block/placeholder/lemon_leaves1"
+      "model": "pasture_pantry:block/lemon_leaves_bloom"
     },
     "fruit=2": {
-      "model": "pasture_pantry:block/placeholder/lemon_leaves2"
+      "model": "pasture_pantry:block/lemon_leaves_unripe"
     },
     "fruit=3": {
-      "model": "pasture_pantry:block/placeholder/lemon_leaves3"
+      "model": "pasture_pantry:block/lemon_leaves_ripe"
     }
   }
 }

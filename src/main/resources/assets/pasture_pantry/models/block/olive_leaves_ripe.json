@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "pasture_pantry:block/olive_leaves_ripe"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "pasture_pantry:block/placeholder/trough0"
+    "model": "pasture_pantry:item/trough"
   }
 }

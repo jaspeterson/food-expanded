@@ -1,38 +1,38 @@
 {
   "variants": {
     "axis=x,growth=0": {
-      "model": "pasture_pantry:block/placeholder/trellis0"
+      "model": "pasture_pantry:block/trellis0"
     },
     "axis=x,growth=1": {
-      "model": "pasture_pantry:block/placeholder/trellis1"
+      "model": "pasture_pantry:block/trellis1"
     },
     "axis=x,growth=2": {
-      "model": "pasture_pantry:block/placeholder/trellis2"
+      "model": "pasture_pantry:block/trellis2"
     },
     "axis=x,growth=3": {
-      "model": "pasture_pantry:block/placeholder/trellis3"
+      "model": "pasture_pantry:block/trellis3"
     },
     "axis=x,growth=4": {
-      "model": "pasture_pantry:block/placeholder/trellis4"
+      "model": "pasture_pantry:block/trellis4"
     },
     "axis=z,growth=0": {
-      "model": "pasture_pantry:block/placeholder/trellis0",
+      "model": "pasture_pantry:block/trellis0",
       "y": 90
     },
     "axis=z,growth=1": {
-      "model": "pasture_pantry:block/placeholder/trellis1",
+      "model": "pasture_pantry:block/trellis1",
       "y": 90
     },
     "axis=z,growth=2": {
-      "model": "pasture_pantry:block/placeholder/trellis2",
+      "model": "pasture_pantry:block/trellis2",
       "y": 90
     },
     "axis=z,growth=3": {
-      "model": "pasture_pantry:block/placeholder/trellis3",
+      "model": "pasture_pantry:block/trellis3",
       "y": 90
     },
     "axis=z,growth=4": {
-      "model": "pasture_pantry:block/placeholder/trellis4",
+      "model": "pasture_pantry:block/trellis4",
       "y": 90
     }
   }

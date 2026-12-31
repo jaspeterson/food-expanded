@@ -1,48 +1,48 @@
 {
   "variants": {
     "contents=empty,facing=north": {
-      "model": "pasture_pantry:block/placeholder/crab_trap"
+      "model": "pasture_pantry:block/crab_trap"
     },
     "contents=empty,facing=east": {
-      "model": "pasture_pantry:block/placeholder/crab_trap",
+      "model": "pasture_pantry:block/crab_trap",
       "y": 90
     },
     "contents=empty,facing=south": {
-      "model": "pasture_pantry:block/placeholder/crab_trap",
+      "model": "pasture_pantry:block/crab_trap",
       "y": 180
     },
     "contents=empty,facing=west": {
-      "model": "pasture_pantry:block/placeholder/crab_trap",
+      "model": "pasture_pantry:block/crab_trap",
       "y": 270
     },
     "contents=bait,facing=north": {
-      "model": "pasture_pantry:block/placeholder/crab_trap_bait"
+      "model": "pasture_pantry:block/crab_trap_bait"
     },
     "contents=bait,facing=east": {
-      "model": "pasture_pantry:block/placeholder/crab_trap_bait",
+      "model": "pasture_pantry:block/crab_trap_bait",
       "y": 90
     },
     "contents=bait,facing=south": {
-      "model": "pasture_pantry:block/placeholder/crab_trap_bait",
+      "model": "pasture_pantry:block/crab_trap_bait",
       "y": 180
     },
     "contents=bait,facing=west": {
-      "model": "pasture_pantry:block/placeholder/crab_trap_bait",
+      "model": "pasture_pantry:block/crab_trap_bait",
       "y": 270
     },
     "contents=catch,facing=north": {
-      "model": "pasture_pantry:block/placeholder/crab_trap_catch"
+      "model": "pasture_pantry:block/crab_trap_catch"
     },
     "contents=catch,facing=east": {
-      "model": "pasture_pantry:block/placeholder/crab_trap_catch",
+      "model": "pasture_pantry:block/crab_trap_catch",
       "y": 90
     },
     "contents=catch,facing=south": {
-      "model": "pasture_pantry:block/placeholder/crab_trap_catch",
+      "model": "pasture_pantry:block/crab_trap_catch",
       "y": 180
     },
     "contents=catch,facing=west": {
-      "model": "pasture_pantry:block/placeholder/crab_trap_catch",
+      "model": "pasture_pantry:block/crab_trap_catch",
       "y": 270
     }
   }

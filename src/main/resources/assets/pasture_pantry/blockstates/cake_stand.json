@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "pasture_pantry:block/placeholder/cake_stand"
+      "model": "pasture_pantry:block/cake_stand"
     },
     "facing=east": {
-      "model": "pasture_pantry:block/placeholder/cake_stand",
+      "model": "pasture_pantry:block/cake_stand",
       "y": 90
     },
     "facing=south": {
-      "model": "pasture_pantry:block/placeholder/cake_stand",
+      "model": "pasture_pantry:block/cake_stand",
       "y": 180
     },
     "facing=west": {
-      "model": "pasture_pantry:block/placeholder/cake_stand",
+      "model": "pasture_pantry:block/cake_stand",
       "y": 270
     }
   }

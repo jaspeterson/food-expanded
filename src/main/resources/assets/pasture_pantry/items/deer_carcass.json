@@ -7,7 +7,7 @@
         "when": "none",
         "model": {
           "type": "minecraft:model",
-          "model": "pasture_pantry:block/cow_carcass"
+          "model": "pasture_pantry:block/deer_carcass"
         }
       }
     ],

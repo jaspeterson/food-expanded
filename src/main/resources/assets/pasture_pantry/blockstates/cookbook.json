@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "pasture_pantry:block/placeholder/cookbook"
+      "model": "pasture_pantry:block/cookbook"
     },
     "facing=east": {
-      "model": "pasture_pantry:block/placeholder/cookbook",
+      "model": "pasture_pantry:block/cookbook",
       "y": 90
     },
     "facing=south": {
-      "model": "pasture_pantry:block/placeholder/cookbook",
+      "model": "pasture_pantry:block/cookbook",
       "y": 180
     },
     "facing=west": {
-      "model": "pasture_pantry:block/placeholder/cookbook",
+      "model": "pasture_pantry:block/cookbook",
       "y": 270
     }
   }

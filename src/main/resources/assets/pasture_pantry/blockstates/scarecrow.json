@@ -1,33 +1,33 @@
 {
   "variants": {
     "facing=north,half=lower": {
-      "model": "pasture_pantry:block/placeholder/scarecrow"
+      "model": "pasture_pantry:block/scarecrow"
     },
     "facing=east,half=lower": {
-      "model": "pasture_pantry:block/placeholder/scarecrow",
+      "model": "pasture_pantry:block/scarecrow",
       "y": 90
     },
     "facing=south,half=lower": {
-      "model": "pasture_pantry:block/placeholder/scarecrow",
+      "model": "pasture_pantry:block/scarecrow",
       "y": 180
     },
     "facing=west,half=lower": {
-      "model": "pasture_pantry:block/placeholder/scarecrow",
+      "model": "pasture_pantry:block/scarecrow",
       "y": 270
     },
     "facing=north,half=upper": {
-      "model": "pasture_pantry:block/placeholder/scarecrow_upper"
+      "model": "pasture_pantry:block/scarecrow_upper"
     },
     "facing=east,half=upper": {
-      "model": "pasture_pantry:block/placeholder/scarecrow_upper",
+      "model": "pasture_pantry:block/scarecrow_upper",
       "y": 90
     },
     "facing=south,half=upper": {
-      "model": "pasture_pantry:block/placeholder/scarecrow_upper",
+      "model": "pasture_pantry:block/scarecrow_upper",
       "y": 180
     },
     "facing=west,half=upper": {
-      "model": "pasture_pantry:block/placeholder/scarecrow_upper",
+      "model": "pasture_pantry:block/scarecrow_upper",
       "y": 270
     }
   }

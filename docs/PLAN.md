@@ -11,7 +11,7 @@ Pasture & Pantry started as a Farmer's Delight expansion. It is now a mod of its
 
 ## Phases
 
-### 1. The table (waiting for art)
+### 1. The table (done)
 
 Food you can set out and share.
 
@@ -21,9 +21,9 @@ Food you can set out and share.
 - [x] 3D placed models for our dishes.
 - [x] More tableware: a serving bowl, mugs, a cake stand, a big roasting dish.
 - [x] A dining table that connects, and chairs to sit in.
-- [ ] Art for the new pieces.
+- [x] Art for the new pieces.
 
-### 2. Standing on our own (waiting for art)
+### 2. Standing on our own (done)
 
 The mod no longer uses Farmer's Delight for anything.
 
@@ -33,9 +33,9 @@ The mod no longer uses Farmer's Delight for anything.
 - [x] Our own meal effect and food values.
 - [x] The ten dishes, with new recipes for these tools.
 - [x] Remove the dependency from the build and `fabric.mod.json`.
-- [ ] Art for all of it. Only the wheat dough, pumpkin slice, and Hearty icon are left.
+- [x] Art for all of it.
 
-### 3. The hearth (waiting for art)
+### 3. The hearth (waiting for sounds)
 
 Food never burns: good timing earns a bonus, and being late only loses it.
 
@@ -45,42 +45,46 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] **Millstone.** Grinds wheat into flour, turned by hand or by an animal on a lead.
 - [x] **Flour for dough.** Wheat Dough is made from flour, and bread is baked from dough.
 - [x] **Dairy.** A butter churn, a cheese press, and an aging shelf. Butter is the best fat for the skillet.
-- [ ] Art for all of it.
+- [x] Art for all of it.
 - [ ] Our own sounds for everything built so far. Vanilla sounds stand in until then. (paused)
 
-### 4. Butchery (waiting for art)
+### 4. Butchery (waiting for sounds and more carcasses)
 
 - [x] **Cleaver.** Gives a carcass instead of the usual drops. Kills without one don't change.
 - [x] **Hanging hook and butcher's block.** A knife takes off the hide, and a cleaver makes the cuts. Never gory.
 - [x] **A use for everything.** Ribs for the grill, fat for lard and sausages, bones for broth, and hides for leather.
 - [x] **Drying rack.** Dries jerky and hides anywhere, and smokes ham, bacon, and sausages over a campfire.
 - [x] **Dishes.** Grilled Ribs, Bacon and Eggs, Sausage Hash, Bone Broth, and a Glazed Ham to share.
-- [ ] Art and sounds for all of it. (sounds paused)
+- [x] Art for all of it.
+- [ ] Sounds for all of it. (paused)
 - [ ] **A carcass for every kind of animal.** Warm and cold cows, pigs, and chickens, mooshrooms, sheep in every color, and all the rabbits. See [the list](DESIGN.md#more-carcasses-planned).
 
-### 5. The pasture (in progress)
+### 5. The pasture (waiting for sounds)
 
 - [x] One new animal first, to learn how models, animation, and behavior work: a duck.
-- [ ] Art and sounds for the animals. (sounds paused)
+- [x] Art for the animals and their gear.
+- [ ] Sounds for them. (paused)
 - [x] Turkeys, in flocks with toms that show off, and a Roast Turkey to share.
 - [x] Quail, which burst into the air when startled, until they are fed.
 - [x] Deer, which run from anyone who isn't sneaking.
 - [x] Crabs and shrimp, caught in traps. Crabs also walk along beaches.
 - [x] Troughs, nest boxes, and a grooming brush to care for animals.
 
-### 6. The fields (waiting for art)
+### 6. The fields (waiting for sounds and 3D crops)
 
-- [ ] Crops whose harvest becomes 3D as it ripens. The details are in the [design doc](DESIGN.md#3d-crops-planned).
+- [ ] Crops whose harvest becomes 3D as it ripens. Tomatoes are done. The details are in the [design doc](DESIGN.md#3d-crops-planned).
 - [x] More crops: chili peppers, soybeans, grapes, strawberries.
 - [x] Olive and lemon trees, and grafting.
 - [x] Crop rotation, trellises, sprinklers, greenhouses, scarecrows.
 - [x] Fermenting crock and preserves, and dishes that use the new crops.
-- [ ] Art and sounds for all of it. (sounds paused)
+- [x] Art for all of it.
+- [ ] Sounds for all of it. (paused)
 
-### 7. The feast (waiting for art)
+### 7. The feast (waiting for sounds)
 
 - [x] A bonus for everyone at the table that grows with the variety on it.
 - [x] Centerpiece feasts, and rewards for a varied diet.
 - [x] A cookbook: an item that shows every dish, its ingredients, where it is made, and what it is served in. It can also sit open on a counter.
-- [ ] Art and sounds for all of it. (sounds paused)
-- [ ] The first public release. The [changelog](../CHANGELOG.md) and README are ready. It waits for the art and sounds of every phase, a full test run, and the user's go-ahead.
+- [x] Art for all of it.
+- [ ] Sounds for all of it. (paused)
+- [ ] The first public release. The [changelog](../CHANGELOG.md) and README are ready. It waits for the sounds of every phase, a full test run, and the user's go-ahead.

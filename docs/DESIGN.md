@@ -21,7 +21,7 @@ A cozy farming and cooking mod that follows food the whole way: raising animals 
 | Food spoilage | None. |
 | Meal effect | Hearty: two extra hearts while it lasts. A higher level adds two more, which is saved for shared feasts in phase 7. |
 | New crops | Found wild first, then farmed. |
-| Crop models | Flat for now. The part you harvest will become 3D as it ripens; see [3D crops](#3d-crops-planned). |
+| Crop models | The part you harvest becomes 3D as it ripens. Tomatoes do so already, and the others are flat for now; see [3D crops](#3d-crops-planned). |
 | Burning food | Never happens. Overcooked food is plain and has no bonus. |
 | Flour | Required for dough. It is ground in a millstone. |
 | Bread | Baked from dough in a brick oven, on a campfire or grill, or in a furnace or smoker. |
@@ -54,7 +54,6 @@ Opus decided these alone on the night of December 30, 2026, while the user was a
 | Tableware | One big bowl instead of small soup bowls, because plates already hold food in a bowl. |
 | Mug | Holds any drink, also from other mods, and looks the same for all of them. |
 | Dining furniture | One kind of wood for now. Tables join, and chairs stay single. Sitting has no bonus until phase 7. |
-| 3D crops | Only the tomato test is queued for Astra, as the first step below asks for. |
 | Table bonus | Counts how many different foods are out, not how much of each. It works when you eat from a plate, so a set table matters and food from the hand doesn't get it. |
 | Centerpieces | Roast Turkey, Glazed Ham, Sunday Roast, Crab Boil, and vanilla's cake. Each counts as three foods. |
 | Varied diet | Every tenth different dish gives a heart that stays for good, four at most. Dying doesn't take them away. |
@@ -231,10 +230,10 @@ Status: `planned` → `in progress` → `done`. "Done" means the code works, the
 | --- | --- | --- | --- | --- | --- |
 | Plate (×3) | 3 bricks | 1 of anything | Eats the food, or picks up what isn't food | ART-012 | done |
 | Serving Platter | Any wooden slab between 2 sticks | 4 piles of 8 | Takes one serving | ART-013 | done |
-| Serving Bowl | 5 bricks | 1 pile of 16 | Takes one serving | ART-107 | in progress |
-| Cake Stand | Plate over 2 bricks | 1 pile of 8, held up high | Takes one serving | ART-108 | in progress |
-| Roasting Dish | 5 copper ingots | 1 pile of 16, drawn extra large | Takes one serving | ART-109 | in progress |
-| Mug (×2) | 3 bricks | 1 drink | Drinks it. The bottle goes to whoever drank. | ART-110 | in progress |
+| Serving Bowl | 5 bricks | 1 pile of 16 | Takes one serving | ART-107 | done |
+| Cake Stand | Plate over 2 bricks | 1 pile of 8, held up high | Takes one serving | ART-108 | done |
+| Roasting Dish | 5 copper ingots | 1 pile of 16, drawn extra large | Takes one serving | ART-109 | done |
+| Mug (×2) | 3 bricks | 1 drink | Drinks it. The bottle goes to whoever drank. | ART-110 | done |
 
 Sneaking with empty hands takes a whole pile. Tableware needs something under it, and drops what it holds when broken. A comparator reads how full it is.
 
@@ -242,8 +241,8 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 
 | Item | Made from | Use | Art | Status |
 | --- | --- | --- | --- | --- |
-| Dining Table (×2) | 3 planks over 2 sticks | Tables next to each other join into one, with legs only at the corners. | ART-111 | in progress |
-| Chair (×2) | 4 planks and 2 sticks | A click sits down, and sneaking gets up. One person fits. | ART-112 | in progress |
+| Dining Table (×2) | 3 planks over 2 sticks | Tables next to each other join into one, with legs only at the corners. | ART-111 | done |
+| Chair (×2) | 4 planks and 2 sticks | A click sits down, and sneaking gets up. One person fits. | ART-112 | done |
 
 ### Kitchen
 
@@ -261,7 +260,7 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Aging Shelf | 2 sticks over 3 wooden slabs | Aging | ART-043 | done |
 | Fermenting Crock | 7 clay balls | Fermenting | ART-098, SND-016 | in progress |
 | Cleaver | 2 iron ingots over a stick | Butchering | ART-053 | done |
-| Hanging Hook | Any chain over an iron ingot | Skinning | ART-054, ART-070 | in progress |
+| Hanging Hook | Any chain over an iron ingot | Skinning | ART-054, ART-070 | done |
 | Butcher's Block | 2 logs over 2 planks | Chopping carcasses | ART-055 | done |
 | Drying Rack | 5 sticks and 2 string | Drying and smoking | ART-056 | done |
 | Crab Trap | 6 sticks and 2 string | Catching crabs and shrimp | ART-083, SND-013 | in progress |
@@ -290,22 +289,22 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Garlic | Garlic | Farmland | Forests | | ART-031 | done |
 | Corn | Kernels | Farmland | Plains, savannas | Two blocks tall | ART-032 | done |
 | Rice | Rice | Dirt or mud under one block of still water | Swamps, rivers | Two blocks tall, needs no farmland | ART-033 | done |
-| Chili Pepper | Seeds | Farmland | Savannas, jungles, wooded badlands | Picked by hand, and the plant keeps growing | ART-088 | in progress |
-| Strawberry | Seeds | Farmland | Forests, meadows | Picked by hand, and the plant keeps growing | ART-089 | in progress |
-| Soybeans | Soybeans | Farmland | Plains, savannas | | ART-090 | in progress |
-| Grapes | Seeds | A trellis on soil | Birch and flower forests, plains | Climbs, and is picked by hand | ART-091, ART-092 | in progress |
-| Olives | A cutting on any sapling | Soil | Savannas, plains | A tree | ART-093 | in progress |
-| Lemon | A cutting on any sapling | Soil | Jungles, flower forests, meadows | A tree | ART-094 | in progress |
+| Chili Pepper | Seeds | Farmland | Savannas, jungles, wooded badlands | Picked by hand, and the plant keeps growing | ART-088 | done |
+| Strawberry | Seeds | Farmland | Forests, meadows | Picked by hand, and the plant keeps growing | ART-089 | done |
+| Soybeans | Soybeans | Farmland | Plains, savannas | | ART-090 | done |
+| Grapes | Seeds | A trellis on soil | Birch and flower forests, plains | Climbs, and is picked by hand | ART-091, ART-092 | done |
+| Olives | A cutting on any sapling | Soil | Savannas, plains | A tree | ART-093 | done |
+| Lemon | A cutting on any sapling | Soil | Jungles, flower forests, meadows | A tree | ART-094 | done |
 
 | Item | Made from | Use | Art | Status |
 | --- | --- | --- | --- | --- |
 | Trellis (×4) | 6 sticks and 3 string | Growing grapes | ART-092, SND-015 | in progress |
 | Sprinkler | 3 copper ingots and an iron ingot | Watering a field | ART-096, SND-015 | in progress |
-| Scarecrow | Carved pumpkin, 3 sticks, and a hay bale | Guarding a field | ART-097 | in progress |
+| Scarecrow | Carved pumpkin, 3 sticks, and a hay bale | Guarding a field | ART-097 | done |
 
 #### 3D crops (planned)
 
-The tomato test is queued as ART-095. The flat crop art is finished and stays in use until then. Don't queue the other crops until the test is done and the user agrees.
+Tomatoes are done (ART-095) and in the game. The other crops keep their flat art. Don't queue them until the user agrees.
 
 - **Leaves and stems** stay on flat crossed planes, as they are now.
 - **The harvest** becomes solid as it ripens, in the third and fourth stages:
@@ -320,8 +319,8 @@ The tomato test is queued as ART-095. The flat crop art is finished and stays in
 
 - **Sprouts**, the first two stages, stay flat.
 - **Limits:** at most 6 cubes for each plant, counting both halves of corn and rice, and no faces that can't be seen.
-- **Tomatoes go first, as a test.** Compare the frame rate of a big ripe field with the same size field of vanilla carrots before drawing the rest. By estimate, a ripe plant goes from 8 faces to about 40. If that is noticeably slower, simplify the models first.
-- **Code:** the blockstates already name one model for each stage, such as `models/block/tomatoes_stage3.json`. Those files are ours for now and only put a texture on a vanilla shape. Astra's models would replace them.
+- **Tomatoes went first, as a test.** On December 31, 2026, a field of 64×64 ripe tomatoes ran at 44 and 30 frames a second, and the same field of vanilla carrots at 34 and 30. The computer was short on memory, so the numbers jump around, but there is no sign that 3D is slower. `make photos SCENE=crop_speed` measures it again.
+- **Code:** the blockstates name one model for each stage. Our own, such as `models/block/onions_stage3.json`, only put a texture on a vanilla shape. When Astra's model is accepted, the blockstate names that one instead, such as `tomatoes_3d_stage3`.
 
 #### More carcasses (planned)
 
@@ -376,33 +375,33 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Chorus Sorbet | ART-010, ART-022 | done |
 | Pumpkin Spice Hot Chocolate | ART-011, ART-023 | done |
 | Garden Skewer | ART-047 | done |
-| Grilled Cheese | ART-052 | in progress |
+| Grilled Cheese | ART-052 | done |
 | Garden Pizza | ART-051 | done |
 | Harvest Pot Pie | ART-049 | done |
 | Sunday Roast | ART-050 | done |
 | Cow, Pig, and Sheep Carcass | ART-057 | done |
 | Side of Beef, Pork, and Lamb | ART-058 | done |
 | Chicken and Rabbit Carcass | ART-059 | done |
-| Duck Egg | ART-072 | in progress |
-| Raw Duck | ART-072 | in progress |
-| Cooked Duck | ART-072 | in progress |
-| Duck Carcass | ART-072 | in progress |
-| Raw Turkey | ART-074 | in progress |
-| Cooked Turkey | ART-074 | in progress |
-| Turkey Carcass | ART-074 | in progress |
-| Uncooked Turkey | ART-074 | in progress |
-| Roast Turkey | ART-075 | in progress |
-| Quail Egg | ART-077 | in progress |
-| Raw Quail | ART-077 | in progress |
-| Cooked Quail | ART-077 | in progress |
-| Raw Venison | ART-079 | in progress |
-| Cooked Venison | ART-079 | in progress |
-| Deer Carcass | ART-080 | in progress |
-| Side of Venison | ART-080 | in progress |
-| Raw Crab | ART-082 | in progress |
-| Cooked Crab | ART-082 | in progress |
-| Raw Shrimp | ART-082 | in progress |
-| Cooked Shrimp | ART-082 | in progress |
+| Duck Egg | ART-072 | done |
+| Raw Duck | ART-072 | done |
+| Cooked Duck | ART-072 | done |
+| Duck Carcass | ART-072 | done |
+| Raw Turkey | ART-074 | done |
+| Cooked Turkey | ART-074 | done |
+| Turkey Carcass | ART-074 | done |
+| Uncooked Turkey | ART-074 | done |
+| Roast Turkey | ART-075 | done |
+| Quail Egg | ART-077 | done |
+| Raw Quail | ART-077 | done |
+| Cooked Quail | ART-077 | done |
+| Raw Venison | ART-079 | done |
+| Cooked Venison | ART-079 | done |
+| Deer Carcass | ART-080 | done |
+| Side of Venison | ART-080 | done |
+| Raw Crab | ART-082 | done |
+| Cooked Crab | ART-082 | done |
+| Raw Shrimp | ART-082 | done |
+| Cooked Shrimp | ART-082 | done |
 | Raw Hide | ART-060 | done |
 | Animal Fat | ART-060 | done |
 | Lard | ART-060 | done |
@@ -423,23 +422,23 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Bacon and Eggs | ART-067 | done |
 | Bone Broth | ART-068 | done |
 | Sausage Hash | ART-069 | done |
-| Sauerkraut | ART-099 | in progress |
-| Kimchi | ART-099 | in progress |
-| Soy Sauce | ART-099 | in progress |
-| Cured Olives | ART-099 | in progress |
-| Strawberry Jam | ART-100 | in progress |
-| Grape Jelly | ART-100 | in progress |
-| Lemon Marmalade | ART-100 | in progress |
-| Farmhouse Chili | ART-101, ART-103 | in progress |
-| Lemon Shrimp Pasta | ART-101, ART-104 | in progress |
-| Kimchi Fried Rice | ART-101, ART-105 | in progress |
-| Teriyaki Duck | ART-101 | in progress |
-| Sausage and Sauerkraut | ART-101 | in progress |
-| Unbaked Focaccia | ART-102 | in progress |
-| Olive Focaccia | ART-101 | in progress |
-| Jam Toast | ART-101 | in progress |
+| Sauerkraut | ART-099 | done |
+| Kimchi | ART-099 | done |
+| Soy Sauce | ART-099 | done |
+| Cured Olives | ART-099 | done |
+| Strawberry Jam | ART-100 | done |
+| Grape Jelly | ART-100 | done |
+| Lemon Marmalade | ART-100 | done |
+| Farmhouse Chili | ART-101, ART-103 | done |
+| Lemon Shrimp Pasta | ART-101, ART-104 | done |
+| Kimchi Fried Rice | ART-101, ART-105 | done |
+| Teriyaki Duck | ART-101 | done |
+| Sausage and Sauerkraut | ART-101 | done |
+| Unbaked Focaccia | ART-102 | done |
+| Olive Focaccia | ART-101 | done |
+| Jam Toast | ART-101 | done |
 | Unbaked Shortcake | ART-102 | in progress |
-| Strawberry Shortcake | ART-102, ART-106 | in progress |
-| Fruit Salad | ART-101 | in progress |
-| Lemonade | ART-101 | in progress |
-| Crab Boil | ART-113, ART-114 | in progress |
+| Strawberry Shortcake | ART-102, ART-106 | done |
+| Fruit Salad | ART-101 | done |
+| Lemonade | ART-101 | done |
+| Crab Boil | ART-113, ART-114 | done |

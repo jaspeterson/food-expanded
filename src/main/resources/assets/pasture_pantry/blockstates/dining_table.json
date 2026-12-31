@@ -2,7 +2,7 @@
   "multipart": [
     {
       "apply": {
-        "model": "pasture_pantry:block/placeholder/dining_table"
+        "model": "pasture_pantry:block/dining_table"
       }
     },
     {
@@ -11,7 +11,7 @@
         "east": "false"
       },
       "apply": {
-        "model": "pasture_pantry:block/placeholder/dining_table_leg"
+        "model": "pasture_pantry:block/dining_table_leg"
       }
     },
     {
@@ -20,7 +20,7 @@
         "south": "false"
       },
       "apply": {
-        "model": "pasture_pantry:block/placeholder/dining_table_leg",
+        "model": "pasture_pantry:block/dining_table_leg",
         "y": 90,
         "uvlock": true
       }
@@ -31,7 +31,7 @@
         "west": "false"
       },
       "apply": {
-        "model": "pasture_pantry:block/placeholder/dining_table_leg",
+        "model": "pasture_pantry:block/dining_table_leg",
         "y": 180,
         "uvlock": true
       }
@@ -42,7 +42,7 @@
         "north": "false"
       },
       "apply": {
-        "model": "pasture_pantry:block/placeholder/dining_table_leg",
+        "model": "pasture_pantry:block/dining_table_leg",
         "y": 270,
         "uvlock": true
       }
