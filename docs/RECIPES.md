@@ -14,12 +14,15 @@ Every food in Pasture & Pantry, and how it is made.
 | Food | Made in | Ingredients | Hunger | Saturation | Effect |
 | --- | --- | --- | --- | --- | --- |
 | Reef Paella (×2) | Stockpot, served in a bowl | Rice, tropical fish, sea pickle, tomato, onion | 14 | 0.7 | Hearty 5:00 |
+| Farmhouse Chili (×2) | Stockpot, served in a bowl | Raw beef or venison, chili pepper, soybeans, tomato, onion | 14 | 0.7 | Hearty 5:00 |
+| Lemon Shrimp Pasta (×2) | Stockpot, served in a bowl | 2 raw shrimp, raw pasta, lemon, garlic, and cooking oil, butter, or lard | 14 | 0.7 | Hearty 5:00 |
 | Rabbit Ragù (×2) | Stockpot, served in a bowl | Raw rabbit, raw pasta, 2 tomatoes, garlic, any mushroom | 14 | 0.7 | Hearty 5:00 |
 | Sunday Roast | Brick oven | Uncooked Roast | 14 | 0.7 | Hearty 5:00 |
 | Roast Turkey (×6) | Brick oven | Uncooked Turkey | 14 | 0.7 | Hearty 4:00 |
 | Crimson Curry (×2) | Stockpot, served in a bowl | Raw chicken, crimson fungus, nether wart, rice, onion | 14 | 0.7 | Hearty 4:00, Fire Resistance 0:30 |
 | Bamboo Pork Stir-Fry (×2) | Stockpot, served in a bowl | Raw porkchop, bamboo, carrot, dried kelp, garlic | 12 | 0.7 | Hearty 3:00 |
 | Borscht (×2) | Stockpot, served in a bowl | Beetroot, cabbage, potato, raw mutton | 12 | 0.7 | Hearty 3:00 |
+| Kimchi Fried Rice (×2) | Stockpot, served in a bowl | 2 rice, kimchi, any egg, soy sauce | 12 | 0.7 | Hearty 3:00 |
 | Harvest Pot Pie | Brick oven | Unbaked Pot Pie | 12 | 0.7 | Hearty 3:00 |
 | Glazed Ham (×6) | Brick oven | Unbaked Glazed Ham | 12 | 0.7 | Hearty 3:00 |
 | Bone Broth (×3) | Stockpot, served in a bowl | 2 bones, carrot, onion, garlic | 6 | 0.8 | Regeneration 0:10 |
@@ -37,6 +40,10 @@ Every food in Pasture & Pantry, and how it is made.
 | Grilled Cheese (×2) | Skillet | 2 bread, any cheese | 8 | 0.7 |
 | Potato Pancakes (×4) | Skillet | 2 potatoes, any egg, onion | 7 | 0.6 |
 | Roasted Corn | Grill, campfire, furnace, or smoker | Corn | 6 | 0.6 |
+| Teriyaki Duck (×2) | Skillet | Raw duck, soy sauce, sugar, garlic | 10 | 0.7 |
+| Sausage and Sauerkraut (×2) | Skillet | 2 raw sausages, sauerkraut, potato | 10 | 0.7 |
+| Olive Focaccia | Brick oven | Unbaked Focaccia | 8 | 0.7 |
+| Jam Toast (×2) | Crafting | Bread, any preserve | 7 | 0.6 |
 | Fried Egg | Skillet | Any egg | 5 | 0.6 |
 
 ## Meat
@@ -89,8 +96,23 @@ Killing an animal with a cleaver gives its carcass. Big ones are skinned on a ha
 | Food | Made in | Ingredients | Hunger | Saturation | Effect |
 | --- | --- | --- | --- | --- | --- |
 | Apple Berry Cobbler | Brick oven | Unbaked Cobbler | 7 | 0.5 | Speed 0:30 |
+| Strawberry Shortcake | Brick oven | Unbaked Shortcake | 7 | 0.5 | Jump Boost 0:30 |
+| Fruit Salad | Crafting | Grapes, strawberry, apple, melon slice, bowl | 7 | 0.5 | none |
+| Lemonade (×3) | Crafting | 2 lemons, sugar, water bucket, 3 glass bottles | none | none | Speed 1:00 |
 | Chorus Sorbet | Crafting | 2 chorus fruit, 2 snowballs, sugar, glass bottle | 5 | 0.4 | Slow Falling 0:10 |
 | Pumpkin Spice Hot Chocolate (×3) | Stockpot, served in a glass bottle | Milk bucket, pumpkin slice, cocoa beans, sugar | none | none | Haste 1:00 |
+
+## Fermented and preserved
+
+| Food | Made in | Ingredients | Hunger | Saturation |
+| --- | --- | --- | --- | --- |
+| Sauerkraut (×3) | Fermenting crock, one day | 3 cabbages | 3 | 0.6 |
+| Kimchi (×3) | Fermenting crock, one day | 2 cabbages, chili pepper, garlic | 4 | 0.6 |
+| Cured Olives (×4) | Fermenting crock, one day | 4 olives | 3 | 0.6 |
+| Soy Sauce (×3) | Fermenting crock, one day, served in a glass bottle | 3 soybeans, wheat | not eaten | |
+| Strawberry Jam (×2) | Stockpot, served in a glass bottle | 3 strawberries, sugar | 4 | 0.4 |
+| Grape Jelly (×2) | Stockpot, served in a glass bottle | 3 grapes, sugar | 4 | 0.4 |
+| Lemon Marmalade (×2) | Stockpot, served in a glass bottle | 3 lemons, sugar | 4 | 0.4 |
 
 ## Dairy
 
@@ -111,9 +133,11 @@ These are put together at a crafting table, then cooked into the food they are n
 | --- | --- |
 | Raw Garden Skewer (×2) | Any raw meat, onion, tomato, 2 sticks |
 | Unbaked Cobbler (×2) | Apple, any berry, wheat dough, honey bottle, 2 bowls |
+| Unbaked Focaccia (×2) | Wheat dough, cured olives, garlic, and cooking oil, butter, or lard |
 | Unbaked Glazed Ham | Smoked ham, honey bottle, apple |
 | Unbaked Pizza (×2) | Wheat dough, tomato, any cheese, garlic |
 | Unbaked Pot Pie (×2) | Wheat dough, raw chicken, carrot, potato, onion |
+| Unbaked Shortcake (×2) | Wheat dough, 2 strawberries, butter, sugar |
 | Uncooked Roast (×2) | Raw mutton, potato, carrot, onion, cooking oil, butter, or lard, 2 bowls |
 | Uncooked Turkey | Turkey carcass, bread, onion, garlic, and cooking oil, butter, or lard |
 

@@ -15,9 +15,15 @@ import io.github.jaspeterson.pasturepantry.animals.PastureAnimal;
 import io.github.jaspeterson.pasturepantry.animals.Quail;
 import io.github.jaspeterson.pasturepantry.animals.Turkey;
 import io.github.jaspeterson.pasturepantry.butchery.DryingRackBlockEntity;
+import io.github.jaspeterson.pasturepantry.care.NestBoxBlock;
+import io.github.jaspeterson.pasturepantry.care.TroughBlock;
+import io.github.jaspeterson.pasturepantry.farming.FruitLeavesBlock;
+import io.github.jaspeterson.pasturepantry.farming.ScarecrowBlock;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
+import io.github.jaspeterson.pasturepantry.farming.TrellisBlock;
 import io.github.jaspeterson.pasturepantry.fishing.CrabTrapBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.FermentingCrockBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.GrillBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.MachineBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.SkilletBlockEntity;
@@ -40,8 +46,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.entity.EntityTypeTest;
 
 /** Lays a table, a small kitchen, and a field in a real client and takes pictures of it, saved in build/run/clientGameTest/screenshots. */
@@ -72,6 +80,7 @@ public class TablePhotoTest implements FabricClientGameTest {
 		scenes.put("deer", TablePhotoTest::deer);
 		scenes.put("crabs", TablePhotoTest::crabs);
 		scenes.put("field", TablePhotoTest::field);
+		scenes.put("farm", TablePhotoTest::farm);
 		scenes.put("tools", TablePhotoTest::tools);
 		Set<String> chosen = CHOSEN == null ? scenes.keySet() : Set.of(CHOSEN.split(","));
 		if (!scenes.keySet().containsAll(chosen)) {
@@ -225,6 +234,16 @@ public class TablePhotoTest implements FabricClientGameTest {
 		game.getServer().runCommand("tp @a 23.5 -57.2 7 180 38");
 		context.waitTicks(40);
 		context.takeScreenshot("field");
+	}
+
+	private static void farm(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> buildFarm(server.overworld()));
+		game.getServer().runCommand("tp @a 204.5 -57.8 8 180 18");
+		context.waitTicks(60);
+		context.takeScreenshot("farm");
+		game.getServer().runCommand("tp @a 204.5 -58.4 5.5 180 28");
+		context.waitTicks(20);
+		context.takeScreenshot("farm_close");
 	}
 
 	private static void tools(ClientGameTestContext context, TestSingleplayerContext game) {
@@ -438,6 +457,37 @@ public class TablePhotoTest implements FabricClientGameTest {
 				level.setBlockAndUpdate(new BlockPos(21 + i, Y, ages.length), wild.get(i).defaultBlockState());
 			}
 		}
+	}
+
+	/** In front, every fill of the trough and nest box, and the crocks. Behind them a sprinkler, a scarecrow, the trellises, and leaves. */
+	private static void buildFarm(ServerLevel level) {
+		for (int fill = 0; fill < 4; fill++) {
+			BlockPos front = new BlockPos(200 + fill, Y, 2);
+			level.setBlockAndUpdate(front, ModBlocks.TROUGH.defaultBlockState().setValue(TroughBlock.FACING, Direction.SOUTH).setValue(TroughBlock.FILL, fill));
+			level.setBlockAndUpdate(front.east(5), ModBlocks.NEST_BOX.defaultBlockState().setValue(NestBoxBlock.FACING, Direction.SOUTH)
+					.setValue(NestBoxBlock.EGGS, fill));
+			level.setBlockAndUpdate(new BlockPos(199 + fill, Y + 2, -3), ModBlocks.OLIVE_LEAVES.defaultBlockState().setValue(FruitLeavesBlock.FRUIT, fill)
+					.setValue(LeavesBlock.PERSISTENT, true));
+			level.setBlockAndUpdate(new BlockPos(206 + fill, Y + 2, -3), ModBlocks.LEMON_LEAVES.defaultBlockState().setValue(FruitLeavesBlock.FRUIT, fill)
+					.setValue(LeavesBlock.PERSISTENT, true));
+		}
+		for (int growth = 0; growth <= TrellisBlock.RIPE; growth++) {
+			for (int y = 0; y < 2; y++) {
+				level.setBlockAndUpdate(new BlockPos(202 + growth, Y + y, -1), ModBlocks.TRELLIS.defaultBlockState().setValue(TrellisBlock.GROWTH, growth));
+			}
+		}
+		FermentingCrockBlock.Stage[] stages = FermentingCrockBlock.Stage.values();
+		for (int i = 0; i < stages.length; i++) {
+			level.setBlockAndUpdate(new BlockPos(203 + i, Y, 3), ModBlocks.FERMENTING_CROCK.defaultBlockState()
+					.setValue(FermentingCrockBlock.FACING, Direction.SOUTH).setValue(FermentingCrockBlock.STAGE, stages[i]));
+		}
+		BlockPos well = new BlockPos(209, Y - 1, 0);
+		level.setBlockAndUpdate(well, Blocks.WATER.defaultBlockState());
+		level.setBlockAndUpdate(well.above(), ModBlocks.SPRINKLER.defaultBlockState());
+		BlockPos stand = new BlockPos(200, Y, 0);
+		BlockState scarecrow = ModBlocks.SCARECROW.defaultBlockState().setValue(ScarecrowBlock.FACING, Direction.SOUTH);
+		level.setBlock(stand, scarecrow, Block.UPDATE_CLIENTS);
+		level.setBlockAndUpdate(stand.above(), scarecrow.setValue(ScarecrowBlock.HALF, DoubleBlockHalf.UPPER));
 	}
 
 	private static ServingBlockEntity put(ServerLevel level, int x, int z, Block block) {

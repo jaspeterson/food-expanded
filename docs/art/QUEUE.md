@@ -227,6 +227,83 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** It is clearly a scarecrow from 20 blocks away, and nobody would be scared to have it next to their house.
   - **Notes:**
 
+- [ ] **ART-098: Fermenting Crock**
+  - **Make:** A round, heavy stoneware crock with a warm, salt-glazed brown body, a darker band around the shoulder, and two small ear handles, the kind a grandmother keeps in the cellar. It comes as three models that share one texture. *Open:* no lid, and empty inside. The game draws the vegetables in it. *Closed:* a stoneware lid with a knob sits on top, held down by a smooth stone. *Ready:* the lid leans against the side, and the crock is full to just below the rim with pale green, bubbly vegetables.
+  - **Files:** `assets/pasture_pantry/models/block/fermenting_crock_open.json`, `assets/pasture_pantry/models/block/fermenting_crock_closed.json`, `assets/pasture_pantry/models/block/fermenting_crock_ready.json`, `assets/pasture_pantry/textures/block/fermenting_crock.png`
+  - **Source:** `art/blockbench/fermenting_crock.bbmodel`
+  - **Size:** 12 pixels wide and 14 tall: X and Z 2 to 14, Y 0 to 14. The hollow inside starts at Y 2, and the rim is at Y 12. The front faces north. The texture is 64×64.
+  - **Reference:** `textures/block/decorated_pot_base.png` for fired clay. `assets/pasture_pantry/models/block/placeholder/fermenting_crock_closed.json` shows the space.
+  - **Done when:** The three can be told apart from ten blocks away, and it can't be mistaken for a decorated pot or a flower pot.
+  - **Notes:**
+
+- [ ] **ART-099: From the crock**
+  - **Make:** Four sprites. *Sauerkraut:* a small pile of pale, fine, glossy cabbage shreds. *Kimchi:* folded cabbage leaves covered in red chili paste, with bits of green. *Soy Sauce:* a glass bottle of nearly black, reddish brown sauce with a cork, clearly different from cooking oil and honey. *Cured Olives:* three dark, glossy olives with a sprig, darker and shinier than the fresh ones in ART-093.
+  - **Files:** `assets/pasture_pantry/textures/item/sauerkraut.png`, `assets/pasture_pantry/textures/item/kimchi.png`, `assets/pasture_pantry/textures/item/soy_sauce.png`, `assets/pasture_pantry/textures/item/cured_olives.png`
+  - **Size:** 16×16 each, with a transparent background.
+  - **Reference:** `textures/item/honey_bottle.png` for the bottle, and our own `assets/pasture_pantry/textures/item/cooking_oil.png`.
+  - **Done when:** All four can be named at inventory size without reading the label.
+  - **Notes:**
+
+- [ ] **ART-100: Preserves**
+  - **Make:** Three sprites of the same small, round glass jar with a cloth cover tied on with string. *Strawberry Jam:* deep red with bits of berry, and a red checkered cloth. *Grape Jelly:* clear, dark purple, and a purple checkered cloth. *Lemon Marmalade:* golden yellow with strips of peel, and a yellow checkered cloth.
+  - **Files:** `assets/pasture_pantry/textures/item/strawberry_jam.png`, `assets/pasture_pantry/textures/item/grape_jelly.png`, `assets/pasture_pantry/textures/item/lemon_marmalade.png`
+  - **Size:** 16×16 each, with a transparent background.
+  - **Reference:** `textures/item/honey_bottle.png` for how vanilla draws something thick in glass.
+  - **Done when:** They look like a set and are told apart by color alone, and none looks like a potion.
+  - **Notes:**
+
+- [ ] **ART-101: Dishes from the fields**
+  - **Make:** Nine sprites. *Farmhouse Chili:* a wooden bowl of thick, red-brown chili with beans and a slice of red pepper on top. *Lemon Shrimp Pasta:* a bowl of pale noodles with two pink shrimp and a lemon wedge. *Kimchi Fried Rice:* a bowl of orange-red rice with a fried egg on top. *Teriyaki Duck:* slices of dark, shiny glazed duck. *Sausage and Sauerkraut:* two browned sausages on a bed of pale sauerkraut. *Olive Focaccia:* a square of golden flatbread with dimples and dark olives. *Jam Toast:* a slice of toast with a thick layer of red jam. *Fruit Salad:* a wooden bowl with grapes, strawberries, apple, and melon. *Lemonade:* a glass bottle of pale yellow lemonade with a slice of lemon.
+  - **Files:** `assets/pasture_pantry/textures/item/farmhouse_chili.png`, `assets/pasture_pantry/textures/item/lemon_shrimp_pasta.png`, `assets/pasture_pantry/textures/item/kimchi_fried_rice.png`, `assets/pasture_pantry/textures/item/teriyaki_duck.png`, `assets/pasture_pantry/textures/item/sausage_and_sauerkraut.png`, `assets/pasture_pantry/textures/item/olive_focaccia.png`, `assets/pasture_pantry/textures/item/jam_toast.png`, `assets/pasture_pantry/textures/item/fruit_salad.png`, `assets/pasture_pantry/textures/item/lemonade.png`
+  - **Size:** 16×16 each, with a transparent background.
+  - **Reference:** Our own `assets/pasture_pantry/textures/item/borscht.png`, `garden_pizza.png`, and `sausage_hash.png` for the bowls and the style.
+  - **Done when:** Each can be told apart at inventory size, also from the older dishes: the chili from borscht, the lemon pasta from Rabbit Ragù, the fried rice from Reef Paella, and the focaccia from Garden Pizza.
+  - **Notes:**
+
+- [ ] **ART-102: Strawberry Shortcake, and two things to bake**
+  - **Make:** Three sprites. *Strawberry Shortcake:* a round biscuit cut in half, with whipped cream and strawberries in the middle and one berry on top. *Unbaked Shortcake:* a pale round of dough with pieces of strawberry pressed into it. *Unbaked Focaccia:* a pale, flat square of dough with dimples, oil, and olives, the raw version of the one in ART-101.
+  - **Files:** `assets/pasture_pantry/textures/item/strawberry_shortcake.png`, `assets/pasture_pantry/textures/item/unbaked_shortcake.png`, `assets/pasture_pantry/textures/item/unbaked_focaccia.png`
+  - **Size:** 16×16 each, with a transparent background.
+  - **Reference:** Our own `assets/pasture_pantry/textures/item/unbaked_pizza.png` and `unbaked_cobbler.png`.
+  - **Done when:** Baked and unbaked can be told apart by color alone, and the shortcake looks like a treat.
+  - **Notes:**
+
+- [ ] **ART-103: Farmhouse Chili, placed**
+  - **Make:** The dish from ART-101 as a small 3D model for plates and platters: a wooden bowl of thick, red-brown chili, with a few raised beans, chunks of meat, and a slice of red pepper.
+  - **Files:** `assets/pasture_pantry/models/block/farmhouse_chili.json`, `assets/pasture_pantry/textures/block/farmhouse_chili.png`
+  - **Source:** `art/blockbench/farmhouse_chili.bbmodel`
+  - **Size:** The same bowl, size, and position as Borscht from ART-018, so that they look like one set of dishes. The texture is 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/models/block/borscht.json` and `reef_paella.json`, which are the same kind of thing.
+  - **Done when:** It matches its sprite, and looks good on a plate and on a serving platter. The gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-104: Lemon Shrimp Pasta, placed**
+  - **Make:** The dish from ART-101 as a small 3D model: a bowl with a loose heap of pale noodles, two curled pink shrimp on top, and a lemon wedge stuck in the side.
+  - **Files:** `assets/pasture_pantry/models/block/lemon_shrimp_pasta.json`, `assets/pasture_pantry/textures/block/lemon_shrimp_pasta.png`
+  - **Source:** `art/blockbench/lemon_shrimp_pasta.bbmodel`
+  - **Size:** The same bowl, size, and position as Borscht from ART-018, so that they look like one set of dishes. The texture is 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/models/block/borscht.json` and `reef_paella.json`, which are the same kind of thing.
+  - **Done when:** It matches its sprite, and looks good on a plate and on a serving platter. The gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-105: Kimchi Fried Rice, placed**
+  - **Make:** The dish from ART-101 as a small 3D model: a bowl with a mound of orange-red rice and bits of kimchi, with a fried egg draped over the top.
+  - **Files:** `assets/pasture_pantry/models/block/kimchi_fried_rice.json`, `assets/pasture_pantry/textures/block/kimchi_fried_rice.png`
+  - **Source:** `art/blockbench/kimchi_fried_rice.bbmodel`
+  - **Size:** The same bowl, size, and position as Borscht from ART-018, so that they look like one set of dishes. The texture is 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/models/block/borscht.json` and `reef_paella.json`, which are the same kind of thing.
+  - **Done when:** It matches its sprite, and looks good on a plate and on a serving platter. The gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-106: Strawberry Shortcake, placed**
+  - **Make:** The cake from ART-102 as a small 3D model: two round biscuit halves with cream and strawberries between them, and one berry on top. It stands on the plate without a dish of its own.
+  - **Files:** `assets/pasture_pantry/models/block/strawberry_shortcake.json`, `assets/pasture_pantry/textures/block/strawberry_shortcake.png`
+  - **Source:** `art/blockbench/strawberry_shortcake.bbmodel`
+  - **Size:** About 9×8×9 pixels, standing on the ground in the middle of the block, like Cactus Beef Wrap from ART-019. The texture is 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/models/block/borscht.json` and `reef_paella.json`, which are the same kind of thing.
+  - **Done when:** It matches its sprite, and looks good on a plate and on a serving platter. The gallery shows no red problems.
+  - **Notes:**
+
 ## Paused
 
 The user paused all sound work on December 30, 2026, until they are at their regular workstation. Astra skips these, whatever their mark says, and changes nothing about them. The marks stay as they were, and vanilla stand-ins or drafts are used until then. New sound tasks go here too. Opus moves them back to **To do** when the user says so.
@@ -449,6 +526,19 @@ The user paused all sound work on December 30, 2026, until they are at their reg
   - **Source:** `art/sounds/orchard.py`
   - **Reference:** `sounds/item/` and `sounds/block/`.
   - **Done when:** Cutting and grafting can be told apart with eyes closed, and both sound like something small and green.
+  - **Notes:**
+
+- [ ] **SND-016: Fermenting crock**
+  - **Make:** Cool, heavy, and a little wet: stoneware in a cellar.
+  - **Events:**
+    - `fermenting_crock.pack`: vegetables are pressed down into a crock. A wet crunch, under 0.6 seconds. Make three.
+    - `fermenting_crock.close`: the last handful, and then a stoneware lid settles into place. Under 1 second. Make two.
+    - `fermenting_crock.done`: a few lazy bubbles, and the lid shifts. About 1 second. Heard once a day, and players should come to like it. Make two.
+    - `fermenting_crock.take`: something wet is lifted out of a crock. Under 0.6 seconds. Make two.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/fermenting_crock/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/fermenting_crock.py`
+  - **Reference:** `sounds/block/decorated_pot/`.
+  - **Done when:** The lid sounds like stone and not like wood or glass, and `done` makes you want to look inside.
   - **Notes:**
 
 ## Accepted

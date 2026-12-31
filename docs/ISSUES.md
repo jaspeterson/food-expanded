@@ -8,7 +8,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 
 | # | What happens | Possible fix |
 | --- | --- | --- |
-| 1 | Putting the egg in first for Potato Pancakes starts frying it as a Fried Egg. If the other ingredients take more than 8 seconds, the next click flips the egg instead of adding food, and the pancakes can't be finished. | Let food that still leads to another recipe go in until the flip. |
+| 1 | Putting the egg in first for Potato Pancakes starts frying it as a Fried Egg. Raw duck does the same in Teriyaki Duck, and sausages in Sausage and Sauerkraut. If the other ingredients take more than 8 seconds, the next click flips the egg instead of adding food, and the pancakes can't be finished. | Let food that still leads to another recipe go in until the flip. |
 | 2 | Breaking a brick oven while the bread is golden drops plain bread. | Apply the bonus to what drops. |
 | 3 | Clicking a full grill with more food does nothing and doesn't say why. The oven says there is no room. | Add a message. |
 | 4 | The grill says "A perfect flip!" even for things that can't get the bonus because they aren't eaten. This could only come up with another mod's campfire recipe. | Only say so for food. |
@@ -49,16 +49,17 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | --- | --- | --- |
 | 21 | The first loaf of bread needs a millstone and a kitchen counter, and the counter needs smooth stone, which is smelted twice. | A cheaper counter, or bring back the wheat recipe. |
 | 22 | Farmer villagers probably still turn wheat straight into bread. Not checked in game. | Leave it, or teach them to use dough. |
-| 23 | Cooking oil needs sunflowers, which only grow wild in sunflower plains. Butter is easier to get and lasts twice as long, so there may be no reason to make oil. | A second source of oil, such as seeds, or a different strength. |
+| 23 | Cooking oil needs sunflowers, which only grow wild in sunflower plains. Olives now make oil too, but the trees have to be found first. Butter is easier to get and lasts twice as long, so there may be no reason to make oil. | A second source of oil, such as seeds, or a different strength. |
 | 24 | The millstone gives twice the sugar from sugar cane and more bone meal from bones. This might be too generous with an animal and hoppers. | Lower the amounts. |
 | 25 | Rice can't be eaten or cooked by itself, though it is a main crop. | A simple bowl of rice. |
 | 26 | Aged cheese isn't needed for any dish. Fresh cheese works just as well everywhere. | A dish that needs aged cheese. |
 | 37 | Cow, deer, and pig hides give more leather than a normal kill: two for each cow or deer, and one for each pig, which normally has none. | Two hides for one leather. |
 | 38 | Lard is easy to get and as good as cooking oil, which makes oil even less useful (see 23). | Settle it together with 23. |
-| 43 | Duck has no dish of its own yet, and Harvest Pot Pie and Crimson Curry only take chicken, not duck or turkey. | Let both take any poultry, or add a duck dish. |
+| 43 | Duck now has Teriyaki Duck, but Harvest Pot Pie and Crimson Curry only take chicken, not duck or turkey. | Let both take any poultry. |
 | 44 | A quail egg is worth as much as a chicken or duck egg, though it is much smaller. | Leave it, or give quail eggs a dish of their own, such as Scotch eggs. |
-| 46 | Venison has no dish of its own yet, only the plain cooked meat, jerky, and skewers. | A venison stew, or let it replace beef in some dishes. |
-| 48 | Crab and shrimp have no dish of their own yet, only the plain cooked food. | Let Reef Paella take shrimp, or add a crab dish such as crab cakes. |
+| 46 | Venison can replace beef in Farmhouse Chili, but has no dish of its own. | A venison stew, or leave it. |
+| 48 | Shrimp now has Lemon Shrimp Pasta, but crab has no dish of its own yet. | A crab dish such as crab cakes. |
+| 59 | Clay is easier to get than anything else in the kitchen, so the crock is available very early. That may be good, because fermenting takes a day. | Fired bricks instead of clay. |
 | 49 | Rotten flesh works as bait, so a crab trap turns something worthless into good food without any effort. | Leave it as a use for rotten flesh, or only take meat and fish. |
 | 58 | A sprinkler reaches farther than its drops show, and nothing shows the range of a scarecrow. | Particles at the edge when it is placed. |
 | 54 | Fruit trees and trellises grow at a guessed pace: about 20 minutes from bloom to ripe fruit. A vineyard or orchard might give too much or too little. | Change the pace after playing with it. |

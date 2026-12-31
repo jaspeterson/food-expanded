@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#c:crops/grape",
+    "#c:crops/strawberry",
+    "minecraft:apple",
+    "minecraft:melon_slice",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "pasture_pantry:fruit_salad"
+  }
+}

@@ -46,6 +46,10 @@ public final class ModSounds {
 	public static final SoundEvent HOOK_SKIN = register("hanging_hook.skin");
 	public static final SoundEvent BUTCHER_CHOP = register("butchers_block.chop");
 	public static final SoundEvent DRYING_DONE = register("drying_rack.done");
+	public static final SoundEvent CROCK_PACK = register("fermenting_crock.pack");
+	public static final SoundEvent CROCK_CLOSE = register("fermenting_crock.close");
+	public static final SoundEvent CROCK_DONE = register("fermenting_crock.done");
+	public static final SoundEvent CROCK_TAKE = register("fermenting_crock.take");
 	public static final SoundEvent CROP_PICK = register("crop.pick");
 	public static final SoundEvent TRELLIS_PLANT = register("trellis.plant");
 	public static final SoundEvent TREE_CUT = register("tree.cut");

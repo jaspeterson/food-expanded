@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#c:foods/dough",
+    "#c:crops/strawberry",
+    "#c:crops/strawberry",
+    "#c:foods/butter",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:unbaked_shortcake"
+  }
+}

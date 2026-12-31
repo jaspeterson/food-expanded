@@ -1,0 +1,15 @@
+{
+  "type": "pasture_pantry:stockpot",
+  "ingredients": [
+    "#c:crops/rice",
+    "#c:crops/rice",
+    "pasture_pantry:kimchi",
+    "#minecraft:eggs",
+    "pasture_pantry:soy_sauce"
+  ],
+  "container": "minecraft:bowl",
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:kimchi_fried_rice"
+  }
+}

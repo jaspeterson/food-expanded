@@ -81,6 +81,21 @@ public final class ModItems {
 	public static final Item COOKING_OIL = register("cooking_oil", Item::new,
 			new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
 
+	public static final Item UNBAKED_FOCACCIA = register("unbaked_focaccia", Item::new, new Item.Properties());
+	public static final Item UNBAKED_SHORTCAKE = register("unbaked_shortcake", Item::new, new Item.Properties());
+
+	// Fermented in a crock
+	public static final Item SAUERKRAUT = registerDish("sauerkraut", new Item.Properties().food(food(3, 0.6F)));
+	public static final Item KIMCHI = registerDish("kimchi", new Item.Properties().food(food(4, 0.6F)));
+	public static final Item CURED_OLIVES = registerDish("cured_olives", new Item.Properties().food(food(3, 0.6F)));
+	public static final Item SOY_SAUCE = register("soy_sauce", Item::new,
+			new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+
+	// Preserves, which also go on toast
+	public static final Item STRAWBERRY_JAM = registerDish("strawberry_jam", preserve());
+	public static final Item GRAPE_JELLY = registerDish("grape_jelly", preserve());
+	public static final Item LEMON_MARMALADE = registerDish("lemon_marmalade", preserve());
+
 	// Dairy
 	public static final Item BUTTER = register("butter", Item::new, new Item.Properties());
 	public static final Item CHEESE_CURDS = register("cheese_curds", Item::new, new Item.Properties().food(food(2, 0.3F)));
@@ -157,6 +172,9 @@ public final class ModItems {
 	public static final Item BONE_BROTH = registerDish("bone_broth", bowl(food(6, 0.8F),
 			eat(effect(MobEffects.REGENERATION, 200))));
 	public static final Item SUNDAY_ROAST = registerDish("sunday_roast", bowl(food(14, 0.7F), eat(hearty(5))));
+	public static final Item FARMHOUSE_CHILI = registerDish("farmhouse_chili", bowl(food(14, 0.7F), eat(hearty(5))));
+	public static final Item LEMON_SHRIMP_PASTA = registerDish("lemon_shrimp_pasta", bowl(food(14, 0.7F), eat(hearty(5))));
+	public static final Item KIMCHI_FRIED_RICE = registerDish("kimchi_fried_rice", bowl(food(12, 0.7F), eat(hearty(3))));
 	public static final Item HARVEST_POT_PIE = registerDish("harvest_pot_pie",
 			new Item.Properties().food(food(12, 0.7F), eat(hearty(3))));
 
@@ -187,6 +205,10 @@ public final class ModItems {
 	/** Smoked, but better once it is fried. */
 	public static final Item BACON = registerDish("bacon", new Item.Properties().food(food(3, 0.6F)));
 	public static final Item CRISPY_BACON = registerDish("crispy_bacon", new Item.Properties().food(food(5, 0.8F)));
+	public static final Item TERIYAKI_DUCK = registerDish("teriyaki_duck", new Item.Properties().food(food(10, 0.7F)));
+	public static final Item SAUSAGE_AND_SAUERKRAUT = registerDish("sausage_and_sauerkraut", new Item.Properties().food(food(10, 0.7F)));
+	public static final Item OLIVE_FOCACCIA = registerDish("olive_focaccia", new Item.Properties().food(food(8, 0.7F)));
+	public static final Item JAM_TOAST = registerDish("jam_toast", new Item.Properties().food(food(7, 0.6F)));
 	/** Quick to eat on the road. */
 	public static final Item JERKY = registerDish("jerky", new Item.Properties().food(food(4, 0.8F),
 			Consumables.defaultFood().consumeSeconds(0.8F).build()));
@@ -194,6 +216,11 @@ public final class ModItems {
 	// Sweets and drinks
 	public static final Item APPLE_BERRY_COBBLER = registerDish("apple_berry_cobbler", bowl(food(7, 0.5F),
 			eat(effect(MobEffects.SPEED, 600))));
+	public static final Item STRAWBERRY_SHORTCAKE = registerDish("strawberry_shortcake", new Item.Properties().food(food(7, 0.5F),
+			eat(effect(MobEffects.JUMP_BOOST, 600))));
+	public static final Item FRUIT_SALAD = registerDish("fruit_salad", bowl(food(7, 0.5F), Consumables.DEFAULT_FOOD));
+	public static final Item LEMONADE = registerDish("lemonade", glass(new Item.Properties().component(DataComponents.CONSUMABLE,
+			withEffects(Consumables.defaultDrink(), effect(MobEffects.SPEED, MINUTE)))));
 	public static final Item CHORUS_SORBET = registerDish("chorus_sorbet", glass(new Item.Properties().food(
 			new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).alwaysEdible().build(),
 			eat(effect(MobEffects.SLOW_FALLING, 200)))));
@@ -242,6 +269,10 @@ public final class ModItems {
 
 	private static Item.Properties glass(Item.Properties properties) {
 		return properties.usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16);
+	}
+
+	private static Item.Properties preserve() {
+		return glass(new Item.Properties().food(food(4, 0.4F))).craftRemainder(Items.GLASS_BOTTLE);
 	}
 
 	private static FoodProperties food(int nutrition, float saturation) {

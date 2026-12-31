@@ -1,0 +1,13 @@
+{
+  "type": "pasture_pantry:skillet",
+  "ingredients": [
+    "pasture_pantry:raw_sausage",
+    "pasture_pantry:raw_sausage",
+    "pasture_pantry:sauerkraut",
+    "#c:crops/potato"
+  ],
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:sausage_and_sauerkraut"
+  }
+}

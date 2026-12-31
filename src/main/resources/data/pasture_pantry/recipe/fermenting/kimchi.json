@@ -1,0 +1,13 @@
+{
+  "type": "pasture_pantry:fermenting",
+  "ingredients": [
+    "#c:crops/cabbage",
+    "#c:crops/cabbage",
+    "#c:crops/chili_pepper",
+    "#c:crops/garlic"
+  ],
+  "result": {
+    "count": 3,
+    "id": "pasture_pantry:kimchi"
+  }
+}

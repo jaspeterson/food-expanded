@@ -1,0 +1,13 @@
+{
+  "type": "pasture_pantry:fermenting",
+  "ingredients": [
+    "#c:crops/olive",
+    "#c:crops/olive",
+    "#c:crops/olive",
+    "#c:crops/olive"
+  ],
+  "result": {
+    "count": 4,
+    "id": "pasture_pantry:cured_olives"
+  }
+}

@@ -25,6 +25,8 @@ import io.github.jaspeterson.pasturepantry.kitchen.AgingShelfBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.AgingShelfBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.FermentingCrockBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.FermentingCrockBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.GrillBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.GrillBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.MachineBlock;
@@ -105,6 +107,9 @@ public final class ModBlocks {
 	public static final AgingShelfBlock AGING_SHELF = register("aging_shelf", properties -> new AgingShelfBlock(
 			properties.strength(1.5F).noOcclusion().sound(BlockSoundSets.WOOD)));
 
+	/** Where vegetables ferment. */
+	public static final FermentingCrockBlock FERMENTING_CROCK = register("fermenting_crock", properties -> new FermentingCrockBlock(
+			properties.strength(1.5F).noOcclusion().sound(BlockSoundSets.DECORATED_POT)));
 	/** Where a carcass hangs to be skinned. */
 	public static final HangingHookBlock HANGING_HOOK = register("hanging_hook", properties -> new HangingHookBlock(
 			properties.strength(1.5F, 6.0F).noOcclusion().sound(BlockSoundSets.LANTERN)));
@@ -217,6 +222,10 @@ public final class ModBlocks {
 	public static final BlockEntityType<AgingShelfBlockEntity> AGING_SHELF_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("aging_shelf"),
 			FabricBlockEntityTypeBuilder.create(AgingShelfBlockEntity::new, AGING_SHELF).build());
+
+	public static final BlockEntityType<FermentingCrockBlockEntity> FERMENTING_CROCK_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("fermenting_crock"),
+			FabricBlockEntityTypeBuilder.create(FermentingCrockBlockEntity::new, FERMENTING_CROCK).build());
 
 	public static final BlockEntityType<DryingRackBlockEntity> DRYING_RACK_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, PasturePantry.id("drying_rack"),

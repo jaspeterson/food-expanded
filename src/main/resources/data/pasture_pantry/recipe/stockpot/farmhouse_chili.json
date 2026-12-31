@@ -1,0 +1,18 @@
+{
+  "type": "pasture_pantry:stockpot",
+  "ingredients": [
+    [
+      "minecraft:beef",
+      "pasture_pantry:raw_venison"
+    ],
+    "#c:crops/chili_pepper",
+    "#c:crops/soybean",
+    "#c:crops/tomato",
+    "#c:crops/onion"
+  ],
+  "container": "minecraft:bowl",
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:farmhouse_chili"
+  }
+}

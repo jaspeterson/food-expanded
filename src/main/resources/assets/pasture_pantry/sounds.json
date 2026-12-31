@@ -1549,5 +1549,49 @@
         "pitch": 1.6
       }
     ]
+  },
+  "fermenting_crock.pack": {
+    "subtitle": "subtitles.pasture_pantry.fermenting_crock.pack",
+    "sounds": [
+      {
+        "name": "minecraft:block.wet_grass.place",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "fermenting_crock.close": {
+    "subtitle": "subtitles.pasture_pantry.fermenting_crock.close",
+    "sounds": [
+      {
+        "name": "minecraft:block.decorated_pot.place",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "fermenting_crock.done": {
+    "subtitle": "subtitles.pasture_pantry.fermenting_crock.done",
+    "sounds": [
+      {
+        "name": "minecraft:block.bubble_column.bubble_pop",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "fermenting_crock.take": {
+    "subtitle": "subtitles.pasture_pantry.fermenting_crock.take",
+    "sounds": [
+      {
+        "name": "minecraft:item.bundle.remove_one",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.9
+      }
+    ]
   }
 }

@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,stage=open": {
+      "model": "pasture_pantry:block/placeholder/fermenting_crock_open"
+    },
+    "facing=east,stage=open": {
+      "model": "pasture_pantry:block/placeholder/fermenting_crock_open",
+      "y": 90
+    },
+    "facing=south,stage=open": {
+      "model": "pasture_pantry:block/placeholder/fermenting_crock_open",
+      "y": 180
+    },
+    "facing=west,stage=open": {
+      "model": "pasture_pantry:block/placeholder/fermenting_crock_open",
+      "y": 270
+    },
+    "facing=north,stage=closed": {
+      "model": "pasture_pantry:block/placeholder/fermenting_crock_closed"
+    },
+    "facing=east,stage=closed": {
+      "model": "pasture_pantry:block/placeholder/fermenting_crock_closed",
+      "y": 90
+    },
+    "facing=south,stage=closed": {
+      "model": "pasture_pantry:block/placeholder/fermenting_crock_closed",
+      "y": 180
+    },
+    "facing=west,stage=closed": {
+      "model": "pasture_pantry:block/placeholder/fermenting_crock_closed",
+      "y": 270
+    },
+    "facing=north,stage=ready": {
+      "model": "pasture_pantry:block/placeholder/fermenting_crock_ready"
+    },
+    "facing=east,stage=ready": {
+      "model": "pasture_pantry:block/placeholder/fermenting_crock_ready",
+      "y": 90
+    },
+    "facing=south,stage=ready": {
+      "model": "pasture_pantry:block/placeholder/fermenting_crock_ready",
+      "y": 180
+    },
+    "facing=west,stage=ready": {
+      "model": "pasture_pantry:block/placeholder/fermenting_crock_ready",
+      "y": 270
+    }
+  }
+}

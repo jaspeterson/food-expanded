@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#c:crops/lemon",
+    "#c:crops/lemon",
+    "minecraft:sugar",
+    "minecraft:water_bucket",
+    "minecraft:glass_bottle",
+    "minecraft:glass_bottle",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "count": 3,
+    "id": "pasture_pantry:lemonade"
+  }
+}

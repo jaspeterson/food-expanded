@@ -5,8 +5,9 @@ import java.util.List;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import io.github.jaspeterson.pasturepantry.kitchen.StockpotBlock;
-import io.github.jaspeterson.pasturepantry.kitchen.StockpotBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.CookwareBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.CookwareBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.FermentingCrockBlock;
 
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -20,16 +21,17 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
-/** Draws the ingredients floating in a ring on top of the broth. */
-public class StockpotRenderer implements BlockEntityRenderer<StockpotBlockEntity, StockpotRenderer.State> {
-	/** The height of the broth in the filled model. */
-	private static final float SURFACE = 8 / 16F;
+/** Draws the ingredients in a ring inside a pot or crock. */
+public class StockpotRenderer<T extends CookwareBlockEntity<?>> implements BlockEntityRenderer<T, StockpotRenderer.State> {
 	private static final float RING_RADIUS = 0.2F;
 	private static final float SCALE = 0.26F;
 
 	private final ItemModelResolver itemModels;
+	private final float surface;
 
-	public StockpotRenderer(BlockEntityRendererProvider.Context context) {
+	/** @param surface how high up the ingredients lie, from 0 to 1 */
+	public StockpotRenderer(BlockEntityRendererProvider.Context context, float surface) {
+		this.surface = surface;
 		this.itemModels = context.itemModelResolver();
 	}
 
@@ -44,13 +46,15 @@ public class StockpotRenderer implements BlockEntityRenderer<StockpotBlockEntity
 	}
 
 	@Override
-	public void extractRenderState(StockpotBlockEntity pot, State state, float partialTick, Vec3 camera,
+	public void extractRenderState(T pot, State state, float partialTick, Vec3 camera,
 			ModelFeatureRenderer.CrumblingOverlay breakProgress) {
 		BlockEntityRenderer.super.extractRenderState(pot, state, partialTick, camera, breakProgress);
-		state.rotation = -pot.getBlockState().getValue(StockpotBlock.FACING).toYRot();
+		state.rotation = -pot.getBlockState().getValue(CookwareBlock.FACING).toYRot();
 		state.ingredients.clear();
 		int seed = (int) pot.getBlockPos().asLong();
-		for (ItemStack stack : pot.ingredients()) {
+		// Nothing can be seen in a crock with its lid on.
+		boolean closed = pot.getBlockState().getValueOrElse(FermentingCrockBlock.STAGE, FermentingCrockBlock.Stage.OPEN) == FermentingCrockBlock.Stage.CLOSED;
+		for (ItemStack stack : closed ? List.<ItemStack>of() : pot.ingredients()) {
 			ItemStackRenderState item = new ItemStackRenderState();
 			this.itemModels.updateForTopItem(item, stack, ItemDisplayContext.NONE, pot.getLevel(), null, seed);
 			state.ingredients.add(item);
@@ -62,7 +66,7 @@ public class StockpotRenderer implements BlockEntityRenderer<StockpotBlockEntity
 		int count = state.ingredients.size();
 		for (int i = 0; i < count; i++) {
 			pose.pushPose();
-			pose.translate(0.5F, SURFACE, 0.5F);
+			pose.translate(0.5F, this.surface, 0.5F);
 			pose.rotateDegrees(Axis.YP, state.rotation + 360F * i / count);
 			pose.translate(0, 0, count == 1 ? 0 : RING_RADIUS);
 			ServingRenderer.layDown(state.ingredients.get(i), pose, collector, state.lightCoords, 25, SCALE, i % 2);

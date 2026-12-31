@@ -1,0 +1,7 @@
+{
+  "type": "pasture_pantry:baking",
+  "ingredient": "pasture_pantry:unbaked_shortcake",
+  "result": {
+    "id": "pasture_pantry:strawberry_shortcake"
+  }
+}

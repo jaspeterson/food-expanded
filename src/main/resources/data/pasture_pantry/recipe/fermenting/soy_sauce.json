@@ -1,0 +1,14 @@
+{
+  "type": "pasture_pantry:fermenting",
+  "ingredients": [
+    "#c:crops/soybean",
+    "#c:crops/soybean",
+    "#c:crops/soybean",
+    "#c:crops/wheat"
+  ],
+  "container": "minecraft:glass_bottle",
+  "result": {
+    "count": 3,
+    "id": "pasture_pantry:soy_sauce"
+  }
+}

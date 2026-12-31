@@ -1,0 +1,7 @@
+{
+  "type": "pasture_pantry:baking",
+  "ingredient": "pasture_pantry:unbaked_focaccia",
+  "result": {
+    "id": "pasture_pantry:olive_focaccia"
+  }
+}

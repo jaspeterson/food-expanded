@@ -48,6 +48,9 @@ Opus decided these alone on the night of December 30, 2026, while the user was a
 | Crop rotation | Only ever a bonus: one extra when the last crop harvested from that farmland was a different one. The same crop again costs nothing. |
 | Greenhouse | A roof of glass is enough, with no walls. Crops grow half again as fast under it. |
 | Scarecrow | Protects against trampling, also by players, and against rabbits. |
+| Crock | Ferments for one day, like the aging shelf, with no skill needed. There is no salt, because it would only be one more thing to collect. |
+| Preserves | Cooked in the stockpot and kept in glass bottles, so they need no jar of their own. |
+| Dishes | Each new crop is used in at least two foods. Duck, shrimp, venison, and sausage got dishes too. |
 | 3D crops | Only the tomato test is queued for Astra, as the first step below asks for. |
 
 ## Open
@@ -109,6 +112,8 @@ An adult animal can do the work. Lead it to the millstone and click, as with a f
 Hoppers fill all three from above and empty them from below. A comparator reads how much is finished.
 
 **Aging shelf.** Holds four wheels of cheese, and can be stacked. A fresh wheel is aged after one day, even while nobody is near.
+
+**Fermenting crock.** Pack it with vegetables by hand, in any order. Once a recipe is complete, the lid closes by itself and it ferments for one day, even while nobody is near. An empty hand says about how many hours are left, and sneaking takes back the last thing you put in until it is ready. Then take each serving with an empty hand, or with a bottle for soy sauce. A comparator reads how many servings are left.
 
 **Cleaver.** A cow, mooshroom, pig, sheep, deer, chicken, duck, turkey, or rabbit killed with a cleaver drops its carcass instead of the usual meat, leather, wool, and feathers. Anything else it drops, such as a rabbit's foot, still drops. Killing them any other way doesn't change. Young animals drop nothing, as always.
 
@@ -223,6 +228,7 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Butter Churn | Stick and 5 planks | Churning | ART-041 | done |
 | Cheese Press | Iron ingot and 7 planks | Pressing | ART-042 | done |
 | Aging Shelf | 2 sticks over 3 wooden slabs | Aging | ART-043 | done |
+| Fermenting Crock | 7 clay balls | Fermenting | ART-098, SND-016 | in progress |
 | Cleaver | 2 iron ingots over a stick | Butchering | ART-053 | done |
 | Hanging Hook | Any chain over an iron ingot | Skinning | ART-054, ART-070 | in progress |
 | Butcher's Block | 2 logs over 2 planks | Chopping carcasses | ART-055 | done |
@@ -385,3 +391,22 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Bacon and Eggs | ART-067 | done |
 | Bone Broth | ART-068 | done |
 | Sausage Hash | ART-069 | done |
+| Sauerkraut | ART-099 | in progress |
+| Kimchi | ART-099 | in progress |
+| Soy Sauce | ART-099 | in progress |
+| Cured Olives | ART-099 | in progress |
+| Strawberry Jam | ART-100 | in progress |
+| Grape Jelly | ART-100 | in progress |
+| Lemon Marmalade | ART-100 | in progress |
+| Farmhouse Chili | ART-101, ART-103 | in progress |
+| Lemon Shrimp Pasta | ART-101, ART-104 | in progress |
+| Kimchi Fried Rice | ART-101, ART-105 | in progress |
+| Teriyaki Duck | ART-101 | in progress |
+| Sausage and Sauerkraut | ART-101 | in progress |
+| Unbaked Focaccia | ART-102 | in progress |
+| Olive Focaccia | ART-101 | in progress |
+| Jam Toast | ART-101 | in progress |
+| Unbaked Shortcake | ART-102 | in progress |
+| Strawberry Shortcake | ART-102, ART-106 | in progress |
+| Fruit Salad | ART-101 | in progress |
+| Lemonade | ART-101 | in progress |
