@@ -6,12 +6,12 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 
 public class DeerRenderer extends PastureRenderer<Deer> {
-	// A shorn sheep with antlers stands in until Astra's deer is accepted.
-	private static final Identifier ADULT = vanilla("sheep/sheep");
-	private static final Identifier FAWN = vanilla("sheep/sheep");
+	// Does are bucks without antlers until Astra's doe, ART-084, is accepted.
+	private static final Identifier ADULT = texture("deer");
+	private static final Identifier FAWN = texture("fawn");
 
 	public DeerRenderer(EntityRendererProvider.Context context) {
-		super(context, "placeholder/deer", DeerModel::new, "placeholder/fawn", DeerModel::new, 0.6F);
+		super(context, "deer", DeerModel::new, "fawn", DeerModel::new, 0.6F);
 	}
 
 	@Override

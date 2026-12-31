@@ -43,8 +43,7 @@ public abstract class PastureRenderer<T extends PastureAnimal> extends MobRender
 		state.pose.copyFrom(animal.pose);
 	}
 
-	/** Until Astra's animal is accepted, one of vanilla's stands in. */
-	protected static Identifier vanilla(String texture) {
-		return Identifier.withDefaultNamespace("textures/entity/" + texture + ".png");
+	protected static Identifier texture(String name) {
+		return PasturePantry.id("textures/entity/" + name + ".png");
 	}
 }

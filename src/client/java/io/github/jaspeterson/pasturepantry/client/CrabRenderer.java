@@ -11,11 +11,10 @@ import net.minecraft.resources.Identifier;
 public class CrabRenderer extends PastureRenderer<Crab> {
 	private static final float SIDEWAYS = 90;
 	private static final float YOUNG_SIZE = 0.5F;
-	// A pig's colors stand in until Astra's crab is accepted.
-	private static final Identifier TEXTURE = vanilla("pig/pig_temperate");
+	private static final Identifier TEXTURE = texture("crab");
 
 	public CrabRenderer(EntityRendererProvider.Context context) {
-		super(context, "placeholder/crab", CrabRenderer::model, "placeholder/crab", CrabRenderer::model, 0.3F);
+		super(context, "crab", CrabRenderer::model, "crab", CrabRenderer::model, 0.3F);
 	}
 
 	/** Its eyes always point the way its shell does. */

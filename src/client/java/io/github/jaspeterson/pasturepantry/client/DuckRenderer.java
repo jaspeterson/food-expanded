@@ -6,12 +6,11 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 
 public class DuckRenderer extends PastureRenderer<Duck> {
-	// A chicken stands in until Astra's duck is accepted. Then these become our own textures, and the models lose "placeholder/".
-	private static final Identifier ADULT = vanilla("chicken/chicken_temperate");
-	private static final Identifier BABY = vanilla("chicken/chicken_temperate_baby");
+	private static final Identifier ADULT = texture("duck");
+	private static final Identifier BABY = texture("duckling");
 
 	public DuckRenderer(EntityRendererProvider.Context context) {
-		super(context, "placeholder/duck", DuckModel::new, "placeholder/duckling", DuckModel::new, 0.3F);
+		super(context, "duck", DuckModel::new, "duckling", DuckModel::new, 0.3F);
 	}
 
 	@Override

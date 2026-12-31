@@ -14,161 +14,110 @@ Paths starting with `assets/` are inside `src/main/resources/`.
 
 ## To do
 
-- [ ] **ART-027: Hearty effect icon**
+- [ ] **ART-084: Doe**
+  - **Make:** The female of the deer in ART-078, which is now the *buck* only. She gets a model, animations, and a texture of her own, so that she looks like a doe and not like a buck without antlers. Start from your deer and keep the family likeness, but make her a little smaller and slimmer, with a thinner neck, a finer, narrower head, and large, soft eyes and ears. Her coat is lighter and warmer than the buck's, with the same pale belly and white under the tail. No antlers, and nothing on her head where they would have been. She is the one players see most, often with a fawn beside her, so she should look gentle and alert. She needs the same animations as the buck:
+    - `idle`: always playing, under everything else. Breathing, and an ear that flicks now and then.
+    - `walk`: one full step with each foot, 1 second long. The game plays it much faster when she runs, so make sure it also looks right at three times the speed.
+    - `graze`: plays once, and is **exactly 4 seconds** long. It starts and ends in the normal pose, and the mouth reaches the grass.
+  - **Files:** `assets/pasture_pantry/animals/doe.geo.json`, `assets/pasture_pantry/animals/doe.animation.json`, `assets/pasture_pantry/textures/entity/doe.png`
+  - **Source:** `art/blockbench/doe.bbmodel`
+  - **Size:** Her body and head should fit in 14×20×14 pixels. The head and tail may stick out. The texture is 64×64.
+  - **Reference:** `assets/pasture_pantry/animals/deer.geo.json` and `assets/pasture_pantry/animals/fawn.geo.json`. She belongs between the two. Don't change either of them.
+  - **Done when:** The gallery shows her with no red problems, every animation plays without parts coming loose, and looped ones have no jump. A buck, a doe, and a fawn side by side look like one family, and she can be told from the buck by her shape and color alone.
+  - **Notes:**
+
+- [x] **ART-027: Hearty effect icon**
   - **Make:** The heart is approved, so keep its shape, color, and highlight. Only the utensils need work, because you can't tell what they are: the spoon is a brown lump, and the fork has no visible prongs. Make the heart one or two pixels smaller if that gives them room. The *fork* sticks out at the top right in bright iron, with three separate prongs pointing up and out, and at least one transparent pixel between them. The *spoon* sticks out at the top left in light, warm wood, with a clear oval bowl about 4 pixels wide that is darker in the hollow middle. Their thin, straight handles come out at the bottom, opposite their heads. No steam.
   - **Files:** `assets/pasture_pantry/textures/mob_effect/hearty.png`
   - **Size:** 18×18, with a 1-pixel empty border.
   - **Reference:** `textures/mob_effect/health_boost.png`. Ours must look clearly different from it.
   - **Done when:** At its real size, anyone would say "a heart with a fork and a spoon". The heart is still the first thing you see.
-  - **Notes:**
+  - **Notes:** Kept the red palette and cream glint. Lowered the lobes to clear three separate tines and a hollow wooden bowl.
 
-- [ ] **ART-052: Grilled Cheese**
+- [x] **ART-052: Grilled Cheese**
   - **Make:** Keep the colors, the melted cheese, and the toasted bread, because they work. The two halves run together into one shape, so make them clearly two pieces. Each half is its own triangle with crust along its two short sides and melted cheese along the cut side. Lay one half flat in front, and lean the other against it from behind, turned so that its point faces a different way. Put a full dark outline around each half where they overlap, or a gap of at least one transparent pixel. The one short drip of cheese stays on the front half.
   - **Files:** `assets/pasture_pantry/textures/item/grilled_cheese.png`
   - **Size:** 16×16
   - **Reference:** `textures/item/bread.png` for the bread colors.
   - **Done when:** You can count two triangles at inventory size, the melted cheese is still the first thing you see, and it can't be mistaken for vanilla's bread.
-  - **Notes:**
+  - **Notes:** The rear wedge stands on end with a vertical cheese seam. The flat wedge carries the drip.
 
-- [ ] **ART-070: Hanging Hook, inventory picture**
+- [x] **ART-070: Hanging Hook, inventory picture**
   - **Make:** The hook from ART-054 as a sprite, because in the inventory the 3D model is seen from above and looks like a nail. Show it straight from the side: the small round plate at the top, two chain links, and the blunt S-shaped hook, which is the biggest part. Fill the height of the sprite.
   - **Files:** `assets/pasture_pantry/textures/item/hanging_hook.png`
   - **Size:** 16×16
   - **Reference:** `textures/item/iron_chain.png` and `textures/item/lantern.png`, which vanilla draws for the same reason. Use the iron colors.
   - **Done when:** It is obviously a hook at inventory size, and can't be mistaken for vanilla's chain or fishing rod.
-  - **Notes:**
+  - **Notes:** Side view with a low mounting plate, two links and a wide S bend. Use the sprite for inventory.
 
-- [ ] **ART-071: Duck and duckling**
-  - **Make:** Our first animal, and its whole look and movement are yours to design: the shape, the plumage, the colors, and its character. All we ask is that it is cozy and a little round, belongs in a pond on a small farm, and can't be mistaken for vanilla's chicken. There is one look for all adults. The *duckling* is a model of its own, not a small copy: fluffy, with a big head for its size. Read [Animals](STYLE.md#animals) first, because these files are different from our block models. Each of the two needs these animations:
-    - `idle`: always playing, on land and on water, under everything else. Breathing, a small shake of the tail. Keep it subtle.
-    - `walk`: one full step with each foot, 1 second long. The game speeds it up and slows it down with the duck. A waddle would suit it.
-    - `swim`: always playing while it floats, on top of `idle`. The feet paddle slowly, about 1 second for each round. The game plays it up to a few times faster when the duck is going somewhere. If the body should sit differently on water than on land, set that here.
-    - `flap`: plays while it flutters down from a height. Fast.
-    - `dabble`: plays once, and is **exactly 3 seconds** long. The duck tips forward until its head and neck are under water and its tail points up, roots around, and comes back up. It starts and ends in the normal pose. The feet keep paddling, because `swim` is still playing.
-  - **Files:** `assets/pasture_pantry/animals/duck.geo.json`, `assets/pasture_pantry/animals/duck.animation.json`, `assets/pasture_pantry/textures/entity/duck.png`, `assets/pasture_pantry/animals/duckling.geo.json`, `assets/pasture_pantry/animals/duckling.animation.json`, `assets/pasture_pantry/textures/entity/duckling.png`
-  - **Source:** `art/blockbench/duck.bbmodel`, `art/blockbench/duckling.bbmodel`
-  - **Size:** The adult's body should fit in 8×13×8 pixels, which is what players can hit. The bill, tail, and wing tips may stick out. The duckling's is 5×6×5. Textures are 64×64 for the adult and 32×32 for the duckling. On water, the surface is 4 pixels above Y 0 for the adult, and 2 for the duckling, and the game doesn't move the model, so plan the legs and belly around that.
-  - **Reference:** `textures/entity/chicken/` for how much detail vanilla gives a small bird. Don't reuse its shape.
-  - **Done when:** The gallery shows both with no red problems, every animation plays without parts coming loose, and looped ones have no jump. It is obviously a duck from the front, the side, and above.
-  - **Notes:**
-
-- [ ] **ART-072: Duck items**
+- [x] **ART-072: Duck items**
   - **Make:** Five sprites, matching the duck from ART-071, so do that one first. *Duck Egg:* larger and rounder than vanilla's egg, in a pale blue-green. *Raw Duck:* two pieces or one plump breast, darker and redder than raw chicken, with a thick edge of cream fat. *Cooked Duck:* the same cut roasted deep golden brown, with crisp, glossy, scored skin. *Duck Carcass:* the same cream paper bundle tied with twine as our chicken's, with a plump, slightly darker breast showing, and a feather in the duck's own colors under the twine. No head or feet. *Duck Spawn Egg:* a spawn egg like vanilla's, in the duck's colors, with one feature that says duck, such as its bill.
   - **Files:** `assets/pasture_pantry/textures/item/duck_egg.png`, `assets/pasture_pantry/textures/item/raw_duck.png`, `assets/pasture_pantry/textures/item/cooked_duck.png`, `assets/pasture_pantry/textures/item/duck_carcass.png`, `assets/pasture_pantry/textures/item/duck_spawn_egg.png`
   - **Size:** 16×16. The meat also lies flat in a skillet and on a plate, and the carcass on a butcher's block.
   - **Reference:** `textures/item/egg.png`, `textures/item/blue_egg.png`, `textures/item/chicken.png`, `textures/item/chicken_spawn_egg.png`, and `assets/pasture_pantry/textures/item/chicken_carcass.png`, which is ours.
   - **Done when:** None of them can be confused with vanilla's or our own chicken version at inventory size, and the egg isn't mistaken for vanilla's blue egg.
-  - **Notes:**
+  - **Notes:** Pale jade egg, paired breast cuts, cream parcel with a teal feather, and a mallard spawn egg with a gold bill.
 
-- [ ] **ART-073: Turkey and poult**
-  - **Make:** A plump, proud forest turkey, and its whole look and movement are yours to design. Read [Animals](STYLE.md#animals) first. Toms and hens share **one model** and have a texture each. The *tom* is the showy one: rich dark feathers with a warm shine, and a colorful bare head with a wattle. The *hen* is the same bird in quiet, soft browns, with a plainer head. Both have the same tail, which is folded on their back most of the time. The *poult* is a model of its own: a fluffy, speckled chick, taller and lankier than the duckling. Animations:
-    - `idle`: always playing, under everything else. Breathing, and a small bob of the wattle.
-    - `walk`: one full step with each foot, 1 second long. A slow, stately strut with the head moving back and forth. The game speeds it up and slows it down.
-    - `flap`: plays while it flutters down from a height. Heavy and hurried.
-    - `display`: for the turkey only. It plays once, and is **exactly 4 seconds** long. The tom puffs up its body, drops its wings, pulls its head back, and opens its tail into a wide, upright fan, holds it proudly with a little shake, and folds everything away again. It starts and ends in the normal pose. The fan is what people will remember about this animal, so make it look great from the front.
-  - **Files:** `assets/pasture_pantry/animals/turkey.geo.json`, `assets/pasture_pantry/animals/turkey.animation.json`, `assets/pasture_pantry/textures/entity/turkey_tom.png`, `assets/pasture_pantry/textures/entity/turkey_hen.png`, `assets/pasture_pantry/animals/poult.geo.json`, `assets/pasture_pantry/animals/poult.animation.json`, `assets/pasture_pantry/textures/entity/poult.png`
-  - **Source:** `art/blockbench/turkey.bbmodel`, `art/blockbench/poult.bbmodel`
-  - **Size:** The adult's body should fit in 13×19×13 pixels, which is what players can hit. The tail, open or folded, may stick out. The poult's is 6×8×6. Textures are 64×64 for the adult and 32×32 for the poult.
-  - **Reference:** `textures/entity/chicken/` for how much detail vanilla gives a bird. Don't reuse its shape.
-  - **Done when:** The gallery shows all of them with no red problems, every animation plays without parts coming loose, and looped ones have no jump. The folded tail doesn't poke through the body, toms and hens can be told apart from ten blocks away, and nobody would think of a chicken.
-  - **Notes:**
-
-- [ ] **ART-074: Turkey items**
+- [x] **ART-074: Turkey items**
   - **Make:** Five sprites, matching the turkey from ART-073, so do that one first. *Raw Turkey:* a thick, pale pink drumstick, bigger than anything chicken has. *Cooked Turkey:* the same drumstick roasted a deep golden brown, with a glossy highlight and a clean bone end. *Turkey Carcass:* the same cream paper bundle tied with twine as our chicken's, but filling the whole sprite, with a banded tail feather under the twine. No head or feet. *Uncooked Turkey:* a whole pale bird in a shallow roasting pan, legs tied together with twine, with bread stuffing and a bit of green showing. *Turkey Spawn Egg:* a spawn egg like vanilla's, in the tom's colors, with one feature that says turkey, such as its fan.
   - **Files:** `assets/pasture_pantry/textures/item/raw_turkey.png`, `assets/pasture_pantry/textures/item/cooked_turkey.png`, `assets/pasture_pantry/textures/item/turkey_carcass.png`, `assets/pasture_pantry/textures/item/uncooked_turkey.png`, `assets/pasture_pantry/textures/item/turkey_spawn_egg.png`
   - **Size:** 16×16. The meat also lies flat in a skillet and on a plate, the carcass on a butcher's block, and the pan in the brick oven.
   - **Reference:** `textures/item/chicken.png`, `textures/item/cooked_chicken.png`, `textures/item/chicken_spawn_egg.png`, and `assets/pasture_pantry/textures/item/chicken_carcass.png`, which is ours.
   - **Done when:** None of them can be confused with a chicken or duck version at inventory size, and raw and cooked can be told apart at a glance.
-  - **Notes:**
+  - **Notes:** Used the tom’s copper tail bands on the parcel and spawn egg. Drumsticks share a silhouette and the tied whole bird sits in a dark iron pan.
 
-- [ ] **ART-075: Roast Turkey**
+- [x] **ART-075: Roast Turkey**
   - **Make:** One serving from a big roast bird, as a model for plates and platters, and a sprite. Two or three thick slices of white meat with crisp golden skin along one edge lean on each other, next to a small mound of herby bread stuffing. No gravy, plate, or bones. It should look like the best meal of the year.
   - **Files:** `assets/pasture_pantry/models/block/roast_turkey.json`, `assets/pasture_pantry/textures/block/roast_turkey.png`, `assets/pasture_pantry/textures/item/roast_turkey.png`
   - **Source:** `art/blockbench/roast_turkey.bbmodel`
   - **Size:** The model fits in 10×6×10 pixels, sits on Y 0, and is centered. The texture is 32×32, and the sprite 16×16.
   - **Reference:** `assets/pasture_pantry/models/block/glazed_ham.json`, which is ours, for the size and style of a serving.
   - **Done when:** The skin, meat, and stuffing can be told apart on a plate, up to eight of them look good in a pile on a platter, and it isn't mistaken for the Glazed Ham.
-  - **Notes:**
+  - **Notes:** Three leaning white slices with separate crisp skin caps and a sage-flecked stuffing mound. Checked oblique and overhead views. Eight-serving stack still needs in-game review.
 
-- [ ] **ART-076: Quail and chick**
-  - **Make:** A tiny, round, nervous ground bird, and its whole look and movement are yours to design. Read [Animals](STYLE.md#animals) first. All we ask is that it is almost a ball, streaked in warm browns and creams that suit dry grass, and has a curled plume on its forehead. There is one look for all adults. The *chick* is a model of its own: a striped ball of fluff the size of a walnut. Each of the two needs these animations:
-    - `idle`: always playing, under everything else. Quick, light breathing, and a small, alert twitch of the plume.
-    - `walk`: one full step with each foot, 1 second long. A scurry: the body stays level while the legs blur. The game speeds it up and slows it down.
-    - `flap`: plays while it is in the air. The adult bursts up from the grass when startled, so its wings should whir, faster than any other bird's.
-  - **Files:** `assets/pasture_pantry/animals/quail.geo.json`, `assets/pasture_pantry/animals/quail.animation.json`, `assets/pasture_pantry/textures/entity/quail.png`, `assets/pasture_pantry/animals/quail_chick.geo.json`, `assets/pasture_pantry/animals/quail_chick.animation.json`, `assets/pasture_pantry/textures/entity/quail_chick.png`
-  - **Source:** `art/blockbench/quail.bbmodel`, `art/blockbench/quail_chick.bbmodel`
-  - **Size:** The adult's body should fit in 6×8×6 pixels, which is what players can hit. The plume, tail, and wing tips may stick out. The chick's is 3×4×3. Textures are 32×32 for both.
-  - **Reference:** `textures/entity/chicken/` for how much detail vanilla gives a bird. Don't reuse its shape.
-  - **Done when:** The gallery shows both with no red problems, every animation plays without parts coming loose, and looped ones have no jump. The plume can be seen from ten blocks away, and it can't be mistaken for a baby chicken.
-  - **Notes:**
-
-- [ ] **ART-077: Quail items**
+- [x] **ART-077: Quail items**
   - **Make:** Four sprites, matching the quail from ART-076, so do that one first. *Quail Egg:* clearly smaller than vanilla's egg, cream with bold, dark brown speckles. *Raw Quail:* one tiny whole bird, pale pink, with its legs tucked in. *Cooked Quail:* the same little bird roasted golden brown and glossy. *Quail Spawn Egg:* a spawn egg like vanilla's, in the quail's colors, with one feature that says quail, such as its plume.
   - **Files:** `assets/pasture_pantry/textures/item/quail_egg.png`, `assets/pasture_pantry/textures/item/raw_quail.png`, `assets/pasture_pantry/textures/item/cooked_quail.png`, `assets/pasture_pantry/textures/item/quail_spawn_egg.png`
   - **Size:** 16×16. The meat also lies flat in a skillet and on a plate.
   - **Reference:** `textures/item/egg.png`, `textures/item/brown_egg.png`, `textures/item/chicken.png`, and `textures/item/chicken_spawn_egg.png`.
   - **Done when:** The egg stands out from every other egg by its size and speckles, and the meat is obviously a whole, small bird, not a chicken.
-  - **Notes:**
+  - **Notes:** Small speckled egg, tucked whole birds and a curled plume on the spawn egg.
 
-- [ ] **ART-078: Deer and fawn**
-  - **Make:** A slim, graceful forest deer that always looks ready to run, and its whole look and movement are yours to design. Read [Animals](STYLE.md#animals) first. Bucks and does share **one model and one texture**. The antlers are in a bone called `antlers`, a child of `head`, which the game hides on does, so the head must look finished without them. Warm brown with a pale belly and throat, large ears, and a short tail with a white underside. The *fawn* is a model of its own: long, unsure legs, big ears, white spots, and no antlers. Each of the two needs these animations:
-    - `idle`: always playing, under everything else. Breathing, and an ear that flicks now and then.
-    - `walk`: one full step with each foot, 1 second long. Light and careful. The game plays it much faster when the deer runs, so make sure it also looks right at three times the speed.
-    - `graze`: plays once, and is **exactly 4 seconds** long. The neck bends down until the mouth is in the grass, it nibbles a few times, and comes back up. It starts and ends in the normal pose. If the neck is a bone of its own, keep `head` as its child.
-  - **Files:** `assets/pasture_pantry/animals/deer.geo.json`, `assets/pasture_pantry/animals/deer.animation.json`, `assets/pasture_pantry/textures/entity/deer.png`, `assets/pasture_pantry/animals/fawn.geo.json`, `assets/pasture_pantry/animals/fawn.animation.json`, `assets/pasture_pantry/textures/entity/fawn.png`
-  - **Source:** `art/blockbench/deer.bbmodel`, `art/blockbench/fawn.bbmodel`
-  - **Size:** The adult's body and head should fit in 14×22×14 pixels, which is what players can hit. The head, tail, and antlers may stick out. The fawn's is 8×13×8. Textures are 64×64 for the adult and 32×32 for the fawn.
-  - **Reference:** `textures/entity/cow/` and `textures/entity/sheep/` for how much detail vanilla gives a farm animal.
-  - **Done when:** The gallery shows both with no red problems, every animation plays without parts coming loose, and looped ones have no jump. The mouth reaches the ground in `graze`, a doe doesn't look like a buck that lost something, and it can be told from a cow or a goat across a field.
-  - **Notes:**
-
-- [ ] **ART-079: Venison and deer spawn egg**
+- [x] **ART-079: Venison and deer spawn egg**
   - **Make:** Three sprites. *Raw Venison:* a lean, thick, round-cut steak, a deeper, darker red than beef, with only a thin edge of fat. *Cooked Venison:* the same steak, seared dark brown with two grill marks and a glossy highlight. *Deer Spawn Egg:* a spawn egg like vanilla's, in the deer's colors, with one feature that says deer, such as its antlers.
   - **Files:** `assets/pasture_pantry/textures/item/raw_venison.png`, `assets/pasture_pantry/textures/item/cooked_venison.png`, `assets/pasture_pantry/textures/item/deer_spawn_egg.png`
   - **Size:** 16×16. The meat also lies flat in a skillet and on a plate.
   - **Reference:** `textures/item/beef.png`, `textures/item/cooked_beef.png`, `textures/item/mutton.png`, and `textures/item/cow_spawn_egg.png`.
   - **Done when:** Raw and cooked venison can't be confused with beef or mutton at inventory size.
-  - **Notes:**
+  - **Notes:** Paired round cuts in dark red and seared brown with two grill marks. Forked antlers distinguish the spawn egg.
 
-- [ ] **ART-080: Deer Carcass and Side of Venison**
+- [x] **ART-080: Deer Carcass and Side of Venison**
   - **Make:** The same kind of bundles as ART-057 and ART-058, for a deer. Never gory: no head, face, antlers, hooves, or blood. *Deer Carcass:* a long, slim bundle in the deer's brown hide with a pale belly, tied with twine at the top, which hangs on the hanging hook. *Side of Venison:* the same shape without its hide: clean, dark red meat with a little cream fat, tied with twine. Each needs a model and a sprite.
   - **Files:** `assets/pasture_pantry/models/block/deer_carcass.json`, `assets/pasture_pantry/textures/block/deer_carcass.png`, `assets/pasture_pantry/textures/item/deer_carcass.png`, `assets/pasture_pantry/models/block/side_of_venison.json`, `assets/pasture_pantry/textures/block/side_of_venison.png`, `assets/pasture_pantry/textures/item/side_of_venison.png`
   - **Source:** `art/blockbench/deer_carcass.bbmodel`, `art/blockbench/side_of_venison.bbmodel`
   - **Size:** The same position and texture size as `cow_carcass.json` and `side_of_beef.json`, which are ours, but a little slimmer. Sprites are 16×16.
   - **Reference:** `assets/pasture_pantry/models/block/cow_carcass.json` and `assets/pasture_pantry/models/block/side_of_beef.json`.
   - **Done when:** Both hang on the hook in the same place as the cow's, they can be told from the cow's by shape and color, and they are neat enough for a cozy kitchen.
-  - **Notes:**
+  - **Notes:** Same Y 1–14 range and loop as cow. Slimmer waist, tawny coat, dark meat and matching gold cord.
 
-- [ ] **ART-081: Crab**
-  - **Make:** A small beach crab with a lot of attitude, and its whole look and movement are yours to design. Read [Animals](STYLE.md#animals) first. A wide, flat shell in warm orange-red with a pale underside, two big claws, short legs on both sides, and two eyes on stalks. The eyes belong to the bone called `head`, a child of the body, which the game never turns on this animal. Young crabs use the same model at half the size. The model faces north like every animal, but the game turns it so that it **walks to its own side**. It needs these animations:
-    - `idle`: always playing, under everything else. Tiny movements of the legs and eyes.
-    - `walk`: one full step with each leg, 1 second long. The legs reach out to the left and right, not forward, because it goes sideways. It should look just as good when it plays in either direction.
-    - `snap`: plays once, and is **exactly 2 seconds** long. It rears up a little, raises both claws, and snaps them two or three times to look dangerous, which it isn't. It starts and ends in the normal pose.
-  - **Files:** `assets/pasture_pantry/animals/crab.geo.json`, `assets/pasture_pantry/animals/crab.animation.json`, `assets/pasture_pantry/textures/entity/crab.png`
-  - **Source:** `art/blockbench/crab.bbmodel`
-  - **Size:** The shell and eyes should fit in 10×6×10 pixels, which is what players can hit. The legs and claws may stick out. The texture is 32×32.
-  - **Reference:** `textures/entity/turtle/` for how much detail vanilla gives a beach animal.
-  - **Done when:** The gallery shows it with no red problems, every animation plays without parts coming loose, and looped ones have no jump. It can be seen from far away on sand, can't be mistaken for a spider, and `snap` is funny more than scary.
-  - **Notes:**
-
-- [ ] **ART-082: Crab, shrimp, and crab spawn egg**
+- [x] **ART-082: Crab, shrimp, and crab spawn egg**
   - **Make:** Five sprites. *Raw Crab:* a whole crab from above, with a dull, dark blue-green shell and its claws folded in. *Cooked Crab:* the same shape in bright orange-red with a glossy highlight. *Raw Shrimp:* one curled shrimp, gray and slightly see-through in feeling, drawn with solid pixels. *Cooked Shrimp:* the same curl in pink and cream stripes. *Crab Spawn Egg:* a spawn egg like vanilla's, in the colors of the crab in ART-081, with one feature that says crab, such as its claws.
   - **Files:** `assets/pasture_pantry/textures/item/raw_crab.png`, `assets/pasture_pantry/textures/item/cooked_crab.png`, `assets/pasture_pantry/textures/item/raw_shrimp.png`, `assets/pasture_pantry/textures/item/cooked_shrimp.png`, `assets/pasture_pantry/textures/item/crab_spawn_egg.png`
   - **Size:** 16×16. The food also lies flat in a skillet and on a plate.
   - **Reference:** `textures/item/cod.png`, `textures/item/cooked_cod.png`, `textures/item/tropical_fish.png`, and `textures/item/turtle_spawn_egg.png`.
   - **Done when:** Raw and cooked can be told apart at inventory size by color alone, and the shrimp can't be mistaken for a tropical fish or a prawn cracker.
-  - **Notes:**
+  - **Notes:** Matched silhouettes for the two cooking states. Cool slate shells turn orange and the curled shrimp gains cream bands.
 
-- [ ] **ART-083: Crab Trap**
+- [x] **ART-083: Crab Trap**
   - **Make:** A low, handmade trap that stands on the bottom of the sea: a frame of thin sticks with a net of twine around it, a funnel-shaped opening on the front that crabs climb in through, and a loop of rope on top to lift it by. You can see inside through the net. It comes as three models that share one texture and are the same apart from what is inside: *empty*; *baited*, with a small lump of meat hanging in the middle; and *with a catch*, with a crab and a shrimp or two sitting on the bottom.
   - **Files:** `assets/pasture_pantry/models/block/crab_trap.json`, `assets/pasture_pantry/models/block/crab_trap_bait.json`, `assets/pasture_pantry/models/block/crab_trap_catch.json`, `assets/pasture_pantry/textures/block/crab_trap.png`
   - **Source:** `art/blockbench/crab_trap.bbmodel`, `art/blockbench/crab_trap_bait.bbmodel`, `art/blockbench/crab_trap_catch.bbmodel`
   - **Size:** 14×10×14 pixels, from X and Z 1 to 15 and Y 0 to 10. The rope loop may stick out above. The texture is 64×64. The front faces north.
   - **Reference:** `assets/pasture_pantry/models/block/drying_rack.json`, which is made of the same wood and twine.
   - **Done when:** The three states can be told apart from a few blocks away under water, and it looks right from every side. The net's holes are fully clear.
-  - **Notes:**
+  - **Notes:** All states share crab_trap.png. Use a cutout render layer for the open mesh. Checked the north funnel and catch through the top and sides in the gallery.
 
-- [ ] **SND-001: Skillet and grill**
+- [x] **SND-001: Skillet and grill**
   - **Make:** Frying on iron over a campfire. The skillet is hot fat in a heavy pan. The grill is drier and more open, with drips hissing on the coals.
   - **Events:**
     - `skillet.sizzle`: a gentle, steady sizzle. It plays every 1.5 seconds while food fries, for up to 8 seconds at a time, so each one should be about 1.5 seconds long and fade in and out softly enough that several in a row sound like one long sizzle. Very quiet.
@@ -184,9 +133,9 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/cooking.py`
   - **Reference:** `sounds/block/campfire/` and `sounds/random/fizz.ogg`.
   - **Done when:** With eyes closed, you can tell cooking from asking for a flip, and the skillet from the grill. Ten sizzles in a row have no obvious seams.
-  - **Notes:**
+  - **Notes:** 31 takes. Ten-trigger tests use 1.68 s beds over 1.5 s spacing. Reduced codec peaks and rechecked. Please confirm the skillet and grill contrast in game.
 
-- [ ] **SND-002: Stockpot**
+- [x] **SND-002: Stockpot**
   - **Make:** A heavy iron pot of soup.
   - **Events:**
     - `stockpot.add`: an ingredient plops into thick broth. No big splash.
@@ -199,9 +148,9 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/stockpot.py`
   - **Reference:** `sounds/liquid/` and `sounds/block/brewing_stand/`.
   - **Done when:** With eyes closed, a simmer and a hard boil can't be confused.
-  - **Notes:**
+  - **Notes:** 18 takes. Simmer lasts 2.77 s. Boil packs rapid bubbles and lid taps into 0.98 s. Checked files and levels, with in-game balance still to hear.
 
-- [ ] **SND-003: Brick oven**
+- [x] **SND-003: Brick oven**
   - **Make:** A small wood fire inside thick brick walls, so everything is a little muffled and echoes slightly.
   - **Events:**
     - `brick_oven.add_wood`: a split log knocks onto the others in the firebox.
@@ -213,9 +162,9 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/brick_oven.py`
   - **Reference:** `sounds/block/campfire/`.
   - **Done when:** The fire can be left on for minutes without becoming annoying, and `brick_oven.done` still stands out over it.
-  - **Notes:**
+  - **Notes:** Six fire beds with short brick reflections and a single brass bell for done. Checked a short sequence, not a full six-minute burn.
 
-- [ ] **SND-004: Counter and knife**
+- [x] **SND-004: Counter and knife**
   - **Make:** Preparing food on a stone counter.
   - **Events:**
     - `kitchen_counter.cut`: one confident chop through something crisp, ending in a knock on the board. Players chop two to four times in a row.
@@ -224,9 +173,9 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/kitchen_counter.py`
   - **Reference:** `sounds/block/pumpkin/` and `sounds/block/honeyblock/`.
   - **Done when:** Four chops in a row sound like someone cooking, not like one recording repeated.
-  - **Notes:**
+  - **Notes:** Five crisp board cuts and four soft presses. Checked a four-cut sequence. Please review the dough texture by ear.
 
-- [ ] **SND-005: Millstone, churn, and press**
+- [x] **SND-005: Millstone, churn, and press**
   - **Make:** Simple wooden and stone machines worked by hand. Players hold the button, so each stroke plays up to five times a second and must blend into the next.
   - **Events:**
     - `millstone.turn`: a quarter turn: stone rolls on stone with grain crunching between. About 0.4 seconds.
@@ -236,9 +185,9 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/machines.py`
   - **Reference:** `sounds/block/grindstone/` and `sounds/block/barrel/`.
   - **Done when:** Playing one five times a second for ten seconds sounds like steady work, not like a machine gun.
-  - **Notes:**
+  - **Notes:** Five takes per machine. Tested 50 triggers each at 200 ms spacing for overlap levels. Sustained listening comfort needs review.
 
-- [ ] **SND-006: Everyday kitchen sounds**
+- [x] **SND-006: Everyday kitchen sounds**
   - **Make:** The small sounds heard all the time, on plates, platters, counters, cookware, and shelves.
   - **Events:**
     - `kitchen.put`: something small is set down. It has to suit stoneware, wood, and iron, so keep it soft and neutral. Very short.
@@ -249,9 +198,9 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/kitchen.py`
   - **Reference:** `sounds/entity/itemframe/` and `sounds/random/orb.ogg`.
   - **Done when:** Putting something down and picking it up are easy to tell apart, and `kitchen.perfect` can't be mistaken for vanilla's experience orbs.
-  - **Notes:**
+  - **Notes:** Short, lower put and higher take. Two rising wooden tones for perfect. Checked levels and lengths. Please audition over a simultaneous flip or stir.
 
-- [ ] **SND-007: Butchery**
+- [x] **SND-007: Butchery**
   - **Make:** Quiet, careful work in a clean farmhouse larder: wood, iron, leather, and paper. **Nothing wet, squelching, or crunching, and no sounds from animals.**
   - **Events:**
     - `hanging_hook.hang`: a bundle is hung up: two or three chain links clink, and the hook takes the weight with a soft creak. Under 0.8 seconds.
@@ -262,9 +211,9 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/butchery.py`
   - **Reference:** `sounds/block/chain/`, `sounds/dig/`, and `sounds/item/armor/`.
   - **Done when:** Nothing about it is unpleasant, and the cleaver can't be confused with the kitchen knife.
-  - **Notes:**
+  - **Notes:** Dry chain, leather, paper and wood. The cleaver uses a 107–135 Hz block resonance below the knife. Repetition levels checked, timbre needs listening review.
 
-- [ ] **SND-008: Ducks**
+- [x] **SND-008: Ducks**
   - **Make:** Calm farm ducks on a pond. Several may live next to a player's kitchen, so they should be pleasant all day long: soft and low rather than loud and comical.
   - **Events:**
     - `duck.ambient`: a quiet quack or a short, contented mutter. Each duck makes one every 10 seconds or so. Make at least four, and only one of them a full quack. Under 0.8 seconds.
@@ -280,9 +229,9 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/duck.py`
   - **Reference:** `sounds/mob/chicken/`.
   - **Done when:** It is obviously a duck and not a chicken with eyes closed, and six ducks at once aren't annoying. Voices are hard to make with a script, so if they don't sound alive, mark this `[!]` and say so instead of settling.
-  - **Notes:**
+  - **Notes:** Five adult ambient takes with one full quack, four duckling calls and a separate dabble plop. Tested a six-duck overlap. Please review the short mutters in game.
 
-- [ ] **SND-009: Turkeys**
+- [!] **SND-009: Turkeys**
   - **Make:** A small flock of turkeys in a quiet forest. Lower and rounder than chickens or ducks.
   - **Events:**
     - `turkey.ambient`: a soft cluck or purr. Each turkey makes one every 10 seconds or so. Make at least four, none of them a gobble. Under 0.6 seconds.
@@ -297,9 +246,9 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/turkey.py`
   - **Reference:** `sounds/mob/chicken/`.
   - **Done when:** The gobble is recognized at once with eyes closed, and the quiet sounds could go on all day. If the gobble doesn't sound alive when made with a script, mark this `[!]` and say so instead of settling.
-  - **Notes:**
+  - **Notes:** Three measured gobble drafts are in the gallery. The falling roll still sounds mechanical after two passes. Can we get an original close recording of a tom gobbling without other birds or wind?
 
-- [ ] **SND-010: Quail**
+- [x] **SND-010: Quail**
   - **Make:** Small, shy birds in dry grass, light and clear.
   - **Events:**
     - `quail.ambient`: a soft, liquid call of two or three notes, or a tiny chuckle. Each quail makes one every 10 seconds or so, and they live in groups, so make at least four and keep them quiet. Under 0.8 seconds.
@@ -315,9 +264,9 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/quail.py`
   - **Reference:** `sounds/mob/chicken/` and `sounds/mob/parrot/`.
   - **Done when:** Six flushes at once sound like a covey taking off and not like noise, and a farm full of quail is pleasant to stand in. If the voices don't sound alive when made with a script, mark this `[!]` and say so instead of settling.
-  - **Notes:**
+  - **Notes:** Five adult calls, four chick calls and three wing rushes. Reduced the hiss after testing six overlapping flushes. Please check the flock outdoors.
 
-- [ ] **SND-011: Deer**
+- [!] **SND-011: Deer**
   - **Make:** Shy animals in a quiet forest. They are heard rarely, so each sound should feel like a small discovery.
   - **Events:**
     - `deer.ambient`: a soft, low, breathy bleat. Each deer makes one every 25 seconds or so. Make at least three.
@@ -333,9 +282,9 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/deer.py`
   - **Reference:** `sounds/mob/goat/` and `sounds/mob/sheep/`.
   - **Done when:** It can't be mistaken for a goat or a sheep, and the snort makes the player freeze. If the voices don't sound alive when made with a script, mark this `[!]` and say so instead of settling.
-  - **Notes:**
+  - **Notes:** The bleats still have a synthetic buzz after trying nasal resonances. Can we get clean original adult and fawn contact calls? The gallery includes drafts, hoofsteps, alarm and grazing. The vanilla sheep eat event had no local clip for comparison.
 
-- [ ] **SND-012: Crab**
+- [x] **SND-012: Crab**
   - **Make:** Small, dry, clicking sounds. A crab has no voice, so everything comes from its shell, claws, and feet. Crabs also walk under water, but the same sounds are used there.
   - **Events:**
     - `crab.ambient`: a few soft clicks and a tiny bubble. Each crab makes one every 15 seconds or so. Make at least three.
@@ -347,9 +296,9 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/crab.py`
   - **Reference:** `sounds/mob/turtle/` and `sounds/mob/silverfish/`.
   - **Done when:** It sounds like a small, grumpy crab and not like an insect or a skeleton.
-  - **Notes:**
+  - **Notes:** Both snap takes close at 0.42, 0.87 and 1.34 s to match ART-081. The file starts with the scuff as the crab rears. Check underwater playback and game pitch variation.
 
-- [ ] **SND-013: Crab trap**
+- [x] **SND-013: Crab trap**
   - **Make:** Sounds of a wooden trap in shallow water. The player stands above the water when they hear them.
   - **Events:**
     - `crab_trap.bait`: something soft goes through the net, with a small plop. Up to four in a row, so keep it short. Make two.
@@ -359,7 +308,7 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Source:** `art/sounds/crab_trap.py`
   - **Reference:** `sounds/entity/bobber/` and `sounds/item/bucket/`.
   - **Done when:** You can tell with your eyes closed whether bait went in or something was caught.
-  - **Notes:**
+  - **Notes:** Three bait plops, two splash and frame rattles, three draining takes. Reviewed the three actions in sequence. Underwater balance needs in-game review.
 
 ## Accepted
 
@@ -432,6 +381,11 @@ Opus moves tasks here, one line each, after checking them in the mod. Format: `-
 - **ART-067: Bacon and Eggs** `assets/pasture_pantry/models/block/bacon_and_eggs.json`, `assets/pasture_pantry/textures/block/bacon_and_eggs.png`, `assets/pasture_pantry/textures/item/bacon_and_eggs.png`
 - **ART-068: Bone Broth** `assets/pasture_pantry/models/block/bone_broth.json`, `assets/pasture_pantry/textures/block/bone_broth.png`, `assets/pasture_pantry/textures/item/bone_broth.png`
 - **ART-069: Sausage Hash** `assets/pasture_pantry/textures/item/sausage_hash.png`
+- **ART-071: Duck and duckling** `assets/pasture_pantry/animals/duck.geo.json`, `assets/pasture_pantry/animals/duck.animation.json`, `assets/pasture_pantry/textures/entity/duck.png`, `assets/pasture_pantry/animals/duckling.geo.json`, `assets/pasture_pantry/animals/duckling.animation.json`, `assets/pasture_pantry/textures/entity/duckling.png`
+- **ART-073: Turkey and poult** `assets/pasture_pantry/animals/turkey.geo.json`, `assets/pasture_pantry/animals/turkey.animation.json`, `assets/pasture_pantry/textures/entity/turkey_tom.png`, `assets/pasture_pantry/textures/entity/turkey_hen.png`, `assets/pasture_pantry/animals/poult.geo.json`, `assets/pasture_pantry/animals/poult.animation.json`, `assets/pasture_pantry/textures/entity/poult.png`
+- **ART-076: Quail and chick** `assets/pasture_pantry/animals/quail.geo.json`, `assets/pasture_pantry/animals/quail.animation.json`, `assets/pasture_pantry/textures/entity/quail.png`, `assets/pasture_pantry/animals/quail_chick.geo.json`, `assets/pasture_pantry/animals/quail_chick.animation.json`, `assets/pasture_pantry/textures/entity/quail_chick.png`
+- **ART-078: Deer and fawn** `assets/pasture_pantry/animals/deer.geo.json`, `assets/pasture_pantry/animals/deer.animation.json`, `assets/pasture_pantry/textures/entity/deer.png`, `assets/pasture_pantry/animals/fawn.geo.json`, `assets/pasture_pantry/animals/fawn.animation.json`, `assets/pasture_pantry/textures/entity/fawn.png`
+- **ART-081: Crab** `assets/pasture_pantry/animals/crab.geo.json`, `assets/pasture_pantry/animals/crab.animation.json`, `assets/pasture_pantry/textures/entity/crab.png`
 - **ART-036: Fried Egg** `assets/pasture_pantry/textures/item/fried_egg.png`
 
 ## Task template

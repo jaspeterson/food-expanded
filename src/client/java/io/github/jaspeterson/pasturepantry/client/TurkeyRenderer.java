@@ -6,13 +6,12 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 
 public class TurkeyRenderer extends PastureRenderer<Turkey> {
-	// Big chickens stand in until Astra's turkey is accepted.
-	private static final Identifier TOM = vanilla("chicken/chicken_warm");
-	private static final Identifier HEN = vanilla("chicken/chicken_temperate");
-	private static final Identifier POULT = vanilla("chicken/chicken_warm_baby");
+	private static final Identifier TOM = texture("turkey_tom");
+	private static final Identifier HEN = texture("turkey_hen");
+	private static final Identifier POULT = texture("poult");
 
 	public TurkeyRenderer(EntityRendererProvider.Context context) {
-		super(context, "placeholder/turkey", model -> new BirdModel(model, "display"), "placeholder/poult", model -> new BirdModel(model, null), 0.5F);
+		super(context, "turkey", model -> new BirdModel(model, "display"), "poult", model -> new BirdModel(model, null), 0.5F);
 	}
 
 	@Override

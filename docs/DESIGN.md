@@ -136,7 +136,7 @@ Hoppers fill all three from above and empty them from below. A comparator reads 
 
 - It runs from any player within 12 blocks who isn't sneaking, and gives an alarm call as it goes. Somebody who sneaks can walk right up to it.
 - It stops to graze now and then, which doesn't harm the grass.
-- Half of them are bucks, which have antlers once they are grown. Some herds have a fawn.
+- Half of them are bucks, which have antlers once they are grown. Does get a look of their own, and are bucks without antlers until it is ready. Some herds have a fawn.
 - It drops one to three pieces of raw venison and up to two leather. With a cleaver, it leaves a big carcass, which is skinned on a hanging hook and chopped on a butcher's block.
 
 **Crab.** Scuttles sideways along beaches in groups of two to four. It can also walk under water, and doesn't drown.
@@ -189,7 +189,7 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Duck | Rivers, swamps | Eggs, meat, feathers, fat | ART-071, SND-008 | in progress |
 | Turkey | Forests | Meat, feathers, a whole bird to roast | ART-073, SND-009 | in progress |
 | Quail | Plains, savannas | Eggs, a little meat, feathers | ART-076, SND-010 | in progress |
-| Deer | Forests, taigas | Venison, hides, fat | ART-078, SND-011 | in progress |
+| Deer | Forests, taigas | Venison, hides, fat | ART-078, ART-084, SND-011 | in progress |
 | Crab | Beaches | Crab meat | ART-081, SND-012 | in progress |
 
 ### Crops

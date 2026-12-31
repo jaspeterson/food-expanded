@@ -6,12 +6,11 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 
 public class QuailRenderer extends PastureRenderer<Quail> {
-	// Small chickens stand in until Astra's quail is accepted.
-	private static final Identifier ADULT = vanilla("chicken/chicken_cold");
-	private static final Identifier CHICK = vanilla("chicken/chicken_cold_baby");
+	private static final Identifier ADULT = texture("quail");
+	private static final Identifier CHICK = texture("quail_chick");
 
 	public QuailRenderer(EntityRendererProvider.Context context) {
-		super(context, "placeholder/quail", model -> new BirdModel(model, null), "placeholder/quail_chick", model -> new BirdModel(model, null), 0.2F);
+		super(context, "quail", model -> new BirdModel(model, null), "quail_chick", model -> new BirdModel(model, null), 0.2F);
 	}
 
 	@Override
