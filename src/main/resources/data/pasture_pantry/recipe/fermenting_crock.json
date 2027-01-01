@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": "minecraft:clay_ball"
+    "B": "minecraft:brick"
   },
   "pattern": [
     "B B",

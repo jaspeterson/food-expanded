@@ -4,7 +4,6 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
@@ -13,8 +12,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Leaves of a fruit tree. Where there is open air below them, blossoms appear that turn into fruit. */
 public class FruitLeavesBlock extends LeavesBlock {
-	/** One in this many random ticks makes a blossom, which takes about seven minutes. */
-	private static final int BLOSSOM_CHANCE = 6;
+	/** One in this many random ticks makes a blossom, which takes about a quarter of an hour. */
+	private static final int BLOSSOM_CHANCE = 12;
 
 	private final Supplier<Block> fruit;
 
@@ -37,9 +36,9 @@ public class FruitLeavesBlock extends LeavesBlock {
 		}
 	}
 
-	/** Fruit never hangs side by side, so that a tree doesn't fill up completely. */
+	/** Fruit never hangs side by side, not even diagonally, so that a tree only has a few. */
 	private static boolean hasRoom(ServerLevel level, BlockPos pos) {
-		return level.isEmptyBlock(pos) && Direction.Plane.HORIZONTAL.stream()
-				.noneMatch(side -> level.getBlockState(pos.relative(side)).getBlock() instanceof HangingFruitBlock);
+		return level.isEmptyBlock(pos) && BlockPos.betweenClosedStream(pos.offset(-1, 0, -1), pos.offset(1, 0, 1))
+				.noneMatch(side -> level.getBlockState(side).getBlock() instanceof HangingFruitBlock);
 	}
 }

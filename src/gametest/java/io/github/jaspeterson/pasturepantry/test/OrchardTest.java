@@ -1,5 +1,7 @@
 package io.github.jaspeterson.pasturepantry.test;
 
+import java.util.List;
+
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
 import net.minecraft.core.BlockPos;
@@ -9,7 +11,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
@@ -37,13 +41,16 @@ public class OrchardTest {
 		BlockPos covered = branch.offset(2, 0, 0);
 		helper.setBlock(branch, leaves(ModBlocks.LEMON_LEAVES));
 		helper.setBlock(branch.east(), leaves(ModBlocks.LEMON_LEAVES));
+		helper.setBlock(branch.south().west(), leaves(ModBlocks.LEMON_LEAVES));
 		helper.setBlock(covered, leaves(ModBlocks.LEMON_LEAVES));
 		helper.setBlock(covered.below(), Blocks.STONE);
 		tick(helper, branch);
 		tick(helper, branch.east());
+		tick(helper, branch.south().west());
 		tick(helper, covered);
 		helper.assertBlockPresent(ModBlocks.HANGING_LEMON, PLANT);
 		helper.assertBlockPresent(Blocks.AIR, PLANT.east());
+		helper.assertBlockPresent(Blocks.AIR, PLANT.south().west());
 		helper.assertBlockPresent(Blocks.STONE, covered.below());
 		Hands.click(helper, player, PLANT);
 		helper.assertBlockProperty(PLANT, HangingFruitBlock.AGE, HangingFruitBlock.BLOSSOM);
@@ -120,6 +127,35 @@ public class OrchardTest {
 			}
 			helper.assertItemEntityPresent(Items.STICK, PLANT, 3);
 		});
+	}
+
+	@GameTest
+	public void silkTouchOnAnAxeTakesTheTrunk(GameTestHelper helper) {
+		helper.setBlock(SOIL, Blocks.GRASS_BLOCK);
+		helper.setBlock(PLANT, ModBlocks.OLIVE_TRUNK);
+		ItemStack axe = new ItemStack(Items.IRON_AXE);
+		helper.assertTrue(trunkDrops(helper, axe).stream().allMatch(stack -> stack.is(Items.STICK)), "A plain axe should only give sticks");
+		var silkTouch = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH);
+		axe.enchant(silkTouch, 1);
+		List<ItemStack> drops = trunkDrops(helper, axe);
+		helper.assertTrue(drops.size() == 1 && drops.getFirst().is(ModBlocks.OLIVE_TRUNK.asItem()), "Silk touch should give the trunk, got " + drops);
+		ItemStack pickaxe = new ItemStack(Items.IRON_PICKAXE);
+		pickaxe.enchant(silkTouch, 1);
+		helper.assertTrue(trunkDrops(helper, pickaxe).stream().allMatch(stack -> stack.is(Items.STICK)), "Only an axe should give the trunk");
+
+		// Placed again, it grows roots on soil but not on more trunk.
+		helper.setBlock(PLANT, Blocks.AIR);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		Hands.hold(player, ModBlocks.OLIVE_TRUNK, 2);
+		Hands.click(helper, player, SOIL);
+		Hands.click(helper, player, PLANT);
+		helper.assertBlockProperty(PLANT, FruitTrunkBlock.ROOTED, true);
+		helper.assertBlockProperty(PLANT.above(), FruitTrunkBlock.ROOTED, false);
+		helper.succeed();
+	}
+
+	private static List<ItemStack> trunkDrops(GameTestHelper helper, ItemStack tool) {
+		return Block.getDrops(helper.getBlockState(PLANT), helper.getLevel(), helper.absolutePos(PLANT), null, null, tool);
 	}
 
 	private static void grow(GameTestHelper helper, Block sapling, Block log, Block leaves) {

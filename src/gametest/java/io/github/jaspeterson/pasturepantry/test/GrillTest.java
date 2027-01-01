@@ -33,10 +33,15 @@ public class GrillTest {
 			Hands.click(helper, player, GRILL);
 			helper.assertTrue(player.getMainHandItem().isEmpty(), "The grill should take " + food);
 		}
+		// One more doesn't fit.
+		Hands.hold(player, Items.BEEF, 1);
+		Hands.click(helper, player, GRILL);
+		helper.assertValueEqual(player.getMainHandItem().getCount(), 1, "beef left with a full grill");
+		Hands.empty(player);
 		cook(helper, grill, SIDE);
-		Hands.click(helper, player, GRILL, 4);
+		Hands.clickQuarters(helper, player, GRILL);
 		cook(helper, grill, SIDE);
-		Hands.click(helper, player, GRILL, 4);
+		Hands.clickQuarters(helper, player, GRILL);
 		for (Item food : cooked) {
 			helper.assertValueEqual(player.getInventory().countItem(food), 1, food + " grilled");
 		}
@@ -55,13 +60,19 @@ public class GrillTest {
 		Hands.click(helper, player, GRILL, 0.8, 0.8);
 		cook(helper, grill, SIDE / 2);
 
-		// The steak is flipped on time even though the click is over the pork chop, which isn't ready.
+		// Only a click on the steak flips it. The pork chop isn't ready, and nothing lies in the third corner.
 		Hands.click(helper, player, GRILL, 0.8, 0.8);
+		Hands.click(helper, player, GRILL, 0.8, 0.2);
+		helper.assertTrue(grill.needsFlip(0), "The steak should still wait for its flip");
+		Hands.click(helper, player, GRILL, 0.2, 0.2);
+		helper.assertFalse(grill.needsFlip(0), "The steak should be flipped");
 		cook(helper, grill, SIDE + GrillBlockEntity.BONUS_WINDOW);
 		// By now the pork chop has waited too long.
 		Hands.click(helper, player, GRILL, 0.8, 0.8);
 		cook(helper, grill, SIDE);
-		Hands.click(helper, player, GRILL, 2);
+		Hands.click(helper, player, GRILL, 0.8, 0.8);
+		helper.assertTrue(grill.isDone(0), "Only the pork chop should be taken");
+		Hands.click(helper, player, GRILL, 0.2, 0.2);
 
 		int plain = new ItemStack(Items.COOKED_BEEF).get(DataComponents.FOOD).nutrition();
 		helper.assertValueEqual(Hands.find(player, Items.COOKED_BEEF).get(DataComponents.FOOD).nutrition(), plain + 2, "hunger from the steak");

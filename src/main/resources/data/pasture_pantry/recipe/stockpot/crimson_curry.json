@@ -1,7 +1,7 @@
 {
   "type": "pasture_pantry:stockpot",
   "ingredients": [
-    "minecraft:chicken",
+    "#pasture_pantry:raw_poultry",
     "minecraft:crimson_fungus",
     "#c:crops/nether_wart",
     "#c:crops/rice",

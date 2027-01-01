@@ -122,7 +122,7 @@ public class BrickOvenBlock extends CookwareBlock {
 			return InteractionResult.SUCCESS;
 		}
 		if (player.isSecondaryUseActive()) {
-			ItemStack taken = oven.takeRaw(0);
+			ItemStack taken = oven.takeRaw();
 			if (!taken.isEmpty()) {
 				ServingBlock.giveTo(player, taken);
 				ModSounds.play(level, pos, ModSounds.TAKE);

@@ -25,15 +25,34 @@ fabricApi {
 	}
 }
 
-// Picks one feature's tests, or one scene of the pictures. `make test` and `make photos` pass these along.
+// Picks the tests of some features, or some scenes of the pictures. `make test` and `make photos` pass these along.
 def feature = providers.gradleProperty('feature').getOrNull()
 def scene = providers.gradleProperty('scene').getOrNull()
 tasks.withType(JavaExec).configureEach {
-	if (name == 'runGameTest' && feature) {
-		systemProperty 'fabric-api.gametest.filter', "pasture_pantry_test:${feature}_test_*"
-	}
 	if (name == 'runClientGameTest' && scene) {
 		systemProperty 'pasture_pantry.scene', scene
+	}
+}
+
+// The game can only filter tests by one name, so the classes of all other features are left out instead. That way
+// several features share one start of the game.
+processGametestResources {
+	inputs.property 'feature', feature ?: ''
+	doLast {
+		if (feature) {
+			def file = new File(destinationDir, 'fabric.mod.json')
+			def mod = new groovy.json.JsonSlurper().parse(file)
+			def tests = mod.entrypoints['fabric-gametest']
+			mod.entrypoints['fabric-gametest'] = feature.split(',').collect { one ->
+				def name = one.trim().split('_')*.capitalize().join('') + 'Test'
+				def found = tests.find { it.endsWith('.' + name) }
+				if (!found) {
+					throw new GradleException("There are no tests for '${one}': ${name} isn't in src/gametest/resources/fabric.mod.json")
+				}
+				return found
+			}
+			file.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(mod))
+		}
 	}
 }
 

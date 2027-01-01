@@ -40,14 +40,14 @@ public class GrillBlockEntity extends SpotCookingBlockEntity {
 		return !piece.flipped && piece.progress >= piece.time / 2;
 	}
 
-	/** A spot where the food is waiting to be flipped, or -1. */
-	public int findUnflipped(int preferred) {
-		return this.isOverFire() ? this.find(preferred, GrillBlockEntity::needsFlip) : -1;
+	/** Whether the food in this spot is waiting to be flipped. */
+	public boolean needsFlip(int spot) {
+		return this.isOverFire() && this.has(spot, GrillBlockEntity::needsFlip);
 	}
 
-	/** A spot where the food is ready, or -1. */
-	public int findDone(int preferred) {
-		return this.find(preferred, Piece::isDone);
+	/** Whether any of the food is waiting to be flipped. */
+	public boolean needsFlip() {
+		return this.isOverFire() && this.pieces().anyMatch(GrillBlockEntity::needsFlip);
 	}
 
 	/** Returns whether it was in time for the bonus. */

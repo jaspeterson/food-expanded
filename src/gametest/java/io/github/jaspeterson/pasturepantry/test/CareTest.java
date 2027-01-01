@@ -23,6 +23,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 
 public class CareTest {
 	private static final BlockPos MIDDLE = new BlockPos(4, 0, 4);
@@ -49,6 +51,20 @@ public class CareTest {
 		helper.runAfterDelay(150, () -> {
 			helper.assertValueEqual(trough.feed().getCount(), 8, "wheat left with a full herd");
 			helper.succeed();
+		});
+	}
+
+	@GameTest(maxTicks = 200)
+	public void hoppersFillTroughs(GameTestHelper helper) {
+		TroughBlockEntity trough = trough(helper, 1);
+		helper.setBlock(MIDDLE.above(), Blocks.HOPPER);
+		HopperBlockEntity hopper = helper.getBlockEntity(MIDDLE.above(), HopperBlockEntity.class);
+		hopper.setItem(0, new ItemStack(Items.DIRT));
+		hopper.setItem(1, new ItemStack(Items.CARROT));
+		hopper.setItem(2, new ItemStack(Items.WHEAT, 3));
+		helper.succeedWhen(() -> {
+			helper.assertValueEqual(trough.feed().getCount(), 4, "wheat in the trough");
+			helper.assertValueEqual(hopper.countItem(Items.DIRT) + hopper.countItem(Items.CARROT), 2, "other things left in the hopper");
 		});
 	}
 

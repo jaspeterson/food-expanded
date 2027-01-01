@@ -105,12 +105,23 @@ public abstract class SpotCookingBlockEntity extends KitchenBlockEntity {
 		return Arrays.asList(this.pieces).indexOf(null);
 	}
 
-	/** The preferred spot if its piece passes, otherwise the first that does, or -1. */
-	protected int find(int preferred, Predicate<Piece> test) {
-		if (this.pieces[preferred] != null && test.test(this.pieces[preferred])) {
-			return preferred;
-		}
-		return this.pieces().filter(test).mapToInt(piece -> piece.spot).findFirst().orElse(-1);
+	/** Whether there is a piece in this spot that passes. */
+	protected boolean has(int spot, Predicate<Piece> test) {
+		return this.pieces[spot] != null && test.test(this.pieces[spot]);
+	}
+
+	public boolean hasFood(int spot) {
+		return this.pieces[spot] != null;
+	}
+
+	/** Whether the food in this spot is ready. */
+	public boolean isDone(int spot) {
+		return this.has(spot, Piece::isDone);
+	}
+
+	/** Whether any of the food is ready. */
+	public boolean hasDone() {
+		return this.pieces().anyMatch(Piece::isDone);
 	}
 
 	protected Piece piece(int spot) {
@@ -130,10 +141,9 @@ public abstract class SpotCookingBlockEntity extends KitchenBlockEntity {
 		return piece;
 	}
 
-	/** Takes back a piece that hasn't cooked enough to show, or returns empty if there is none. */
-	public ItemStack takeRaw(int preferred) {
-		int spot = this.find(preferred, piece -> !this.looksCooked(piece));
-		return spot < 0 ? ItemStack.EMPTY : this.remove(spot).raw;
+	/** Takes back the piece in this spot, or returns empty if there is none or it has cooked enough to show. */
+	public ItemStack takeRaw(int spot) {
+		return this.has(spot, piece -> !this.looksCooked(piece)) ? this.remove(spot).raw : ItemStack.EMPTY;
 	}
 
 	/** Whether to draw the piece cooked. From then on it can't be taken back raw. */

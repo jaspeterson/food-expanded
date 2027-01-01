@@ -44,9 +44,9 @@ public class TrellisBlock extends Block implements BonemealableBlock {
 	public static final int LEAFY = 2;
 	public static final int RIPE = 4;
 	private static final int LIGHT_TO_GROW = 9;
-	/** One in this many random ticks grows it, which is about six minutes for each step. */
-	private static final int GROWTH_CHANCE = 5;
-	private static final int SPREAD_CHANCE = 3;
+	/** One in this many random ticks grows it, which is about eleven minutes for each step. */
+	private static final int GROWTH_CHANCE = 10;
+	private static final int SPREAD_CHANCE = 6;
 	private static final VoxelShape ALONG_X = Block.box(0, 0, 6, 16, 16, 10);
 	private static final VoxelShape ALONG_Z = Block.box(6, 0, 0, 10, 16, 16);
 

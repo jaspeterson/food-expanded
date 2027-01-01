@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "#c:foods/dough",
-    "minecraft:chicken",
+    "#pasture_pantry:raw_poultry",
     "#c:crops/carrot",
     "#c:crops/potato",
     "#c:crops/onion"

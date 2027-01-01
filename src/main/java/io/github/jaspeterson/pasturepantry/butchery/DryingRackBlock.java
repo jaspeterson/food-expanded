@@ -49,15 +49,15 @@ public class DryingRackBlock extends CookwareBlock {
 			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		}
 		int aimed = SpotCookingBlockEntity.spotAt(hit, pos);
+		if (rack.isDone(aimed)) {
+			return InteractionResult.TRY_WITH_EMPTY_HAND;
+		}
 		Optional<TimedRecipe> recipe = DryingRackBlockEntity.recipe(level, stack);
+		if (recipe.isEmpty()) {
+			return InteractionResult.PASS;
+		}
 		int room = rack.findRoom(aimed);
-		if (recipe.isEmpty() || room < 0) {
-			if (rack.findDone(aimed) >= 0) {
-				return InteractionResult.TRY_WITH_EMPTY_HAND;
-			}
-			if (recipe.isEmpty()) {
-				return InteractionResult.PASS;
-			}
+		if (room < 0) {
 			tell(level, player, "full");
 			return InteractionResult.CONSUME;
 		}
@@ -65,7 +65,7 @@ public class DryingRackBlock extends CookwareBlock {
 			rack.put(room, stack, recipe.get());
 			stack.consume(1, player);
 			ModSounds.play(level, pos, ModSounds.PUT);
-			this.report(level, player, rack);
+			this.report(level, player, rack, room);
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -80,10 +80,9 @@ public class DryingRackBlock extends CookwareBlock {
 			return InteractionResult.SUCCESS;
 		}
 		int aimed = SpotCookingBlockEntity.spotAt(hit, pos);
-		int done = rack.findDone(aimed);
-		ItemStack taken = done >= 0 ? rack.take(done) : player.isSecondaryUseActive() ? rack.takeRaw(aimed) : ItemStack.EMPTY;
+		ItemStack taken = rack.isDone(aimed) ? rack.take(aimed) : player.isSecondaryUseActive() ? rack.takeRaw(aimed) : ItemStack.EMPTY;
 		if (taken.isEmpty()) {
-			this.report(level, player, rack);
+			this.report(level, player, rack, aimed);
 		} else {
 			ServingBlock.giveTo(player, taken);
 			ModSounds.play(level, pos, ModSounds.TAKE);
@@ -91,20 +90,22 @@ public class DryingRackBlock extends CookwareBlock {
 		return InteractionResult.SUCCESS;
 	}
 
-	/** Says what is going on, and how long it will be. */
-	private void report(Level level, Player player, DryingRackBlockEntity rack) {
+	/** Says what is going on in a spot, and how long it will be. */
+	private void report(Level level, Player player, DryingRackBlockEntity rack, int spot) {
 		if (rack.isEmpty()) {
 			tell(level, player, "empty");
-		} else if (rack.isWaitingForSmoke()) {
+		} else if (!rack.hasFood(spot)) {
+			tell(level, player, "nothing_here");
+		} else if (rack.isWaitingForSmoke(spot)) {
 			tell(level, player, "no_smoke");
 		} else {
-			tell(level, player, "drying", Math.max(1, Math.ceilDiv(rack.timeLeft(), TICKS_PER_MINUTE)));
+			tell(level, player, "drying", Math.max(1, Math.ceilDiv(rack.timeLeft(spot), TICKS_PER_MINUTE)));
 		}
 	}
 
 	/** Full strength when something is done. */
 	@Override
 	protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
-		return level.getBlockEntity(pos) instanceof DryingRackBlockEntity rack && rack.findDone(0) >= 0 ? 15 : 0;
+		return level.getBlockEntity(pos) instanceof DryingRackBlockEntity rack && rack.hasDone() ? 15 : 0;
 	}
 }

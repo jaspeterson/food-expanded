@@ -7,27 +7,32 @@ import java.util.stream.Collectors;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModSounds;
+import io.github.jaspeterson.pasturepantry.ModTags;
 import io.github.jaspeterson.pasturepantry.SyncedBlockEntity;
 import io.github.jaspeterson.pasturepantry.animals.Quail;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.ticks.ContainerSingleItem;
 
 /**
  * Calls the animals nearby when they need something. Hurt ones eat to heal, and grown ones eat to have young, two of a
- * kind at a time, until there are enough of them.
+ * kind at a time, until there are enough of them. Hoppers can fill it, but not empty it.
  */
-public class TroughBlockEntity extends SyncedBlockEntity {
+public class TroughBlockEntity extends SyncedBlockEntity implements WorldlyContainer, ContainerSingleItem {
 	/** How much feed fits. */
 	public static final int SIZE = 64;
 	/** With this many of a kind around it, they stop having young. */
@@ -37,6 +42,8 @@ public class TroughBlockEntity extends SyncedBlockEntity {
 	private static final double WALK = 1.1;
 	private static final int CHECK_INTERVAL = 20;
 	private static final float HEALING = 4;
+
+	private static final int[] SLOTS = {0};
 
 	private ItemStack feed = ItemStack.EMPTY;
 
@@ -113,12 +120,58 @@ public class TroughBlockEntity extends SyncedBlockEntity {
 		return state.setValue(TroughBlock.FILL, feed.isEmpty() ? 0 : 1 + Math.min(2, feed.getCount() * 3 / SIZE));
 	}
 
+	// For hoppers
+
+	/** Hoppers add to what is there and then call this, so it has to show how full it is. */
 	@Override
-	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-		super.preRemoveSideEffects(pos, state);
-		if (level != null) {
-			Block.popResource(level, pos, feed);
+	public void setChanged() {
+		super.setChanged();
+		if (level != null && updatedState(getBlockState()) != getBlockState()) {
+			level.setBlockAndUpdate(worldPosition, updatedState(getBlockState()));
 		}
+	}
+
+	@Override
+	public ItemStack getTheItem() {
+		return feed;
+	}
+
+	@Override
+	public void setTheItem(ItemStack stack) {
+		feed = stack;
+		sync();
+	}
+
+	@Override
+	public ItemStack splitTheItem(int count) {
+		ItemStack taken = feed.split(count);
+		sync();
+		return taken;
+	}
+
+	@Override
+	public boolean canPlaceItem(int slot, ItemStack stack) {
+		return stack.is(ModTags.TROUGH_FEED);
+	}
+
+	@Override
+	public int[] getSlotsForFace(Direction side) {
+		return SLOTS;
+	}
+
+	@Override
+	public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction side) {
+		return canPlaceItem(slot, stack);
+	}
+
+	@Override
+	public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
+		return false;
+	}
+
+	@Override
+	public boolean stillValid(Player player) {
+		return Container.stillValidBlockEntity(this, player);
 	}
 
 	@Override

@@ -44,17 +44,20 @@ public class GrillBlock extends CookwareBlock {
 		if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof GrillBlockEntity grill)) {
 			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		}
-		// Food that is waiting comes first, whatever is in hand.
+		// Food that is waiting there comes first, whatever is in hand.
 		int aimed = SpotCookingBlockEntity.spotAt(hit, pos);
-		if (grill.findUnflipped(aimed) >= 0 || grill.findDone(aimed) == aimed) {
+		if (grill.needsFlip(aimed) || grill.isDone(aimed)) {
 			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		}
 
 		Optional<CampfireCookingRecipe> recipe = GrillBlockEntity.recipe(level, stack);
+		if (recipe.isEmpty()) {
+			return InteractionResult.PASS;
+		}
 		int room = grill.findRoom(aimed);
-		if (recipe.isEmpty() || room < 0) {
-			return grill.findDone(aimed) >= 0 ? InteractionResult.TRY_WITH_EMPTY_HAND
-					: recipe.isEmpty() ? InteractionResult.PASS : InteractionResult.CONSUME;
+		if (room < 0) {
+			tell(level, player, "full");
+			return InteractionResult.CONSUME;
 		}
 		if (!level.isClientSide()) {
 			grill.put(room, stack, recipe.get());
@@ -84,20 +87,18 @@ public class GrillBlock extends CookwareBlock {
 			}
 		}
 
-		int done = grill.findDone(aimed);
-		int unflipped = grill.findUnflipped(aimed);
-		if (unflipped >= 0 && done != aimed) {
-			boolean inTime = grill.flip(unflipped);
+		if (grill.isDone(aimed)) {
+			ServingBlock.giveTo(player, grill.take(aimed));
+			ModSounds.play(level, pos, ModSounds.TAKE);
+		} else if (grill.needsFlip(aimed)) {
+			boolean inTime = grill.flip(aimed);
 			ModSounds.play(level, pos, ModSounds.GRILL_FLIP);
 			if (inTime) {
 				grill.celebrate(server);
 			}
 			tell(level, player, inTime ? "in_time" : "flipped");
-		} else if (done >= 0) {
-			ServingBlock.giveTo(player, grill.take(done));
-			ModSounds.play(level, pos, ModSounds.TAKE);
 		} else {
-			tell(level, player, grill.isEmpty() ? "empty" : grill.isOverFire() ? "cooking" : "no_heat");
+			tell(level, player, grill.isEmpty() ? "empty" : !grill.isOverFire() ? "no_heat" : grill.hasFood(aimed) ? "cooking" : "no_food_here");
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -108,6 +109,6 @@ public class GrillBlock extends CookwareBlock {
 		if (!(level.getBlockEntity(pos) instanceof GrillBlockEntity grill)) {
 			return 0;
 		}
-		return grill.findDone(0) >= 0 ? 15 : grill.findUnflipped(0) >= 0 ? 7 : 0;
+		return grill.hasDone() ? 15 : grill.needsFlip() ? 7 : 0;
 	}
 }

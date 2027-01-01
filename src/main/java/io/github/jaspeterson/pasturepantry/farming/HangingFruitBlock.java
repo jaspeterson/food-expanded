@@ -36,8 +36,8 @@ public class HangingFruitBlock extends Block {
 	public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 2);
 	public static final int BLOSSOM = 0;
 	public static final int RIPE = 2;
-	/** One in this many random ticks moves the fruit along, which is about seven minutes for each step. */
-	private static final int GROWTH_CHANCE = 6;
+	/** One in this many random ticks moves the fruit along, which is about a quarter of an hour for each step. */
+	private static final int GROWTH_CHANCE = 12;
 	private static final VoxelShape SHAPE = Block.column(8, 6, 16);
 
 	private final Supplier<Block> leaves;

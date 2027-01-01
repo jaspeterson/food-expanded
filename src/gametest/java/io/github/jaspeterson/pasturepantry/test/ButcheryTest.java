@@ -194,17 +194,17 @@ public class ButcheryTest {
 			helper.assertTrue(player.getMainHandItem().isEmpty(), "The rack should take " + item);
 		}
 		rack.dry(helper.getLevel(), DRYING - 1);
-		helper.assertTrue(rack.findDone(0) < 0, "Nothing should be ready yet");
+		helper.assertTrue(!rack.hasDone(), "Nothing should be ready yet");
 		rack.dry(helper.getLevel(), 1);
 		Hands.empty(player);
-		Hands.click(helper, player, BLOCK, 4);
+		Hands.clickQuarters(helper, player, BLOCK);
 		helper.assertValueEqual(player.getInventory().countItem(Items.LEATHER), 1, "leather");
 		helper.assertValueEqual(player.getInventory().countItem(ModItems.JERKY), 2, "jerky");
-		helper.assertTrue(rack.isWaitingForSmoke(), "Ham and bacon need smoke");
+		helper.assertTrue(rack.isWaitingForSmoke(1) && rack.isWaitingForSmoke(2), "Ham and bacon need smoke");
 
 		helper.setBlock(BLOCK.below(), Blocks.CAMPFIRE);
 		rack.dry(helper.getLevel(), SMOKING);
-		Hands.click(helper, player, BLOCK, 4);
+		Hands.clickQuarters(helper, player, BLOCK);
 		helper.assertValueEqual(player.getInventory().countItem(ModItems.SMOKED_HAM), 1, "smoked hams");
 		helper.assertValueEqual(player.getInventory().countItem(ModItems.BACON), 2, "bacon");
 		helper.assertTrue(rack.isEmpty(), "Everything should be taken");
@@ -259,7 +259,9 @@ public class ButcheryTest {
 	/** Kills an animal with a cleaver and picks up what it leaves. */
 	private static ItemStack carcass(GameTestHelper helper, Mob animal) {
 		kill(helper, animal, ModItems.CLEAVER);
-		ItemStack carcass = helper.getEntities(EntityTypes.ITEM).getFirst().getItem().copy();
+		// Rabbits sometimes drop a foot as well.
+		ItemStack carcass = helper.getEntities(EntityTypes.ITEM).stream().map(ItemEntity::getItem).filter(stack -> !stack.is(Items.RABBIT_FOOT))
+				.findFirst().orElseThrow().copy();
 		helper.killAllEntitiesOfClass(ItemEntity.class);
 		return carcass;
 	}

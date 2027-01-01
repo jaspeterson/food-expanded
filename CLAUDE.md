@@ -16,7 +16,7 @@ The `Makefile` wraps the everyday commands. Run `make` to list them:
 ```sh
 make gallery     # open one page with all the art, sounds, and open issues, for the user's review
 make reference   # unpack vanilla's art and sounds into art/reference/
-make test FEATURE=duck   # compile and run one feature's game tests; without FEATURE it lists them
+make test FEATURE=duck   # compile and run one feature's game tests, or several with commas; without FEATURE it lists them
 make build       # compile and run every headless game test
 make run         # play the mod
 make photos SCENE=ducks  # opens a game window and saves pictures in build/run/clientGameTest/screenshots

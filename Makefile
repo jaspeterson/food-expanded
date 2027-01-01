@@ -20,7 +20,7 @@ reference: ## Unpack vanilla Minecraft's art and sounds into art/reference/
 build: ## Compile the mod and run every headless test
 	$(GRADLE) build
 
-test: ## Run one feature's tests, such as: make test FEATURE=duck
+test: ## Run some features' tests only: make test FEATURE=duck,cheese
 ifndef FEATURE
 	@echo "Say which: make test FEATURE=..."
 	@ls src/gametest/java/io/github/jaspeterson/pasturepantry/test | sed -n 's/Test\.java$$//p' | grep -v TablePhoto | sed 's/\([a-z]\)\([A-Z]\)/\1_\2/g' | tr 'A-Z' 'a-z' | sed 's/^/  /'

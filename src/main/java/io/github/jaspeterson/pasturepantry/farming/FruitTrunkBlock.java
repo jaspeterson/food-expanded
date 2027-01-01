@@ -3,7 +3,9 @@ package io.github.jaspeterson.pasturepantry.farming;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
@@ -28,6 +30,13 @@ public class FruitTrunkBlock extends Block {
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		builder.add(ROOTED);
+	}
+
+	/** Has roots when it is placed on soil. */
+	@Override
+	public BlockState getStateForPlacement(BlockPlaceContext context) {
+		BlockState below = context.getLevel().getBlockState(context.getClickedPos().below());
+		return this.defaultBlockState().setValue(ROOTED, below.is(BlockTags.SUPPORTS_VEGETATION));
 	}
 
 	@Override

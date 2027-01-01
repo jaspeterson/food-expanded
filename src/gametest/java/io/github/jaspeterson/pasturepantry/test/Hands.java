@@ -36,6 +36,13 @@ final class Hands {
 		helper.useBlock(pos, player, new BlockHitResult(Vec3.atLowerCornerOf(absolute).add(x, 1, z), Direction.UP, absolute, false));
 	}
 
+	/** Clicks each quarter of a block's top once, where things lie in a two by two layout. */
+	static void clickQuarters(GameTestHelper helper, Player player, BlockPos pos) {
+		for (int quarter = 0; quarter < 4; quarter++) {
+			click(helper, player, pos, quarter % 2 == 0 ? 0.2 : 0.8, quarter < 2 ? 0.2 : 0.8);
+		}
+	}
+
 	/** The first stack of this item in the inventory, or empty. */
 	static ItemStack find(Player player, ItemLike item) {
 		for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {

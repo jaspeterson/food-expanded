@@ -208,25 +208,25 @@ public final class ModBlocks {
 			properties.strength(1).noOcclusion().ignitedByLava().sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED)));
 
 	// Fruit trees, which are grafted. They are small enough to pick everything from the ground.
-	public static final Block OLIVE_TRUNK = registerWithoutItem("olive_trunk", properties -> new FruitTrunkBlock(trunk(properties)));
+	public static final Block OLIVE_TRUNK = register("olive_trunk", properties -> new FruitTrunkBlock(trunk(properties)));
 	public static final Block OLIVE_LEAVES = register("olive_leaves", properties -> new FruitLeavesBlock(
 			leaves(properties), () -> ModBlocks.HANGING_OLIVES));
 	public static final Block HANGING_OLIVES = registerWithoutItem("hanging_olives", properties -> new HangingFruitBlock(
 			crop(properties), () -> ModBlocks.OLIVE_LEAVES, () -> ModItems.OLIVES, () -> ModItems.OLIVE_CUTTING));
 	public static final Block OLIVE_SAPLING = register("olive_sapling", properties -> new FruitSaplingBlock(crop(properties), "olive_tree"));
-	public static final Block LEMON_TRUNK = registerWithoutItem("lemon_trunk", properties -> new FruitTrunkBlock(trunk(properties)));
+	public static final Block LEMON_TRUNK = register("lemon_trunk", properties -> new FruitTrunkBlock(trunk(properties)));
 	public static final Block LEMON_LEAVES = register("lemon_leaves", properties -> new FruitLeavesBlock(
 			leaves(properties), () -> ModBlocks.HANGING_LEMON));
 	public static final Block HANGING_LEMON = registerWithoutItem("hanging_lemon", properties -> new HangingFruitBlock(
 			crop(properties), () -> ModBlocks.LEMON_LEAVES, () -> ModItems.LEMON, () -> ModItems.LEMON_CUTTING));
 	public static final Block LEMON_SAPLING = register("lemon_sapling", properties -> new FruitSaplingBlock(crop(properties), "lemon_tree"));
-	public static final Block APPLE_TRUNK = registerWithoutItem("apple_trunk", properties -> new FruitTrunkBlock(trunk(properties)));
+	public static final Block APPLE_TRUNK = register("apple_trunk", properties -> new FruitTrunkBlock(trunk(properties)));
 	public static final Block APPLE_LEAVES = register("apple_leaves", properties -> new FruitLeavesBlock(
 			leaves(properties), () -> ModBlocks.HANGING_APPLE));
 	public static final Block HANGING_APPLE = registerWithoutItem("hanging_apple", properties -> new HangingFruitBlock(
 			crop(properties), () -> ModBlocks.APPLE_LEAVES, () -> Items.APPLE, () -> ModItems.APPLE_CUTTING));
 	public static final Block APPLE_SAPLING = register("apple_sapling", properties -> new FruitSaplingBlock(crop(properties), "apple_tree"));
-	public static final Block SWEET_CHERRY_TRUNK = registerWithoutItem("sweet_cherry_trunk", properties -> new FruitTrunkBlock(trunk(properties)));
+	public static final Block SWEET_CHERRY_TRUNK = register("sweet_cherry_trunk", properties -> new FruitTrunkBlock(trunk(properties)));
 	public static final Block SWEET_CHERRY_LEAVES = register("sweet_cherry_leaves", properties -> new FruitLeavesBlock(
 			leaves(properties), () -> ModBlocks.HANGING_CHERRIES));
 	public static final Block HANGING_CHERRIES = registerWithoutItem("hanging_cherries", properties -> new HangingFruitBlock(

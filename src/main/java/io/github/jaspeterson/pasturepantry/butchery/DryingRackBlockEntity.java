@@ -36,11 +36,6 @@ public class DryingRackBlockEntity extends SpotCookingBlockEntity {
 		this.put(spot, stack, recipe.assemble(new SingleRecipeInput(stack)), recipe.time());
 	}
 
-	/** A spot where something is ready, or -1. */
-	public int findDone(int preferred) {
-		return this.find(preferred, Piece::isDone);
-	}
-
 	public ItemStack take(int spot) {
 		return this.finished(this.remove(spot));
 	}
@@ -63,13 +58,13 @@ public class DryingRackBlockEntity extends SpotCookingBlockEntity {
 		return false;
 	}
 
-	public boolean isWaitingForSmoke() {
-		return !this.hasSmoke() && this.pieces().anyMatch(this::needsSmoke);
+	public boolean isWaitingForSmoke(int spot) {
+		return !this.hasSmoke() && this.has(spot, this::needsSmoke);
 	}
 
-	/** Ticks until the next piece is ready. */
-	public int timeLeft() {
-		return this.pieces().filter(piece -> !piece.isDone()).mapToInt(Piece::timeLeft).min().orElse(0);
+	/** Ticks until the piece in this spot is ready. */
+	public int timeLeft(int spot) {
+		return this.hasFood(spot) ? this.piece(spot).timeLeft() : 0;
 	}
 
 	@Override

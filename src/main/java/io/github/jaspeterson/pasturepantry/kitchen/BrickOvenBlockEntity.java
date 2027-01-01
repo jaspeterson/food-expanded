@@ -1,6 +1,7 @@
 package io.github.jaspeterson.pasturepantry.kitchen;
 
 import java.util.List;
+import java.util.stream.IntStream;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModSounds;
@@ -78,13 +79,14 @@ public class BrickOvenBlockEntity extends SpotCookingBlockEntity {
 		return piece.isDone() && piece.waited <= BONUS_WINDOW;
 	}
 
-	public boolean hasDone() {
-		return this.find(0, Piece::isDone) >= 0;
-	}
-
 	/** Whether some of the food is at its best right now. */
 	public boolean hasGolden() {
-		return this.find(0, BrickOvenBlockEntity::isGolden) >= 0;
+		return this.pieces().anyMatch(BrickOvenBlockEntity::isGolden);
+	}
+
+	/** Takes back the first piece that isn't done, or returns empty if there is none. */
+	public ItemStack takeRaw() {
+		return IntStream.range(0, SPOTS).mapToObj(this::takeRaw).filter(taken -> !taken.isEmpty()).findFirst().orElse(ItemStack.EMPTY);
 	}
 
 	/** Takes out everything that is done. */
