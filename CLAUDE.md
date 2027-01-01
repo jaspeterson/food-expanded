@@ -24,7 +24,7 @@ make photos SCENE=ducks  # opens a game window and saves pictures in build/run/c
 
 The system's default Java is 8. The Makefile picks the right one, but if you call `./gradlew` directly, first run `export JAVA_HOME=/usr/lib/jvm/java-27-openjdk`. To rebuild the gallery without opening a browser, run `python3 tools/art_gallery.py`.
 
-Versions are in `gradle.properties`. Code targets Java 25. This computer has 8 GB of memory, so don't run two Minecraft or Gradle jobs at once. It has no swap either: a game window once used up the memory and took VS Code down with it. Start jobs with `make`, which has Linux stop them first when memory runs out, and check `free -h` before `make photos`.
+Versions are in `gradle.properties`. Code targets Java 25. This computer has 8 GB of memory, so don't run two Minecraft or Gradle jobs at once. It has no swap either: a game window once used up the memory and took VS Code down with it. Always start jobs with `make`, which runs them through `tools/limited.sh`: they get a hard memory limit, and don't start when too little is free. If one refuses to start, tell the user what is using the memory. Don't work around the limit.
 
 Only run the tests for the feature you are working on, not all of them. Each feature has its own test class, and `FEATURE` is the class name without `Test`, in snake_case. If a change touches code that another feature uses, run that feature's tests too. The same goes for pictures: every scene in `TablePhotoTest` has a name for `SCENE`, which also takes several, separated by commas. Run everything only when the user asks.
 

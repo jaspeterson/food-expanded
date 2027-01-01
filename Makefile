@@ -2,8 +2,8 @@
 
 # Minecraft needs Java 25 or newer. Use another JDK with: make build JDK=/path/to/jdk
 JDK ?= /usr/lib/jvm/java-27-openjdk
-# If memory runs out, Linux should stop our build or game, not the editor.
-GRADLE = JAVA_HOME=$(JDK) choom -n 1000 -- ./gradlew
+# Keeps builds and the game from using up the computer's memory.
+GRADLE = JAVA_HOME=$(JDK) tools/limited.sh ./gradlew
 
 .DEFAULT_GOAL := help
 .PHONY: help gallery reference build test run photos
