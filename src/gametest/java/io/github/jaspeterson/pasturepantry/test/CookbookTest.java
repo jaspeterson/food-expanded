@@ -2,19 +2,25 @@ package io.github.jaspeterson.pasturepantry.test;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
@@ -24,6 +30,7 @@ import net.minecraft.world.phys.Vec3;
 import io.github.jaspeterson.pasturepantry.DishItem;
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModItems;
+import io.github.jaspeterson.pasturepantry.PasturePantry;
 import io.github.jaspeterson.pasturepantry.butchery.DryingRackBlockEntity;
 import io.github.jaspeterson.pasturepantry.cookbook.Cookbook;
 import io.github.jaspeterson.pasturepantry.cookbook.Discoveries;
@@ -83,8 +90,10 @@ public class CookbookTest {
 		ServerLevel level = helper.getLevel();
 		Visitor cook = Visitor.arrive(helper, new Vec3(1, 1, 3));
 		Visitor other = Visitor.arrive(helper, new Vec3(3, 1, 3));
-		List<Page> pages = Cookbook.pages(level.getServer().getRecipeManager());
-		helper.assertTrue(Cookbook.discovered(cook, pages).isEmpty(), "A new cookbook should be empty");
+		RecipeManager recipes = level.getServer().getRecipeManager();
+		List<Page> pages = Cookbook.pagesFor(cook, recipes);
+		helper.assertValueEqual(pages.size(), Cookbook.pages(recipes).size(), "foods in a new cookbook");
+		helper.assertTrue(pages.stream().noneMatch(Page::isDiscovered), "A new cookbook shouldn't say how to make anything");
 
 		helper.setBlock(BLOCK, ModBlocks.KITCHEN_COUNTER);
 		Hands.hold(cook, ModItems.FLOUR, 2);
@@ -189,20 +198,44 @@ public class CookbookTest {
 		assertMade(helper, cook, ModItems.FRENCH_ONION_SOUP);
 		helper.assertItemEntityCountIs(Items.BOWL, above, 2, 1);
 
+		assertInRecipeBook(helper, cook, "jam_toast", false);
 		new ItemStack(ModItems.JAM_TOAST).onCraftedBy(cook, 1);
+		assertInRecipeBook(helper, cook, "jam_toast", true);
+		assertInRecipeBook(helper, cook, "cooked_venison", true);
+		assertInRecipeBook(helper, cook, "fruit_salad", false);
 		assertMade(helper, cook, ModItems.JAM_TOAST);
 		new ItemStack(ModBlocks.PLATE).onCraftedBy(cook, 1);
 		assertNotMade(helper, cook, ModBlocks.PLATE);
 		new ItemStack(ModItems.COOKBOOK).onCraftedBy(cook, 1);
 		assertNotMade(helper, cook, ModItems.COOKBOOK);
 
-		helper.assertValueEqual(Cookbook.discovered(cook, pages).size(), Discoveries.of(cook).size(), "pages in the cookbook");
+		helper.assertValueEqual((int) Cookbook.pagesFor(cook, recipes).stream().filter(Page::isDiscovered).count(), Discoveries.of(cook).size(),
+				"recipes in the cookbook");
 		helper.assertTrue(Discoveries.of(other).isEmpty(), "Watching shouldn't teach anything");
 		var respawned = level.getServer().getPlayerList().respawn(cook, false, Entity.RemovalReason.KILLED);
 		assertMade(helper, respawned, ModItems.JAM_TOAST);
 		level.getServer().getPlayerList().remove(respawned);
 		other.leave();
 		helper.succeed();
+	}
+
+	/** Nothing may unlock a food in the recipe book of a crafting table or furnace before it has been made. */
+	@GameTest
+	public void ingredientsDontGiveRecipesAway(GameTestHelper helper) {
+		helper.getLevel().getServer().getAdvancements().getAllAdvancements().stream()
+				.filter(holder -> !holder.value().criteria().keySet().equals(Set.of("has_the_recipe")))
+				.forEach(holder -> holder.value().rewards().recipes().forEach(key -> {
+					Identifier id = key.identifier();
+					Item item = BuiltInRegistries.ITEM.getValue(id);
+					boolean food = id.getNamespace().equals(PasturePantry.MOD_ID) && item.components().has(DataComponents.FOOD);
+					helper.assertFalse(food || id.getPath().startsWith("bread"), holder.id() + " gives away " + id);
+				}));
+		helper.succeed();
+	}
+
+	private static void assertInRecipeBook(GameTestHelper helper, Visitor cook, String recipe, boolean expected) {
+		helper.assertValueEqual(cook.getRecipeBook().contains(ResourceKey.create(Registries.RECIPE, PasturePantry.id(recipe))), expected,
+				recipe + " in the recipe book");
 	}
 
 	private static void run(int ticks, Runnable tick) {

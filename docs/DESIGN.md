@@ -35,7 +35,7 @@ A cozy farming and cooking mod that follows food the whole way: raising animals 
 | Code, design, planning | Opus |
 | Sounds | Made by Astra with scripts, or cut from CC0 (public domain) recordings. Each recording is listed in `art/sounds/SOURCES.md`. |
 | Models, textures, visuals, sounds | Astra, only through the [art and sound queue](art/QUEUE.md) |
-| Cookbook pages | Only foods that the player has made, so that there is something to find out. |
+| Cookbook pages | Every food is shown, but how to make it only once the player has made it. The pictures are the hint, and the rest is theirs to find out. |
 
 ## Decided overnight
 
@@ -232,7 +232,7 @@ Shrimp only come out of the trap. They aren't animals in the world.
 - Drinks count as variety, but add no time. Food from vanilla and other mods doesn't count, and doesn't push anything out either.
 - Dying ends the effect and starts the diet over. Milk only ends the effect.
 
-The cookbook marks those of your dishes that you have also tasted, even after dying.
+The cookbook marks every dish you have ever tasted, also after dying.
 
 **Health bar.** Extra hearts don't take up more of the screen. Hearts 11 to 20 are drawn on top of the first ten in another color, and losing one uncovers the red heart below. A second row only starts at heart 21, which our food alone can't reach.
 
@@ -240,9 +240,9 @@ The cookbook marks those of your dishes that you have also tasted, even after dy
 - The golden hearts of a golden apple keep their own row above, as in vanilla.
 - Poisoned, withered, and frozen hearts look as in vanilla, and the extra ones are darker.
 
-**Cookbook.** Click with it in hand to read it, or sneak and click to put it on a counter, where a click opens it for anyone. The left page shows every food that the reader has made, dishes first, and how many there are in all. Whatever isn't there yet is left to find out by trying things. A search box below them finds foods by their own name or by an ingredient. The right page shows where the chosen one is made, what goes in, what it is served in, and one tip. Ingredients that can be swapped take turns, and a button leads to other ways to make the same thing. It reads the real recipes, so changes from data packs show up too.
+**Cookbook.** Click with it in hand to read it, or sneak and click to put it on a counter, where a click opens it for anyone. The left page shows every food, dishes first. Those that the reader hasn't made yet are faded, and their page only says what they are and how filling they are. A count shows how many recipes have been found. A search box below them finds foods by their own name, and ones already made also by an ingredient. The right page shows where the chosen one is made, what goes in, what it is served in, and one tip. Ingredients that can be swapped take turns, and a button leads to other ways to make the same thing. It reads the real recipes, so changes from data packs show up too.
 
-Making something for the first time writes it down, for the player who takes it out or finishes it, and a note in the corner says so. That counts for everything from flour to a feast, at every station, and also at a crafting table, furnace, smoker, or campfire. Tasting a dish that somebody else made doesn't count, and neither does letting a hopper take it. Once a food is known, the book shows every way to make it. Dying doesn't forget anything. Furnaces and smokers aren't listed separately, because they cook the same things as the grill.
+Making something for the first time writes it down, for the player who takes it out or finishes it, and a note in the corner says so. That counts for everything from flour to a feast, at every station, and also at a crafting table, furnace, smoker, or campfire. Tasting a dish that somebody else made doesn't count, and neither does letting a hopper take it. Once a food is known, the book shows every way to make it, and so do the recipe books of crafting tables and furnaces. Before that, those don't show our food at all. Dying doesn't forget anything. Furnaces and smokers aren't listed separately, because they cook the same things as the grill.
 
 ## Content
 

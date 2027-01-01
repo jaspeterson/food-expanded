@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "show_notification": false,
   "ingredients": [
     "pasture_pantry:crispy_bacon",
     "pasture_pantry:crispy_bacon",

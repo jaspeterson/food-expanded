@@ -15,7 +15,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 
 | # | What happens | Possible fix |
 | --- | --- | --- |
-| 84 | The crafting table's own recipe book still shows our crafted dishes as soon as a player holds one of the ingredients, before they have found them out. | Only show them there once they have been made, as in the cookbook. |
+| 86 | With the game rule that limits crafting to unlocked recipes, which is off by default, our crafted foods can't be made at all, because making them is what unlocks them. | Unlock them by ingredient when that rule is on. |
 | 6 | Adding another steak to a skillet starts that side over for all of them. | Keep the progress, or let each piece cook separately as on the grill. |
 | 8 | When food in the oven stops sparkling, the steam looks the same as while baking. Only the food's own look says it is done. | Give finished food its own sign. |
 | 16 | Cheese curds come out of the stockpot one click at a time. | Take them all at once when no bowl is needed. |
@@ -45,7 +45,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 27 | An animal turning the millstone, other than one cow on flat ground: horses, large animals, two animals at once, small spaces, uneven ground, and after closing and opening the world. The arm and its lead are new, and have only been looked at with one cow. | Try it in the game. |
 | 82 | Company at a shared table with real players, and sleeping with several players on a server. The tests use pretend ones. | Have a meal and a night on a server together. |
 | 83 | Whether the colors of cooking smoke can be told apart in the evening or in a dark kitchen. They were only looked at in daylight. | Fry something at night with butter, and then in a dry pan. |
-| 85 | How finding out recipes feels in real play: whether players can work out basics such as flour and dough without the book, and how often they end up stuck. | Start a new world with somebody who doesn't know the mod. |
+| 85 | How finding out recipes feels in real play: whether the pictures and names in the cookbook are enough of a hint, also for basics such as flour and dough, and how often players end up stuck. | Start a new world with somebody who doesn't know the mod. |
 | 28 | How often wild crops appear in a new world. | Explore a few new worlds. |
 | 29 | Anything with more than one player, such as two people using the same skillet or oven. | Play on a server together. |
 | 30 | How the timing feels in real play. The tests skip ahead, so nobody has judged whether the flips and stirs are too fast or too slow. | Cook a few meals. |
@@ -114,7 +114,8 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 69 | A fruit tree's trunk couldn't be picked up. | An axe with Silk Touch gives it. Otherwise it still gives sticks. |
 | 70 | Fruit hung very densely. | It never hangs next to other fruit now, and wild trees start with less. |
 | 73 | Variety and a feast together give many hearts. | Left as it is: let players experiment. |
-| 79 | The cookbook showed every recipe from the start. | It only shows what the player has made. |
+| 79 | The cookbook showed every recipe from the start. | It still shows every food, but says how only once the player has made it. |
 | 26 | Aged cheese wasn't needed for any dish. | French Onion Soup and Baked Macaroni need it. |
 | 44 | Quail eggs were no different from other eggs. | Scotch Eggs and Pickled Quail Eggs need them. They still work as any egg, too. |
 | 46 | Venison had no dish of its own. | Hunter's Stew, and Venison Steak with Cherry Sauce. |
+| 84 | The crafting table's recipe book gave our crafted dishes away. | It shows our foods only once they have been made, and so do those of furnaces and smokers. |

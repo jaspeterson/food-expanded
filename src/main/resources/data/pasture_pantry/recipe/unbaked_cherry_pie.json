@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "show_notification": false,
   "ingredients": [
     "#c:foods/dough",
     "#c:crops/cherry",

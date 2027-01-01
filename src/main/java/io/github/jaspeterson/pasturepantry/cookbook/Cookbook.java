@@ -45,21 +45,15 @@ import io.github.jaspeterson.pasturepantry.kitchen.TimedRecipe;
 
 /**
  * Writes the cookbook from the recipes that are really in the game, so it is never out of date and also shows what a
- * data pack changed. When somebody opens the book, the server sends what they have made before.
+ * data pack changed. When somebody opens the book, the server sends every
+ * food, but only says how to make what they have made before.
  */
 public final class Cookbook {
-	/**
-	 * Opens the book on the client.
-	 *
-	 * @param pages what the reader has discovered
-	 * @param total how many pages there could be
-	 */
-	public record OpenPayload(List<Page> pages, int total) implements CustomPacketPayload {
+	/** Opens the book on the client. */
+	public record OpenPayload(List<Page> pages) implements CustomPacketPayload {
 		public static final Type<OpenPayload> TYPE = new Type<>(PasturePantry.id("open_cookbook"));
-		static final StreamCodec<RegistryFriendlyByteBuf, OpenPayload> STREAM_CODEC = StreamCodec.composite(
-				Page.STREAM_CODEC.apply(ByteBufCodecs.list()), OpenPayload::pages,
-				ByteBufCodecs.VAR_INT, OpenPayload::total,
-				OpenPayload::new);
+		static final StreamCodec<RegistryFriendlyByteBuf, OpenPayload> STREAM_CODEC =
+				Page.STREAM_CODEC.apply(ByteBufCodecs.list()).map(OpenPayload::new, OpenPayload::pages);
 
 		@Override
 		public Type<OpenPayload> type() {
@@ -67,7 +61,7 @@ public final class Cookbook {
 		}
 	}
 
-	/** Tells a player that this food is now in their cookbook. */
+	/** Tells a player that their cookbook now says how to make this food. */
 	public record DiscoveredPayload(Holder<Item> food) implements CustomPacketPayload {
 		public static final Type<DiscoveredPayload> TYPE = new Type<>(PasturePantry.id("discovered_recipe"));
 		static final StreamCodec<RegistryFriendlyByteBuf, DiscoveredPayload> STREAM_CODEC =
@@ -90,15 +84,15 @@ public final class Cookbook {
 	public static void open(ServerPlayer player) {
 		ModSounds.play(player.level(), player.blockPosition(), ModSounds.COOKBOOK_OPEN);
 		if (ServerPlayNetworking.canSend(player, OpenPayload.TYPE)) {
-			List<Page> all = pages(player.level().getServer().getRecipeManager());
-			ServerPlayNetworking.send(player, new OpenPayload(discovered(player, all), all.size()));
+			ServerPlayNetworking.send(player, new OpenPayload(pagesFor(player, player.level().getServer().getRecipeManager())));
 		}
 	}
 
-	/** Those of these pages that this player can read. */
-	public static List<Page> discovered(Player player, List<Page> pages) {
+	/** Every food, with the ways to make it only if this player has made it before. */
+	public static List<Page> pagesFor(Player player, RecipeManager recipes) {
 		Set<Identifier> made = Discoveries.of(player);
-		return pages.stream().filter(page -> made.contains(BuiltInRegistries.ITEM.getKey(page.food().value()))).toList();
+		return pages(recipes).stream().map(page -> made.contains(BuiltInRegistries.ITEM.getKey(page.food().value())) ? page
+				: new Page(page.food(), List.of())).toList();
 	}
 
 	/** Every food, with the finished dishes first. */

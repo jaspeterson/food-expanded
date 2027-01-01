@@ -91,7 +91,7 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] Extra hearts that fit in one row.
 - [ ] Art for the Wholesome effect and the extra hearts.
 - [x] A cookbook: an item that shows every dish, its ingredients, where it is made, and what it is served in. It can also sit open on a counter.
-- [x] Recipes are found out by making them: the cookbook only holds what its reader has made.
+- [x] Recipes are found out by making them: the cookbook shows every food, but only says how to make those that its reader has made before.
 - [x] Six more dishes, which use aged cheese, quail eggs, and venison.
 - [ ] Art for these dishes (ART-145 to ART-149).
 - [x] Art for all of it.

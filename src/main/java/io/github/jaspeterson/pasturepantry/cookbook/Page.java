@@ -12,7 +12,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 
-/** One food in the cookbook, and every way to make it. */
+/** One food in the cookbook, and every way to make it. A page with no ways is for food that the reader hasn't made yet. */
 public record Page(Holder<Item> food, List<Way> ways) {
 	/**
 	 * @param count     how many it makes
@@ -25,6 +25,10 @@ public record Page(Holder<Item> food, List<Way> ways) {
 				ByteBufCodecs.VAR_INT, Way::count,
 				ItemStackTemplate.STREAM_CODEC.apply(ByteBufCodecs::optional), Way::container,
 				Way::new);
+	}
+
+	public boolean isDiscovered() {
+		return !this.ways.isEmpty();
 	}
 
 	static final StreamCodec<RegistryFriendlyByteBuf, Page> STREAM_CODEC = StreamCodec.composite(

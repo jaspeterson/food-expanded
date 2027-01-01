@@ -380,7 +380,7 @@
   "block.pasture_pantry.cookbook": "Cookbook",
   "cookbook.pasture_pantry.search": "Food or ingredient...",
   "cookbook.pasture_pantry.nothing_found": "Nothing found",
-  "cookbook.pasture_pantry.nothing_discovered": "This book is still empty. Try things out in the kitchen. Whatever you make is written down here.",
+  "cookbook.pasture_pantry.undiscovered": "You haven't made this yet. Experiment in the kitchen, and the recipe will be written down here.",
   "cookbook.pasture_pantry.discovered": "Recipe discovered!",
   "cookbook.pasture_pantry.discovered_count": "%s of %s",
   "cookbook.pasture_pantry.hunger": "Hunger: %s",

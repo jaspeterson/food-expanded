@@ -28,7 +28,7 @@ public class PasturePantryClient implements ClientModInitializer {
 		HeartBar.init();
 		SprinklerPreview.init();
 		ClientPlayNetworking.registerGlobalReceiver(Cookbook.OpenPayload.TYPE,
-				(payload, context) -> context.client().gui.setScreen(new CookbookScreen(payload.pages(), payload.total())));
+				(payload, context) -> context.client().gui.setScreen(new CookbookScreen(payload.pages())));
 		ClientPlayNetworking.registerGlobalReceiver(Cookbook.DiscoveredPayload.TYPE, (payload, context) -> context.client().gui.toastManager()
 				.addToast(new DiscoveryToast(new ItemStack(payload.food()), context.client().font)));
 		register(ModBlocks.SERVING_ENTITY, ServingRenderer::new);

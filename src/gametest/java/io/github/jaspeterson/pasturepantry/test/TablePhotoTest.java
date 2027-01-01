@@ -586,6 +586,9 @@ public class TablePhotoTest implements FabricClientGameTest {
 		context.runOnClient(client -> ((CookbookScreen) client.gui.screen()).show(ModItems.COOKING_OIL));
 		context.waitTicks(2);
 		context.takeScreenshot("cookbook_ways");
+		context.runOnClient(client -> ((CookbookScreen) client.gui.screen()).show(ModItems.FARMHOUSE_CHILI));
+		context.waitTicks(2);
+		context.takeScreenshot("cookbook_undiscovered");
 		context.runOnClient(client -> ((CookbookScreen) client.gui.screen()).searchFor("tomato"));
 		context.waitTicks(2);
 		context.takeScreenshot("cookbook_search");
