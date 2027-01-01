@@ -1,0 +1,6 @@
+{
+  "parent": "pasture_pantry:block/placeholder/big_bird_carcass",
+  "textures": {
+    "0": "minecraft:block/brown_terracotta"
+  }
+}

@@ -86,9 +86,20 @@ public class ButcheryTest {
 		helper.succeed();
 	}
 
+	@GameTest
+	public void bigCarcassesDontStack(GameTestHelper helper) {
+		for (Item big : new Item[] {ModItems.COW_CARCASS, ModItems.PIG_CARCASS, ModItems.SHEEP_CARCASS, ModItems.DEER_CARCASS}) {
+			helper.assertValueEqual(new ItemStack(big).getMaxStackSize(), 1, "stack of " + big);
+		}
+		for (Item small : new Item[] {ModItems.CHICKEN_CARCASS, ModItems.RABBIT_CARCASS, ModItems.DUCK_CARCASS, ModItems.TURKEY_CARCASS}) {
+			helper.assertValueEqual(new ItemStack(small).getMaxStackSize(), 2, "stack of " + small);
+		}
+		helper.succeed();
+	}
+
 	/** Carcasses of the most common kinds are the same as the ones in the creative menu. */
 	@GameTest
-	public void plainCarcassesStack(GameTestHelper helper) {
+	public void plainCarcassesAreTheSame(GameTestHelper helper) {
 		Cow cow = helper.spawn(EntityTypes.COW, BLOCK);
 		cow.setComponent(DataComponents.COW_VARIANT, helper.getLevel().registryAccess().lookupOrThrow(Registries.COW_VARIANT).getOrThrow(CowVariants.TEMPERATE));
 		Rabbit rabbit = helper.spawn(EntityTypes.RABBIT, BLOCK);
@@ -96,7 +107,7 @@ public class ButcheryTest {
 		Sheep sheep = helper.spawn(EntityTypes.SHEEP, BLOCK);
 		sheep.setColor(DyeColor.WHITE);
 		Map.of(cow, ModItems.COW_CARCASS, rabbit, ModItems.RABBIT_CARCASS, sheep, ModItems.SHEEP_CARCASS).forEach((animal, item) ->
-				helper.assertTrue(ItemStack.isSameItemSameComponents(carcass(helper, animal), new ItemStack(item)), item + " should stack"));
+				helper.assertTrue(ItemStack.isSameItemSameComponents(carcass(helper, animal), new ItemStack(item)), item + " should be plain"));
 		helper.succeed();
 	}
 
@@ -131,10 +142,13 @@ public class ButcheryTest {
 		PrepBlockEntity block = helper.getBlockEntity(counter, PrepBlockEntity.class);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 
-		Hands.hold(player, ModItems.COW_CARCASS, 2);
+		Hands.hold(player, ModItems.COW_CARCASS, 1);
 		Hands.click(helper, player, counter);
 		helper.assertTrue(block.food().isEmpty(), "A carcass should be skinned before it is chopped");
-		Hands.click(helper, player, BLOCK, 2);
+		Hands.click(helper, player, BLOCK);
+		helper.assertTrue(player.getMainHandItem().isEmpty(), "The hook should take the carcass");
+		Hands.hold(player, ModItems.COW_CARCASS, 1);
+		Hands.click(helper, player, BLOCK);
 		helper.assertValueEqual(player.getMainHandItem().getCount(), 1, "carcasses left, since a hook holds one");
 		ItemStack knife = Hands.hold(player, ModItems.KITCHEN_KNIFE, 1);
 		Hands.click(helper, player, BLOCK, 4);

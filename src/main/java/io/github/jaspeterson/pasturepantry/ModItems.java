@@ -115,19 +115,19 @@ public final class ModItems {
 	public static final Item AGED_CHEESE = register("aged_cheese", Item::new, new Item.Properties().food(food(5, 0.8F)));
 
 	// Butchery
-	public static final Item COW_CARCASS = register("cow_carcass", Item::new, carcass());
-	public static final Item PIG_CARCASS = register("pig_carcass", Item::new, carcass());
+	public static final Item COW_CARCASS = register("cow_carcass", Item::new, bigCarcass());
+	public static final Item PIG_CARCASS = register("pig_carcass", Item::new, bigCarcass());
 	public static final Item SHEEP_CARCASS = register("sheep_carcass", Item::new,
-			carcass().component(ModComponents.FLEECE, Items.WOOL.white().builtInRegistryHolder()));
-	public static final Item CHICKEN_CARCASS = register("chicken_carcass", Item::new, carcass());
-	public static final Item RABBIT_CARCASS = register("rabbit_carcass", Item::new, carcass());
-	public static final Item DUCK_CARCASS = register("duck_carcass", Item::new, carcass());
-	public static final Item TURKEY_CARCASS = register("turkey_carcass", Item::new, carcass());
-	public static final Item DEER_CARCASS = register("deer_carcass", Item::new, carcass());
-	public static final Item SIDE_OF_BEEF = register("side_of_beef", Item::new, carcass());
-	public static final Item SIDE_OF_PORK = register("side_of_pork", Item::new, carcass());
-	public static final Item SIDE_OF_LAMB = register("side_of_lamb", Item::new, carcass());
-	public static final Item SIDE_OF_VENISON = register("side_of_venison", Item::new, carcass());
+			bigCarcass().component(ModComponents.FLEECE, Items.WOOL.white().builtInRegistryHolder()));
+	public static final Item CHICKEN_CARCASS = register("chicken_carcass", Item::new, smallCarcass());
+	public static final Item RABBIT_CARCASS = register("rabbit_carcass", Item::new, smallCarcass());
+	public static final Item DUCK_CARCASS = register("duck_carcass", Item::new, smallCarcass());
+	public static final Item TURKEY_CARCASS = register("turkey_carcass", Item::new, smallCarcass());
+	public static final Item DEER_CARCASS = register("deer_carcass", Item::new, bigCarcass());
+	public static final Item SIDE_OF_BEEF = register("side_of_beef", Item::new, side());
+	public static final Item SIDE_OF_PORK = register("side_of_pork", Item::new, side());
+	public static final Item SIDE_OF_LAMB = register("side_of_lamb", Item::new, side());
+	public static final Item SIDE_OF_VENISON = register("side_of_venison", Item::new, side());
 	/** Dries into leather. */
 	public static final Item RAW_HIDE = register("raw_hide", Item::new, new Item.Properties());
 	public static final Item ANIMAL_FAT = register("animal_fat", Item::new, new Item.Properties());
@@ -266,7 +266,17 @@ public final class ModItems {
 		return register(name, seedProperties -> new BlockItem(crop, seedProperties), properties.useItemDescriptionPrefix());
 	}
 
-	private static Item.Properties carcass() {
+	/** An animal that has to hang on a hook first. */
+	private static Item.Properties bigCarcass() {
+		return new Item.Properties().stacksTo(1);
+	}
+
+	/** A bird or rabbit, which goes straight onto the butcher's block. */
+	private static Item.Properties smallCarcass() {
+		return new Item.Properties().stacksTo(2);
+	}
+
+	private static Item.Properties side() {
 		return new Item.Properties().stacksTo(16);
 	}
 

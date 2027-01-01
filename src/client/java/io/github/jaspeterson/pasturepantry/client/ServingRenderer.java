@@ -34,6 +34,8 @@ public class ServingRenderer<T extends ServingBlockEntity> implements BlockEntit
 	private static final float SPRITE_THICKNESS = 1 / 16F;
 	/** How deep a carcass is from front to back in its model, which hangs upright. */
 	private static final float CARCASS_DEPTH = 8 / 16F;
+	/** How far apart two carcasses or sides of meat lie on a butcher's block. */
+	private static final float SIDE_BY_SIDE = 7 / 16F;
 
 	private final ItemModelResolver itemModels;
 
@@ -82,15 +84,16 @@ public class ServingRenderer<T extends ServingBlockEntity> implements BlockEntit
 		float scale = state.layout.foodScale();
 		for (Pile pile : state.piles) {
 			boolean standing = pile.item().usesBlockLight();
-			// Standing food hides what is under it, so only flat sprites are drawn as a stack.
-			int visible = standing ? 1 : Math.min(pile.count(), MAX_VISIBLE);
+			boolean onItsBack = standing && state.onItsBack;
+			// Standing food hides what is under it, so only flat sprites are drawn as a stack. Two models on their backs fit side by side.
+			int visible = Math.min(pile.count(), onItsBack ? 2 : standing ? 1 : MAX_VISIBLE);
 			for (int layer = 0; layer < visible; layer++) {
 				pose.pushPose();
 				pose.translate(offset(state.layout, pile.index() & 1), state.layout.surface() / 16F,
 						offset(state.layout, pile.index() >> 1));
-				if (standing && state.onItsBack) {
+				if (onItsBack) {
 					pose.rotateDegrees(Axis.YP, state.rotation + 180);
-					pose.translate(0, CARCASS_DEPTH / 2 * scale, 0);
+					pose.translate((layer - (visible - 1) / 2F) * SIDE_BY_SIDE, CARCASS_DEPTH / 2 * scale, 0);
 					pose.rotateDegrees(Axis.XP, 90);
 					pose.scale(scale, scale, scale);
 					pile.item().submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);

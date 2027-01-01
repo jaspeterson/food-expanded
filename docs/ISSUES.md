@@ -33,7 +33,6 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 16 | Cheese curds come out of the stockpot one click at a time. | Take them all at once when no bowl is needed. |
 | 34 | Ham, bacon, and sausages only smoke while somebody is near enough to keep the area loaded, but cheese ages without that. | Make the rack remember the time, like the aging shelf. |
 | 35 | A plain click on a drying rack takes the nearest finished piece, which may not be the one you aimed at. The grill does the same. | Only take the piece aimed at. |
-| 77 | Carcasses of different kinds don't stack, so a hunt among mixed rabbits or sheep fills up the inventory. Only 16 of one kind stack anyway. | Accept it, or carry them in a bundle. |
 
 ## Looks out of place
 
@@ -45,8 +44,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 20 | The inventory picture of Apple Berry Cobbler has no ice cream, but the placed one was redesigned. | Ask Astra for a matching sprite. |
 | 72 | Six of Astra's leaf textures for olives and lemons, with painted blossoms and fruit, are no longer used. | Delete them once the hanging fruit is approved. |
 | 76 | Until ART-134 is done, extra hearts are as golden as those from a golden apple, and the frame for a lost extra heart can't be seen. | Solved by the art. |
-| 78 | Until ART-135 to ART-139 are done, the carcasses of other kinds are the plain ones in another color, twine included, or wrapped in a vanilla block. | Solved by the art. |
-| 36 | A chicken or rabbit carcass lies flat on the butcher's block, but the big ones are solid. | Give them models too. |
+| 78 | Until ART-135 to ART-140 are done, the carcasses of other kinds are the plain ones in another color, twine included, or made of vanilla blocks. | Solved by the art. |
 
 ## Balance and early game
 
@@ -111,3 +109,5 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 48 | Crab had no dish of its own. | Phase 7 added Crab Boil. |
 | 68 | Olives were dark on the tree but green in the inventory. | The hanging olives in ART-126 are drawn as they turn from green to dark. |
 | 62 | Hearts from a varied diet stayed for good, which could make vanilla's fights too easy. | They are an effect with a timer now, and dying ends it. |
+| 36 | A chicken or rabbit carcass lay flat on the butcher's block, but the big ones were solid. | All carcasses get 3D models, with stand-ins until ART-138 to ART-140 are done. |
+| 77 | Carcasses of different kinds don't stack, so a mixed hunt fills up the inventory. | Meant to be: big carcasses don't stack at all, and small ones only up to 2. |

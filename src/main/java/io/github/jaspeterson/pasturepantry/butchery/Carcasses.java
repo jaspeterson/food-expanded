@@ -72,7 +72,7 @@ public final class Carcasses {
 		drops.add(whole);
 	}
 
-	/** The plain kind isn't written down, so that its carcasses stack with those from the creative menu. */
+	/** The plain kind isn't written down, so that its carcasses are the same as those from the creative menu. */
 	private static <T> void remember(DataComponentType<T> component, LivingEntity animal, ItemStack carcass) {
 		T kind = animal.get(component);
 		boolean plain = kind == Rabbit.Variant.BROWN || kind instanceof Holder<?> holder && holder.is(TemperatureVariants.TEMPERATE);

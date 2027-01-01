@@ -1,105 +1,176 @@
 {
   "model": {
-    "type": "minecraft:condition",
-    "property": "minecraft:has_component",
-    "component": "pasture_pantry:toast",
-    "on_true": {
-      "type": "minecraft:model",
-      "model": "pasture_pantry:item/rabbit_carcass",
-      "tints": [
-        {
-          "type": "minecraft:constant",
-          "value": -6250312
-        }
-      ]
-    },
-    "on_false": {
-      "type": "minecraft:select",
-      "property": "minecraft:component",
-      "component": "minecraft:rabbit/variant",
-      "cases": [
-        {
-          "when": "white",
-          "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "none",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "component": "pasture_pantry:toast",
+          "on_true": {
             "type": "minecraft:model",
-            "model": "pasture_pantry:item/rabbit_carcass",
-            "tints": [
+            "model": "pasture_pantry:block/placeholder/toast_rabbit_carcass"
+          },
+          "on_false": {
+            "type": "minecraft:select",
+            "property": "minecraft:component",
+            "component": "minecraft:rabbit/variant",
+            "cases": [
               {
-                "type": "minecraft:constant",
-                "value": -986881
-              }
-            ]
-          }
-        },
-        {
-          "when": "black",
-          "model": {
-            "type": "minecraft:model",
-            "model": "pasture_pantry:item/rabbit_carcass",
-            "tints": [
+                "when": "white",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/white_rabbit_carcass"
+                }
+              },
               {
-                "type": "minecraft:constant",
-                "value": -11513768
-              }
-            ]
-          }
-        },
-        {
-          "when": "white_splotched",
-          "model": {
-            "type": "minecraft:model",
-            "model": "pasture_pantry:item/rabbit_carcass",
-            "tints": [
+                "when": "black",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/black_rabbit_carcass"
+                }
+              },
               {
-                "type": "minecraft:constant",
-                "value": -5197640
-              }
-            ]
-          }
-        },
-        {
-          "when": "gold",
-          "model": {
-            "type": "minecraft:model",
-            "model": "pasture_pantry:item/rabbit_carcass",
-            "tints": [
+                "when": "white_splotched",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/spotted_rabbit_carcass"
+                }
+              },
               {
-                "type": "minecraft:constant",
-                "value": -8064
-              }
-            ]
-          }
-        },
-        {
-          "when": "salt",
-          "model": {
-            "type": "minecraft:model",
-            "model": "pasture_pantry:item/rabbit_carcass",
-            "tints": [
+                "when": "gold",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/gold_rabbit_carcass"
+                }
+              },
               {
-                "type": "minecraft:constant",
-                "value": -5199728
-              }
-            ]
-          }
-        },
-        {
-          "when": "evil",
-          "model": {
-            "type": "minecraft:model",
-            "model": "pasture_pantry:item/rabbit_carcass",
-            "tints": [
+                "when": "salt",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/salt_rabbit_carcass"
+                }
+              },
               {
-                "type": "minecraft:constant",
-                "value": -28528
+                "when": "evil",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/killer_rabbit_carcass"
+                }
               }
-            ]
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:block/placeholder/rabbit_carcass"
+            }
           }
         }
-      ],
-      "fallback": {
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "property": "minecraft:has_component",
+      "component": "pasture_pantry:toast",
+      "on_true": {
         "type": "minecraft:model",
-        "model": "pasture_pantry:item/rabbit_carcass"
+        "model": "pasture_pantry:item/rabbit_carcass",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": -6250312
+          }
+        ]
+      },
+      "on_false": {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "minecraft:rabbit/variant",
+        "cases": [
+          {
+            "when": "white",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/rabbit_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -986881
+                }
+              ]
+            }
+          },
+          {
+            "when": "black",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/rabbit_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -11513768
+                }
+              ]
+            }
+          },
+          {
+            "when": "white_splotched",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/rabbit_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -5197640
+                }
+              ]
+            }
+          },
+          {
+            "when": "gold",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/rabbit_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -8064
+                }
+              ]
+            }
+          },
+          {
+            "when": "salt",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/rabbit_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -5199728
+                }
+              ]
+            }
+          },
+          {
+            "when": "evil",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/rabbit_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -28528
+                }
+              ]
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "pasture_pantry:item/rabbit_carcass"
+        }
       }
     }
   }

@@ -341,6 +341,12 @@ public class TablePhotoTest implements FabricClientGameTest {
 				fill(level, pos, ModBlocks.BUTCHERS_BLOCK, Items.AIR);
 				((ServingBlockEntity) level.getBlockEntity(pos)).setPile(0, kinds.get(i));
 			}
+			List<ItemStack> more = List.of(new ItemStack(ModItems.TURKEY_CARCASS), new ItemStack(ModItems.DUCK_CARCASS, 2), new ItemStack(ModItems.SIDE_OF_BEEF, 2));
+			for (int i = 0; i < more.size(); i++) {
+				BlockPos pos = new BlockPos(431 + i, Y, 3);
+				fill(level, pos, ModBlocks.BUTCHERS_BLOCK, Items.AIR);
+				((ServingBlockEntity) level.getBlockEntity(pos)).setPile(0, more.get(i));
+			}
 			ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
 			player.setGameMode(GameType.SURVIVAL);
 			player.setNoGravity(true);
@@ -358,9 +364,12 @@ public class TablePhotoTest implements FabricClientGameTest {
 		game.getServer().runCommand("tp @a 425.5 -58 6.5 180 5");
 		context.waitTicks(20);
 		context.takeScreenshot("carcasses");
-		game.getServer().runCommand("tp @a 425.5 -57.5 6 180 50");
+		game.getServer().runCommand("tp @a 427 -57.3 5.4 180 55");
 		context.waitTicks(20);
 		context.takeScreenshot("carcasses_small");
+		game.getServer().runCommand("tp @a 432.5 -58.9 5.6 180 40");
+		context.waitTicks(20);
+		context.takeScreenshot("carcasses_pairs");
 	}
 
 	/** Cows, mooshrooms, pigs, and sheep, and then the small ones: chickens and rabbits. */

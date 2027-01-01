@@ -1,0 +1,6 @@
+{
+  "parent": "pasture_pantry:block/placeholder/small_carcass",
+  "textures": {
+    "0": "minecraft:block/light_blue_terracotta"
+  }
+}
