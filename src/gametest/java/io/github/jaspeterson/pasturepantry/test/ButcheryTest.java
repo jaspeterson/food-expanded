@@ -87,12 +87,15 @@ public class ButcheryTest {
 	}
 
 	@GameTest
-	public void bigCarcassesDontStack(GameTestHelper helper) {
+	public void heavyThingsBarelyStack(GameTestHelper helper) {
 		for (Item big : new Item[] {ModItems.COW_CARCASS, ModItems.PIG_CARCASS, ModItems.SHEEP_CARCASS, ModItems.DEER_CARCASS}) {
 			helper.assertValueEqual(new ItemStack(big).getMaxStackSize(), 1, "stack of " + big);
 		}
 		for (Item small : new Item[] {ModItems.CHICKEN_CARCASS, ModItems.RABBIT_CARCASS, ModItems.DUCK_CARCASS, ModItems.TURKEY_CARCASS}) {
 			helper.assertValueEqual(new ItemStack(small).getMaxStackSize(), 2, "stack of " + small);
+		}
+		for (Item side : new Item[] {ModItems.SIDE_OF_BEEF, ModItems.SIDE_OF_PORK, ModItems.SIDE_OF_LAMB, ModItems.SIDE_OF_VENISON}) {
+			helper.assertValueEqual(new ItemStack(side).getMaxStackSize(), 4, "stack of " + side);
 		}
 		helper.succeed();
 	}

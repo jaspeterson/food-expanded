@@ -276,8 +276,9 @@ public final class ModItems {
 		return new Item.Properties().stacksTo(2);
 	}
 
+	/** What is left of a big carcass without its hide. */
 	private static Item.Properties side() {
-		return new Item.Properties().stacksTo(16);
+		return new Item.Properties().stacksTo(4);
 	}
 
 	private static Item.Properties seed() {

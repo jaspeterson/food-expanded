@@ -363,7 +363,7 @@ Every kind of animal has a carcass that matches it. The game has them all, with 
 Ducks, turkeys, and deer only have one kind of hide or feathers, so their one carcass fits all of them.
 
 - Every carcass is 3D when it is placed, and a sprite in the inventory.
-- Big carcasses, which hang on a hook, don't stack. Chickens, rabbits, ducks, and turkeys stack up to 2, and two on a butcher's block lie side by side.
+- Big carcasses, which hang on a hook, don't stack. Chickens, rabbits, ducks, and turkeys stack up to 2, and sides of meat up to 4. Two or more on a butcher's block are shown as two side by side.
 - All kinds of an animal are skinned and chopped the same way and give the same. Only the color of a sheep's wool matters.
 - Different kinds of one animal never stack with each other.
 - **Code:** the carcass carries the same component that vanilla uses for the living animal, such as `minecraft:cow/variant`, and `items/*.json` picks the picture and the model by it. A kind that another mod adds looks like the plain one. Wool is our own `pasture_pantry:fleece`, and its color tints the one fleece. Toast is only a name in vanilla, so it has our own `pasture_pantry:toast`. A side of meat looks the same for every kind.
