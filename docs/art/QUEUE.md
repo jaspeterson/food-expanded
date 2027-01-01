@@ -349,7 +349,7 @@ Sounds come first. They were made once, and the user wants all of them again wit
   - **Notes:**
 
 - [ ] **ART-125: Fruit tree trunks**
-  - **Make:** Slim trunks for our small fruit trees, about half as thick as vanilla's logs. The trees are five blocks tall: two blocks of bare trunk, and then leaves. There are two models, which all four trees share, and one bark texture for each tree. *Trunk:* a straight piece with a few knots or a slightly thicker spot, that stacks on itself without a visible seam. *Rooted:* the lowest piece, which gets wider at the bottom, with three or four short roots that run into the ground. The barks: *olive* is silvery gray, gnarled, and full of cracks; *lemon* is smooth and gray-brown with a hint of green; *apple* is a warm, scaly brown; *sweet cherry* is dark, shiny red-brown with short, pale, horizontal lines. Use one texture slot named `0`, and fill it with the apple bark. The game swaps in the others, so all four must share one layout.
+  - **Make:** Slim trunks for our small fruit trees, about half as thick as vanilla's logs. The trees are five blocks tall: two blocks of bare trunk, and then leaves. There are two models, which all four trees share, and one bark texture for each tree. *Trunk:* a straight piece with a few knots or a slightly thicker spot, that stacks on itself without a visible seam. *Rooted:* the lowest piece, which gets wider at the bottom, with three or four short roots that run into the ground. The barks: *olive* is silvery gray, gnarled, and full of cracks; *lemon* is smooth and gray-brown with a hint of green; *apple* is a warm, scaly brown; *sweet cherry* is dark, shiny red-brown with short, pale, horizontal lines. Use one texture slot named `0`, and fill it with the apple bark. The game swaps in the others, so all four must share one layout. Players can also pick the straight piece up and build with it, so it is shown in the inventory too.
   - **Files:** `assets/pasture_pantry/models/block/fruit_trunk.json`, `assets/pasture_pantry/models/block/fruit_trunk_rooted.json`, `assets/pasture_pantry/textures/block/olive_trunk.png`, `assets/pasture_pantry/textures/block/lemon_trunk.png`, `assets/pasture_pantry/textures/block/apple_trunk.png`, `assets/pasture_pantry/textures/block/sweet_cherry_trunk.png`
   - **Source:** `art/blockbench/fruit_trunk.bbmodel`
   - **Size:** The trunk is 8×16×8 pixels, X and Z 4 to 12, and exactly that wide at the top and bottom edges so that pieces join. The roots may reach X and Z 1 to 15, no higher than Y 5. At most 8 cubes for each model. Textures are 32×32 or 64×64.
@@ -486,6 +486,41 @@ Sounds come first. They were made once, and the user wants all of them again wit
   - **Size:** 32×32 textures. The duck is about 7 wide, 8 high, and 6 deep: X 4.5–11.5, Y 4–12, and Z 6–12. The turkey is about 9 wide, 11 high, and 8 deep: X 3.5–12.5, Y 2.5–13.5, and Z 4–12. The back of both is flat and lies exactly at Z 12. Feathers may stick out by up to 1.5 to the sides, and by up to 1.5 to the front of the duck. It is only ever seen lying on its back on a butcher's block, at a bit more than half size, so the front (north) is what players see from above. No hanging loop, because small carcasses don't go on a hook. No more than about 12 cubes each.
   - **Reference:** Our own `assets/pasture_pantry/textures/item/duck_carcass.png` and `assets/pasture_pantry/textures/item/turkey_carcass.png`, and the chicken models from ART-138, which should look like one set with these.
   - **Done when:** Each model matches its sprite, and nobody mistakes the duck for a chicken. The gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-141: Apple Berry Cobbler, new sprite**
+  - **Make:** Draw the inventory sprite again, so that it shows the same dish as the placed model, which was redesigned with ice cream. Use the same bowl, the same golden biscuit topping and red berry filling, and the same scoop of ice cream in the same place. Anyone who puts it on a plate should recognize what they were holding.
+  - **Files:** `assets/pasture_pantry/textures/item/apple_berry_cobbler.png`. It replaces the old sprite.
+  - **Size:** 16×16
+  - **Reference:** Our own `assets/pasture_pantry/models/block/apple_berry_cobbler.json` and `assets/pasture_pantry/textures/block/apple_berry_cobbler.png` are what it has to match. Take the colors from there. `assets/pasture_pantry/textures/item/strawberry_shortcake.png` shows how our other desserts are drawn.
+  - **Done when:** Sprite and model are clearly the same dessert, and the ice cream can be seen at inventory size.
+  - **Notes:**
+
+- [ ] **ART-142: Cooked Rice**
+  - **Make:** A simple bowl of steamed white rice, as a sprite and as a small 3D model. The rice is a soft, rounded mound that rises a little above the rim, warm white with a few pale gray-blue shadows between the grains. It has no toppings. It should look plain but fresh and fluffy, and not like milk, mashed potato, or snow.
+  - **Files:** `assets/pasture_pantry/textures/item/cooked_rice.png`, `assets/pasture_pantry/models/block/cooked_rice.json`, `assets/pasture_pantry/textures/block/cooked_rice.png`
+  - **Source:** `art/blockbench/cooked_rice.bbmodel`
+  - **Size:** The sprite is 16×16. The model has the same bowl, size, and position as Kimchi Fried Rice from ART-105, and its texture is 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/models/block/kimchi_fried_rice.json` and `assets/pasture_pantry/textures/item/kimchi_fried_rice.png`, which are the same kind of thing. `assets/pasture_pantry/textures/item/rice.png` is the uncooked grain, and must stay easy to tell apart.
+  - **Done when:** The sprite reads as a bowl of rice at inventory size, the model matches it on a plate, and the gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-143: Milk and butter on the churn**
+  - **Make:** Two small models that the game lays over your butter churn, to show what is inside. The churn itself doesn't change. *Milk:* fresh, creamy white milk that has splashed onto the lid, with a small puddle in front of the plunger's hole and two or three thick drips running down the front. *Butter:* soft, pale yellow lumps of butter pushed up at the edge of the lid, two or three of them, with rounded corners. Both can be there at the same time, so they must not touch each other.
+  - **Files:** `assets/pasture_pantry/models/block/butter_churn_milk.json`, `assets/pasture_pantry/models/block/butter_churn_butter.json`, `assets/pasture_pantry/textures/block/butter_churn_contents.png`
+  - **Source:** `art/blockbench/butter_churn_contents.bbmodel`
+  - **Size:** One shared 16×16 or 32×32 texture, and at most 5 cubes for each model. The churn's lid is at Y 14. Milk goes on the front half (north, Z below 8), with its drips just outside the staves, and butter on the back half (Z above 8.5). Leave X and Z 7 to 9 free from Y 14 upward, because the plunger moves there. Include only the milk or the butter, not the churn. No face may lie in exactly the same plane as one of the churn's.
+  - **Reference:** Our own `assets/pasture_pantry/models/block/butter_churn.json` and `butter_churn_plunger.json`, which they go on. `assets/pasture_pantry/models/block/placeholder/butter_churn_milk.json` and `butter_churn_butter.json` show the space. Use the yellow of `assets/pasture_pantry/textures/item/butter.png`.
+  - **Done when:** From five blocks away, anyone can tell an empty churn, one with milk, one with butter, and one with both, and it still looks tidy and tasty. The gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-144: Millstone arm**
+  - **Make:** The wooden arm that an animal drags to turn the millstone. It appears when an animal is tied to the stone, and turns with it, so players see it from all sides and from above. The user wants it to look as good as possible. It is a sturdy, hand-hewn beam that grows out of the turning stone, a little thicker at the stone and slimmer toward the end, held in place by an iron strap or a wooden wedge. At its end is an iron band with a ring, where the lead is tied. Keep it simple, heavy, and old, like a real horse mill, and make it look like one piece with your millstone.
+  - **Files:** `assets/pasture_pantry/models/block/millstone_arm.json`, `assets/pasture_pantry/textures/block/millstone_arm.png`
+  - **Source:** `art/blockbench/millstone_arm.bbmodel`
+  - **Size:** The arm points east, along X, and is centered on Z 8. It starts inside the turning stone at X 9 and ends at X 25.5, which is past the edge of the block and meant to be. It stays within Y 12 to 15 and Z 6.75 to 9.25. The ring is centered at X 25, Y 13, and Z 8, because the game draws the lead from exactly there. It turns around X 8 and Z 8. The top of the turning stone is at Y 12, and its short peg stands at X 10.5 to 12, Y 12 to 16, and Z 7.25 to 8.75, right where the beam starts. Let the beam grip that peg, as if it were fastened to it. No face may lie in exactly the same plane as one of the stone's. At most 10 cubes and a 32×32 or 64×64 texture.
+  - **Reference:** Our own `assets/pasture_pantry/models/block/millstone.json` and `millstone_wheel.json`, which it belongs to. `assets/pasture_pantry/models/block/placeholder/millstone_arm.json` shows the space. `textures/block/stripped_spruce_log.png` for the wood, and `textures/block/iron_chain.png` for the iron.
+  - **Done when:** It looks fastened to the stone and not stuck into it, the ring can be seen from a few blocks away, and the gallery shows no red problems.
   - **Notes:**
 
 ## Paused

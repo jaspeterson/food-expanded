@@ -20,7 +20,7 @@ Every food in Pasture & Pantry, and how it is made.
 | Rabbit Ragù (×2) | Stockpot, served in a bowl | Raw rabbit, raw pasta, 2 tomatoes, garlic, any mushroom | 14 | 0.7 | Hearty 5:00 |
 | Sunday Roast | Brick oven | Uncooked Roast | 14 | 0.7 | Hearty 5:00 |
 | Roast Turkey (×6) | Brick oven | Uncooked Turkey | 14 | 0.7 | Hearty 4:00 |
-| Crimson Curry (×2) | Stockpot, served in a bowl | Raw chicken, crimson fungus, nether wart, rice, onion | 14 | 0.7 | Hearty 4:00, Fire Resistance 0:30 |
+| Crimson Curry (×2) | Stockpot, served in a bowl | Any raw poultry, crimson fungus, nether wart, rice, onion | 14 | 0.7 | Hearty 4:00, Fire Resistance 0:30 |
 | Bamboo Pork Stir-Fry (×2) | Stockpot, served in a bowl | Raw porkchop, bamboo, carrot, dried kelp, garlic | 12 | 0.7 | Hearty 3:00 |
 | Borscht (×2) | Stockpot, served in a bowl | Beetroot, cabbage, potato, raw mutton | 12 | 0.7 | Hearty 3:00 |
 | Kimchi Fried Rice (×2) | Stockpot, served in a bowl | 2 rice, kimchi, any egg, soy sauce | 12 | 0.7 | Hearty 3:00 |
@@ -47,6 +47,7 @@ Every food in Pasture & Pantry, and how it is made.
 | Olive Focaccia | Brick oven | Unbaked Focaccia | 8 | 0.7 |
 | Jam Toast (×2) | Crafting | Bread, any preserve | 7 | 0.6 |
 | Fried Egg | Skillet | Any egg | 5 | 0.6 |
+| Cooked Rice (×2) | Stockpot, served in a bowl | 2 rice | 5 | 0.6 |
 
 ## Meat
 
@@ -141,7 +142,7 @@ These are put together at a crafting table, then cooked into the food they are n
 | Unbaked Focaccia (×2) | Wheat dough, cured olives, garlic, and cooking oil, butter, or lard |
 | Unbaked Glazed Ham | Smoked ham, honey bottle, apple |
 | Unbaked Pizza (×2) | Wheat dough, tomato, any cheese, garlic |
-| Unbaked Pot Pie (×2) | Wheat dough, raw chicken, carrot, potato, onion |
+| Unbaked Pot Pie (×2) | Wheat dough, any raw poultry, carrot, potato, onion |
 | Unbaked Shortcake (×2) | Wheat dough, 2 strawberries, butter, sugar |
 | Uncooked Roast (×2) | Raw mutton, potato, carrot, onion, cooking oil, butter, or lard, 2 bowls |
 | Uncooked Turkey | Turkey carcass, bread, onion, garlic, and cooking oil, butter, or lard |
@@ -210,6 +211,7 @@ Their hunger and saturation are the same as always.
 | --- | --- |
 | Eat from a plate with at least 3 different foods on the table | Hearty for one more minute per food, 12 at most |
 | The same with 8 or more | A feast: four extra hearts instead of two |
+| Other players at the table, up to 4 | 2 more minutes of Hearty for each, and a feast gives six extra hearts |
 | A centerpiece on the table: Roast Turkey, Glazed Ham, Sunday Roast, Crab Boil, or a cake | Counts as 3 foods |
 | Eat 3, 6, 9, or 12 different dishes among your last 12 | Wholesome: 1, 2, 3, or 4 extra hearts. Each different dish adds 10 seconds for every point of hunger it restores. |
 

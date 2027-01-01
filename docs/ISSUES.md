@@ -8,41 +8,24 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 
 | # | What happens | Possible fix |
 | --- | --- | --- |
-| 1 | Putting the egg in first for Potato Pancakes starts frying it as a Fried Egg. Raw duck does the same in Teriyaki Duck, and sausages in Sausage and Sauerkraut. If the other ingredients take more than 8 seconds, the next click flips the egg instead of adding food, and the pancakes can't be finished. | Let food that still leads to another recipe go in until the flip. |
-| 2 | Breaking a brick oven while the bread is golden drops plain bread. | Apply the bonus to what drops. |
-| 3 | Clicking a full grill with more food does nothing and doesn't say why. The oven says there is no room. | Add a message. |
-| 4 | The grill says "A perfect flip!" even for things that can't get the bonus because they aren't eaten. This could only come up with another mod's campfire recipe. | Only say so for food. |
-| 33 | Looting and Fire Aspect on a cleaver do nothing for carcasses. There is always one, and it is always raw. | Let Looting add an extra cut when it is chopped. |
+| 4 | The grill takes anything that a campfire can cook. If another mod lets a campfire "cook" something that isn't food, such as a clay cup, a well-timed flip says "A perfect flip!", but the cup gets no bonus. With our food and vanilla's this never happens. | Only say so for food. |
+| 33 | Looting and Fire Aspect on a cleaver do nothing for carcasses. There is always one, and it is always raw. | Let Looting add an extra cut when it is chopped. The user wants to choose later which enchantments a cleaver can get. |
 
 ## Clunky
 
 | # | What happens | Possible fix |
 | --- | --- | --- |
-| 64 | The cookbook doesn't say where wild crops grow, which animals give what, or how to make the tools and cookware. | Pages for crops, animals, and tools. |
-| 65 | The cookbook has no search. It shows 36 foods at a time, so finding one means turning pages and reading tooltips. | A search box, or tabs for meals, snacks, sweets, and ingredients. |
+| 79 | The cookbook shows every recipe from the start. The user wants it to show only those that have "been discovered". | Waiting for the user to say what counts as discovering a recipe. |
 | 6 | Adding another steak to a skillet starts that side over for all of them. | Keep the progress, or let each piece cook separately as on the grill. |
-| 7 | A lit oven keeps burning wood when it is empty, for up to 6 minutes, and can't be put out. | Put it out with a shovel or water bucket, as with a campfire. |
 | 8 | When food in the oven stops sparkling, the steam looks the same as while baking. Only the food's own look says it is done. | Give finished food its own sign. |
-| 9 | You can't tell whether there is milk or butter in the churn by looking at it. | Show it in the model, or say so on a click. |
-| 10 | The aging shelf doesn't show how far along the cheese is, and doesn't explain why it refuses other food. | Say the time left on a click, and add a message. |
-| 11 | Cheese ages by time played, so sleeping through the night doesn't speed it up. "One day" really means 20 minutes. | Count nights that were slept through, or leave it. |
-| 12 | To get an animal's lead back from the millstone by hand, you have to empty the millstone first. | Untie on a different click, or show a message. |
-| 13 | Milk buckets don't stack, and the churn takes one at a time, so making a lot of butter or cheese is slow. | Let the churn hold several buckets. |
-| 14 | Hoppers work with the millstone, churn, and press, but not with the stockpot, skillet, grill, oven, or shelf. | Decide whether cooking should be automatic at all. |
-| 15 | Golden Brown and Flame-Grilled food doesn't stack with plain food, which can fill up an inventory. | Accept it, or make the bonus an effect given when the food is taken. |
 | 16 | Cheese curds come out of the stockpot one click at a time. | Take them all at once when no bowl is needed. |
-| 34 | Ham, bacon, and sausages only smoke while somebody is near enough to keep the area loaded, but cheese ages without that. | Make the rack remember the time, like the aging shelf. |
-| 35 | A plain click on a drying rack takes the nearest finished piece, which may not be the one you aimed at. The grill does the same. | Only take the piece aimed at. |
 
 ## Looks out of place
 
 | # | What happens | Possible fix |
 | --- | --- | --- |
-| 17 | Campfire smoke drifts up through skillets and grills, and partly hides the food. | Stop the smoke when there is cookware above the fire. |
-| 18 | The lead comes out of the middle of the millstone, and its knot is hidden inside the stone. | Draw the knot on the outside, or design the model around it. |
-| 19 | Nether brick fences probably connect to a millstone, because it counts as a fence so that leads can be tied to it. Not checked in game. | Tie leads in our own code instead. |
-| 20 | The inventory picture of Apple Berry Cobbler has no ice cream, but the placed one was redesigned. | Ask Astra for a matching sprite. |
-| 72 | Six of Astra's leaf textures for olives and lemons, with painted blossoms and fruit, are no longer used. | Delete them once the hanging fruit is approved. |
+| 20 | The inventory picture of Apple Berry Cobbler has no ice cream, but the placed one was redesigned. | ART-141 makes a matching sprite. |
+| 72 | Six of Astra's leaf textures for olives and lemons, with painted blossoms and fruit, are no longer used. | Delete them when the hanging fruit (ART-126 and ART-127) goes into the game. |
 | 76 | Until ART-134 is done, extra hearts are as golden as those from a golden apple, and the frame for a lost extra heart can't be seen. | Solved by the art. |
 | 78 | Until ART-135 to ART-140 are done, the carcasses of other kinds are the plain ones in another color, twine included, or made of vanilla blocks. | Solved by the art. |
 
@@ -50,34 +33,21 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 
 | # | Concern | Possible fix |
 | --- | --- | --- |
-| 21 | The first loaf of bread needs a millstone and a kitchen counter, and the counter needs smooth stone, which is smelted twice. | A cheaper counter, or bring back the wheat recipe. |
-| 22 | Farmer villagers probably still turn wheat straight into bread. Not checked in game. | Leave it, or teach them to use dough. |
-| 23 | Cooking oil needs sunflowers, which only grow wild in sunflower plains. Olives now make oil too, but the trees have to be found first. Butter is easier to get and lasts twice as long, so there may be no reason to make oil. | A second source of oil, such as seeds, or a different strength. |
-| 24 | The millstone gives twice the sugar from sugar cane and more bone meal from bones. This might be too generous with an animal and hoppers. | Lower the amounts. |
-| 25 | Rice can't be eaten or cooked by itself, though it is a main crop. | A simple bowl of rice. |
-| 26 | Aged cheese isn't needed for any dish. Fresh cheese works just as well everywhere. | A dish that needs aged cheese. |
-| 37 | Cow, deer, and pig hides give more leather than a normal kill: two for each cow or deer, and one for each pig, which normally has none. | Two hides for one leather. |
-| 38 | Lard is easy to get and as good as cooking oil, which makes oil even less useful (see 23). | Settle it together with 23. |
-| 43 | Duck now has Teriyaki Duck, but Harvest Pot Pie and Crimson Curry only take chicken, not duck or turkey. | Let both take any poultry. |
-| 44 | A quail egg is worth as much as a chicken or duck egg, though it is much smaller. | Leave it, or give quail eggs a dish of their own, such as Scotch eggs. |
-| 46 | Venison can replace beef in Farmhouse Chili, but has no dish of its own. | A venison stew, or leave it. |
+| 22 | Farmer villagers probably still turn wheat straight into bread. Not checked in game. | Teach them to use dough, if it is easy. The user is planning a separate mod that redesigns villagers, so nothing big here. |
+| 26 | Aged cheese isn't needed for any dish. Fresh cheese works just as well everywhere. | New dishes with aged cheese. Waiting for the user to choose some. |
+| 44 | A quail egg is worth as much as a chicken or duck egg, though it is much smaller. | New dishes with quail eggs. Waiting for the user to choose some. |
+| 46 | Venison can replace beef in Farmhouse Chili, but has no dish of its own. | New dishes with venison. Waiting for the user to choose some. |
+| 80 | How much company adds to a shared table is a guess: two minutes for each other player, and a third level of Hearty for a feast. With a full variety that makes 20 hearts, exactly as many as fit in one row. | Play a few meals together, then change the numbers. |
+| 81 | The slower fruit trees and vines are still a guess, and so is how much one tree gives now that its fruit hangs farther apart. | Count a harvest while playing. |
 | 60 | "Chairs that connect" in the plan could also mean benches. Only the tables join for now. | A bench, or chairs that join when they stand side by side. |
-| 59 | Clay is easier to get than anything else in the kitchen, so the crock is available very early. That may be good, because fermenting takes a day. | Fired bricks instead of clay. |
-| 49 | Rotten flesh works as bait, so a crab trap turns something worthless into good food without any effort. | Leave it as a use for rotten flesh, or only take meat and fish. |
-| 58 | A sprinkler reaches farther than its drops show, and nothing shows the range of a scarecrow. | Particles at the edge when it is placed. |
-| 54 | Fruit trees and trellises grow at a guessed pace: about 20 minutes from bloom to ripe fruit. A vineyard or orchard might give too much or too little. | Change the pace after playing with it. |
-| 70 | Fruit hangs from about every other free spot under the leaves, and each spot gives one or two. How much that is for a small tree is a guess. | Count a harvest while playing, then change the chance. |
-| 69 | A fruit tree only gives sticks when it is felled, no logs, and its trunk can't be picked up to build with. | Let silk touch give the trunk, or let players craft it. |
-| 53 | A trough with a hopper-fed farm next to it can't be filled by a hopper. | Decide together with 14. |
-| 73 | A player with a full variety and a feast has 18 hearts for a while. The times and hearts of a varied diet are also guesses. | Play for a few evenings, then change the hearts or the seconds per point of hunger. |
-| 63 | One of everything is enough for the table bonus, so one person with eight leftovers on plates gets a feast without any company. | Count the people at the table too. |
-| 39 | Smoking needs no attention and has no bonus for good timing, unlike the skillet, grill, and oven. | Leave it as the relaxed way to cook, or add a small bonus. |
 
 ## Not tested
 
 | # | What | How to check |
 | --- | --- | --- |
-| 27 | An animal turning the millstone, other than one cow on flat ground: horses, large animals, small spaces, uneven ground, and after leaving and coming back. | Try it in the game. |
+| 27 | An animal turning the millstone, other than one cow on flat ground: horses, large animals, two animals at once, small spaces, uneven ground, and after closing and opening the world. The arm and its lead are new, and have only been looked at with one cow. | Try it in the game. |
+| 82 | Company at a shared table with real players, and sleeping with several players on a server. The tests use pretend ones. | Have a meal and a night on a server together. |
+| 83 | Whether the colors of cooking smoke can be told apart in the evening or in a dark kitchen. They were only looked at in daylight. | Fry something at night with butter, and then in a dry pan. |
 | 28 | How often wild crops appear in a new world. | Explore a few new worlds. |
 | 29 | Anything with more than one player, such as two people using the same skillet or oven. | Play on a server together. |
 | 30 | How the timing feels in real play. The tests skip ahead, so nobody has judged whether the flips and stirs are too fast or too slow. | Cook a few meals. |
@@ -111,3 +81,38 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 62 | Hearts from a varied diet stayed for good, which could make vanilla's fights too easy. | They are an effect with a timer now, and dying ends it. |
 | 36 | A chicken or rabbit carcass lay flat on the butcher's block, but the big ones were solid. | All carcasses get 3D models, with stand-ins until ART-138 to ART-140 are done. |
 | 77 | Carcasses of different kinds don't stack, so a mixed hunt fills up the inventory. | Meant to be: big carcasses don't stack at all, and small ones only up to 2. |
+| 1 | The first ingredient of some skillet dishes starts frying by itself. | Left as it is: cooking means moving fast. |
+| 2 | Breaking a brick oven drops golden bread as plain bread. | Left as it is. |
+| 3 | A full grill didn't say that it was full. | It does now, like the oven. |
+| 7 | A lit oven keeps burning wood when it is empty. | Meant to be: it burns whatever is inside to the end. |
+| 9 | Nothing showed whether the churn held milk or butter. | Both can be seen on it, with stand-ins until ART-143 is done. |
+| 10 | The aging shelf didn't say how long cheese takes, or why it refuses other food. | A click says both. |
+| 11 | Sleeping through the night didn't age cheese. | Nights count now for everything that ages, ferments, or dries. |
+| 12 | The millstone had to be emptied to get an animal's lead back. | Clicking the animal with an empty hand gives it back. |
+| 13 | The churn took one bucket of milk at a time. | It holds four. |
+| 14 | Hoppers don't work with the cookware. | Left as it is: cooking is done by hand. |
+| 15 | Food with a timing bonus doesn't stack with plain food. | Left as it is. |
+| 17 | Campfire smoke hid the food. | It stops below cookware, and the food has its own smoke, colored by its fat. |
+| 18 | The lead came out of the middle of the millstone. | The animal drags an arm with a ring at its end, a stand-in until ART-144 is done. |
+| 19 | Fences might have connected to a millstone. | It is no longer a fence. Leads are tied to it in our own code. |
+| 21 | The first loaf of bread takes a lot of work. | Left as it is. |
+| 23 | Cooking oil is harder to get than butter. | Left as it is. |
+| 24 | The millstone is generous with sugar and bone meal. | Left as it is. |
+| 25 | Rice couldn't be eaten by itself. | Cooked Rice, from two rice in a stockpot. It will be an ingredient later. |
+| 34 | Meat only smoked while somebody was near. | The drying rack remembers the time, like the aging shelf. |
+| 35 | A click on a drying rack or grill took the nearest finished piece. | Only the piece aimed at. |
+| 37 | Hides give more leather than a normal kill. | Left as it is. |
+| 38 | Lard is as good as oil. | Left as it is. |
+| 39 | Smoking has no bonus for good timing. | Left as the relaxed way to cook. |
+| 43 | Pot pie and curry only took chicken. | Both take any raw poultry. |
+| 49 | Rotten flesh turns into good food in a crab trap. | Left as it is. An idea for later: some bait could work better than other bait. |
+| 53 | A hopper couldn't fill a trough. | It can now. |
+| 54 | Fruit trees and trellises grew at a guessed pace. | Twice as slow: about 45 minutes from nothing to ripe fruit. |
+| 58 | Nothing showed how far a sprinkler reaches. | The drops reach all of it, and blue dots mark the edge. Scarecrows don't need it. |
+| 59 | The crock was made from clay, so it came very early. | It takes fired bricks. |
+| 63 | One person with eight leftovers got a feast. | Company counts: it adds time, and makes a feast stronger. |
+| 64 | The cookbook doesn't explain crops, animals, or tools. | Left as it is: it only holds recipes. Showing only discovered ones is a new idea, see 79. |
+| 65 | The cookbook had no search. | A search box finds foods by name or ingredient. |
+| 69 | A fruit tree's trunk couldn't be picked up. | An axe with Silk Touch gives it. Otherwise it still gives sticks. |
+| 70 | Fruit hung very densely. | It never hangs next to other fruit now, and wild trees start with less. |
+| 73 | Variety and a feast together give many hearts. | Left as it is: let players experiment. |

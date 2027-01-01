@@ -102,7 +102,9 @@ Sneaking with empty hands takes back the last ingredient until it has been stirr
 
 Flipping and taking food work with anything in hand except oil, lard, and butter. Sneaking with empty hands takes back the last piece until the flip. A comparator reads 7 when it is time to flip and 15 when the food is ready.
 
-**Grill.** It goes over the same fires, and cooks anything a campfire can, including food from other mods. It holds four pieces, and each is on its own: click a spot to put food there, click the piece to flip it, and click again to take it. A side takes a quarter of the campfire's time, which is 7.5 seconds for most food. Flipping within 4 seconds makes it Flame-Grilled, worth the same as golden brown. It needs no oil.
+The food makes its own smoke, and the color shows the fat in the pan: pale for oil, golden for butter, warm gray-brown for lard, and dark for a dry pan. A campfire's own smoke stops while a skillet, grill, or stockpot stands on it, so that it doesn't hide the food.
+
+**Grill.** It goes over the same fires, and cooks anything a campfire can, including food from other mods. It holds four pieces, and each is on its own: click a spot to put food there, click the piece to flip it, and click again to take it. Only the piece you aim at is flipped or taken. A side takes a quarter of the campfire's time, which is 7.5 seconds for most food. Flipping within 4 seconds makes it Flame-Grilled, worth the same as golden brown. It needs no oil.
 
 **Brick oven.** It has its own fire.
 
@@ -114,13 +116,13 @@ One click takes out everything that is done. Sneaking takes back food that isn't
 
 **Millstone.** Use grain on it, then turn it with an empty hand; holding the button keeps going. Four turns grind one piece. When there is nothing left to grind, a click takes the flour.
 
-An adult animal can do the work. Lead it to the millstone and click, as with a fence. It walks in circles while there is something to grind, and each quarter turn grinds a whole piece. It needs about two blocks of clear, flat ground all around. Sneaking with empty hands takes the flour, then the grain, and then the animal's lead.
+An adult animal can do the work. Lead it to the millstone and click, as with a fence. A wooden arm appears on the millstone, with the lead tied to the ring at its end, and the animal drags it around while there is something to grind. Each quarter turn grinds a whole piece. It needs about two blocks of clear, flat ground all around. Clicking the animal with an empty hand gives the lead back. Sneaking with empty hands takes the flour, then the grain, and then the lead. The millstone doesn't count as a fence, so fences don't connect to it.
 
-**Butter churn and cheese press.** These work like the millstone. A bucket of milk takes 16 strokes, and four curds take 4 turns of the screw.
+**Butter churn and cheese press.** These work like the millstone. A bucket of milk takes 16 strokes, and four curds take 4 turns of the screw. The churn holds four buckets, counting the butter that is still in it as the milk it was made from. Milk on the lid and butter at the rim show what is inside, and sneaking takes back one bucket at a time.
 
 Hoppers fill all three from above and empty them from below. A comparator reads how much is finished.
 
-**Aging shelf.** Holds four wheels of cheese, and can be stacked. A fresh wheel is aged after one day, even while nobody is near.
+**Aging shelf.** Holds four wheels of cheese, and can be stacked. A fresh wheel is aged after one day, even while nobody is near. A click says how long it still takes, and sneaking takes it back early. Nights that are slept through count as time for everything that ages, ferments, or dries.
 
 **Fermenting crock.** Pack it with vegetables by hand, in any order. Once a recipe is complete, the lid closes by itself and it ferments for one day, even while nobody is near. An empty hand says about how many hours are left, and sneaking takes back the last thing you put in until it is ready. Then take each serving with an empty hand, or with a bottle for soy sauce. A comparator reads how many servings are left.
 
@@ -130,7 +132,7 @@ Hoppers fill all three from above and empty them from below. A comparator reads 
 
 **Butcher's block.** Works like the kitchen counter, but with a cleaver. It takes skinned sides, and whole chickens, ducks, turkeys, and rabbits. A carcass always gives more than a normal kill would on average, to make the extra work worth it.
 
-**Drying rack.** Hang up four things, and take each one down when it is ready. Hides and jerky dry anywhere in 5 minutes. Ham, bacon, and sausages need smoke from a lit campfire up to four blocks below, and take 2 minutes. Smoke passes through other racks, so they can be stacked, but not through solid blocks. An empty hand says how long is left or what is missing. Sneaking takes back something that isn't ready. A comparator reads 15 when something is.
+**Drying rack.** Hang up four things, and take each one down when it is ready. Hides and jerky dry anywhere in 5 minutes, which is six hours of the game's day. Ham, bacon, and sausages need smoke from a lit campfire up to four blocks below, and take 2 minutes. Both go on while nobody is near. Smoke passes through other racks, so they can be stacked, but not through solid blocks. An empty hand takes the piece you aim at, or says how many hours are left or what is missing. Sneaking takes back something that isn't ready. A comparator reads 15 when something is.
 
 **Crab trap.** Put it in water at a beach, river, swamp, or ocean, and use raw meat, raw fish, animal fat, or rotten flesh on it as bait.
 
@@ -185,6 +187,7 @@ Shrimp only come out of the trap. They aren't animals in the world.
 - Grown animals eat to have young, two of a kind at a time, until there are ten of that kind around the trough.
 - Wild quail that eat from it become calm.
 - A click with an empty hand says what is in it, sneaking takes it all out, and a comparator reads how full it is.
+- Hoppers can fill it, but not empty it.
 
 **Nest box.** Chickens, ducks, and quail within eight blocks walk to it shortly before they lay an egg, and lay it there. It holds twelve eggs. An empty hand takes them all, and a comparator reads how many there are.
 
@@ -196,18 +199,18 @@ Shrimp only come out of the trap. They aren't animals in the world.
 
 - They are small: five blocks tall, with a slim trunk. Players can walk under the leaves and pick everything from the ground.
 
-- Fruit hangs below the leaves, wherever there is open air and no other fruit right beside it. First there is a blossom, then unripe fruit, and then ripe fruit, about seven minutes for each. A click picks ripe fruit and gives one or two. Then a new blossom grows.
+- Fruit hangs below the leaves, wherever there is open air and no other fruit around it, not even diagonally. First there is a blossom, then unripe fruit, and then ripe fruit, about a quarter of an hour for each. A click picks ripe fruit and gives one or two. Then a new blossom grows.
 - A blossom gives a cutting when clicked with shears, which costs that fruit.
-- Cutting the bottom of the trunk brings all of it down, and gives sticks. Ripe fruit falls when its leaves are gone.
+- Cutting the bottom of the trunk brings all of it down, and gives sticks. An axe with Silk Touch gives the trunk piece itself, to build with. Ripe fruit falls when its leaves are gone.
 - A cutting used on any sapling turns it into that kind of fruit tree. A sapling that is broken before it has grown can be planted again.
 
-**Trellis.** A thin wall of lattice that can be built as long and high as you like. Grape seeds are planted on one that stands on soil. Once it has leaves, the vine spreads to bare trellises beside and above it. Ripe grapes are picked with a click, one to three at a time, and the vine stays. Bone meal helps.
+**Trellis.** A thin wall of lattice that can be built as long and high as you like. Grape seeds are planted on one that stands on soil. Once it has leaves, the vine spreads to bare trellises beside and above it. Ripe grapes are picked with a click, one to three at a time, and the vine stays. It grows about as slowly as the fruit trees, and bone meal helps.
 
 **Crop rotation.** Farmland remembers the last ripe crop that was harvested from it. When the next one is different, it gives one extra, with a green sparkle and a message. Picking tomatoes, chilies, and strawberries counts as a harvest, and so does breaking any ripe crop on farmland. Crops harvested by machines don't get it.
 
 **Greenhouse.** Crops grow half again as fast when the first solid thing above them is glass, up to 12 blocks up. Any color works, and so do vanilla's and other mods' crops. Trees and trellises don't get faster.
 
-**Sprinkler.** Put it above or beside water. It keeps all farmland within 8 blocks wet, at its own height and up to 3 blocks lower, which is twice as far as water reaches by itself. A redstone signal turns it off.
+**Sprinkler.** Put it above or beside water. It keeps all farmland within 8 blocks wet, at its own height and up to 3 blocks lower, which is twice as far as water reaches by itself. Blue dots mark the edge of that square while you hold a sprinkler, and when you place or click one. A redstone signal turns it off.
 
 **Scarecrow.** Within 8 blocks of it, nobody tramples farmland, and rabbits leave the carrots alone. It is two blocks tall.
 
@@ -217,6 +220,7 @@ Shrimp only come out of the trap. They aren't animals in the world.
 
 - From 3 on, the meal makes you Hearty for one minute more per point, 12 at most, on top of what the food gives by itself.
 - From 8 on it is a feast, and Hearty is at its second level: four extra hearts instead of two.
+- Company makes it better. Each other player within reach of the table adds two minutes, for up to four of them. With at least one, a feast is at the third level: six extra hearts. They don't have to sit or eat.
 - What is on the plate you eat from counts too. Everyone who eats gets their own bonus, for what is out at that moment.
 
 **Varied diet.** The game remembers the last 12 of our dishes that each player has eaten, from the hand or from a plate. A good mix makes the player Wholesome, an effect with a timer like any other. Its hearts come on top of those from Hearty.
@@ -235,7 +239,7 @@ The cookbook marks every dish you have ever tasted, also after dying.
 - The golden hearts of a golden apple keep their own row above, as in vanilla.
 - Poisoned, withered, and frozen hearts look as in vanilla, and the extra ones are darker.
 
-**Cookbook.** Click with it in hand to read it, or sneak and click to put it on a counter, where a click opens it for anyone. The left page shows every food, dishes first. The right page shows where the chosen one is made, what goes in, what it is served in, and one tip. Ingredients that can be swapped take turns, and a button leads to other ways to make the same thing. It reads the real recipes, so changes from data packs show up too. Furnaces and smokers aren't listed separately, because they cook the same things as the grill.
+**Cookbook.** Click with it in hand to read it, or sneak and click to put it on a counter, where a click opens it for anyone. The left page shows every food, dishes first. A search box below them finds foods by their own name or by an ingredient. The right page shows where the chosen one is made, what goes in, what it is served in, and one tip. Ingredients that can be swapped take turns, and a button leads to other ways to make the same thing. It reads the real recipes, so changes from data packs show up too. Furnaces and smokers aren't listed separately, because they cook the same things as the grill.
 
 ## Content
 
@@ -273,11 +277,11 @@ Sneaking with empty hands takes a whole pile. Tableware needs something under it
 | Skillet | 4 iron ingots and a stick | Frying | ART-035 | done |
 | Grill | 3 iron bars over 2 iron ingots | Grilling | ART-038 | done |
 | Brick Oven | 8 bricks around a campfire | Baking | ART-039 | done |
-| Millstone | Stick over 3 stone over 3 cobblestone | Grinding | ART-040 | done |
-| Butter Churn | Stick and 5 planks | Churning | ART-041 | done |
+| Millstone | Stick over 3 stone over 3 cobblestone | Grinding | ART-040, ART-144 | in progress |
+| Butter Churn | Stick and 5 planks | Churning | ART-041, ART-143 | in progress |
 | Cheese Press | Iron ingot and 7 planks | Pressing | ART-042 | done |
 | Aging Shelf | 2 sticks over 3 wooden slabs | Aging | ART-043 | done |
-| Fermenting Crock | 7 clay balls | Fermenting | ART-098, SND-016 | in progress |
+| Fermenting Crock | 7 bricks | Fermenting | ART-098, SND-016 | in progress |
 | Cleaver | 2 iron ingots over a stick | Butchering | ART-053 | done |
 | Hanging Hook | Any chain over an iron ingot | Skinning | ART-054, ART-070 | done |
 | Butcher's Block | 2 logs over 2 planks | Chopping carcasses | ART-055 | done |
@@ -461,6 +465,7 @@ What each food is made from, where, and what it does are in [Foods and recipes](
 | Farmhouse Chili | ART-101, ART-103 | done |
 | Lemon Shrimp Pasta | ART-101, ART-104 | done |
 | Kimchi Fried Rice | ART-101, ART-105 | done |
+| Cooked Rice | ART-142 | in progress |
 | Teriyaki Duck | ART-101 | done |
 | Sausage and Sauerkraut | ART-101 | done |
 | Unbaked Focaccia | ART-102 | done |

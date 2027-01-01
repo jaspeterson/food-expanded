@@ -35,7 +35,7 @@ The mod no longer uses Farmer's Delight for anything.
 - [x] Remove the dependency from the build and `fabric.mod.json`.
 - [x] Art for all of it.
 
-### 3. The hearth (waiting for sounds)
+### 3. The hearth (waiting for sounds and a little art)
 
 Food never burns: good timing earns a bonus, and being late only loses it.
 
@@ -46,6 +46,8 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] **Flour for dough.** Wheat Dough is made from flour, and bread is baked from dough.
 - [x] **Dairy.** A butter churn, a cheese press, and an aging shelf. Butter is the best fat for the skillet.
 - [x] Art for all of it.
+- [x] Fixes from the user's review of the issues: a churn that holds four buckets and shows its contents, an arm on the millstone for animals, smoke colored by the fat, and food that ages through slept nights.
+- [ ] Art for the millstone's arm, the milk and butter on the churn, Cooked Rice, and a new cobbler sprite (ART-141 to ART-144).
 - [ ] Our own sounds for everything built so far. Vanilla sounds stand in until then.
 
 ### 4. Butchery (waiting for sounds and art for more carcasses)
