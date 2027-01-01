@@ -16,6 +16,7 @@ The first version, for Minecraft 26.4.1 with Fabric API.
 - Dining tables that join together, and chairs to sit on.
 - Sharing a table with many different foods makes you Hearty for longer, and a feast makes it stronger.
 - Eating many different dishes gives you extra hearts for a while. The better the food, the longer they last.
+- Extra hearts are drawn over the first ten in another color, so that the health bar stays one row.
 
 ### The farm
 

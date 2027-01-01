@@ -22,7 +22,11 @@
 		]
 	},
 	"mixins": [
-		"pasture_pantry.mixins.json"
+		"pasture_pantry.mixins.json",
+		{
+			"config": "pasture_pantry.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",

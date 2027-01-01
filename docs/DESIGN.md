@@ -27,6 +27,7 @@ A cozy farming and cooking mod that follows food the whole way: raising animals 
 | Bread | Baked from dough in a brick oven, on a campfire or grill, or in a furnace or smoker. |
 | Butchery | Never gory. Carcasses are neat bundles tied with string, with no heads, faces, or blood. |
 | Varied diet | Gives extra hearts for a while, never for good. More variety gives more hearts, and better food makes them last longer. Dying takes them away. |
+| Extra hearts on the screen | The health bar stays one row. Hearts 11 to 20 are drawn over the first ten in another color. |
 | Smoked food | Made on a drying rack over a campfire. Our block isn't called a smoker, because vanilla has one. |
 | Placeable food | A core feature. Almost anything can go on a plate, and shared dishes can be grabbed from. |
 | Fruit trees | Small, with slim trunks of their own, and fruit that hangs below the leaves and is picked by hand. |
@@ -226,6 +227,12 @@ Shrimp only come out of the trap. They aren't animals in the world.
 - Dying ends the effect and starts the diet over. Milk only ends the effect.
 
 The cookbook marks every dish you have ever tasted, also after dying.
+
+**Health bar.** Extra hearts don't take up more of the screen. Hearts 11 to 20 are drawn on top of the first ten in another color, and losing one uncovers the red heart below. A second row only starts at heart 21, which our food alone can't reach.
+
+- This goes for any kind of extra health, also from vanilla's Health Boost and other mods, so that the bar always works the same way.
+- The golden hearts of a golden apple keep their own row above, as in vanilla.
+- Poisoned, withered, and frozen hearts look as in vanilla, and the extra ones are darker.
 
 **Cookbook.** Click with it in hand to read it, or sneak and click to put it on a counter, where a click opens it for anyone. The left page shows every food, dishes first. The right page shows where the chosen one is made, what goes in, what it is served in, and one tip. Ingredients that can be swapped take turns, and a button leads to other ways to make the same thing. It reads the real recipes, so changes from data packs show up too. Furnaces and smokers aren't listed separately, because they cook the same things as the grill.
 

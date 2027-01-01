@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 public class PasturePantryClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		HeartBar.init();
 		ClientPlayNetworking.registerGlobalReceiver(Cookbook.OpenPayload.TYPE,
 				(payload, context) -> context.client().gui.setScreen(new CookbookScreen(payload.pages())));
 		register(ModBlocks.SERVING_ENTITY, ServingRenderer::new);

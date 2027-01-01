@@ -81,11 +81,12 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] Art for all of it.
 - [ ] Sounds for all of it. (paused)
 
-### 7. The feast (waiting for sounds and one icon)
+### 7. The feast (waiting for sounds and a little art)
 
 - [x] A bonus for everyone at the table that grows with the variety on it.
 - [x] Centerpiece feasts, and rewards for a varied diet.
-- [ ] Art for the Wholesome effect.
+- [x] Extra hearts that fit in one row.
+- [ ] Art for the Wholesome effect and the extra hearts.
 - [x] A cookbook: an item that shows every dish, its ingredients, where it is made, and what it is served in. It can also sit open on a counter.
 - [x] Art for all of it.
 - [ ] Sounds for all of it. (paused)

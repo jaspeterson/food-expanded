@@ -43,6 +43,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 19 | Nether brick fences probably connect to a millstone, because it counts as a fence so that leads can be tied to it. Not checked in game. | Tie leads in our own code instead. |
 | 20 | The inventory picture of Apple Berry Cobbler has no ice cream, but the placed one was redesigned. | Ask Astra for a matching sprite. |
 | 72 | Six of Astra's leaf textures for olives and lemons, with painted blossoms and fruit, are no longer used. | Delete them once the hanging fruit is approved. |
+| 76 | Until ART-134 is done, extra hearts are as golden as those from a golden apple, and the frame for a lost extra heart can't be seen. | Solved by the art. |
 | 36 | A chicken or rabbit carcass lies flat on the butcher's block, but the big ones are solid. | Give them models too. |
 
 ## Balance and early game
@@ -96,6 +97,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 57 | Whether a large field with sprinklers, scarecrows, and a glass roof slows the game down. | Build one and watch the frame rate. |
 | 61 | Sitting in a chair in real play: getting up between tables and walls, and sitting while the server restarts. | Sit down at a full table. |
 | 66 | The cookbook on a real server, with recipes from data packs, and in other languages, where names may be too long for the page. | Open it on a server, and switch the language. |
+| 75 | The folded health bar in hardcore worlds, with frozen hearts, and together with other mods that change the health bar. The other cases were checked in pictures. | Try a hardcore world and powder snow, and add a popular mod that changes the hearts. |
 | 74 | Whether players notice what Wholesome depends on. A message says how many different dishes it was, but nothing shows the last 12. | Ask somebody who hasn't read about it. The cookbook could show them. |
 | 67 | Whether players understand the table bonus without reading about it. Only the message and the sparkle explain it. | Have a meal with somebody who hasn't seen it. |
 

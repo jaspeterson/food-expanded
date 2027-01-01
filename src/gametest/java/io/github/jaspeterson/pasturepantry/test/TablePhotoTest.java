@@ -95,6 +95,7 @@ public class TablePhotoTest implements FabricClientGameTest {
 		scenes.put("furniture", TablePhotoTest::furniture);
 		scenes.put("crop_speed", TablePhotoTest::cropSpeed);
 		scenes.put("tools", TablePhotoTest::tools);
+		scenes.put("hearts", TablePhotoTest::hearts);
 		Set<String> chosen = CHOSEN == null ? scenes.keySet() : Set.of(CHOSEN.split(","));
 		if (!scenes.keySet().containsAll(chosen)) {
 			throw new IllegalArgumentException("The scenes are " + scenes.keySet() + ", not " + chosen);
@@ -261,6 +262,48 @@ public class TablePhotoTest implements FabricClientGameTest {
 		game.getServer().runCommand("tp @a 204.5 -58.4 5.5 180 28");
 		context.waitTicks(20);
 		context.takeScreenshot("farm_close");
+	}
+
+	/** The health bar with extra hearts: all of them, some lost, with a golden apple, poisoned, nearly dead, and more than fit in one row. */
+	private static void hearts(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runCommand("tp @a 440.5 -60 0.5 180 0");
+		game.getServer().runCommand("gamemode survival @a");
+		game.getServer().runCommand("gamerule natural_health_regeneration false");
+		game.getServer().runCommand("item replace entity @a armor.chest with iron_chestplate");
+		game.getServer().runCommand("effect give @a pasture_pantry:hearty 600 1");
+		game.getServer().runCommand("effect give @a pasture_pantry:wholesome 600 3");
+		// New players can't be hurt for a moment.
+		context.waitTicks(80);
+		context.runOnClient(client -> client.gui.hud.getChat().clearMessages(false));
+		heartsAt(context, game, 36, "full");
+		heartsAt(context, game, 29, "hurt");
+		game.getServer().runCommand("effect give @a absorption 600 1");
+		heartsAt(context, game, 29, "golden_apple");
+		game.getServer().runCommand("effect clear @a absorption");
+		game.getServer().runCommand("effect give @a wither 600 0");
+		heartsAt(context, game, 29, "withered");
+		game.getServer().runCommand("effect clear @a wither");
+		heartsAt(context, game, 33, "before_a_hit");
+		game.getServer().runOnServer(server -> {
+			ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+			player.hurtServer(server.overworld(), server.overworld().damageSources().generic(), 9);
+		});
+		for (int i = 1; i <= 3; i++) {
+			context.waitTicks(3);
+			context.takeScreenshot("hearts_hit" + i);
+		}
+		heartsAt(context, game, 9, "low");
+		game.getServer().runCommand("attribute @p max_health base set 40");
+		heartsAt(context, game, 49, "many");
+		game.getServer().runCommand("attribute @p max_health base set 20");
+		game.getServer().runCommand("effect clear @a");
+		game.getServer().runCommand("item replace entity @a armor.chest with air");
+	}
+
+	private static void heartsAt(ClientGameTestContext context, TestSingleplayerContext game, float health, String name) {
+		game.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().setHealth(health));
+		context.waitTicks(30);
+		context.takeScreenshot("hearts_" + name);
 	}
 
 	/** One of each fruit tree, as they grow in the wild. */
