@@ -60,6 +60,13 @@ public class FeastTest {
 		dish.setPile(0, new ItemStack(ModItems.ROAST_TURKEY, 6));
 		helper.assertValueEqual(SharedTable.variety(helper.getLevel(), helper.absolutePos(PLATE)), 7, "variety with a turkey");
 		assertHearty(helper, guest, plate, Items.APPLE, 8 * MINUTE, 1);
+
+		// Company makes it better still, and even more at a feast.
+		Visitor friend = Visitor.arrive(helper, new Vec3(3, 1, 3));
+		assertHearty(helper, guest, plate, Items.APPLE, 10 * MINUTE, 2);
+		dish.setPile(0, ItemStack.EMPTY);
+		assertHearty(helper, guest, plate, Items.APPLE, 7 * MINUTE, 0);
+		friend.leave();
 		guest.leave();
 		helper.succeed();
 	}

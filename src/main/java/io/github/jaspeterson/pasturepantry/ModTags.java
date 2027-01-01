@@ -1,6 +1,7 @@
 package io.github.jaspeterson.pasturepantry;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
@@ -49,6 +50,15 @@ public final class ModTags {
 
 	/** Cooking fats that last twice as long. */
 	public static final TagKey<Item> RICH_COOKING_FATS = TagKey.create(Registries.ITEM, PasturePantry.id("rich_cooking_fats"));
+
+	/** Butter, which every mod shares. */
+	public static final TagKey<Item> BUTTER = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "foods/butter"));
+
+	/** Cheese of any kind, which every mod shares. */
+	public static final TagKey<Item> CHEESE = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "foods/cheese"));
+
+	/** Cookware that a campfire's smoke doesn't get through. */
+	public static final TagKey<Block> STOPS_SMOKE = TagKey.create(Registries.BLOCK, PasturePantry.id("stops_smoke"));
 
 	/** Blocks that heat cookware above them. Ones that can be lit only count while they are. */
 	public static final TagKey<Block> HEAT_SOURCES = TagKey.create(Registries.BLOCK, PasturePantry.id("heat_sources"));

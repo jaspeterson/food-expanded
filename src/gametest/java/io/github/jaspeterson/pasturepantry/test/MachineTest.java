@@ -1,9 +1,16 @@
 package io.github.jaspeterson.pasturepantry.test;
 
+import io.github.jaspeterson.pasturepantry.kitchen.MillstoneTether;
+import io.github.jaspeterson.pasturepantry.kitchen.MachineBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.ButterChurnBlock;
+import io.github.jaspeterson.pasturepantry.ModEntities;
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModItems;
 import io.github.jaspeterson.pasturepantry.kitchen.MachineBlockEntity;
 
+import net.minecraft.world.InteractionHand;
+import net.minecraft.tags.BlockTags;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
 import net.minecraft.core.BlockPos;
@@ -71,6 +78,38 @@ public class MachineTest {
 		helper.succeed();
 	}
 
+	@GameTest(maxTicks = 200)
+	public void churnHoldsFourBuckets(GameTestHelper helper) {
+		MachineBlockEntity churn = place(helper, MACHINE, ModBlocks.BUTTER_CHURN);
+		helper.assertBlockProperty(MACHINE, ButterChurnBlock.MILK, false);
+		helper.setBlock(MACHINE.above(), Blocks.HOPPER);
+		HopperBlockEntity hopper = helper.getBlockEntity(MACHINE.above(), HopperBlockEntity.class);
+		for (int slot = 0; slot < 5; slot++) {
+			hopper.setItem(slot, new ItemStack(Items.MILK_BUCKET));
+		}
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		helper.runAfterDelay(60, () -> {
+			helper.assertValueEqual(churn.inputCount(), 4, "buckets in the churn");
+			helper.assertValueEqual(hopper.countItem(Items.MILK_BUCKET), 1, "buckets that don't fit");
+			hopper.clearContent();
+			helper.assertBlockProperty(MACHINE, ButterChurnBlock.MILK, true);
+			Hands.click(helper, player, MACHINE, 16);
+			helper.assertBlockProperty(MACHINE, MachineBlock.FULL, true);
+			// Two pieces of butter take up the room of one bucket.
+			Hands.hold(player, Items.MILK_BUCKET, 1);
+			Hands.click(helper, player, MACHINE);
+			helper.assertFalse(player.getMainHandItem().isEmpty(), "A fifth bucket shouldn't fit");
+			Hands.empty(player);
+			Hands.click(helper, player, MACHINE, 48);
+			helper.assertBlockProperty(MACHINE, ButterChurnBlock.MILK, false);
+			Hands.click(helper, player, MACHINE);
+			helper.assertValueEqual(player.getInventory().countItem(ModItems.BUTTER), 8, "butter");
+			helper.assertTrue(churn.isEmpty(), "The churn should be empty");
+			helper.assertBlockProperty(MACHINE, MachineBlock.FULL, false);
+			helper.succeed();
+		});
+	}
+
 	@GameTest(maxTicks = 100)
 	public void hoppersFillAndEmptyIt(GameTestHelper helper) {
 		MachineBlockEntity millstone = place(helper, MACHINE, ModBlocks.MILLSTONE);
@@ -116,16 +155,26 @@ public class MachineTest {
 		cow.setLeashedTo(player, true);
 		Hands.empty(player);
 		Hands.click(helper, player, MIDDLE);
-		helper.assertTrue(cow.getLeashHolder() instanceof LeashFenceKnotEntity, "The cow should be tied to the millstone");
+		helper.assertTrue(cow.getLeashHolder() instanceof MillstoneTether, "The cow should be tied to the millstone");
+		// The game brings leads back on a plain knot.
+		cow.setLeashedTo(LeashFenceKnotEntity.createKnot(helper.getLevel(), helper.absolutePos(MIDDLE)), true);
 
 		helper.succeedWhen(() -> {
 			// More than a full turn, so it has to walk all the way around.
 			helper.assertValueEqual(millstone.output().getCount(), 5, "flour ground by the cow");
 			player.setShiftKeyDown(true);
 			Hands.click(helper, player, MIDDLE);
-			helper.assertTrue(cow.getLeashHolder() instanceof LeashFenceKnotEntity, "Taking the flour should leave the cow tied");
+			helper.assertTrue(cow.getLeashHolder() instanceof MillstoneTether, "Taking the flour should leave the cow tied");
 			Hands.click(helper, player, MIDDLE);
 			helper.assertTrue(cow.getLeashHolder() == player, "Sneaking at an empty millstone should hand back the lead");
+
+			player.setShiftKeyDown(false);
+			Hands.click(helper, player, MIDDLE);
+			helper.assertTrue(cow.getLeashHolder() instanceof MillstoneTether, "The cow should be tied again");
+			UseEntityCallback.EVENT.invoker().interact(player, helper.getLevel(), InteractionHand.MAIN_HAND, cow, null);
+			helper.assertTrue(cow.getLeashHolder() == player, "A click on the cow should hand back its lead");
+			helper.assertEntityNotPresent(ModEntities.MILLSTONE_TETHER);
+			helper.assertFalse(helper.getBlockState(MIDDLE).is(BlockTags.FENCES), "Fences shouldn't connect to a millstone");
 		});
 	}
 

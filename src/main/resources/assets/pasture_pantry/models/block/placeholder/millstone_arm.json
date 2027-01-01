@@ -1,0 +1,105 @@
+{
+  "textures": {
+    "wood": "minecraft:block/stripped_spruce_log",
+    "iron": "minecraft:block/iron_block",
+    "particle": "#wood"
+  },
+  "elements": [
+    {
+      "from": [
+        9,
+        12.75,
+        7
+      ],
+      "to": [
+        24.5,
+        14.75,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "from": [
+        23.5,
+        12.5,
+        6.75
+      ],
+      "to": [
+        24.25,
+        15,
+        9.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "from": [
+        24.5,
+        12,
+        7.5
+      ],
+      "to": [
+        25.5,
+        14,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    }
+  ]
+}

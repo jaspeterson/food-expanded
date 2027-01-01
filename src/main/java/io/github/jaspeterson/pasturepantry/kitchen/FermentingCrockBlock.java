@@ -25,8 +25,6 @@ import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 /** Pack it with vegetables by hand, and come back the next day. It closes by itself once a recipe is complete. */
 public class FermentingCrockBlock extends CookwareBlock {
 	public static final EnumProperty<Stage> STAGE = EnumProperty.create("stage", Stage.class);
-	/** Ticks in an hour of the game's clock. */
-	private static final int HOUR = 1000;
 
 	public enum Stage implements StringRepresentable {
 		/** Empty, or waiting for more ingredients. */
@@ -112,7 +110,7 @@ public class FermentingCrockBlock extends CookwareBlock {
 			ServingBlock.giveTo(player, taken);
 			ModSounds.play(level, pos, ModSounds.CROCK_TAKE);
 		} else if (crock.isFermenting()) {
-			tell(level, player, "fermenting", Math.max(1, crock.timeLeft() / HOUR));
+			tell(level, player, "fermenting", FoodClock.describe(crock.timeLeft()));
 		} else {
 			tell(level, player, crock.ingredients().isEmpty() ? "empty" : "needs_more");
 		}

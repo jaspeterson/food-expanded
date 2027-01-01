@@ -1,19 +1,117 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "pasture_pantry:block/butter_churn"
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/butter_churn"
+      }
     },
-    "facing=east": {
-      "model": "pasture_pantry:block/butter_churn",
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "milk": "true"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/butter_churn_milk"
+      }
     },
-    "facing=south": {
-      "model": "pasture_pantry:block/butter_churn",
-      "y": 180
+    {
+      "when": {
+        "facing": "north",
+        "full": "true"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/butter_churn_butter"
+      }
     },
-    "facing=west": {
-      "model": "pasture_pantry:block/butter_churn",
-      "y": 270
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/butter_churn",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "milk": "true"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/butter_churn_milk",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "full": "true"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/butter_churn_butter",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/butter_churn",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "milk": "true"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/butter_churn_milk",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "full": "true"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/butter_churn_butter",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/butter_churn",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "milk": "true"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/butter_churn_milk",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "full": "true"
+      },
+      "apply": {
+        "model": "pasture_pantry:block/placeholder/butter_churn_butter",
+        "y": 270
+      }
     }
-  }
+  ]
 }

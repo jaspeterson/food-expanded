@@ -185,6 +185,8 @@ public final class ModItems {
 	public static final Item SUNDAY_ROAST = registerDish("sunday_roast", bowl(food(14, 0.7F), eat(hearty(5))));
 	public static final Item FARMHOUSE_CHILI = registerDish("farmhouse_chili", bowl(food(14, 0.7F), eat(hearty(5))));
 	public static final Item LEMON_SHRIMP_PASTA = registerDish("lemon_shrimp_pasta", bowl(food(14, 0.7F), eat(hearty(5))));
+	/** Plain, as a side or to cook with. */
+	public static final Item COOKED_RICE = registerDish("cooked_rice", bowl(food(5, 0.6F), eat()).craftRemainder(Items.BOWL));
 	public static final Item KIMCHI_FRIED_RICE = registerDish("kimchi_fried_rice", bowl(food(12, 0.7F), eat(hearty(3))));
 	public static final Item HARVEST_POT_PIE = registerDish("harvest_pot_pie",
 			new Item.Properties().food(food(12, 0.7F), eat(hearty(3))));

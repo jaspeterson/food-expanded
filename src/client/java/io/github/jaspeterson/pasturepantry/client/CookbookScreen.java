@@ -1,6 +1,7 @@
 package io.github.jaspeterson.pasturepantry.client;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 import io.github.jaspeterson.pasturepantry.DishItem;
@@ -11,6 +12,7 @@ import io.github.jaspeterson.pasturepantry.feast.TastedDishes;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -38,6 +40,7 @@ public class CookbookScreen extends Screen {
 	private static final int COLUMNS = 6;
 	private static final int ROWS = 6;
 	private static final int GRID_TOP = 28;
+	private static final int SEARCH_TOP = GRID_TOP + ROWS * CELL + 3;
 	private static final int BUTTONS_TOP = HEIGHT - 24;
 	private static final int TICKS_PER_CHOICE = 25;
 
@@ -48,8 +51,10 @@ public class CookbookScreen extends Screen {
 	private static final int TASTED = 0xFF5E8C3A;
 
 	private final List<Page> pages;
+	/** The pages that match the search, which the left side shows. */
+	private List<Page> found;
 	private int leaf;
-	private int chosen;
+	private Page chosen;
 	private int way;
 	private int ticks;
 	private int left;
@@ -57,10 +62,13 @@ public class CookbookScreen extends Screen {
 	private PageButton back;
 	private PageButton forward;
 	private Button otherWay;
+	private EditBox search;
 
 	public CookbookScreen(List<Page> pages) {
 		super(Component.translatable("item.pasture_pantry.cookbook"));
 		this.pages = pages;
+		this.found = pages;
+		this.chosen = pages.isEmpty() ? null : pages.getFirst();
 	}
 
 	@Override
@@ -71,6 +79,42 @@ public class CookbookScreen extends Screen {
 		this.forward = this.addRenderableWidget(new PageButton(this.left + HALF - MARGIN - 23, this.top + BUTTONS_TOP, true, button -> this.turn(1), true));
 		this.otherWay = this.addRenderableWidget(Button.builder(Component.empty(), button -> this.nextWay())
 				.bounds(this.left + HALF + MARGIN, this.top + BUTTONS_TOP - 2, TEXT_WIDTH, 16).build());
+		String searched = this.search == null ? "" : this.search.getValue();
+		this.search = new EditBox(this.font, this.left + MARGIN, this.top + SEARCH_TOP, TEXT_WIDTH, this.font.lineHeight,
+				Component.translatable("cookbook.pasture_pantry.search"));
+		this.search.setBordered(false);
+		this.search.setTextColor(INK);
+		this.search.setTextShadow(false);
+		this.search.setHint(Component.translatable("cookbook.pasture_pantry.search").withColor(FAINT_INK));
+		this.search.setValue(searched);
+		this.search.setResponder(this::search);
+		this.addRenderableWidget(this.search);
+		this.updateButtons();
+	}
+
+	/** Shows only foods with this in their name or in that of an ingredient. */
+	private void search(String text) {
+		String wanted = text.strip().toLowerCase(Locale.ROOT);
+		this.found = this.pages.stream().filter(page -> matches(page, wanted)).toList();
+		this.leaf = 0;
+		if (!this.found.isEmpty() && !this.found.contains(this.chosen)) {
+			this.choose(this.found.getFirst());
+		}
+		this.updateButtons();
+	}
+
+	private static boolean matches(Page page, String wanted) {
+		return wanted.isEmpty() || isCalled(page.food(), wanted) || page.ways().stream().flatMap(way -> way.ingredients().stream())
+				.flatMap(ingredient -> ingredient.items()).anyMatch(item -> isCalled(item, wanted));
+	}
+
+	private static boolean isCalled(Holder<Item> item, String wanted) {
+		return new ItemStack(item).getHoverName().getString().toLowerCase(Locale.ROOT).contains(wanted);
+	}
+
+	private void choose(Page page) {
+		this.chosen = page;
+		this.way = 0;
 		this.updateButtons();
 	}
 
@@ -81,28 +125,33 @@ public class CookbookScreen extends Screen {
 
 	/** Turns to this food. */
 	public void show(Item food) {
-		for (int index = 0; index < this.pages.size(); index++) {
-			if (this.pages.get(index).food().value() == food) {
-				this.chosen = index;
-				this.way = 0;
+		this.search.setValue("");
+		for (int index = 0; index < this.found.size(); index++) {
+			if (this.found.get(index).food().value() == food) {
+				this.choose(this.found.get(index));
 				this.turn(index / (COLUMNS * ROWS) - this.leaf);
 			}
 		}
 	}
 
+	/** Types this into the search box. */
+	public void searchFor(String text) {
+		this.search.setValue(text);
+	}
+
 	private void nextWay() {
-		this.way = (this.way + 1) % this.pages.get(this.chosen).ways().size();
+		this.way = (this.way + 1) % this.chosen.ways().size();
 		this.updateButtons();
 	}
 
 	private int lastLeaf() {
-		return Math.max(0, (this.pages.size() - 1) / (COLUMNS * ROWS));
+		return Math.max(0, (this.found.size() - 1) / (COLUMNS * ROWS));
 	}
 
 	private void updateButtons() {
 		this.back.setVisible(this.leaf > 0);
 		this.forward.setVisible(this.leaf < this.lastLeaf());
-		int ways = this.pages.isEmpty() ? 0 : this.pages.get(this.chosen).ways().size();
+		int ways = this.chosen == null ? 0 : this.chosen.ways().size();
 		this.otherWay.setVisible(ways > 1);
 		this.otherWay.setMessage(Component.translatable("cookbook.pasture_pantry.way", this.way + 1, ways));
 	}
@@ -121,9 +170,8 @@ public class CookbookScreen extends Screen {
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		int clicked = this.pageAt(event.x(), event.y());
 		if (clicked >= 0) {
-			this.chosen = clicked;
-			this.way = 0;
-			this.updateButtons();
+			this.choose(this.found.get(clicked));
+			this.setFocused(null);
 			return true;
 		}
 		return super.mouseClicked(event, doubleClick);
@@ -140,7 +188,7 @@ public class CookbookScreen extends Screen {
 		int column = (int) Math.floor((x - this.left - MARGIN) / CELL);
 		int row = (int) Math.floor((y - this.top - GRID_TOP) / CELL);
 		int index = this.leaf * COLUMNS * ROWS + row * COLUMNS + column;
-		return column >= 0 && column < COLUMNS && row >= 0 && row < ROWS && index < this.pages.size() ? index : -1;
+		return column >= 0 && column < COLUMNS && row >= 0 && row < ROWS && index < this.found.size() ? index : -1;
 	}
 
 	@Override
@@ -154,8 +202,8 @@ public class CookbookScreen extends Screen {
 		super.extractRenderState(graphics);
 		Set<Identifier> tasted = TastedDishes.of(this.minecraft.player);
 		this.drawFoods(graphics, tasted);
-		if (!this.pages.isEmpty()) {
-			this.drawRecipe(graphics, this.pages.get(this.chosen), tasted);
+		if (this.chosen != null) {
+			this.drawRecipe(graphics, this.chosen, tasted);
 		}
 	}
 
@@ -166,14 +214,20 @@ public class CookbookScreen extends Screen {
 		Component count = Component.translatable("cookbook.pasture_pantry.tasted_count", tasted.size(), dishes);
 		graphics.text(this.font, count, x + TEXT_WIDTH - this.font.width(count), this.top + MARGIN - 4, FAINT_INK, false);
 
+		graphics.fill(x, this.top + SEARCH_TOP + this.font.lineHeight, x + TEXT_WIDTH, this.top + SEARCH_TOP + this.font.lineHeight + 1, FAINT_INK);
+		if (this.found.isEmpty()) {
+			graphics.text(this.font, Component.translatable("cookbook.pasture_pantry.nothing_found"), x, this.top + GRID_TOP + 4, FAINT_INK, false);
+		}
+
 		int hovered = this.pageAt(graphics.mouseX(), graphics.mouseY());
 		int first = this.leaf * COLUMNS * ROWS;
-		for (int index = first; index < Math.min(this.pages.size(), first + COLUMNS * ROWS); index++) {
+		for (int index = first; index < Math.min(this.found.size(), first + COLUMNS * ROWS); index++) {
 			int cellX = x + (index - first) % COLUMNS * CELL;
 			int cellY = this.top + GRID_TOP + (index - first) / COLUMNS * CELL;
-			ItemStack food = new ItemStack(this.pages.get(index).food());
-			if (index == this.chosen || index == hovered) {
-				graphics.fill(cellX, cellY, cellX + 18, cellY + 18, index == this.chosen ? CHOSEN : HOVERED);
+			ItemStack food = new ItemStack(this.found.get(index).food());
+			boolean isChosen = this.found.get(index) == this.chosen;
+			if (isChosen || index == hovered) {
+				graphics.fill(cellX, cellY, cellX + 18, cellY + 18, isChosen ? CHOSEN : HOVERED);
 			}
 			graphics.item(food, cellX + 1, cellY + 1);
 			if (tasted.contains(BuiltInRegistries.ITEM.getKey(food.getItem()))) {

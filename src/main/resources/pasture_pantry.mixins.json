@@ -3,9 +3,11 @@
   "package": "io.github.jaspeterson.pasturepantry.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "CampfireBlockMixin",
     "CropBlockMixin",
     "FarmlandBlockMixin",
-    "RaidGardenGoalMixin"
+    "RaidGardenGoalMixin",
+    "ServerLevelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

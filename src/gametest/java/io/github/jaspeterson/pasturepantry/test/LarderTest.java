@@ -24,6 +24,7 @@ import io.github.jaspeterson.pasturepantry.kitchen.CookwareRecipe;
 import io.github.jaspeterson.pasturepantry.kitchen.FermentingCrockBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.FermentingCrockBlock.Stage;
 import io.github.jaspeterson.pasturepantry.kitchen.FermentingCrockBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.FoodClock;
 import io.github.jaspeterson.pasturepantry.kitchen.TimedRecipe;
 
 /** The fermenting crock, preserves, and the dishes that use the newer crops. */
@@ -51,7 +52,7 @@ public class LarderTest {
 			helper.assertTrue(player.getMainHandItem().isEmpty(), ingredient + " should go in");
 		}
 		helper.assertBlockProperty(CROCK, FermentingCrockBlock.STAGE, Stage.CLOSED);
-		long now = helper.getLevel().getGameTime();
+		long now = FoodClock.now(helper.getLevel());
 		crock.ferment(helper.getLevel(), now + DAY - 1);
 		helper.assertBlockProperty(CROCK, FermentingCrockBlock.STAGE, Stage.CLOSED);
 		crock.ferment(helper.getLevel(), now + DAY);
@@ -96,6 +97,12 @@ public class LarderTest {
 		}
 		assertCooks(helper, ModRecipes.STOCKPOT, ModItems.LEMON_SHRIMP_PASTA, ModItems.RAW_SHRIMP, ModItems.RAW_SHRIMP, ModItems.RAW_PASTA,
 				ModItems.LEMON, ModItems.GARLIC, ModItems.BUTTER);
+		assertCooks(helper, ModRecipes.STOCKPOT, ModItems.COOKED_RICE, ModItems.RICE, ModItems.RICE);
+		for (Item poultry : List.of(Items.CHICKEN, ModItems.RAW_DUCK, ModItems.RAW_TURKEY, ModItems.RAW_QUAIL)) {
+			assertCooks(helper, ModRecipes.STOCKPOT, ModItems.CRIMSON_CURRY, poultry, Items.CRIMSON_FUNGUS, Items.NETHER_WART, ModItems.RICE,
+					ModItems.ONION);
+			assertCrafts(helper, ModItems.UNBAKED_POT_PIE, ModItems.WHEAT_DOUGH, poultry, Items.CARROT, Items.POTATO, ModItems.ONION);
+		}
 		assertCooks(helper, ModRecipes.STOCKPOT, ModItems.KIMCHI_FRIED_RICE, ModItems.RICE, ModItems.RICE, ModItems.KIMCHI, ModItems.QUAIL_EGG,
 				ModItems.SOY_SAUCE);
 		assertCooks(helper, ModRecipes.SKILLET, ModItems.TERIYAKI_DUCK, ModItems.RAW_DUCK, ModItems.SOY_SAUCE, Items.SUGAR, ModItems.GARLIC);

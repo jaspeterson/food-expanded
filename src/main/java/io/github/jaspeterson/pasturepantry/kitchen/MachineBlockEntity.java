@@ -1,5 +1,6 @@
 package io.github.jaspeterson.pasturepantry.kitchen;
 
+import java.util.Arrays;
 import java.util.Optional;
 
 import net.minecraft.core.BlockPos;
@@ -24,13 +25,16 @@ import net.minecraft.world.level.storage.ValueOutput;
 public class MachineBlockEntity extends KitchenBlockEntity implements WorldlyContainer {
 	private static final int INPUT = 0;
 	private static final int OUTPUT = 1;
+	/** How many buckets of milk a churn holds, or as much butter as they make. Buckets don't stack, so each has its own slot. */
+	public static final int CHURN_SIZE = 4;
 	private static final int[] FROM_BELOW = {OUTPUT};
-	private static final int[] FROM_ELSEWHERE = {INPUT};
+	private static final int[] INPUTS = {INPUT};
+	private static final int[] CHURN_INPUTS = {INPUT, 2, 3, 4};
 	/** The moving part takes about as long as the last stroke did, within these limits. */
 	private static final int FASTEST_STROKE = 4;
 	private static final int SLOWEST_STROKE = 40;
 
-	private final NonNullList<ItemStack> items = NonNullList.withSize(2, ItemStack.EMPTY);
+	private final NonNullList<ItemStack> items = NonNullList.withSize(CHURN_SIZE + 1, ItemStack.EMPTY);
 	/** Strokes so far on the current piece. */
 	private int strokes;
 	/** Every stroke ever, which says where the moving part is. */
@@ -49,8 +53,18 @@ public class MachineBlockEntity extends KitchenBlockEntity implements WorldlyCon
 		return ((MachineBlock) this.getBlockState().getBlock()).tool();
 	}
 
+	private int[] inputs() {
+		return this.tool() == PrepRecipe.Tool.CHURN ? CHURN_INPUTS : INPUTS;
+	}
+
+	/** What is worked on next, or empty. */
 	public ItemStack input() {
-		return this.items.get(INPUT);
+		return Arrays.stream(this.inputs()).mapToObj(this.items::get).filter(stack -> !stack.isEmpty()).findFirst().orElse(ItemStack.EMPTY);
+	}
+
+	/** How much there is to work on in all. */
+	public int inputCount() {
+		return Arrays.stream(this.inputs()).map(slot -> this.items.get(slot).getCount()).sum();
 	}
 
 	public ItemStack output() {
@@ -65,7 +79,7 @@ public class MachineBlockEntity extends KitchenBlockEntity implements WorldlyCon
 	protected Optional<PrepRecipe> readyRecipe() {
 		return this.recipe(this.input()).filter(recipe -> {
 			ItemStack result = recipe.assemble(new SingleRecipeInput(this.input()));
-			return this.input().getCount() >= recipe.count() && (this.output().isEmpty()
+			return this.inputCount() >= recipe.count() && (this.output().isEmpty()
 					|| ItemStack.isSameItemSameComponents(this.output(), result)
 							&& this.output().getCount() + result.getCount() <= result.getMaxStackSize());
 		});
@@ -77,20 +91,35 @@ public class MachineBlockEntity extends KitchenBlockEntity implements WorldlyCon
 
 	/** How many of this could be added. */
 	public int roomFor(ItemStack stack) {
-		if (this.recipe(stack).isEmpty() || !this.input().isEmpty() && !ItemStack.isSameItemSameComponents(this.input(), stack)) {
+		Optional<PrepRecipe> recipe = this.recipe(stack);
+		if (recipe.isEmpty()) {
+			return 0;
+		}
+		if (this.tool() == PrepRecipe.Tool.CHURN) {
+			// Butter takes up as much room as the milk that it was made from.
+			int butter = Math.ceilDiv(this.output().getCount(), recipe.get().result().count()) * recipe.get().count();
+			return Math.clamp(CHURN_SIZE - this.inputCount() - butter, 0, stack.getCount());
+		}
+		if (!this.input().isEmpty() && !ItemStack.isSameItemSameComponents(this.input(), stack)) {
 			return 0;
 		}
 		return Math.min(stack.getCount(), stack.getMaxStackSize() - this.input().getCount());
 	}
 
 	public void add(ItemStack stack, int count) {
-		this.items.set(INPUT, stack.copyWithCount(this.input().getCount() + count));
+		if (this.tool() == PrepRecipe.Tool.CHURN) {
+			Arrays.stream(this.inputs()).filter(slot -> this.items.get(slot).isEmpty()).limit(count)
+					.forEach(slot -> this.items.set(slot, stack.copyWithCount(1)));
+		} else {
+			this.items.set(INPUT, stack.copyWithCount(this.input().getCount() + count));
+		}
 		this.sync();
 	}
 
-	/** Takes everything that is finished or, if nothing is, everything that isn't. */
+	/** Takes everything that is finished or, if nothing is, a stack of what isn't. */
 	public ItemStack takeOut() {
-		return this.removeItemNoUpdate(this.output().isEmpty() ? INPUT : OUTPUT);
+		int lastInput = Arrays.stream(this.inputs()).filter(slot -> !this.items.get(slot).isEmpty()).max().orElse(INPUT);
+		return this.removeItemNoUpdate(this.output().isEmpty() ? lastInput : OUTPUT);
 	}
 
 	/** Moves the part once. Does nothing if there is nothing to work on. */
@@ -118,9 +147,10 @@ public class MachineBlockEntity extends KitchenBlockEntity implements WorldlyCon
 		this.strokes = 0;
 		ItemStack result = recipe.assemble(new SingleRecipeInput(this.input()));
 		for (int i = 0; i < recipe.count(); i++) {
-			this.returnRemainder(this.input());
+			ItemStack used = this.input();
+			this.returnRemainder(used);
+			used.shrink(1);
 		}
-		this.input().shrink(recipe.count());
 		if (this.output().isEmpty()) {
 			this.items.set(OUTPUT, result);
 		} else {
@@ -131,6 +161,11 @@ public class MachineBlockEntity extends KitchenBlockEntity implements WorldlyCon
 	/** How far along the current piece is, from 0 to 1. */
 	public float progress() {
 		return this.strokes == 0 ? 0 : this.recipe(this.input()).map(recipe -> (float) this.strokes / recipe.clicks()).orElse(0F);
+	}
+
+	/** How far the moving part has come, in strokes. For the client. */
+	public float turned(float partialTick) {
+		return this.position(partialTick);
 	}
 
 	/** How many strokes the moving part has made, with a fraction while it moves. For the client. */
@@ -144,7 +179,8 @@ public class MachineBlockEntity extends KitchenBlockEntity implements WorldlyCon
 
 	@Override
 	protected BlockState updatedState(BlockState state) {
-		return state.setValue(MachineBlock.FULL, !this.output().isEmpty());
+		BlockState updated = state.setValue(MachineBlock.FULL, !this.output().isEmpty());
+		return updated.hasProperty(ButterChurnBlock.MILK) ? updated.setValue(ButterChurnBlock.MILK, this.inputCount() > 0) : updated;
 	}
 
 	@Override
@@ -176,12 +212,12 @@ public class MachineBlockEntity extends KitchenBlockEntity implements WorldlyCon
 
 	@Override
 	public int[] getSlotsForFace(Direction side) {
-		return side == Direction.DOWN ? FROM_BELOW : FROM_ELSEWHERE;
+		return side == Direction.DOWN ? FROM_BELOW : this.inputs();
 	}
 
 	@Override
 	public boolean canPlaceItem(int slot, ItemStack stack) {
-		return slot == INPUT && this.recipe(stack).isPresent();
+		return Arrays.stream(this.inputs()).anyMatch(input -> input == slot) && this.roomFor(stack) > 0;
 	}
 
 	@Override
@@ -201,7 +237,7 @@ public class MachineBlockEntity extends KitchenBlockEntity implements WorldlyCon
 
 	@Override
 	public boolean isEmpty() {
-		return this.input().isEmpty() && this.output().isEmpty();
+		return this.items.stream().allMatch(ItemStack::isEmpty);
 	}
 
 	@Override

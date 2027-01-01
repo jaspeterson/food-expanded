@@ -5,6 +5,7 @@ import java.util.Optional;
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModSounds;
 import io.github.jaspeterson.pasturepantry.kitchen.CookwareBlock;
+import io.github.jaspeterson.pasturepantry.kitchen.FoodClock;
 import io.github.jaspeterson.pasturepantry.kitchen.SpotCookingBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.TimedRecipe;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
@@ -25,8 +26,6 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /** Four things hang here to dry. Above a campfire, it also smokes meat. */
 public class DryingRackBlock extends CookwareBlock {
-	private static final int TICKS_PER_MINUTE = 1200;
-
 	public DryingRackBlock(Properties properties) {
 		super(properties, "drying_rack", Block.column(16, 0, 16));
 	}
@@ -99,7 +98,7 @@ public class DryingRackBlock extends CookwareBlock {
 		} else if (rack.isWaitingForSmoke(spot)) {
 			tell(level, player, "no_smoke");
 		} else {
-			tell(level, player, "drying", Math.max(1, Math.ceilDiv(rack.timeLeft(spot), TICKS_PER_MINUTE)));
+			tell(level, player, "drying", FoodClock.describe(rack.timeLeft(spot)));
 		}
 	}
 

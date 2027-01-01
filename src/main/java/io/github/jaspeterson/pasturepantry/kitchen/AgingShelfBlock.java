@@ -1,9 +1,12 @@
 package io.github.jaspeterson.pasturepantry.kitchen;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
+import io.github.jaspeterson.pasturepantry.ModTags;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -44,10 +47,34 @@ public class AgingShelfBlock extends ServingBlock {
 	@Override
 	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
 			InteractionHand hand, BlockHitResult hit) {
-		if (!stack.isEmpty() && TimedRecipe.Kind.AGING.find(level, stack).isEmpty()) {
+		if (stack.isEmpty() || TimedRecipe.Kind.AGING.find(level, stack).isPresent()) {
+			return super.useItemOn(stack, state, level, pos, player, hand, hit);
+		}
+		if (!stack.has(DataComponents.FOOD) && !stack.is(ModTags.CHEESE)) {
 			return InteractionResult.PASS;
 		}
-		return super.useItemOn(stack, state, level, pos, player, hand, hit);
+		tell(level, player, Component.translatable("message.pasture_pantry.aging_shelf.does_not_age"));
+		return InteractionResult.CONSUME;
+	}
+
+	/** Takes food that is done. What is still aging only comes off while sneaking, and otherwise says how long it takes. */
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		if (!player.isSecondaryUseActive() && level.getBlockEntity(pos) instanceof AgingShelfBlockEntity shelf) {
+			int pile = shelf.findFilled(this.pileAt(hit, pos));
+			if (pile >= 0 && shelf.timeLeft(pile).isPresent()) {
+				tell(level, player, Component.translatable("message.pasture_pantry.aging_shelf.aging",
+						FoodClock.describe(shelf.timeLeft(pile).getAsLong())));
+				return InteractionResult.SUCCESS;
+			}
+		}
+		return super.useWithoutItem(state, level, pos, player, hit);
+	}
+
+	private static void tell(Level level, Player player, Component message) {
+		if (!level.isClientSide()) {
+			player.sendOverlayMessage(message);
+		}
 	}
 
 	@Override

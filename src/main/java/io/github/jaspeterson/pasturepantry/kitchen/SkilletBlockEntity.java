@@ -26,6 +26,8 @@ public class SkilletBlockEntity extends CookwareBlockEntity<SkilletRecipe> {
 	private boolean flipped;
 	private boolean golden;
 	private int greasedRounds;
+	/** From the fat that the pan was greased with. */
+	private CookingSmoke smoke = CookingSmoke.DRY;
 	/** When the flip was seen, on the client only, for the animation. */
 	private long flipSeenAt = Long.MIN_VALUE;
 
@@ -54,18 +56,23 @@ public class SkilletBlockEntity extends CookwareBlockEntity<SkilletRecipe> {
 		return this.flipped;
 	}
 
-	/** Greases the pan for this many rounds of food, or returns false if it is already good for as many. */
-	public boolean grease(int rounds) {
+	/** Greases the pan with this fat for some rounds of food, or returns false if it is already good for as many. */
+	public boolean grease(ItemStack fat, int rounds) {
 		if (this.greasedRounds >= rounds) {
 			return false;
 		}
 		this.greasedRounds = rounds;
+		this.smoke = CookingSmoke.of(fat);
 		this.sync();
 		return true;
 	}
 
 	public boolean isGreased() {
 		return this.greasedRounds > 0;
+	}
+
+	public CookingSmoke smoke() {
+		return this.isGreased() ? this.smoke : CookingSmoke.DRY;
 	}
 
 	/** Returns whether it was in time to brown the food. */
@@ -98,7 +105,7 @@ public class SkilletBlockEntity extends CookwareBlockEntity<SkilletRecipe> {
 				pan.progress++;
 				pan.setChanged();
 				if (time % 12 == 0) {
-					pan.particles(server, ParticleTypes.SMOKE, 1, SURFACE);
+					pan.particles(server, pan.smoke().particle(), 1, SURFACE);
 				}
 				if (time % 30 == 0) {
 					pan.playSound(ModSounds.SKILLET_SIZZLE);
@@ -111,12 +118,12 @@ public class SkilletBlockEntity extends CookwareBlockEntity<SkilletRecipe> {
 				}
 			}
 			case NEEDS_FLIP -> {
-				// Spitting and steaming, easy to tell from a gentle sizzle.
+				// Spitting and smoking, easy to tell from a gentle sizzle.
 				if (pan.waited % 10 == 0) {
 					pan.playSound(ModSounds.SKILLET_SPIT);
 				}
 				if (time % 3 == 0) {
-					pan.particles(server, ParticleTypes.WHITE_SMOKE, 2, SURFACE);
+					pan.particles(server, pan.smoke().particle(), 3, SURFACE);
 				}
 				pan.waited++;
 				pan.setChanged();
@@ -160,6 +167,7 @@ public class SkilletBlockEntity extends CookwareBlockEntity<SkilletRecipe> {
 		this.flipped = input.getBooleanOr("flipped", false);
 		this.golden = input.getBooleanOr("golden", false);
 		this.greasedRounds = input.getIntOr("greased_rounds", 0);
+		this.smoke = input.read("smoke", CookingSmoke.CODEC).orElse(CookingSmoke.OIL);
 		if (this.flipped && !wasFlipped && this.level != null && this.level.isClientSide()) {
 			this.flipSeenAt = this.level.getGameTime();
 		}
@@ -171,5 +179,6 @@ public class SkilletBlockEntity extends CookwareBlockEntity<SkilletRecipe> {
 		output.putBoolean("flipped", this.flipped);
 		output.putBoolean("golden", this.golden);
 		output.putInt("greased_rounds", this.greasedRounds);
+		output.store("smoke", CookingSmoke.CODEC, this.smoke);
 	}
 }

@@ -5,6 +5,8 @@ import io.github.jaspeterson.pasturepantry.cookbook.Cookbook;
 import io.github.jaspeterson.pasturepantry.farming.CropRotation;
 import io.github.jaspeterson.pasturepantry.feast.Diet;
 import io.github.jaspeterson.pasturepantry.feast.TastedDishes;
+import io.github.jaspeterson.pasturepantry.kitchen.CookingSmoke;
+import io.github.jaspeterson.pasturepantry.kitchen.MillstoneTether;
 
 import net.fabricmc.api.ModInitializer;
 
@@ -23,12 +25,14 @@ public class PasturePantry implements ModInitializer {
 		ModComponents.init();
 		ModRecipes.init();
 		ModSounds.init();
+		CookingSmoke.init();
 		ModBlocks.init();
 		ModEntities.init();
 		ModItems.init();
 		ModTab.init();
 		ModWorldgen.init();
 		Carcasses.init();
+		MillstoneTether.init();
 		CropRotation.init();
 		TastedDishes.init();
 		Diet.init();

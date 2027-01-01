@@ -61,7 +61,7 @@ public class SkilletBlock extends CookwareBlock {
 
 		if (stack.is(ModTags.COOKING_FATS)) {
 			if (!level.isClientSide()) {
-				if (!pan.grease(stack.is(ModTags.RICH_COOKING_FATS) ? ROUNDS_WITH_RICH_FAT : ROUNDS_WITH_FAT)) {
+				if (!pan.grease(stack, stack.is(ModTags.RICH_COOKING_FATS) ? ROUNDS_WITH_RICH_FAT : ROUNDS_WITH_FAT)) {
 					tell(level, player, "already_greased");
 					return InteractionResult.CONSUME;
 				}

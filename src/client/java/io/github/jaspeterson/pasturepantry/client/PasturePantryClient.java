@@ -3,9 +3,11 @@ package io.github.jaspeterson.pasturepantry.client;
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModEntities;
 import io.github.jaspeterson.pasturepantry.cookbook.Cookbook;
+import io.github.jaspeterson.pasturepantry.kitchen.CookingSmoke;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -23,6 +25,7 @@ public class PasturePantryClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		HeartBar.init();
+		SprinklerPreview.init();
 		ClientPlayNetworking.registerGlobalReceiver(Cookbook.OpenPayload.TYPE,
 				(payload, context) -> context.client().gui.setScreen(new CookbookScreen(payload.pages())));
 		register(ModBlocks.SERVING_ENTITY, ServingRenderer::new);
@@ -42,6 +45,8 @@ public class PasturePantryClient implements ClientModInitializer {
 		register(ModEntities.DEER, DeerRenderer::new);
 		register(ModEntities.CRAB, CrabRenderer::new);
 		register(ModEntities.SEAT, NoopRenderer::new);
+		register(ModEntities.MILLSTONE_TETHER, NoopRenderer::new);
+		ParticleProviderRegistry.getInstance().register(CookingSmoke.PARTICLE, CookingSmokeParticle::provider);
 	}
 
 	private static <T extends Entity> void register(EntityType<T> type, EntityRendererProvider<T> renderer) {

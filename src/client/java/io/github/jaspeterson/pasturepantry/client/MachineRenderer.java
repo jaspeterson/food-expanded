@@ -6,6 +6,7 @@ import io.github.jaspeterson.pasturepantry.PasturePantry;
 import io.github.jaspeterson.pasturepantry.kitchen.CookwareBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.MachineBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.MachineBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.MillstoneBlockEntity;
 
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -45,6 +46,15 @@ public class MachineRenderer<T extends MachineBlockEntity> implements BlockEntit
 		}
 	}
 
+	/** What an animal drags around the millstone, drawn like the stone. In its own class, because items aren't ready when this one loads. */
+	private static final class Arm {
+		private static final ItemStack PART = new ItemStack(Items.STICK);
+
+		static {
+			PART.set(DataComponents.ITEM_MODEL, PasturePantry.id("millstone_arm"));
+		}
+	}
+
 	private static final float PLUNGE_DEPTH = 5 / 16F;
 	private static final float PRESS_DEPTH = 4 / 16F;
 
@@ -56,6 +66,7 @@ public class MachineRenderer<T extends MachineBlockEntity> implements BlockEntit
 
 	public static class State extends BlockEntityRenderState {
 		private final ItemStackRenderState part = new ItemStackRenderState();
+		private final ItemStackRenderState arm = new ItemStackRenderState();
 		private final ItemStackRenderState food = new ItemStackRenderState();
 		private Motion motion;
 		private float rotation;
@@ -78,11 +89,13 @@ public class MachineRenderer<T extends MachineBlockEntity> implements BlockEntit
 			default -> Motion.MILLSTONE;
 		};
 		state.rotation = 180 - machine.getBlockState().getValue(CookwareBlock.FACING).toYRot();
-		state.position = machine.position(partialTick);
+		state.position = machine.turned(partialTick);
 		state.progress = machine.progress();
 
 		int seed = (int) machine.getBlockPos().asLong();
 		this.itemModels.updateForTopItem(state.part, state.motion.part, ItemDisplayContext.NONE, machine.getLevel(), null, seed);
+		boolean pulled = machine instanceof MillstoneBlockEntity millstone && millstone.isPulled();
+		this.itemModels.updateForTopItem(state.arm, pulled ? Arm.PART : ItemStack.EMPTY, ItemDisplayContext.NONE, machine.getLevel(), null, seed);
 		// The press shows the finished cheese. Flour is part of the millstone's own model.
 		ItemStack food = state.motion == Motion.CHURN ? ItemStack.EMPTY
 				: state.motion == Motion.PRESS && !machine.output().isEmpty() ? machine.output() : machine.input();
@@ -102,6 +115,9 @@ public class MachineRenderer<T extends MachineBlockEntity> implements BlockEntit
 		pose.translate(0.5F, 0.5F - drop, 0.5F);
 		pose.rotateDegrees(Axis.YP, state.rotation + turn);
 		state.part.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+		if (!state.arm.isEmpty()) {
+			state.arm.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+		}
 		pose.popPose();
 
 		if (!state.food.isEmpty()) {

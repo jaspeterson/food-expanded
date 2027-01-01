@@ -28,6 +28,7 @@ import io.github.jaspeterson.pasturepantry.kitchen.AgingShelfBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.AgingShelfBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.BrickOvenBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.ButterChurnBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.FermentingCrockBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.FermentingCrockBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.GrillBlock;
@@ -123,9 +124,8 @@ public final class ModBlocks {
 			properties.strength(2.0F, 6.0F).noOcclusion().requiresCorrectToolForDrops()));
 
 	/** Turns milk into butter. */
-	public static final MachineBlock BUTTER_CHURN = register("butter_churn", properties -> new MachineBlock(
-			properties.strength(1.5F).noOcclusion().sound(BlockSoundSets.WOOD), PrepRecipe.Tool.CHURN, Block.column(10, 0, 14),
-			ModSounds.CHURN_STROKE, () -> ModBlocks.MACHINE_ENTITY));
+	public static final ButterChurnBlock BUTTER_CHURN = register("butter_churn", properties -> new ButterChurnBlock(
+			properties.strength(1.5F).noOcclusion().sound(BlockSoundSets.WOOD)));
 
 	/** Turns curds into a wheel of cheese. */
 	public static final MachineBlock CHEESE_PRESS = register("cheese_press", properties -> new MachineBlock(

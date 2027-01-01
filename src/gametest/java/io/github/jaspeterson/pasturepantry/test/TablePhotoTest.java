@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import io.github.jaspeterson.pasturepantry.farming.SprinklerBlock;
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModComponents;
 import io.github.jaspeterson.pasturepantry.ModEntities;
@@ -39,6 +40,10 @@ import io.github.jaspeterson.pasturepantry.serving.DiningTableBlock;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlockEntity;
 
+import net.minecraft.world.entity.decoration.LeashFenceKnotEntity;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
@@ -112,6 +117,9 @@ public class TablePhotoTest implements FabricClientGameTest {
 		scenes.put("crop_speed", TablePhotoTest::cropSpeed);
 		scenes.put("tools", TablePhotoTest::tools);
 		scenes.put("hearts", TablePhotoTest::hearts);
+		scenes.put("mill", TablePhotoTest::mill);
+		scenes.put("smoke", TablePhotoTest::smoke);
+		scenes.put("sprinkler", TablePhotoTest::sprinkler);
 		Set<String> chosen = CHOSEN == null ? scenes.keySet() : Set.of(CHOSEN.split(","));
 		if (!scenes.keySet().containsAll(chosen)) {
 			throw new IllegalArgumentException("The scenes are " + scenes.keySet() + ", not " + chosen);
@@ -449,6 +457,101 @@ public class TablePhotoTest implements FabricClientGameTest {
 		game.getServer().runCommand("gamemode spectator @a");
 	}
 
+	/** A cow that turns a millstone, seen twice along its way, and churns with milk, butter, and both. */
+	private static void mill(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runCommand("tp @a 263.5 -57 5.5 180 40");
+		context.waitTicks(40);
+		game.getServer().runOnServer(server -> {
+			ServerLevel level = server.overworld();
+			BlockPos stone = new BlockPos(262, Y, 0);
+			level.setBlockAndUpdate(stone, ModBlocks.MILLSTONE.defaultBlockState());
+			((MachineBlockEntity) level.getBlockEntity(stone)).add(new ItemStack(Items.WHEAT, 64), 64);
+			Animal cow = EntityTypes.COW.create(level, EntitySpawnReason.COMMAND);
+			cow.snapTo(264.5, Y, 0.5, 90, 0);
+			level.addFreshEntity(cow);
+			cow.setLeashedTo(LeashFenceKnotEntity.createKnot(level, stone), true);
+			for (int i = 0; i < 3; i++) {
+				BlockPos pos = new BlockPos(266 + i, Y, 1);
+				level.setBlockAndUpdate(pos, ModBlocks.BUTTER_CHURN.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
+				MachineBlockEntity churn = (MachineBlockEntity) level.getBlockEntity(pos);
+				churn.add(new ItemStack(Items.MILK_BUCKET), 1 + i / 2);
+				for (int stroke = 0; i > 0 && stroke < 16; stroke++) {
+					churn.work();
+				}
+			}
+		});
+		context.waitTicks(100);
+		context.takeScreenshot("mill_1");
+		context.waitTicks(35);
+		context.takeScreenshot("mill_2");
+		game.getServer().runCommand("tp @a 262.5 -57.6 4.2 180 42");
+		context.waitTicks(30);
+		context.takeScreenshot("mill_close_1");
+		context.waitTicks(25);
+		context.takeScreenshot("mill_close_2");
+		game.getServer().runCommand("tp @a 267.5 -58.6 3.4 180 40");
+		context.waitTicks(20);
+		context.takeScreenshot("churns");
+	}
+
+	/** Steaks in pans with butter, lard, oil, and nothing, each over a campfire, next to a grill and a campfire of its own. */
+	private static void smoke(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runCommand("tp @a 283 -58.6 4.2 180 25");
+		context.waitTicks(40);
+		game.getServer().runOnServer(server -> {
+			ServerLevel level = server.overworld();
+			List<Item> fats = List.of(ModItems.BUTTER, ModItems.LARD, ModItems.COOKING_OIL, Items.AIR);
+			for (int x = 0; x < 6; x++) {
+				level.setBlockAndUpdate(new BlockPos(280 + x, Y, 0), Blocks.CAMPFIRE.defaultBlockState());
+			}
+			for (int x = 0; x < fats.size(); x++) {
+				BlockPos pos = new BlockPos(280 + x, Y + 1, 0);
+				level.setBlockAndUpdate(pos, ModBlocks.SKILLET.defaultBlockState());
+				SkilletBlockEntity pan = (SkilletBlockEntity) level.getBlockEntity(pos);
+				if (fats.get(x) != Items.AIR) {
+					pan.grease(new ItemStack(fats.get(x)), 4);
+				}
+				pan.add(new ItemStack(Items.BEEF));
+			}
+			BlockPos pos = new BlockPos(284, Y + 1, 0);
+			level.setBlockAndUpdate(pos, ModBlocks.GRILL.defaultBlockState());
+			GrillBlockEntity grill = (GrillBlockEntity) level.getBlockEntity(pos);
+			grill.put(0, new ItemStack(Items.BEEF), GrillBlockEntity.recipe(level, new ItemStack(Items.BEEF)).orElseThrow());
+		});
+		context.waitTicks(60);
+		context.takeScreenshot("smoke");
+		// By now everything waits to be flipped.
+		context.waitTicks(200);
+		context.takeScreenshot("smoke_flip");
+	}
+
+	/** What a sprinkler would water, while one is held and where one stands. */
+	private static void sprinkler(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runCommand("tp @a 300.5 -57 12.5 180 20");
+		context.waitTicks(40);
+		game.getServer().runOnServer(server -> {
+			ServerLevel level = server.overworld();
+			level.setBlockAndUpdate(new BlockPos(300, Y + 2, 12), Blocks.GLASS.defaultBlockState());
+			level.setBlockAndUpdate(new BlockPos(300, Y, 9), Blocks.STONE.defaultBlockState());
+		});
+		game.getServer().runCommand("gamemode creative @a");
+		game.getServer().runCommand("item replace entity @a hotbar.0 with pasture_pantry:sprinkler");
+		game.getServer().runCommand("tp @a 300.5 -57 12.5 180 55");
+		context.waitTicks(40);
+		context.takeScreenshot("sprinkler_held");
+		game.getServer().runCommand("item replace entity @a hotbar.0 with air");
+		game.getServer().runOnServer(server -> {
+			ServerLevel level = server.overworld();
+			level.setBlockAndUpdate(new BlockPos(300, Y - 1, 0), Blocks.WATER.defaultBlockState());
+			level.setBlockAndUpdate(new BlockPos(300, Y, 0), ModBlocks.SPRINKLER.defaultBlockState());
+		});
+		game.getServer().runCommand("tp @a 300.5 -57 12.5 180 25");
+		context.waitTicks(60);
+		context.runOnClient(client -> SprinklerBlock.markEdge(client.level, new BlockPos(300, Y, 0)));
+		context.waitTicks(4);
+		context.takeScreenshot("sprinkler_spraying");
+	}
+
 	/** The cookbook on a counter, and open at a dish and at something with more than one way to make it. */
 	private static void cookbook(ClientGameTestContext context, TestSingleplayerContext game) {
 		game.getServer().runOnServer(server -> {
@@ -468,6 +571,9 @@ public class TablePhotoTest implements FabricClientGameTest {
 		context.runOnClient(client -> ((CookbookScreen) client.gui.screen()).show(ModItems.COOKING_OIL));
 		context.waitTicks(2);
 		context.takeScreenshot("cookbook_ways");
+		context.runOnClient(client -> ((CookbookScreen) client.gui.screen()).searchFor("tomato"));
+		context.waitTicks(2);
+		context.takeScreenshot("cookbook_search");
 		context.setScreen(() -> null);
 	}
 
@@ -563,7 +669,7 @@ public class TablePhotoTest implements FabricClientGameTest {
 		}
 		SkilletBlockEntity pancakes = (SkilletBlockEntity) level.getBlockEntity(new BlockPos(15, Y + 1, 0));
 		List.of(Items.POTATO, Items.POTATO, Items.EGG, ModItems.ONION).forEach(item -> pancakes.add(new ItemStack(item)));
-		pancakes.grease(4);
+		pancakes.grease(new ItemStack(ModItems.COOKING_OIL), 4);
 		pancakes.flip();
 	}
 

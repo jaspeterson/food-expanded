@@ -101,7 +101,7 @@ public class GrillBlockEntity extends SpotCookingBlockEntity {
 				grill.playSound(ModSounds.GRILL_FLARE);
 			}
 			if (time % 3 == 0) {
-				grill.particles(server, ParticleTypes.WHITE_SMOKE, 2, SURFACE);
+				grill.particles(server, CookingSmoke.GRILL.particle(), 3, SURFACE);
 			}
 		} else if (cooking) {
 			if (time % 30 == 0) {
@@ -109,6 +109,7 @@ public class GrillBlockEntity extends SpotCookingBlockEntity {
 			}
 			if (time % 12 == 0) {
 				grill.particles(server, ParticleTypes.SMALL_FLAME, 1, 0.05);
+				grill.particles(server, CookingSmoke.GRILL.particle(), 1, SURFACE);
 			}
 		}
 	}

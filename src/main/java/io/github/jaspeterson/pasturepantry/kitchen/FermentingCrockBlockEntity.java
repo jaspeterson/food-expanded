@@ -14,7 +14,7 @@ import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModRecipes;
 import io.github.jaspeterson.pasturepantry.ModSounds;
 
-/** A crock of food that ferments. It remembers when it was filled, so it goes on even while nobody is near. */
+/** A crock of food that ferments. It remembers when it was filled, so it goes on even while nobody is near or everybody sleeps. */
 public class FermentingCrockBlockEntity extends CookwareBlockEntity<CrockRecipe> {
 	private static final int CHECK_INTERVAL = 20;
 
@@ -37,7 +37,7 @@ public class FermentingCrockBlockEntity extends CookwareBlockEntity<CrockRecipe>
 
 	/** Ticks until it is ready. */
 	public long timeLeft() {
-		return this.recipe().map(recipe -> this.since + recipe.time() - this.level.getGameTime()).orElse(0L);
+		return this.recipe().map(recipe -> this.since + recipe.time() - FoodClock.now(this.level)).orElse(0L);
 	}
 
 	/** Food can always be taken back until it is ready. */
@@ -48,19 +48,19 @@ public class FermentingCrockBlockEntity extends CookwareBlockEntity<CrockRecipe>
 
 	@Override
 	public void add(ItemStack stack) {
-		this.since = this.level.getGameTime();
+		this.since = FoodClock.now(this.level);
 		super.add(stack);
 	}
 
 	@Override
 	public ItemStack takeBack() {
-		this.since = this.level.getGameTime();
+		this.since = FoodClock.now(this.level);
 		return super.takeBack();
 	}
 
 	public static void serverTick(Level level, BlockPos pos, BlockState state, FermentingCrockBlockEntity crock) {
 		if ((level.getGameTime() + pos.asLong()) % CHECK_INTERVAL == 0) {
-			crock.ferment((ServerLevel) level, level.getGameTime());
+			crock.ferment((ServerLevel) level, FoodClock.now(level));
 		}
 	}
 

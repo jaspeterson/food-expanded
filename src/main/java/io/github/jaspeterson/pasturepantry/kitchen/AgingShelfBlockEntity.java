@@ -2,6 +2,7 @@ package io.github.jaspeterson.pasturepantry.kitchen;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.OptionalLong;
 
 import com.mojang.serialization.Codec;
 
@@ -18,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-/** Food that gets better with time. It remembers when each piece was put down, so it ages even while nobody is near. */
+/** Food that gets better with time. It remembers when each piece was put down, so it ages even while nobody is near or everybody sleeps. */
 public class AgingShelfBlockEntity extends ServingBlockEntity {
 	private static final int CHECK_INTERVAL = 20;
 
@@ -30,14 +31,20 @@ public class AgingShelfBlockEntity extends ServingBlockEntity {
 
 	@Override
 	public void setPile(int pile, ItemStack stack) {
-		this.since[pile] = this.level == null ? 0 : this.level.getGameTime();
+		this.since[pile] = this.level == null ? 0 : FoodClock.now(this.level);
 		super.setPile(pile, stack);
 	}
 
 	public static void serverTick(Level level, BlockPos pos, BlockState state, AgingShelfBlockEntity shelf) {
 		if (level.getGameTime() % CHECK_INTERVAL == 0) {
-			shelf.age((ServerLevel) level, level.getGameTime());
+			shelf.age((ServerLevel) level, FoodClock.now(level));
 		}
+	}
+
+	/** Ticks until the food in this pile has aged, or empty if it doesn't age any more. */
+	public OptionalLong timeLeft(int pile) {
+		return TimedRecipe.Kind.AGING.find(this.level, this.getPile(pile)).stream()
+				.mapToLong(aging -> this.since[pile] + aging.time() - FoodClock.now(this.level)).findFirst();
 	}
 
 	/** Finishes everything that is old enough by this time. */

@@ -5,6 +5,7 @@ import io.github.jaspeterson.pasturepantry.animals.Deer;
 import io.github.jaspeterson.pasturepantry.animals.Duck;
 import io.github.jaspeterson.pasturepantry.animals.Quail;
 import io.github.jaspeterson.pasturepantry.animals.Turkey;
+import io.github.jaspeterson.pasturepantry.kitchen.MillstoneTether;
 import io.github.jaspeterson.pasturepantry.serving.Seat;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
@@ -49,6 +50,11 @@ public final class ModEntities {
 	/** Holds up whoever sits in a chair. */
 	public static final EntityType<Seat> SEAT = register("seat", EntityType.Builder.<Seat>of(Seat::new, MobCategory.MISC)
 			.sized(0, 0).noSummon().fireImmune().clientTrackingRange(10));
+
+	/** Holds the leads of the animals that turn a millstone. Made like vanilla's knot on a fence, but can't be seen. */
+	public static final EntityType<MillstoneTether> MILLSTONE_TETHER = register("millstone_tether", EntityType.Builder
+			.<MillstoneTether>of(MillstoneTether::new, MobCategory.MISC).sized(0.375F, 0.5F).eyeHeight(0.0625F).noLootTable().noSave().noSummon()
+			.clientTrackingRange(10).noUpdateInterval());
 
 	private ModEntities() {
 	}

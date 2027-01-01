@@ -138,7 +138,7 @@ public class ServingBlock extends BaseEntityBlock {
 		return InteractionResult.SUCCESS;
 	}
 
-	private int pileAt(BlockHitResult hit, BlockPos pos) {
+	protected int pileAt(BlockHitResult hit, BlockPos pos) {
 		Vec3 point = hit.getLocation().subtract(Vec3.atLowerCornerOf(pos));
 		return this.layout.pileAt(point.x, point.z);
 	}

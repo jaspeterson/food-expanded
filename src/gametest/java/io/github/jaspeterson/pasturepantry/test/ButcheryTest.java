@@ -7,6 +7,7 @@ import io.github.jaspeterson.pasturepantry.ModComponents;
 import io.github.jaspeterson.pasturepantry.ModEntities;
 import io.github.jaspeterson.pasturepantry.ModItems;
 import io.github.jaspeterson.pasturepantry.butchery.DryingRackBlockEntity;
+import io.github.jaspeterson.pasturepantry.kitchen.FoodClock;
 import io.github.jaspeterson.pasturepantry.kitchen.PrepBlockEntity;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -208,6 +209,21 @@ public class ButcheryTest {
 		helper.assertValueEqual(player.getInventory().countItem(ModItems.SMOKED_HAM), 1, "smoked hams");
 		helper.assertValueEqual(player.getInventory().countItem(ModItems.BACON), 2, "bacon");
 		helper.assertTrue(rack.isEmpty(), "Everything should be taken");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void racksCatchUpOnTime(GameTestHelper helper) {
+		DryingRackBlockEntity rack = rack(helper, BLOCK);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		Hands.hold(player, ModItems.RAW_HIDE, 1);
+		Hands.click(helper, player, BLOCK);
+		FoodClock.skip(helper.getLevel(), DRYING - 1);
+		rack.catchUp(helper.getLevel());
+		helper.assertFalse(rack.hasDone(), "The hide should need one more tick");
+		FoodClock.skip(helper.getLevel(), 1);
+		rack.catchUp(helper.getLevel());
+		helper.assertTrue(rack.hasDone(), "The hide should have dried while everybody slept");
 		helper.succeed();
 	}
 

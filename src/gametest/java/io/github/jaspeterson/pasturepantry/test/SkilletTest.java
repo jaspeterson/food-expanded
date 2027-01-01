@@ -113,7 +113,7 @@ public class SkilletTest {
 	public void lateFlipOnlyLosesTheBonus(GameTestHelper helper) {
 		SkilletBlockEntity pan = place(helper);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-		pan.grease(4);
+		pan.grease(new ItemStack(ModItems.COOKING_OIL), 4);
 		Hands.hold(player, Items.EGG, 1);
 		Hands.click(helper, player, PAN);
 		cook(helper, pan, SIDE * 10);

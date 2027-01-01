@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModSounds;
+import io.github.jaspeterson.pasturepantry.kitchen.FoodClock;
 import io.github.jaspeterson.pasturepantry.kitchen.SpotCookingBlockEntity;
 import io.github.jaspeterson.pasturepantry.kitchen.TimedRecipe;
 
@@ -16,13 +17,21 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
-/** What hangs on a drying rack. Some things dry anywhere, and others need smoke. */
+/**
+ * What hangs on a drying rack. Some things dry anywhere, and others need smoke. It catches up on the time that passed while
+ * nobody was near or everybody slept.
+ */
 public class DryingRackBlockEntity extends SpotCookingBlockEntity {
 	/** How far smoke rises from a campfire, through air and other racks. */
 	public static final int SMOKE_HEIGHT = 4;
 	/** It is slow work, so it only looks once a second. */
 	private static final int CHECK_INTERVAL = 20;
+
+	/** The time up to which everything has dried, or 0 if it never looked. */
+	private long driedUntil;
 
 	public DryingRackBlockEntity(BlockPos pos, BlockState state) {
 		super(ModBlocks.DRYING_RACK_ENTITY, pos, state);
@@ -33,6 +42,9 @@ public class DryingRackBlockEntity extends SpotCookingBlockEntity {
 	}
 
 	public void put(int spot, ItemStack stack, TimedRecipe recipe) {
+		if (this.level instanceof ServerLevel server) {
+			this.catchUp(server);
+		}
 		this.put(spot, stack, recipe.assemble(new SingleRecipeInput(stack)), recipe.time());
 	}
 
@@ -73,9 +85,31 @@ public class DryingRackBlockEntity extends SpotCookingBlockEntity {
 	}
 
 	public static void serverTick(Level level, BlockPos pos, BlockState state, DryingRackBlockEntity rack) {
-		if (level.getGameTime() % CHECK_INTERVAL == 0 && !rack.isEmpty()) {
-			rack.dry((ServerLevel) level, CHECK_INTERVAL);
+		if (level.getGameTime() % CHECK_INTERVAL == 0) {
+			rack.catchUp((ServerLevel) level);
 		}
+	}
+
+	/** Dries everything for as long as it has been since the last time. Whether there is smoke now counts for all of it. */
+	public void catchUp(ServerLevel level) {
+		long now = FoodClock.now(level);
+		long passed = this.driedUntil == 0 ? 0 : now - this.driedUntil;
+		this.driedUntil = now;
+		if (passed > 0 && !this.isEmpty()) {
+			this.dry(level, (int) Math.min(passed, Integer.MAX_VALUE / 2));
+		}
+	}
+
+	@Override
+	protected void loadAdditional(ValueInput input) {
+		super.loadAdditional(input);
+		this.driedUntil = input.getLongOr("dried_until", 0);
+	}
+
+	@Override
+	protected void saveAdditional(ValueOutput output) {
+		super.saveAdditional(output);
+		output.putLong("dried_until", this.driedUntil);
 	}
 
 	/** Lets this much time pass for everything that can dry right now. */
