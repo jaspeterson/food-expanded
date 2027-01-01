@@ -33,17 +33,29 @@ textarea{width:100%;font:inherit;font-size:14px;color:inherit;background:transpa
 .verdict{display:flex;gap:8px}
 ul{padding-left:20px;margin:0}li{margin:6px 0}
 footer{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:12px 24px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center}
+.tabs{margin:12px 0 4px;gap:8px}.tabs button{padding:7px 15px}
+.issues{display:grid;gap:12px}.issue{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,330px);gap:10px 24px;align-items:start}
+.issue .side{display:flex;flex-direction:column;gap:9px}.issue .verdict{flex-wrap:wrap}.issue.decided{border-color:var(--green)}
+.number{font-weight:600;margin-right:6px}
+@media(max-width:760px){.issue{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header>
   <h1>Pasture &amp; Pantry art and sound</h1>
+  <div class="bar tabs" role="group" aria-label="What to review"><button data-tab="art">Art and sound</button><button data-tab="issues">Issues</button></div>
   <p class="soft" id="summary"></p>
-  <div class="bar">
+  <p class="soft" id="issue-summary"></p>
+  <div class="bar" id="issue-bar">
+    <label>Show <select id="issue-filter"><option value="">all issues</option><option value="open">no decision yet</option><option value="decided">decided</option></select></label>
+    <button id="issue-clear">Clear all decisions</button>
+  </div>
+  <div class="bar" id="art-bar">
     <label>Show <select id="filter"><option value="">everything</option><option value="review">waiting for review</option><option value="accepted">accepted</option><option value="todo">needs redoing</option><option value="standin">vanilla stand-ins</option><option value="blocked">blocked</option><option value="paused">paused</option><option value="untracked">not in the queue</option></select></label>
     <span role="group" aria-label="Background">Background
       <button data-bg="" aria-pressed="true">Inventory</button> <button data-bg="light" aria-pressed="false">Light</button> <button data-bg="dark" aria-pressed="false">Dark</button></span>
   </div>
 </header>
 <main id="main"></main>
+<main id="issue-list"></main>
 <footer><span id="count">Approve or reject pieces, then send the feedback to Opus.</span><button id="copy">Copy feedback</button></footer>
 <script>
 const DATA=/*DATA*/null;
@@ -268,10 +280,68 @@ function update(){const n=given().length;document.getElementById('count').textCo
   filter.onchange();window.addEventListener('pageshow',filter.onchange);
 }
 document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{document.body.className=b.dataset.bg;document.querySelectorAll('[data-bg]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+// The issues. Decisions stay in this browser until the issue is settled or its text changes, because there are too many for one sitting.
+const CHOICES={fix:{yes:'Fix it',no:'Leave it',later:'Later'},check:{yes:'Check it',no:"Don't bother",later:'Later',works:'Works fine'}};
+const STORE='issues:'+document.title;
+const decisions=new Map();
+{
+  let saved={};try{saved=JSON.parse(localStorage.getItem(STORE))||{}}catch{}
+  const save=()=>{const out={};for(const [issue,state] of decisions)if(state.choice||state.note)out[issue.number]={about:issue.text+issue.fix,choice:state.choice,note:state.note};
+    try{localStorage.setItem(STORE,JSON.stringify(out))}catch{}};
+  const root=document.getElementById('issue-list'),filter=document.getElementById('issue-filter'),summary=document.getElementById('issue-summary'),rows=[];
+  const isDecided=s=>!!(s.choice||s.note);
+  // Text in the doc may have `code` and [links](...), which only make sense there.
+  const words=(tag,cls,text)=>{const e=el(tag,cls);text.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').split('`').forEach((part,i)=>e.append(i%2?el('code','',part):part));return e};
+  const count=()=>{const n=[...decisions.values()].filter(isDecided).length;
+    summary.textContent=`${DATA.issues.length} open issues, ${n} with a decision. Your decisions stay here when you close the page.`;showCount()};
+  const show=()=>{for(const r of rows)r.box.hidden=filter.value==='open'?isDecided(r.state):filter.value==='decided'&&!isDecided(r.state);
+    for(const s of root.querySelectorAll('section'))s.hidden=[...s.querySelectorAll('article')].every(a=>a.hidden)};
+  for(const group of new Set(DATA.issues.map(i=>i.group))){
+    const list=DATA.issues.filter(i=>i.group===group),section=el('section'),grid=el('div','issues');
+    section.append(el('h2','',`${group} (${list.length})`),grid);root.append(section);
+    for(const issue of list){
+      const kind=group==='Not tested'?'check':'fix',old=saved[issue.number],state={choice:'',note:''};
+      if(old&&old.about===issue.text+issue.fix&&(!old.choice||Object.values(CHOICES[kind]).includes(old.choice)))Object.assign(state,{choice:old.choice,note:old.note});
+      decisions.set(issue,state);
+      const box=el('article','card issue'),about=el('div'),side=el('div','side'),row=el('div','verdict'),note=el('textarea');
+      const text=words('p','',issue.text);text.prepend(el('span','number','#'+issue.number));
+      const fix=words('p','soft',issue.fix);fix.prepend(kind==='check'?'How: ':'Possible fix: ');fix.style.marginTop='6px';about.append(text,fix);
+      const buttons=Object.values(CHOICES[kind]).map(name=>{const b=el('button','',name);b.onclick=()=>{state.choice=state.choice===name?'':name;draw();save();count()};return b});
+      const draw=()=>{buttons.forEach(b=>b.setAttribute('aria-pressed',b.textContent===state.choice));note.value=state.note;box.classList.toggle('decided',isDecided(state))};
+      note.placeholder=kind==='check'?'What did you see?':'Another idea, or what matters to you';note.setAttribute('aria-label','Notes on issue '+issue.number);
+      note.oninput=()=>{state.note=note.value;box.classList.toggle('decided',isDecided(state));save();count()};
+      row.setAttribute('role','group');row.setAttribute('aria-label','Decision on issue '+issue.number);row.append(...buttons);side.append(row,note);box.append(about,side);grid.append(box);draw();rows.push({box,state,draw})}}
+  if(!DATA.issues.length)root.append(el('p','soft','No open issues.'));
+  // The list only changes when the filter does, so that an issue doesn't vanish while you write a note on it.
+  filter.onchange=show;show();window.addEventListener('pageshow',show);
+  document.getElementById('issue-clear').onclick=()=>{if(!confirm('Clear your decisions on all issues?'))return;for(const r of rows){r.state.choice=r.state.note='';r.draw()}save();count();show()};
+  save();
+  var countIssues=count;
+}
+
+// The tabs. The address remembers which one is open.
+function tab(){return location.hash==='#issues'?'issues':'art'}
+function showCount(){
+  const count=document.getElementById('count');
+  if(tab()==='art')return update();
+  const n=[...decisions.values()].filter(s=>s.choice||s.note.trim()).length;
+  count.textContent=n?`${n} decision${n>1?'s':''}`:'Decide on some issues, then send the decisions to Opus.'}
+function showTab(){
+  const issues=tab()==='issues';
+  for(const id of ['main','summary','art-bar'])document.getElementById(id).hidden=issues;
+  for(const id of ['issue-list','issue-summary','issue-bar'])document.getElementById(id).hidden=!issues;
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab()));
+  document.getElementById('copy').textContent=issues?'Copy decisions':'Copy feedback';showCount()}
+document.querySelector('[data-tab=issues]').textContent=`Issues (${DATA.issues.length})`;
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.tab);showTab();scrollTo(0,0)});
+window.addEventListener('hashchange',showTab);countIssues();showTab();
+
 document.getElementById('copy').onclick=async()=>{
-  const lines=given().map(({card,choice,note})=>`- ${card.clips?`${card.task} ${card.path}`.trim():`${card.task||card.path} ${card.name}`}: ${choice||'Note'}${note?'. '+note:''}`);
-  const count=document.getElementById('count');if(!lines.length){count.textContent='No feedback to copy yet.';return}
-  const text='Art and sound feedback:\n'+lines.join('\n');
+  const issues=tab()==='issues';
+  const lines=issues?[...decisions].filter(([,s])=>s.choice||s.note.trim()).map(([issue,s])=>`- ${issue.number}: ${s.choice||'Note'}${s.note.trim()?'. '+s.note.trim().replace(/\s*\n\s*/g,' '):''}`):given().map(({card,choice,note})=>`- ${card.clips?`${card.task} ${card.path}`.trim():`${card.task||card.path} ${card.name}`}: ${choice||'Note'}${note?'. '+note:''}`);
+  const count=document.getElementById('count');if(!lines.length){count.textContent=issues?'No decisions to copy yet.':'No feedback to copy yet.';return}
+  const text=(issues?'Decisions on the issues:\n':'Art and sound feedback:\n')+lines.join('\n');
   try{await navigator.clipboard.writeText(text)}catch{const t=el('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove()}
   count.textContent='Copied. Paste it into the chat with Opus.'};
 </script>

@@ -11,7 +11,7 @@ GRADLE = JAVA_HOME=$(JDK) tools/limited.sh ./gradlew
 help: ## List these commands
 	@awk -F ':.*## ' '/^[a-z]+:.*## / { printf "  make %-10s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
-gallery: ## Open one page with all the mod's art and sounds
+gallery: ## Open one page with all the mod's art and sounds, and its issues
 	@python3 tools/art_gallery.py --open
 
 reference: ## Unpack vanilla Minecraft's art and sounds into art/reference/

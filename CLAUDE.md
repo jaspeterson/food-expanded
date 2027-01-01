@@ -14,7 +14,7 @@ A cozy farming and cooking mod for Fabric, inspired by Farmer's Delight. You (Op
 The `Makefile` wraps the everyday commands. Run `make` to list them:
 
 ```sh
-make gallery     # open one page with all the art and sounds, for the user's review
+make gallery     # open one page with all the art, sounds, and open issues, for the user's review
 make reference   # unpack vanilla's art and sounds into art/reference/
 make test FEATURE=duck   # compile and run one feature's game tests; without FEATURE it lists them
 make build       # compile and run every headless game test
@@ -56,6 +56,16 @@ Code only decides when a sound plays. Never choose a sound, volume, or pitch in 
 1. Add an event to `ModSounds` and play it with `ModSounds.play`. Name it for what happens, such as `skillet.flip`, not for what it sounds like.
 2. Add it to `sounds.json` with a fitting vanilla event as a stand-in, and add its subtitle to the language file. From then on its `sounds` list belongs to Astra.
 3. Add it to an `SND` task in the queue. Say when it plays, how often, and what it should feel like.
+
+## Decisions on issues
+
+The gallery has a tab for `docs/ISSUES.md`, where the user decides on each open issue and copies the list for you. It reads the tables, so keep their format. Rebuild the gallery after the list changes.
+
+- **Fix it:** do what the possible fix says, or what the note says instead. If the note or the fix leaves a real choice open, ask.
+- **Check it:** test or look at it yourself as far as you can, and say what only a person can judge.
+- **Works fine, Leave it, Don't bother:** move it to **Settled**, with a few words on why.
+- **Later:** leave it where it is.
+- A note alone is an answer or an idea. Act on it, and ask if it isn't clear.
 
 ## Reviewing Astra's work
 

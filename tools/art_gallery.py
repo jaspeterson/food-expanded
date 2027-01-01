@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Build one page with all of the mod's art and sounds: build/art-gallery.html.
+"""Build one page with all of the mod's art and sounds, and its open issues: build/art-gallery.html.
 
 Usage: python3 tools/art_gallery.py [--open]
 
-Pictures and sounds come from the mod's assets, and each one's status comes from docs/art/QUEUE.md. The page is a single
-file with everything embedded, so it works offline. Needs only Python's standard library.
+Pictures and sounds come from the mod's assets, and each one's status comes from docs/art/QUEUE.md. The issues come from
+docs/ISSUES.md. The page is a single file with everything embedded, so it works offline. Needs only Python's standard
+library.
 """
 import base64
 import json
@@ -98,6 +99,20 @@ def read_queue():
                       "events": EVENT.findall(rest) if number.startswith("SND") else [],
                       "make": "", "notes": ""})
     return tasks
+
+
+def read_issues():
+    """Every open issue: its number, its section, what it is about, and the possible fix."""
+    issues = []
+    for section in (ROOT / "docs/ISSUES.md").read_text().split("\n## ")[1:]:
+        title, _, body = section.partition("\n")
+        if title.strip() == "Settled":
+            continue
+        for line in body.splitlines():
+            cells = [cell.strip().replace("\\|", "|") for cell in re.split(r"(?<!\\)\|", line.strip())[1:-1]]
+            if len(cells) >= 3 and cells[0].isdigit():
+                issues.append({"number": int(cells[0]), "group": title.strip(), "text": cells[1], "fix": cells[2]})
+    return issues
 
 
 def locate(kind, name):
@@ -253,7 +268,7 @@ def collect():
                and (task["events"] or not all((RESOURCES / file).exists() for file in task["files"]))]
     order = ["Animals", "3D models", "Item sprites", "Block textures", "Animal textures", "Sounds", "Other"]
     cards.sort(key=lambda card: (order.index(card["group"]), card["task"] or "Z", card["name"]))
-    return {"cards": cards, "waiting": waiting}
+    return {"cards": cards, "waiting": waiting, "issues": read_issues()}
 
 
 def main():
@@ -263,7 +278,7 @@ def main():
     out = ROOT / "build/art-gallery.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(template.replace("/*DATA*/null", payload))
-    print(f"{len(data['cards'])} pieces of art and sounds, {len(data['waiting'])} tasks still to make.")
+    print(f"{len(data['cards'])} pieces of art and sounds, {len(data['waiting'])} tasks still to make, {len(data['issues'])} open issues.")
     print(f"Open {out}")
     if "--open" in sys.argv[1:]:
         webbrowser.open(out.as_uri())
