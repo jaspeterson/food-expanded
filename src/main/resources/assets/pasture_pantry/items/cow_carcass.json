@@ -6,14 +6,122 @@
       {
         "when": "none",
         "model": {
-          "type": "minecraft:model",
-          "model": "pasture_pantry:block/cow_carcass"
+          "type": "minecraft:select",
+          "property": "minecraft:component",
+          "component": "minecraft:cow/variant",
+          "cases": [
+            {
+              "when": "minecraft:warm",
+              "model": {
+                "type": "minecraft:model",
+                "model": "pasture_pantry:block/placeholder/warm_cow_carcass"
+              }
+            },
+            {
+              "when": "minecraft:cold",
+              "model": {
+                "type": "minecraft:model",
+                "model": "pasture_pantry:block/placeholder/cold_cow_carcass"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:select",
+            "property": "minecraft:component",
+            "component": "minecraft:mooshroom/variant",
+            "cases": [
+              {
+                "when": "red",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/red_mooshroom_carcass"
+                }
+              },
+              {
+                "when": "brown",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/brown_mooshroom_carcass"
+                }
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:block/cow_carcass"
+            }
+          }
         }
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "pasture_pantry:item/cow_carcass"
+      "type": "minecraft:select",
+      "property": "minecraft:component",
+      "component": "minecraft:cow/variant",
+      "cases": [
+        {
+          "when": "minecraft:warm",
+          "model": {
+            "type": "minecraft:model",
+            "model": "pasture_pantry:item/cow_carcass",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -3114394
+              }
+            ]
+          }
+        },
+        {
+          "when": "minecraft:cold",
+          "model": {
+            "type": "minecraft:model",
+            "model": "pasture_pantry:item/cow_carcass",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1005472
+              }
+            ]
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "minecraft:mooshroom/variant",
+        "cases": [
+          {
+            "when": "red",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/cow_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -44976
+                }
+              ]
+            }
+          },
+          {
+            "when": "brown",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/cow_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -3628928
+                }
+              ]
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "pasture_pantry:item/cow_carcass"
+        }
+      }
     }
   }
 }

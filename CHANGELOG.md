@@ -28,7 +28,7 @@ The first version, for Minecraft 26.4.1 with Fabric API.
 
 - Ducks, turkeys, quail, deer, and crabs.
 - Troughs, nest boxes, and a grooming brush.
-- Butchery without gore: hang, skin, and cut carcasses, then dry or smoke the meat.
+- Butchery without gore: hang, skin, and cut carcasses, then dry or smoke the meat. Every kind of cow, mooshroom, pig, sheep, chicken, and rabbit has its own.
 
 ### Good to know
 

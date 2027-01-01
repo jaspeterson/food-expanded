@@ -11,11 +11,17 @@ import io.github.jaspeterson.pasturepantry.ModTags;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.util.Unit;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.TemperatureVariants;
+import net.minecraft.world.entity.animal.rabbit.Rabbit;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -30,6 +36,10 @@ public final class Carcasses {
 			Map.entry(EntityTypes.CHICKEN, ModItems.CHICKEN_CARCASS), Map.entry(EntityTypes.RABBIT, ModItems.RABBIT_CARCASS),
 			Map.entry(ModEntities.DUCK, ModItems.DUCK_CARCASS), Map.entry(ModEntities.TURKEY, ModItems.TURKEY_CARCASS),
 			Map.entry(ModEntities.DEER, ModItems.DEER_CARCASS));
+
+	/** What vanilla calls the looks of these animals. The carcass keeps it, and its item model picks a hide by it. */
+	private static final List<DataComponentType<?>> KINDS = List.of(DataComponents.COW_VARIANT, DataComponents.MOOSHROOM_VARIANT,
+			DataComponents.PIG_VARIANT, DataComponents.CHICKEN_VARIANT, DataComponents.RABBIT_VARIANT);
 
 	private Carcasses() {
 	}
@@ -49,9 +59,25 @@ public final class Carcasses {
 			return;
 		}
 		ItemStack whole = new ItemStack(carcass);
-		drops.stream().filter(drop -> drop.is(ItemTags.WOOL)).findFirst()
-				.ifPresent(wool -> whole.set(ModComponents.FLEECE, wool.typeHolder()));
+		drops.stream().filter(drop -> drop.is(ItemTags.WOOL)).findFirst().ifPresentOrElse(
+				wool -> whole.set(ModComponents.FLEECE, wool.typeHolder()), () -> whole.remove(ModComponents.FLEECE));
+		KINDS.forEach(kind -> remember(kind, animal, whole));
+		if (animal.is(EntityTypes.MOOSHROOM)) {
+			whole.set(DataComponents.ITEM_NAME, Component.translatable("item.pasture_pantry.mooshroom_carcass"));
+		}
+		if (animal.is(EntityTypes.RABBIT) && animal.getName().getString().equals("Toast")) {
+			whole.set(ModComponents.TOAST, Unit.INSTANCE);
+		}
 		drops.removeIf(drop -> drop.is(ModTags.CARCASS_PARTS));
 		drops.add(whole);
+	}
+
+	/** The plain kind isn't written down, so that its carcasses stack with those from the creative menu. */
+	private static <T> void remember(DataComponentType<T> component, LivingEntity animal, ItemStack carcass) {
+		T kind = animal.get(component);
+		boolean plain = kind == Rabbit.Variant.BROWN || kind instanceof Holder<?> holder && holder.is(TemperatureVariants.TEMPERATE);
+		if (kind != null && !plain) {
+			carcass.set(component, kind);
+		}
 	}
 }

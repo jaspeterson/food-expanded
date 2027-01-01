@@ -6,14 +6,486 @@
       {
         "when": "none",
         "model": {
-          "type": "minecraft:model",
-          "model": "pasture_pantry:block/sheep_carcass"
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "component": "pasture_pantry:fleece",
+          "on_true": {
+            "type": "minecraft:select",
+            "property": "minecraft:component",
+            "component": "pasture_pantry:fleece",
+            "cases": [
+              {
+                "when": "minecraft:white_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -1
+                    }
+                  ]
+                }
+              },
+              {
+                "when": "minecraft:orange_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -4562923
+                    }
+                  ]
+                }
+              },
+              {
+                "when": "minecraft:magenta_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -6997363
+                    }
+                  ]
+                }
+              },
+              {
+                "when": "minecraft:light_blue_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -13924701
+                    }
+                  ]
+                }
+              },
+              {
+                "when": "minecraft:yellow_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -4283859
+                    }
+                  ]
+                }
+              },
+              {
+                "when": "minecraft:lime_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -10447593
+                    }
+                  ]
+                }
+              },
+              {
+                "when": "minecraft:pink_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -4822913
+                    }
+                  ]
+                }
+              },
+              {
+                "when": "minecraft:gray_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -13288643
+                    }
+                  ]
+                }
+              },
+              {
+                "when": "minecraft:light_gray_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -9079439
+                    }
+                  ]
+                }
+              },
+              {
+                "when": "minecraft:cyan_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -15698571
+                    }
+                  ]
+                }
+              },
+              {
+                "when": "minecraft:purple_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -10082934
+                    }
+                  ]
+                }
+              },
+              {
+                "when": "minecraft:blue_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -13814913
+                    }
+                  ]
+                }
+              },
+              {
+                "when": "minecraft:brown_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -10338523
+                    }
+                  ]
+                }
+              },
+              {
+                "when": "minecraft:green_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -12165872
+                    }
+                  ]
+                }
+              },
+              {
+                "when": "minecraft:red_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -8117732
+                    }
+                  ]
+                }
+              },
+              {
+                "when": "minecraft:black_wool",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+                  "tints": [
+                    {
+                      "type": "minecraft:constant",
+                      "value": -15395560
+                    }
+                  ]
+                }
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                }
+              ]
+            }
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "pasture_pantry:block/placeholder/sheep_carcass_fleece",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -2509670
+              }
+            ]
+          }
         }
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "pasture_pantry:item/sheep_carcass"
+      "type": "minecraft:condition",
+      "property": "minecraft:has_component",
+      "component": "pasture_pantry:fleece",
+      "on_true": {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "pasture_pantry:fleece",
+        "cases": [
+          {
+            "when": "minecraft:white_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                }
+              ]
+            }
+          },
+          {
+            "when": "minecraft:orange_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -4562923
+                }
+              ]
+            }
+          },
+          {
+            "when": "minecraft:magenta_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -6997363
+                }
+              ]
+            }
+          },
+          {
+            "when": "minecraft:light_blue_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -13924701
+                }
+              ]
+            }
+          },
+          {
+            "when": "minecraft:yellow_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -4283859
+                }
+              ]
+            }
+          },
+          {
+            "when": "minecraft:lime_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -10447593
+                }
+              ]
+            }
+          },
+          {
+            "when": "minecraft:pink_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -4822913
+                }
+              ]
+            }
+          },
+          {
+            "when": "minecraft:gray_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -13288643
+                }
+              ]
+            }
+          },
+          {
+            "when": "minecraft:light_gray_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -9079439
+                }
+              ]
+            }
+          },
+          {
+            "when": "minecraft:cyan_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -15698571
+                }
+              ]
+            }
+          },
+          {
+            "when": "minecraft:purple_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -10082934
+                }
+              ]
+            }
+          },
+          {
+            "when": "minecraft:blue_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -13814913
+                }
+              ]
+            }
+          },
+          {
+            "when": "minecraft:brown_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -10338523
+                }
+              ]
+            }
+          },
+          {
+            "when": "minecraft:green_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -12165872
+                }
+              ]
+            }
+          },
+          {
+            "when": "minecraft:red_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -8117732
+                }
+              ]
+            }
+          },
+          {
+            "when": "minecraft:black_wool",
+            "model": {
+              "type": "minecraft:model",
+              "model": "pasture_pantry:item/sheep_carcass",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -15395560
+                }
+              ]
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "pasture_pantry:item/sheep_carcass",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            }
+          ]
+        }
+      },
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "pasture_pantry:item/sheep_carcass",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": -2509670
+          }
+        ]
+      }
     }
   }
 }

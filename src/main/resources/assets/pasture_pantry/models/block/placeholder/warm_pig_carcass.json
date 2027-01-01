@@ -1,0 +1,7 @@
+{
+  "parent": "pasture_pantry:block/pig_carcass",
+  "textures": {
+    "0": "minecraft:block/orange_terracotta",
+    "particle": "minecraft:block/orange_terracotta"
+  }
+}

@@ -1,6 +1,39 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "pasture_pantry:item/chicken_carcass"
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "minecraft:chicken/variant",
+    "cases": [
+      {
+        "when": "minecraft:warm",
+        "model": {
+          "type": "minecraft:model",
+          "model": "pasture_pantry:item/chicken_carcass",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -20384
+            }
+          ]
+        }
+      },
+      {
+        "when": "minecraft:cold",
+        "model": {
+          "type": "minecraft:model",
+          "model": "pasture_pantry:item/chicken_carcass",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -5726016
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "pasture_pantry:item/chicken_carcass"
+    }
   }
 }

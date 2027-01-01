@@ -117,7 +117,8 @@ public final class ModItems {
 	// Butchery
 	public static final Item COW_CARCASS = register("cow_carcass", Item::new, carcass());
 	public static final Item PIG_CARCASS = register("pig_carcass", Item::new, carcass());
-	public static final Item SHEEP_CARCASS = register("sheep_carcass", Item::new, carcass());
+	public static final Item SHEEP_CARCASS = register("sheep_carcass", Item::new,
+			carcass().component(ModComponents.FLEECE, Items.WOOL.white().builtInRegistryHolder()));
 	public static final Item CHICKEN_CARCASS = register("chicken_carcass", Item::new, carcass());
 	public static final Item RABBIT_CARCASS = register("rabbit_carcass", Item::new, carcass());
 	public static final Item DUCK_CARCASS = register("duck_carcass", Item::new, carcass());

@@ -1,11 +1,13 @@
 package io.github.jaspeterson.pasturepantry.test;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
+import io.github.jaspeterson.pasturepantry.ModComponents;
 import io.github.jaspeterson.pasturepantry.ModEntities;
 import io.github.jaspeterson.pasturepantry.ModItems;
 import io.github.jaspeterson.pasturepantry.animals.Crab;
@@ -42,14 +44,27 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 
 import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Unit;
+import net.minecraft.world.entity.animal.chicken.ChickenVariants;
+import net.minecraft.world.entity.animal.cow.CowVariants;
+import net.minecraft.world.entity.animal.cow.MushroomCow;
+import net.minecraft.world.entity.animal.pig.PigVariants;
+import net.minecraft.world.entity.animal.rabbit.Rabbit;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
@@ -81,6 +96,7 @@ public class TablePhotoTest implements FabricClientGameTest {
 		scenes.put("kitchen", TablePhotoTest::kitchen);
 		scenes.put("hearth", TablePhotoTest::hearth);
 		scenes.put("butchery", TablePhotoTest::butchery);
+		scenes.put("carcasses", TablePhotoTest::carcasses);
 		scenes.put("feast", TablePhotoTest::feast);
 		scenes.put("ducks", TablePhotoTest::ducks);
 		scenes.put("turkeys", TablePhotoTest::turkeys);
@@ -304,6 +320,85 @@ public class TablePhotoTest implements FabricClientGameTest {
 		game.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().setHealth(health));
 		context.waitTicks(30);
 		context.takeScreenshot("hearts_" + name);
+	}
+
+	/** The carcass of every kind of animal: on hooks, on butcher's blocks, and in the inventory. */
+	private static void carcasses(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runCommand("tp @a 425 -58 8.5 180 2");
+		context.waitTicks(40);
+		game.getServer().runOnServer(server -> {
+			ServerLevel level = server.overworld();
+			List<ItemStack> kinds = carcassKinds(level);
+			// The big ones, which come first, hang in rows of nine.
+			for (int i = 0; i < 25; i++) {
+				BlockPos pos = new BlockPos(421 + i % 9, Y + 5 - i / 9 * 2, 0);
+				level.setBlockAndUpdate(pos.above(), Blocks.SPRUCE_PLANKS.defaultBlockState());
+				fill(level, pos, ModBlocks.HANGING_HOOK, Items.AIR);
+				((ServingBlockEntity) level.getBlockEntity(pos)).setPile(0, kinds.get(i));
+			}
+			for (int i = 25; i < kinds.size(); i++) {
+				BlockPos pos = new BlockPos(420 + i - 25, Y, 3);
+				fill(level, pos, ModBlocks.BUTCHERS_BLOCK, Items.AIR);
+				((ServingBlockEntity) level.getBlockEntity(pos)).setPile(0, kinds.get(i));
+			}
+			ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+			player.setGameMode(GameType.SURVIVAL);
+			player.setNoGravity(true);
+			for (int i = 0; i < kinds.size(); i++) {
+				player.getInventory().setItem(i, kinds.get(i).copy());
+			}
+		});
+		context.waitTicks(40);
+		context.setScreen(() -> new InventoryScreen(Minecraft.getInstance().player));
+		context.waitTicks(10);
+		context.takeScreenshot("carcasses_inventory");
+		context.setScreen(() -> null);
+		game.getServer().runCommand("clear @a");
+		game.getServer().runCommand("gamemode spectator @a");
+		game.getServer().runCommand("tp @a 425.5 -58 6.5 180 5");
+		context.waitTicks(20);
+		context.takeScreenshot("carcasses");
+		game.getServer().runCommand("tp @a 425.5 -57.5 6 180 50");
+		context.waitTicks(20);
+		context.takeScreenshot("carcasses_small");
+	}
+
+	/** Cows, mooshrooms, pigs, and sheep, and then the small ones: chickens and rabbits. */
+	private static List<ItemStack> carcassKinds(ServerLevel level) {
+		List<ItemStack> kinds = new ArrayList<>();
+		kinds.add(new ItemStack(ModItems.COW_CARCASS));
+		for (var key : List.of(CowVariants.WARM, CowVariants.COLD)) {
+			kinds.add(kind(ModItems.COW_CARCASS, DataComponents.COW_VARIANT, level.registryAccess().lookupOrThrow(Registries.COW_VARIANT).getOrThrow(key)));
+		}
+		for (MushroomCow.Variant variant : MushroomCow.Variant.values()) {
+			kinds.add(kind(ModItems.COW_CARCASS, DataComponents.MOOSHROOM_VARIANT, variant));
+		}
+		kinds.add(new ItemStack(ModItems.PIG_CARCASS));
+		for (var key : List.of(PigVariants.WARM, PigVariants.COLD)) {
+			kinds.add(kind(ModItems.PIG_CARCASS, DataComponents.PIG_VARIANT, level.registryAccess().lookupOrThrow(Registries.PIG_VARIANT).getOrThrow(key)));
+		}
+		for (DyeColor color : DyeColor.values()) {
+			kinds.add(kind(ModItems.SHEEP_CARCASS, ModComponents.FLEECE, Items.WOOL.pick(color).builtInRegistryHolder()));
+		}
+		ItemStack shorn = new ItemStack(ModItems.SHEEP_CARCASS);
+		shorn.remove(ModComponents.FLEECE);
+		kinds.add(shorn);
+
+		kinds.add(new ItemStack(ModItems.CHICKEN_CARCASS));
+		for (var key : List.of(ChickenVariants.WARM, ChickenVariants.COLD)) {
+			kinds.add(kind(ModItems.CHICKEN_CARCASS, DataComponents.CHICKEN_VARIANT, level.registryAccess().lookupOrThrow(Registries.CHICKEN_VARIANT).getOrThrow(key)));
+		}
+		for (Rabbit.Variant variant : Rabbit.Variant.values()) {
+			kinds.add(kind(ModItems.RABBIT_CARCASS, DataComponents.RABBIT_VARIANT, variant));
+		}
+		kinds.add(kind(ModItems.RABBIT_CARCASS, ModComponents.TOAST, Unit.INSTANCE));
+		return kinds;
+	}
+
+	private static <T> ItemStack kind(Item carcass, DataComponentType<T> component, T kind) {
+		ItemStack stack = new ItemStack(carcass);
+		stack.set(component, kind);
+		return stack;
 	}
 
 	/** One of each fruit tree, as they grow in the wild. */

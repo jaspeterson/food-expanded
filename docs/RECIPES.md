@@ -50,7 +50,7 @@ Every food in Pasture & Pantry, and how it is made.
 
 ## Meat
 
-Killing an animal with a cleaver gives its carcass. Big ones are skinned on a hanging hook, and then everything is chopped on a butcher's block.
+Killing an animal with a cleaver gives its carcass. Big ones are skinned on a hanging hook, and then everything is chopped on a butcher's block. Every kind of cow, pig, sheep, chicken, and rabbit has a carcass of its own, but they all give the same. A mooshroom's gives the same as a cow's.
 
 | Start with | Where | You get |
 | --- | --- | --- |

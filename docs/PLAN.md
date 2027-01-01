@@ -48,7 +48,7 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] Art for all of it.
 - [ ] Our own sounds for everything built so far. Vanilla sounds stand in until then.
 
-### 4. Butchery (waiting for sounds and more carcasses)
+### 4. Butchery (waiting for sounds and art for more carcasses)
 
 - [x] **Cleaver.** Gives a carcass instead of the usual drops. Kills without one don't change.
 - [x] **Hanging hook and butcher's block.** A knife takes off the hide, and a cleaver makes the cuts. Never gory.
@@ -57,7 +57,8 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] **Dishes.** Grilled Ribs, Bacon and Eggs, Sausage Hash, Bone Broth, and a Glazed Ham to share.
 - [x] Art for all of it.
 - [ ] Sounds for all of it.
-- [ ] **A carcass for every kind of animal.** Warm and cold cows, pigs, and chickens, mooshrooms, sheep in every color, and all the rabbits. See [the list](DESIGN.md#more-carcasses-planned).
+- [x] **A carcass for every kind of animal.** Warm and cold cows, pigs, and chickens, mooshrooms, sheep in every color, and all the rabbits. See [the list](DESIGN.md#more-carcasses).
+- [ ] Art for these carcasses, which have stand-ins until then.
 
 ### 5. The pasture (waiting for sounds)
 

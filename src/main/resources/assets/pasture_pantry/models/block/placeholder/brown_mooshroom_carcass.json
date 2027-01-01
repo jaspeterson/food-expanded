@@ -1,0 +1,7 @@
+{
+  "parent": "pasture_pantry:block/cow_carcass",
+  "textures": {
+    "0": "minecraft:block/brown_mushroom_block",
+    "particle": "minecraft:block/brown_mushroom_block"
+  }
+}

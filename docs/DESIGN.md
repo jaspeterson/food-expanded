@@ -124,7 +124,7 @@ Hoppers fill all three from above and empty them from below. A comparator reads 
 
 **Fermenting crock.** Pack it with vegetables by hand, in any order. Once a recipe is complete, the lid closes by itself and it ferments for one day, even while nobody is near. An empty hand says about how many hours are left, and sneaking takes back the last thing you put in until it is ready. Then take each serving with an empty hand, or with a bottle for soy sauce. A comparator reads how many servings are left.
 
-**Cleaver.** A cow, mooshroom, pig, sheep, deer, chicken, duck, turkey, or rabbit killed with a cleaver drops its carcass instead of the usual meat, leather, wool, and feathers. Anything else it drops, such as a rabbit's foot, still drops. Killing them any other way doesn't change. Young animals drop nothing, as always.
+**Cleaver.** A cow, mooshroom, pig, sheep, deer, chicken, duck, turkey, or rabbit killed with a cleaver drops its carcass instead of the usual meat, leather, wool, and feathers. The carcass keeps the animal's own hide, so that a cow from a desert looks different from one from the plains. Anything else it drops, such as a rabbit's foot, still drops. Killing them any other way doesn't change. Young animals drop nothing, as always.
 
 **Hanging hook.** It hangs from a ceiling and holds one carcass of a cow, pig, sheep, or deer. Use a knife on it four times to take off the hide or wool. What is left stays on the hook until you take it down with an empty hand.
 
@@ -346,22 +346,24 @@ Tomatoes are done (ART-095) and in the game. Onions, garlic, cabbages, corn, ric
 - **Tomatoes went first, as a test.** On December 31, 2026, a field of 64×64 ripe tomatoes ran at 44 and 30 frames a second, and the same field of vanilla carrots at 34 and 30. The computer was short on memory, so the numbers jump around, but there is no sign that 3D is slower. `make photos SCENE=crop_speed` measures it again.
 - **Code:** the blockstates name one model for each stage. Our own, such as `models/block/onions_stage3.json`, only put a texture on a vanilla shape. When Astra's model is accepted, the blockstate names that one instead, such as `tomatoes_3d_stage3`.
 
-#### More carcasses (planned)
+#### More carcasses
 
-Every kind of animal should get a carcass that matches it. For now, each kind uses the same one as its plain relative. Not started: don't queue any of this for Astra until the user says to begin.
+Every kind of animal has a carcass that matches it. The game has them all, with stand-ins until the art is done: the plain relative in another color, or one covered in a vanilla block.
 
-| Animal | Kinds that need their own look |
-| --- | --- |
-| Cow | Temperate, which is done, warm, and cold |
-| Mooshroom | Red and brown |
-| Pig | Temperate, which is done, warm, and cold |
-| Sheep | All 16 wool colors, and sheared. The carcass already remembers its wool, but always looks white. |
-| Chicken | Temperate, which is done, warm, and cold |
-| Rabbit | Brown, white, black, black and white, gold, salt and pepper, Toast, and the killer rabbit |
+| Animal | Kinds | Art | Status |
+| --- | --- | --- | --- |
+| Cow | Warm and cold, next to the temperate one | ART-135 | needs art |
+| Mooshroom | Red and brown. Called Mooshroom Carcass. | ART-135 | needs art |
+| Pig | Warm and cold, next to the temperate one | ART-136 | needs art |
+| Sheep | All 16 wool colors, and shorn | ART-137 | needs art |
+| Chicken | Warm and cold, next to the temperate one | ART-138 | needs art |
+| Rabbit | Brown, white, black, black and white, gold, salt and pepper, Toast, and the killer rabbit | ART-139 | needs art |
 
-New animals from phase 5 each need carcasses as well, if they are butchered.
+Ducks, turkeys, and deer only have one kind of hide or feathers, so their one carcass fits all of them.
 
-**Code:** the carcass item remembers the kind of animal it came from, the same way it remembers wool, and picks its model and picture from that. A side of meat looks the same for every kind.
+- All kinds of an animal are skinned and chopped the same way and give the same. Only the color of a sheep's wool matters.
+- Carcasses of different kinds don't stack with each other.
+- **Code:** the carcass carries the same component that vanilla uses for the living animal, such as `minecraft:cow/variant`, and `items/*.json` picks the picture and the model by it. A kind that another mod adds looks like the plain one. Wool is our own `pasture_pantry:fleece`, and its color tints the one fleece. Toast is only a name in vanilla, so it has our own `pasture_pantry:toast`. A side of meat looks the same for every kind.
 
 ### Food
 

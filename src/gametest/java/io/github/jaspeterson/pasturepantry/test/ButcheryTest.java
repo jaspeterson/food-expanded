@@ -3,6 +3,7 @@ package io.github.jaspeterson.pasturepantry.test;
 import java.util.Map;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
+import io.github.jaspeterson.pasturepantry.ModComponents;
 import io.github.jaspeterson.pasturepantry.ModEntities;
 import io.github.jaspeterson.pasturepantry.ModItems;
 import io.github.jaspeterson.pasturepantry.butchery.DryingRackBlockEntity;
@@ -11,10 +12,21 @@ import io.github.jaspeterson.pasturepantry.kitchen.PrepBlockEntity;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.chicken.ChickenVariants;
+import net.minecraft.world.entity.animal.cow.Cow;
+import net.minecraft.world.entity.animal.cow.CowVariants;
+import net.minecraft.world.entity.animal.cow.MushroomCow;
+import net.minecraft.world.entity.animal.pig.PigVariants;
+import net.minecraft.world.entity.animal.rabbit.Rabbit;
 import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -57,14 +69,44 @@ public class ButcheryTest {
 	}
 
 	@GameTest
+	public void carcassesRememberTheirKind(GameTestHelper helper) {
+		HolderLookup.Provider lookup = helper.getLevel().registryAccess();
+		keeps(helper, EntityTypes.COW, DataComponents.COW_VARIANT, lookup.lookupOrThrow(Registries.COW_VARIANT).getOrThrow(CowVariants.WARM));
+		keeps(helper, EntityTypes.PIG, DataComponents.PIG_VARIANT, lookup.lookupOrThrow(Registries.PIG_VARIANT).getOrThrow(PigVariants.COLD));
+		keeps(helper, EntityTypes.CHICKEN, DataComponents.CHICKEN_VARIANT, lookup.lookupOrThrow(Registries.CHICKEN_VARIANT).getOrThrow(ChickenVariants.COLD));
+		keeps(helper, EntityTypes.RABBIT, DataComponents.RABBIT_VARIANT, Rabbit.Variant.SALT);
+		for (MushroomCow.Variant variant : MushroomCow.Variant.values()) {
+			ItemStack carcass = keeps(helper, EntityTypes.MOOSHROOM, DataComponents.MOOSHROOM_VARIANT, variant);
+			helper.assertValueEqual(carcass.getHoverName().getString(), "Mooshroom Carcass", "name");
+		}
+
+		Rabbit toast = helper.spawn(EntityTypes.RABBIT, BLOCK);
+		toast.setCustomName(Component.literal("Toast"));
+		helper.assertTrue(carcass(helper, toast).has(ModComponents.TOAST), "Toast should still be known");
+		helper.succeed();
+	}
+
+	/** Carcasses of the most common kinds are the same as the ones in the creative menu. */
+	@GameTest
+	public void plainCarcassesStack(GameTestHelper helper) {
+		Cow cow = helper.spawn(EntityTypes.COW, BLOCK);
+		cow.setComponent(DataComponents.COW_VARIANT, helper.getLevel().registryAccess().lookupOrThrow(Registries.COW_VARIANT).getOrThrow(CowVariants.TEMPERATE));
+		Rabbit rabbit = helper.spawn(EntityTypes.RABBIT, BLOCK);
+		rabbit.setComponent(DataComponents.RABBIT_VARIANT, Rabbit.Variant.BROWN);
+		Sheep sheep = helper.spawn(EntityTypes.SHEEP, BLOCK);
+		sheep.setColor(DyeColor.WHITE);
+		Map.of(cow, ModItems.COW_CARCASS, rabbit, ModItems.RABBIT_CARCASS, sheep, ModItems.SHEEP_CARCASS).forEach((animal, item) ->
+				helper.assertTrue(ItemStack.isSameItemSameComponents(carcass(helper, animal), new ItemStack(item)), item + " should stack"));
+		helper.succeed();
+	}
+
+	@GameTest
 	public void woolStaysOnTheCarcass(GameTestHelper helper) {
 		for (boolean sheared : new boolean[] {false, true}) {
 			Sheep sheep = helper.spawn(EntityTypes.SHEEP, BLOCK);
 			sheep.setColor(DyeColor.BLUE);
 			sheep.setSheared(sheared);
-			kill(helper, sheep, ModItems.CLEAVER);
-			ItemStack carcass = helper.getEntities(EntityTypes.ITEM).getFirst().getItem().copy();
-			helper.killAllEntitiesOfClass(ItemEntity.class);
+			ItemStack carcass = carcass(helper, sheep);
 
 			PrepBlockEntity hook = hook(helper);
 			Player player = helper.makeMockPlayer(GameType.SURVIVAL);
@@ -186,6 +228,23 @@ public class ButcheryTest {
 	private static DryingRackBlockEntity rack(GameTestHelper helper, BlockPos pos) {
 		helper.setBlock(pos, ModBlocks.DRYING_RACK);
 		return helper.getBlockEntity(pos, DryingRackBlockEntity.class);
+	}
+
+	/** Kills an animal of some kind with a cleaver, and checks that its carcass is of the same kind. */
+	private static <T> ItemStack keeps(GameTestHelper helper, EntityType<? extends Mob> type, DataComponentType<T> component, T kind) {
+		Mob animal = helper.spawn(type, BLOCK);
+		animal.setComponent(component, kind);
+		ItemStack carcass = carcass(helper, animal);
+		helper.assertValueEqual(carcass.get(component), kind, "kind of " + type);
+		return carcass;
+	}
+
+	/** Kills an animal with a cleaver and picks up what it leaves. */
+	private static ItemStack carcass(GameTestHelper helper, Mob animal) {
+		kill(helper, animal, ModItems.CLEAVER);
+		ItemStack carcass = helper.getEntities(EntityTypes.ITEM).getFirst().getItem().copy();
+		helper.killAllEntitiesOfClass(ItemEntity.class);
+		return carcass;
 	}
 
 	private static void kill(GameTestHelper helper, Mob animal, Item weapon) {

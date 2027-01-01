@@ -6,14 +6,68 @@
       {
         "when": "none",
         "model": {
-          "type": "minecraft:model",
-          "model": "pasture_pantry:block/pig_carcass"
+          "type": "minecraft:select",
+          "property": "minecraft:component",
+          "component": "minecraft:pig/variant",
+          "cases": [
+            {
+              "when": "minecraft:warm",
+              "model": {
+                "type": "minecraft:model",
+                "model": "pasture_pantry:block/placeholder/warm_pig_carcass"
+              }
+            },
+            {
+              "when": "minecraft:cold",
+              "model": {
+                "type": "minecraft:model",
+                "model": "pasture_pantry:block/placeholder/cold_pig_carcass"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "pasture_pantry:block/pig_carcass"
+          }
         }
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "pasture_pantry:item/pig_carcass"
+      "type": "minecraft:select",
+      "property": "minecraft:component",
+      "component": "minecraft:pig/variant",
+      "cases": [
+        {
+          "when": "minecraft:warm",
+          "model": {
+            "type": "minecraft:model",
+            "model": "pasture_pantry:item/pig_carcass",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -2060192
+              }
+            ]
+          }
+        },
+        {
+          "when": "minecraft:cold",
+          "model": {
+            "type": "minecraft:model",
+            "model": "pasture_pantry:item/pig_carcass",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1519456
+              }
+            ]
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "pasture_pantry:item/pig_carcass"
+      }
     }
   }
 }
