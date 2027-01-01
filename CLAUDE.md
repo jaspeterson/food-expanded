@@ -72,7 +72,7 @@ At the start of a session, look in the queue for `[x]` and `[!]` tasks.
 The user reviews art in the gallery. Rebuild it, tell them it's ready, and wait for their verdict before accepting anything. The page has Approve and Redo buttons that copy feedback for you.
 
 - `[x]`: check that every listed file exists at the right path and size, that models use the `pasture_pantry:` namespace, and look at the images yourself. If it passes and the user approves, connect it in code, move the task to **Accepted** as one line, and update the content table. If not, set it back to `[ ]` and say exactly what to fix in the task.
-- For sounds, also check that the files are mono Ogg Vorbis and that `sounds.json` still has every event. You can't hear them, so the user's ears decide.
+- For sounds, also check that the files are mono Ogg Vorbis and that `sounds.json` still has every event. Every recording in `art/sounds/recordings/` needs a row in `art/sounds/SOURCES.md`; open its page and check that it really says CC0. You can't hear them, so the user's ears decide.
 - `[!]`: answer the question by editing the task, then set it back to `[ ]`. Ask the user when it's a matter of taste.
 
 Task numbers are never reused. Don't make or edit art or sounds yourself, even for small fixes; add a task instead.

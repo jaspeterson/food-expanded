@@ -133,9 +133,23 @@ Time runs from left to right, and pitch from bottom to top. A clean sound has li
 
 ### Where sounds come from
 
-- Make them yourself, for example by synthesizing them with a Python script and `ffmpeg`. Save the script as `art/sounds/<group>.py`, so that a sound can be changed later. Use only Python's standard library.
-- Never copy vanilla's sound files into the mod, or anything from another mod or a sound library. Vanilla's are in `art/reference/assets/minecraft/sounds/` for comparing length, loudness, and tone only.
-- If something can't be made well this way, mark the task `[!]` and say what kind of recording it needs.
+There are two ways, and they can be mixed. Use whichever sounds better.
+
+- **Made with a script.** Synthesize them with Python and `ffmpeg`. Use only Python's standard library. This suits bells, bubbles, taps, and other simple sounds.
+- **Cut from a real recording,** if it is **CC0** (public domain). This is the better choice for animal voices, and for anything that still sounds artificial after an honest try.
+
+Either way, save the script that makes the final files as `art/sounds/<group>.py`, so that a sound can be changed later.
+
+For recordings:
+
+- **CC0 only.** Read the license on the recording's own page, because search filters and collections can be wrong. CC BY, CC BY-NC, "royalty-free", "free for personal use", and no license at all are not allowed. Neither is anything that was clearly taken from a game, a film, or a TV show, even if its page says CC0. If you aren't sure, leave it.
+- **Write it down.** Add a row to `art/sounds/SOURCES.md` before you use a recording. Save the part that you cut from as `art/sounds/recordings/<group>_<number>.flac`, no more than a few seconds long.
+- **Make it ours.** Cut it tightly, take out hum, wind, and background hiss, and match its loudness and tone to our other sounds. A recording may have a little more haze in its picture than a script does, but you shouldn't hear any static in the quiet parts.
+- **No accounts.** If a site only gives the file to people who are logged in, mark the task `[!]` and put the links in its Notes. The user can download them.
+
+Never copy vanilla's sound files into the mod, or anything from another mod. Vanilla's are in `art/reference/assets/minecraft/sounds/` for comparing length, loudness, and tone only.
+
+If neither way works, mark the task `[!]` and say what is missing.
 
 ### Checking them
 

@@ -33,6 +33,7 @@ A cozy farming and cooking mod that follows food the whole way: raising animals 
 | Fruit trees | Small, with slim trunks of their own, and fruit that hangs below the leaves and is picked by hand. |
 | Hot drinks | No coffee anywhere in the mod: no coffee items, ingredients, names (latte, mocha, espresso), or art. Use hot chocolate instead. |
 | Code, design, planning | Opus |
+| Sounds | Made by Astra with scripts, or cut from CC0 (public domain) recordings. Each recording is listed in `art/sounds/SOURCES.md`. |
 | Models, textures, visuals, sounds | Astra, only through the [art and sound queue](art/QUEUE.md) |
 
 ## Decided overnight

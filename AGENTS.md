@@ -21,6 +21,7 @@ If a task is unclear or can't be done as written, mark it `[!]`, put your questi
 ## What you may change
 
 - The files a task lists under **Files** and **Source**.
+- For sound tasks, `art/sounds/SOURCES.md` and the recordings in `art/sounds/recordings/`. Only CC0 recordings are allowed, and the [rules for them](docs/art/STYLE.md#where-sounds-come-from) come first.
 - For sound tasks, the `sounds` list of the events named in the task, in `src/main/resources/assets/pasture_pantry/sounds.json`. Don't rename events or change their subtitles.
 - In `docs/art/QUEUE.md`, only the checkbox and the Notes line of tasks you worked on.
 

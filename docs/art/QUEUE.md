@@ -14,7 +14,7 @@ Paths starting with `assets/` are inside `src/main/resources/`.
 
 ## To do
 
-Sounds come first. They were made once, and the user wants all of them again without static. Read [No static](STYLE.md#no-static) before you start.
+Sounds come first. They were made once, and the user wants all of them again without static. Read [No static](STYLE.md#no-static) before you start. You may also use CC0 recordings now, under the rules in [Where sounds come from](STYLE.md#where-sounds-come-from).
 
 - [ ] **SND-001: Skillet and grill**
   - **Make:** Frying on iron over a campfire. The skillet is hot fat in a heavy pan. The grill is drier and more open, with drips that crackle on the coals.
@@ -145,10 +145,10 @@ Sounds come first. They were made once, and the user wants all of them again wit
   - **Source:** `art/sounds/duck.py`
   - **Reference:** `sounds/mob/chicken/`.
   - **Done when:** It is obviously a duck and not a chicken with eyes closed, and six ducks at once aren't annoying. Voices are hard to make with a script, so if they don't sound alive, mark this `[!]` and say so instead of settling.
-  - **Redo:** Everything in this task has static. Build it again after [No static](STYLE.md#no-static), and look at the picture of every file. The user hasn't judged these one by one. Keep the idea of each sound.
+  - **Redo:** Everything in this task has static. Build it again after [No static](STYLE.md#no-static), and look at the picture of every file. The user hasn't judged these one by one. Keep the idea of each sound. CC0 recordings are allowed now, and real birds are probably better than a script for the voices. Follow the [rules for them](STYLE.md#where-sounds-come-from).
   - **Notes:**
 
-- [!] **SND-009: Turkeys**
+- [ ] **SND-009: Turkeys**
   - **Make:** A small flock of turkeys in a quiet forest. Lower and rounder than chickens or ducks.
   - **Events:**
     - `turkey.ambient`: a soft cluck or purr. Each turkey makes one every 10 seconds or so. Make at least four, none of them a gobble. Under 0.6 seconds.
@@ -163,8 +163,8 @@ Sounds come first. They were made once, and the user wants all of them again wit
   - **Source:** `art/sounds/turkey.py`
   - **Reference:** `sounds/mob/chicken/`.
   - **Done when:** The gobble is recognized at once with eyes closed, and the quiet sounds could go on all day. If the gobble doesn't sound alive when made with a script, mark this `[!]` and say so instead of settling.
-  - **Redo:** Waiting for an answer about recordings. When it goes on, the static has to go here too.
-  - **Notes:** Three measured gobble drafts are in the gallery. The falling roll still sounds mechanical after two passes. Can we get an original close recording of a tom gobbling without other birds or wind?
+  - **Redo:** The user allows CC0 recordings now, so your question is settled. Use real recordings for the voices, above all the gobble, and follow the [rules for them](STYLE.md#where-sounds-come-from). Everything else in this task had static: build it again after [No static](STYLE.md#no-static), and look at the picture of every file.
+  - **Notes:**
 
 - [ ] **SND-010: Quail**
   - **Make:** Small, shy birds in dry grass, light and clear.
@@ -182,10 +182,10 @@ Sounds come first. They were made once, and the user wants all of them again wit
   - **Source:** `art/sounds/quail.py`
   - **Reference:** `sounds/mob/chicken/` and `sounds/mob/parrot/`.
   - **Done when:** Six flushes at once sound like a covey taking off and not like noise, and a farm full of quail is pleasant to stand in. If the voices don't sound alive when made with a script, mark this `[!]` and say so instead of settling.
-  - **Redo:** Everything in this task has static. Build it again after [No static](STYLE.md#no-static), and look at the picture of every file. The user hasn't judged these one by one. Keep the idea of each sound.
+  - **Redo:** Everything in this task has static. Build it again after [No static](STYLE.md#no-static), and look at the picture of every file. The user hasn't judged these one by one. Keep the idea of each sound. CC0 recordings are allowed now, and real birds are probably better than a script for the voices. Follow the [rules for them](STYLE.md#where-sounds-come-from).
   - **Notes:**
 
-- [!] **SND-011: Deer**
+- [ ] **SND-011: Deer**
   - **Make:** Shy animals in a quiet forest. They are heard rarely, so each sound should feel like a small discovery.
   - **Events:**
     - `deer.ambient`: a soft, low, breathy bleat. Each deer makes one every 25 seconds or so. Make at least three.
@@ -201,8 +201,8 @@ Sounds come first. They were made once, and the user wants all of them again wit
   - **Source:** `art/sounds/deer.py`
   - **Reference:** `sounds/mob/goat/` and `sounds/mob/sheep/`.
   - **Done when:** It can't be mistaken for a goat or a sheep, and the snort makes the player freeze. If the voices don't sound alive when made with a script, mark this `[!]` and say so instead of settling.
-  - **Redo:** Waiting for an answer about recordings. When it goes on, the static has to go here too.
-  - **Notes:** The bleats still have a synthetic buzz after trying nasal resonances. Can we get clean original adult and fawn contact calls? The gallery includes drafts, hoofsteps, alarm and grazing. The vanilla sheep eat event had no local clip for comparison.
+  - **Redo:** The user allows CC0 recordings now, so your question is settled. Use real recordings for the bleats of deer and fawns, and for the snort if the script doesn't sound alive. Follow the [rules for them](STYLE.md#where-sounds-come-from). Everything else in this task had static: build it again after [No static](STYLE.md#no-static), and look at the picture of every file.
+  - **Notes:**
 
 - [ ] **SND-012: Crab**
   - **Make:** Small, dry, clicking sounds. A crab has no voice, so everything comes from its shell, claws, and feet. Crabs also walk under water, but the same sounds are used there.
