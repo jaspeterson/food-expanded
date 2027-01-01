@@ -19,7 +19,7 @@ It requires Minecraft 26.4.1 and Fabric API.
 9. Keep ducks, turkeys, and quail, and give them a trough and nest boxes. Hunt deer, and set crab traps in the water.
 10. Change what you plant on a field each time for a bonus. Grow grapes on trellises, and graft olive, lemon, apple, and cherry trees.
 11. Ferment vegetables in a crock, and cook fruit into preserves.
-12. Put your food on plates and serving dishes, and eat at the table. The more different foods are out, the longer everyone stays Hearty. Tasting ten different dishes gives you a heart for good.
+12. Put your food on plates and serving dishes, and eat at the table. The more different foods are out, the longer everyone stays Hearty. Eating many different dishes makes you Wholesome, which gives extra hearts for a while.
 
 Craft a cookbook from a book and any crop to look up how every food in the mod is made.
 

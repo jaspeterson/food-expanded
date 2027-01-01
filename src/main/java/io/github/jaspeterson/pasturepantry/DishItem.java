@@ -15,6 +15,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.level.Level;
 
+import io.github.jaspeterson.pasturepantry.feast.Diet;
 import io.github.jaspeterson.pasturepantry.feast.TastedDishes;
 
 /** Prepared food, which lists the effects it gives in its tooltip. */
@@ -27,6 +28,7 @@ public class DishItem extends Item {
 	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity eater) {
 		if (eater instanceof ServerPlayer player) {
 			TastedDishes.taste(player, this);
+			Diet.eat(player, stack);
 		}
 		return super.finishUsingItem(stack, level, eater);
 	}

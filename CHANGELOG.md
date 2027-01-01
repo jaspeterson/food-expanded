@@ -15,7 +15,7 @@ The first version, for Minecraft 26.4.1 with Fabric API.
 - Plates, serving platters and bowls, cake stands, roasting dishes, and mugs hold almost any item, and you eat right from them.
 - Dining tables that join together, and chairs to sit on.
 - Sharing a table with many different foods makes you Hearty for longer, and a feast makes it stronger.
-- Tasting many different dishes gives you extra hearts for good.
+- Eating many different dishes gives you extra hearts for a while. The better the food, the longer they last.
 
 ### The farm
 

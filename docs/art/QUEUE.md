@@ -147,6 +147,14 @@ Paths starting with `assets/` are inside `src/main/resources/`.
   - **Done when:** It matches its sprite, can't be mistaken for Harvest Pot Pie, and looks good on a plate and on the Cake Stand. The gallery shows no red problems.
   - **Notes:**
 
+- [ ] **ART-133: Wholesome effect icon**
+  - **Make:** The icon of an effect that players get for eating many different dishes. It gives extra hearts for a while, and is often shown right next to the Hearty icon from ART-027. Draw a small heart made of food: one half a green leaf with a pale vein, the other half a red tomato or apple, with a short stem at the top. Fresh, light greens and a clear red, so that it looks lighter and greener than Hearty.
+  - **Files:** `assets/pasture_pantry/textures/mob_effect/wholesome.png`
+  - **Size:** 18×18, with a transparent background.
+  - **Reference:** Our own `assets/pasture_pantry/textures/mob_effect/hearty.png`, and `textures/mob_effect/health_boost.png`, which it must not be mistaken for.
+  - **Done when:** It reads as a heart at its real size, and can be told from Hearty and from vanilla's Health Boost at a glance.
+  - **Notes:**
+
 ## Paused
 
 The user paused all sound work on December 30, 2026, until they are at their regular workstation. Astra skips these, whatever their mark says, and changes nothing about them. The marks stay as they were, and vanilla stand-ins or drafts are used until then. New sound tasks go here too. Opus moves them back to **To do** when the user says so.
@@ -389,9 +397,9 @@ The user paused all sound work on December 30, 2026, until they are at their reg
   - **Events:**
     - `table.shared`: somebody eats at a table with a good variety on it. It plays with every such meal, so keep it small and soft: a gentle clink of dishes with a warm note. Under 1 second. Make three.
     - `table.feast`: the same at a table with a real feast. Fuller and happier, such as mugs that meet. Under 1.5 seconds. Make two.
-    - `tasted.heart`: a player has tasted ten more dishes and gets a heart for good. This happens four times at most, so it may be special: a short, rising, homely tune. 1.5 to 2 seconds. Make one.
+    - `diet.wholesome`: a player has eaten many different dishes and gets extra hearts for a while. It plays when the hearts appear or grow, so a few times an hour: a short, rising, homely tune. 1 to 1.5 seconds. Make two.
     - `cookbook.open`: a thick book is opened and a page turns. Under 0.7 seconds. Make two.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/table/`, `sounds/tasted/`, and `sounds/cookbook/`, and their entries in `sounds.json`
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/table/`, `sounds/diet/`, and `sounds/cookbook/`, and their entries in `sounds.json`
   - **Source:** `art/sounds/feast.py`
   - **Reference:** `sounds/block/amethyst/`, `sounds/random/levelup.ogg`, and `sounds/item/book/`.
   - **Done when:** The three rewards clearly belong together, and `table.shared` is still pleasant the tenth time in a row.

@@ -15,6 +15,12 @@ public final class ModEffects {
 			}.addAttributeModifier(Attributes.MAX_HEALTH, PasturePantry.id("effect.hearty"), 4.0,
 					AttributeModifier.Operation.ADD_VALUE));
 
+	/** Given by a varied diet: one extra heart for as long as it lasts, and one more for each level above the first. */
+	public static final Holder<MobEffect> WHOLESOME = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,
+			PasturePantry.id("wholesome"), new MobEffect(MobEffectCategory.BENEFICIAL, 0x7FA650) {
+			}.addAttributeModifier(Attributes.MAX_HEALTH, PasturePantry.id("effect.wholesome"), 2.0,
+					AttributeModifier.Operation.ADD_VALUE));
+
 	private ModEffects() {
 	}
 

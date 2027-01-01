@@ -26,6 +26,7 @@ A cozy farming and cooking mod that follows food the whole way: raising animals 
 | Flour | Required for dough. It is ground in a millstone. |
 | Bread | Baked from dough in a brick oven, on a campfire or grill, or in a furnace or smoker. |
 | Butchery | Never gory. Carcasses are neat bundles tied with string, with no heads, faces, or blood. |
+| Varied diet | Gives extra hearts for a while, never for good. More variety gives more hearts, and better food makes them last longer. Dying takes them away. |
 | Smoked food | Made on a drying rack over a campfire. Our block isn't called a smoker, because vanilla has one. |
 | Placeable food | A core feature. Almost anything can go on a plate, and shared dishes can be grabbed from. |
 | Fruit trees | Small, with slim trunks of their own, and fruit that hangs below the leaves and is picked by hand. |
@@ -56,7 +57,6 @@ Opus decided these alone on the night of December 30, 2026, while the user was a
 | Dining furniture | One kind of wood for now. Tables join, and chairs stay single. Sitting has no bonus until phase 7. |
 | Table bonus | Counts how many different foods are out, not how much of each. It works when you eat from a plate, so a set table matters and food from the hand doesn't get it. |
 | Centerpieces | Roast Turkey, Glazed Ham, Sunday Roast, Crab Boil, and vanilla's cake. Each counts as three foods. |
-| Varied diet | Every tenth different dish gives a heart that stays for good, four at most. Dying doesn't take them away. |
 | Crab Boil | A new centerpiece, because crab had no dish. It is taken from the pot by hand, without a bowl. |
 | Cookbook | Shows everything from the start, instead of filling up as you cook. It is made from a book and any crop, fruit, vegetable, or bread. |
 
@@ -217,7 +217,15 @@ Shrimp only come out of the trap. They aren't animals in the world.
 - From 8 on it is a feast, and Hearty is at its second level: four extra hearts instead of two.
 - What is on the plate you eat from counts too. Everyone who eats gets their own bonus, for what is out at that moment.
 
-**Varied diet.** The game remembers which of our dishes each player has eaten, from the hand or from a plate. Every tenth different one gives a heart for good, up to four hearts. The cookbook marks the dishes you have tasted.
+**Varied diet.** The game remembers the last 12 of our dishes that each player has eaten, from the hand or from a plate. A good mix makes the player Wholesome, an effect with a timer like any other. Its hearts come on top of those from Hearty.
+
+- Variety decides how many hearts: one for every 3 different dishes among the last 12, so 4 at most.
+- Quality decides how long: each different dish adds 10 seconds for every point of hunger it restores. A well-timed flip makes food more filling, so it counts here too. Six snacks make about 8 minutes, and twelve good dishes about 20.
+- Every dish works it out again, and the better of the old and the new one stays. Eating the same thing over and over doesn't take the effect away, but it pushes the variety out, so the effect runs out.
+- Drinks count as variety, but add no time. Food from vanilla and other mods doesn't count, and doesn't push anything out either.
+- Dying ends the effect and starts the diet over. Milk only ends the effect.
+
+The cookbook marks every dish you have ever tasted, also after dying.
 
 **Cookbook.** Click with it in hand to read it, or sneak and click to put it on a counter, where a click opens it for anyone. The left page shows every food, dishes first. The right page shows where the chosen one is made, what goes in, what it is served in, and one tip. Ingredients that can be swapped take turns, and a button leads to other ways to make the same thing. It reads the real recipes, so changes from data packs show up too. Furnaces and smokers aren't listed separately, because they cook the same things as the grill.
 

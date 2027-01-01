@@ -1616,8 +1616,8 @@
       }
     ]
   },
-  "tasted.heart": {
-    "subtitle": "subtitles.pasture_pantry.tasted.heart",
+  "diet.wholesome": {
+    "subtitle": "subtitles.pasture_pantry.diet.wholesome",
     "sounds": [
       {
         "name": "minecraft:entity.player.levelup",

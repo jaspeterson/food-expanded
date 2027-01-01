@@ -1,13 +1,19 @@
 package io.github.jaspeterson.pasturepantry.test;
 
 import java.util.List;
+import java.util.stream.Stream;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -17,8 +23,11 @@ import io.github.jaspeterson.pasturepantry.DishItem;
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModEffects;
 import io.github.jaspeterson.pasturepantry.ModItems;
+import io.github.jaspeterson.pasturepantry.PasturePantry;
+import io.github.jaspeterson.pasturepantry.feast.Diet;
 import io.github.jaspeterson.pasturepantry.feast.SharedTable;
 import io.github.jaspeterson.pasturepantry.feast.TastedDishes;
+import io.github.jaspeterson.pasturepantry.kitchen.CookingBonus;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlockEntity;
 
 public class FeastTest {
@@ -73,43 +82,90 @@ public class FeastTest {
 	}
 
 	@GameTest
-	public void tenDishesGiveAHeart(GameTestHelper helper) {
+	public void aVariedDietMakesYouWholesome(GameTestHelper helper) {
 		Visitor guest = Visitor.arrive(helper, new Vec3(1, 1, 1));
 		float before = guest.getMaxHealth();
-		List<Item> dishes = BuiltInRegistries.ITEM.stream().filter(DishItem.class::isInstance).toList();
-		int most = TastedDishes.DISHES_FOR_A_HEART * TastedDishes.MOST_HEARTS;
-		helper.assertTrue(dishes.size() >= most, "There should be at least " + most + " dishes, not " + dishes.size());
+		eat(helper, guest, new ItemStack(ModItems.FRIED_EGG));
+		eat(helper, guest, new ItemStack(ModItems.JERKY));
+		// Again, which makes no difference.
+		eat(helper, guest, new ItemStack(ModItems.JERKY));
+		assertWholesome(helper, guest, 0, 0);
+		eat(helper, guest, new ItemStack(ModItems.ROASTED_CORN));
+		assertWholesome(helper, guest, 5 + 4 + 6, 1);
+		helper.assertValueEqual(guest.getMaxHealth(), before + 2, "max health with one heart");
+		// Cooked just right, it is more filling.
+		ItemStack golden = new ItemStack(ModItems.FRIED_EGG);
+		CookingBonus.GOLDEN_BROWN.apply(golden);
+		eat(helper, guest, golden);
+		assertWholesome(helper, guest, 7 + 4 + 6, 1);
 
-		for (int i = 0; i < 9; i++) {
-			taste(helper, guest, dishes.get(i));
-			// Again, which makes no difference.
-			taste(helper, guest, dishes.get(i));
-		}
-		helper.assertValueEqual(guest.getMaxHealth(), before, "max health after nine dishes");
-		taste(helper, guest, dishes.get(9));
-		helper.assertValueEqual(guest.getMaxHealth(), before + 2, "max health after ten dishes");
-		dishes.forEach(dish -> taste(helper, guest, dish));
-		helper.assertValueEqual(TastedDishes.of(guest).size(), dishes.size(), "dishes tasted");
-		helper.assertValueEqual(guest.getMaxHealth(), before + 2 * TastedDishes.MOST_HEARTS, "max health after every dish");
+		List<Item> dishes = dishes().limit(Diet.REMEMBERED).toList();
+		dishes.forEach(dish -> eat(helper, guest, new ItemStack(dish)));
+		// Whatever was better on the way there would stay, so look at the last one alone.
+		guest.removeEffect(ModEffects.WHOLESOME);
+		eat(helper, guest, new ItemStack(dishes.getFirst()));
+		assertWholesome(helper, guest, dishes.stream().mapToInt(dish -> new ItemStack(dish).get(DataComponents.FOOD).nutrition()).sum(), 4);
 		guest.leave();
 		helper.succeed();
 	}
 
-	private static void taste(GameTestHelper helper, Visitor guest, Item dish) {
-		new ItemStack(dish).finishUsingItem(helper.getLevel(), guest);
-		guest.removeAllEffects();
+	@GameTest
+	public void theSameDishAgainAndAgainIsNoVariedDiet(GameTestHelper helper) {
+		Visitor guest = Visitor.arrive(helper, new Vec3(1, 1, 1));
+		dishes().limit(6).forEach(dish -> eat(helper, guest, new ItemStack(dish)));
+		MobEffectInstance earned = guest.getEffect(ModEffects.WHOLESOME);
+		helper.assertValueEqual(earned.getAmplifier(), 1, "extra levels after six dishes");
+		for (int i = 0; i < Diet.REMEMBERED; i++) {
+			eat(helper, guest, new ItemStack(ModItems.JERKY));
+		}
+		helper.assertValueEqual(guest.getEffect(ModEffects.WHOLESOME).getAmplifier(), 1, "extra levels, which stay until they run out");
+		guest.removeEffect(ModEffects.WHOLESOME);
+		eat(helper, guest, new ItemStack(ModItems.JERKY));
+		assertWholesome(helper, guest, 0, 0);
+		guest.leave();
+		helper.succeed();
 	}
 
 	@GameTest
-	public void heartsSurviveDeath(GameTestHelper helper) {
+	public void dyingStartsTheDietOver(GameTestHelper helper) {
 		Visitor guest = Visitor.arrive(helper, new Vec3(1, 1, 1));
-		BuiltInRegistries.ITEM.stream().filter(DishItem.class::isInstance).limit(20).forEach(dish -> taste(helper, guest, dish));
+		dishes().limit(Diet.REMEMBERED).forEach(dish -> eat(helper, guest, new ItemStack(dish)));
+		helper.assertValueEqual(guest.getMaxHealth(), 28F, "max health before death");
 		var respawned = helper.getLevel().getServer().getPlayerList().respawn(guest, false,
 				net.minecraft.world.entity.Entity.RemovalReason.KILLED);
-		helper.assertValueEqual(TastedDishes.of(respawned).size(), 20, "dishes remembered after death");
-		helper.assertValueEqual(respawned.getMaxHealth(), 24F, "max health after death");
-		helper.assertValueEqual(respawned.getHealth(), 24F, "health after death");
+		assertWholesome(helper, respawned, 0, 0);
+		helper.assertValueEqual(respawned.getMaxHealth(), 20F, "max health after death");
+		eat(helper, respawned, new ItemStack(ModItems.JERKY));
+		assertWholesome(helper, respawned, 0, 0);
+		helper.assertTrue(TastedDishes.of(respawned).size() >= Diet.REMEMBERED, "The cookbook should still know what was tasted");
 		helper.getLevel().getServer().getPlayerList().remove(respawned);
 		helper.succeed();
+	}
+
+	@GameTest
+	public void heartsFromOlderWorldsGoAway(GameTestHelper helper) {
+		Visitor guest = Visitor.arrive(helper, new Vec3(1, 1, 1));
+		guest.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(
+				new AttributeModifier(PasturePantry.id("varied_diet"), 8, AttributeModifier.Operation.ADD_VALUE));
+		helper.assertValueEqual(guest.getMaxHealth(), 28F, "max health before");
+		ServerPlayerEvents.JOIN.invoker().onJoin(guest);
+		helper.assertValueEqual(guest.getMaxHealth(), 20F, "max health after joining again");
+		guest.leave();
+		helper.succeed();
+	}
+
+	/** Everything that fills the stomach, so no drinks. */
+	private static Stream<Item> dishes() {
+		return BuiltInRegistries.ITEM.stream().filter(DishItem.class::isInstance).filter(dish -> new ItemStack(dish).has(DataComponents.FOOD));
+	}
+
+	private static void eat(GameTestHelper helper, ServerPlayer guest, ItemStack dish) {
+		dish.finishUsingItem(helper.getLevel(), guest);
+	}
+
+	private static void assertWholesome(GameTestHelper helper, ServerPlayer guest, int hunger, int hearts) {
+		MobEffectInstance wholesome = guest.getEffect(ModEffects.WHOLESOME);
+		helper.assertValueEqual(wholesome == null ? 0 : wholesome.getAmplifier() + 1, hearts, "hearts from a varied diet");
+		helper.assertValueEqual(wholesome == null ? 0 : wholesome.getDuration(), hunger * Diet.TICKS_PER_HUNGER, "ticks of Wholesome");
 	}
 }

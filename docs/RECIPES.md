@@ -8,6 +8,7 @@ Every food in Pasture & Pantry, and how it is made.
 - **Hunger** is in points. Two points fill one drumstick, and the bar holds 20.
 - **Saturation** is how long the food keeps you full. Higher is better; most vanilla foods are between 0.3 and 0.8.
 - **Hearty** is our own effect: two extra hearts while it lasts.
+- **Wholesome** is our other one, for eating many different dishes. See [the bonuses](#bonuses-for-sharing-and-variety).
 
 ## Meals
 
@@ -203,14 +204,14 @@ Their hunger and saturation are the same as always.
 | Grill | Flip within 4 seconds | Flame-Grilled: the same as Golden Brown |
 | Brick oven | Take the food out within 6 seconds of it sparkling | Golden Brown |
 
-## Bonuses for sharing
+## Bonuses for sharing and variety
 
 | What | Bonus |
 | --- | --- |
 | Eat from a plate with at least 3 different foods on the table | Hearty for one more minute per food, 12 at most |
 | The same with 8 or more | A feast: four extra hearts instead of two |
 | A centerpiece on the table: Roast Turkey, Glazed Ham, Sunday Roast, Crab Boil, or a cake | Counts as 3 foods |
-| Taste 10, 20, 30, and 40 different dishes | One heart each time, for good |
+| Eat 3, 6, 9, or 12 different dishes among your last 12 | Wholesome: 1, 2, 3, or 4 extra hearts. Each different dish adds 10 seconds for every point of hunger it restores. |
 
 ## Changes and ideas
 

@@ -68,7 +68,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 70 | Fruit hangs from about every other free spot under the leaves, and each spot gives one or two. How much that is for a small tree is a guess. | Count a harvest while playing, then change the chance. |
 | 69 | A fruit tree only gives sticks when it is felled, no logs, and its trunk can't be picked up to build with. | Let silk touch give the trunk, or let players craft it. |
 | 53 | A trough with a hopper-fed farm next to it can't be filled by a hopper. | Decide together with 14. |
-| 62 | A player who has tasted 40 dishes has 14 hearts for good, and 18 during a feast. That may make vanilla's fights too easy. | Fewer hearts, or a heart only for every fifteenth dish. |
+| 73 | A player with a full variety and a feast has 18 hearts for a while. The times and hearts of a varied diet are also guesses. | Play for a few evenings, then change the hearts or the seconds per point of hunger. |
 | 63 | One of everything is enough for the table bonus, so one person with eight leftovers on plates gets a feast without any company. | Count the people at the table too. |
 | 39 | Smoking needs no attention and has no bonus for good timing, unlike the skillet, grill, and oven. | Leave it as the relaxed way to cook, or add a small bonus. |
 
@@ -96,6 +96,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 57 | Whether a large field with sprinklers, scarecrows, and a glass roof slows the game down. | Build one and watch the frame rate. |
 | 61 | Sitting in a chair in real play: getting up between tables and walls, and sitting while the server restarts. | Sit down at a full table. |
 | 66 | The cookbook on a real server, with recipes from data packs, and in other languages, where names may be too long for the page. | Open it on a server, and switch the language. |
+| 74 | Whether players notice what Wholesome depends on. A message says how many different dishes it was, but nothing shows the last 12. | Ask somebody who hasn't read about it. The cookbook could show them. |
 | 67 | Whether players understand the table bonus without reading about it. Only the message and the sparkle explain it. | Have a meal with somebody who hasn't seen it. |
 
 ## Settled
@@ -105,3 +106,4 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 5 | Nothing in the game showed our recipes. | Phase 7 added the cookbook. |
 | 48 | Crab had no dish of its own. | Phase 7 added Crab Boil. |
 | 68 | Olives were dark on the tree but green in the inventory. | The hanging olives in ART-126 are drawn as they turn from green to dark. |
+| 62 | Hearts from a varied diet stayed for good, which could make vanilla's fights too easy. | They are an effect with a timer now, and dying ends it. |
