@@ -14,6 +14,277 @@ Paths starting with `assets/` are inside `src/main/resources/`.
 
 ## To do
 
+Sounds come first. They were made once, and the user wants all of them again without static. Read [No static](STYLE.md#no-static) before you start.
+
+- [ ] **SND-001: Skillet and grill**
+  - **Make:** Frying on iron over a campfire. The skillet is hot fat in a heavy pan. The grill is drier and more open, with drips that crackle on the coals.
+  - **Events:**
+    - `skillet.sizzle`: a gentle, steady sizzle. It plays every 1.5 seconds while food fries, for up to 8 seconds at a time, so each one should be about 1.5 seconds long and fade in and out softly enough that several in a row sound like one long sizzle. Very quiet.
+    - `skillet.spit`: the pan is asking for a flip: louder crackling and popping that is clearly different from the sizzle, even without looking. It plays twice a second until the player flips, so keep it under half a second.
+    - `skillet.flip`: a spatula scrapes, then the food slaps back down with a short burst of crackles.
+    - `skillet.done`: the frying dies away as the food comes off the heat.
+    - `skillet.pour_oil`: a short glug of oil from a bottle into the pan.
+    - `skillet.butter`: a pat of butter lands softly and starts to foam.
+    - `grill.sizzle`: like the skillet's sizzle, with the same length and spacing, but drier and airier.
+    - `grill.flare`: the grill is asking for a flip: fat drips and the flames flare up. The same length and spacing as `skillet.spit`.
+    - `grill.flip`: the food comes loose from the bars with a short scrape and lands on its other side.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/skillet/` and `assets/pasture_pantry/sounds/grill/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/cooking.py`
+  - **Reference:** `sounds/block/campfire/` and `sounds/random/fizz.ogg`.
+  - **Done when:** With eyes closed, you can tell cooking from asking for a flip, and the skillet from the grill. Ten sizzles in a row have no obvious seams.
+  - **Redo:** Everything in this task has static. Build it again after [No static](STYLE.md#no-static), and look at the picture of every file. Do this task first. The other scripts use the building blocks in `cooking.py`, so replace those before anything else.
+    - The user likes `skillet.butter`, `skillet.flip`, `skillet.sizzle`, `grill.flare`, and `grill.sizzle`. Keep their idea and timing, and only get rid of the static.
+    - `grill.flip`: the tinkling is too whimsical and has nothing to do with the action. Drop the ringing tongs. Use one short, dull scrape of iron and the food landing on the bars with a soft slap and a few dry crackles. Nothing may ring.
+    - `skillet.pour_oil`: the glug at the start is good, so keep it. The rest is too splashy. End with one or two more, smaller glugs, thick and slow like oil, with no splash.
+    - `skillet.done`: it sounds the same as everything else. Let the frying die away instead: four or five crackles that get slower, lower, and quieter, and then one soft knock of iron as the food is lifted out.
+    - `skillet.spit`: too wet. Only dry, crisp pops of hot fat, sharp and uneven, without bubbles or drops.
+  - **Notes:**
+
+- [ ] **SND-002: Stockpot**
+  - **Make:** A heavy iron pot of soup.
+  - **Events:**
+    - `stockpot.add`: an ingredient plops into thick broth. No big splash.
+    - `stockpot.simmer`: low, lazy bubbling. It plays every 3 seconds while cooking, so make it 2 to 3 seconds long with soft ends. Quiet.
+    - `stockpot.boil`: the pot is asking for a stir: a fast, rolling boil with the lid-rattling energy of a pot about to boil over. It plays once a second until the player stirs, so keep it to about 1 second.
+    - `stockpot.stir`: a wooden spoon goes once around the inside of the pot, knocking softly against the iron.
+    - `stockpot.done`: the soup comes to rest, deep and content. It says that dinner is ready.
+    - `stockpot.serve`: thick soup is poured into a bowl. The same sound plays for bottles.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/stockpot/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/stockpot.py`
+  - **Reference:** `sounds/liquid/` and `sounds/block/brewing_stand/`.
+  - **Done when:** With eyes closed, a simmer and a hard boil can't be confused.
+  - **Redo:** Everything in this task has static. Build it again after [No static](STYLE.md#no-static), and look at the picture of every file. The user heard four of these.
+    - `stockpot.add`: too much static. One deep, round plop into thick soup and one or two small bubbles after it.
+    - `stockpot.boil`: too much static, and not bubbly enough. Many clear, round bubbles of different sizes that overlap quickly, with a dull rattle of the lid. You should be able to hear single bubbles.
+    - `stockpot.done`: the user doesn't like it. Start over without the steam: two or three slow, deep blubs that come to rest, and then the lid settles with a soft, dull clunk.
+    - `stockpot.serve`: too splashy, and the ding at the end has to go. Three or four thick glugs into a bowl that rise a little in pitch as it fills. Nothing rings.
+    - `stockpot.simmer` and `stockpot.stir`: no comment from the user yet. Get rid of the static and keep the idea.
+  - **Notes:**
+
+- [ ] **SND-003: Brick oven**
+  - **Make:** A small wood fire inside thick brick walls, so everything is a little muffled and echoes slightly.
+  - **Events:**
+    - `brick_oven.add_wood`: a split log knocks onto the others in the firebox.
+    - `brick_oven.light`: a spark, then the wood catches with a soft whoomp.
+    - `brick_oven.crackle`: a calm wood fire. It plays about every 1.25 seconds for as long as the oven is lit, which can be 6 minutes, so make at least five and keep them quiet and uneven.
+    - `brick_oven.done`: the food has just turned golden, and the player has 6 seconds to take it out. Clear and friendly enough to notice from across a kitchen, such as a small, warm bell or a crust crackling. Not an alarm.
+    - `brick_oven.go_out`: the last embers settle and sigh.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/brick_oven/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/brick_oven.py`
+  - **Reference:** `sounds/block/campfire/`.
+  - **Done when:** The fire can be left on for minutes without becoming annoying, and `brick_oven.done` still stands out over it.
+  - **Redo:** Everything in this task has static. Build it again after [No static](STYLE.md#no-static), and look at the picture of every file. The user approved `brick_oven.done`, and its picture is clean, so leave its files as they are. The others haven't been judged one by one. Get rid of their static and keep the idea.
+  - **Notes:**
+
+- [ ] **SND-004: Counter and knife**
+  - **Make:** Preparing food on a stone counter.
+  - **Events:**
+    - `kitchen_counter.cut`: one confident chop through something crisp, ending in a knock on the board. Players chop two to four times in a row.
+    - `kitchen_counter.knead`: one push into soft dough: a low, dull press with a little stretch and no squelch. Players knead four times in a row.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/kitchen_counter/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/kitchen_counter.py`
+  - **Reference:** `sounds/block/pumpkin/` and `sounds/block/honeyblock/`.
+  - **Done when:** Four chops in a row sound like someone cooking, not like one recording repeated.
+  - **Redo:** Everything in this task has static. Build it again after [No static](STYLE.md#no-static), and look at the picture of every file. The user hasn't judged these one by one. Keep the idea of each sound.
+  - **Notes:**
+
+- [ ] **SND-005: Millstone, churn, and press**
+  - **Make:** Simple wooden and stone machines worked by hand. Players hold the button, so each stroke plays up to five times a second and must blend into the next.
+  - **Events:**
+    - `millstone.turn`: a quarter turn: stone rolls on stone with grain crunching between. About 0.4 seconds.
+    - `butter_churn.stroke`: one stroke of the plunger: a wooden knock and a thick slosh. About 0.3 seconds.
+    - `cheese_press.turn`: one turn of a wooden screw: a short, dry creak that ends in a soft squeeze. About 0.4 seconds.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/millstone/`, `assets/pasture_pantry/sounds/butter_churn/`, and `assets/pasture_pantry/sounds/cheese_press/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/machines.py`
+  - **Reference:** `sounds/block/grindstone/` and `sounds/block/barrel/`.
+  - **Done when:** Playing one five times a second for ten seconds sounds like steady work, not like a machine gun.
+  - **Redo:** Everything in this task has static. Build it again after [No static](STYLE.md#no-static), and look at the picture of every file. The user hasn't judged these one by one. Keep the idea of each sound.
+  - **Notes:**
+
+- [ ] **SND-006: Everyday kitchen sounds**
+  - **Make:** The small sounds heard all the time, on plates, platters, counters, cookware, and shelves.
+  - **Events:**
+    - `kitchen.put`: something small is set down. It has to suit stoneware, wood, and iron, so keep it soft and neutral. Very short.
+    - `kitchen.take`: the same thing is picked up again. Lighter and a little higher than `kitchen.put`.
+    - `kitchen.perfect`: the reward for perfect timing, when food turns golden brown or the soup is stirred in time. A tiny, warm flourish, such as two or three wooden or bell-like notes going up, under 0.7 seconds. It often plays at the same moment as a flip or a stir, so leave room for those. It should feel lovely the hundredth time.
+    - `crop.pick`: a ripe tomato is twisted off the vine: a small snap and a rustle of leaves.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/kitchen/` and `assets/pasture_pantry/sounds/crop/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/kitchen.py`
+  - **Reference:** `sounds/entity/itemframe/` and `sounds/random/orb.ogg`.
+  - **Done when:** Putting something down and picking it up are easy to tell apart, and `kitchen.perfect` can't be mistaken for vanilla's experience orbs.
+  - **Redo:** Everything in this task has static. Build it again after [No static](STYLE.md#no-static), and look at the picture of every file. The user hasn't judged these one by one. Keep the idea of each sound.
+  - **Notes:**
+
+- [ ] **SND-007: Butchery**
+  - **Make:** Quiet, careful work in a clean farmhouse larder: wood, iron, leather, and paper. **Nothing wet, squelching, or crunching, and no sounds from animals.**
+  - **Events:**
+    - `hanging_hook.hang`: a bundle is hung up: two or three chain links clink, and the hook takes the weight with a soft creak. Under 0.8 seconds.
+    - `hanging_hook.skin`: one careful stroke of a knife through leather, like cutting heavy cloth or paper. It plays four times in a row. About 0.4 seconds.
+    - `butchers_block.chop`: a heavy cleaver lands on a thick block of wood: a deep, satisfying thunk, lower and heavier than the kitchen knife. It plays two to five times in a row. About 0.4 seconds.
+    - `drying_rack.done`: something has finished drying. The player may be busy nearby, so it should be noticeable but gentle: a dry rustle and a small wooden tap. Under 0.8 seconds.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/hanging_hook/`, `assets/pasture_pantry/sounds/butchers_block/`, and `assets/pasture_pantry/sounds/drying_rack/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/butchery.py`
+  - **Reference:** `sounds/block/chain/`, `sounds/dig/`, and `sounds/item/armor/`.
+  - **Done when:** Nothing about it is unpleasant, and the cleaver can't be confused with the kitchen knife.
+  - **Redo:** Everything in this task has static. Build it again after [No static](STYLE.md#no-static), and look at the picture of every file. The user hasn't judged these one by one. Keep the idea of each sound.
+  - **Notes:**
+
+- [ ] **SND-008: Ducks**
+  - **Make:** Calm farm ducks on a pond. Several may live next to a player's kitchen, so they should be pleasant all day long: soft and low rather than loud and comical.
+  - **Events:**
+    - `duck.ambient`: a quiet quack or a short, contented mutter. Each duck makes one every 10 seconds or so. Make at least four, and only one of them a full quack. Under 0.8 seconds.
+    - `duck.hurt`: one short, startled quack.
+    - `duck.death`: a low quack that trails off. Sad, but gentle.
+    - `duck.step`: a soft, flat, webbed foot on the ground. Very quiet, and played with every step.
+    - `duck.lay_egg`: a small pop with a pleased mutter.
+    - `duck.dabble`: the head dips under water: a small plop and a few bubbles. No big splash.
+    - `duckling.ambient`: a tiny, high peep, or two. Every 10 seconds or so for each duckling, and they come in groups, so make at least four and keep them quiet.
+    - `duckling.hurt`: a short, surprised peep.
+    - `duckling.death`: a fading peep.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/duck/` and `assets/pasture_pantry/sounds/duckling/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/duck.py`
+  - **Reference:** `sounds/mob/chicken/`.
+  - **Done when:** It is obviously a duck and not a chicken with eyes closed, and six ducks at once aren't annoying. Voices are hard to make with a script, so if they don't sound alive, mark this `[!]` and say so instead of settling.
+  - **Redo:** Everything in this task has static. Build it again after [No static](STYLE.md#no-static), and look at the picture of every file. The user hasn't judged these one by one. Keep the idea of each sound.
+  - **Notes:**
+
+- [!] **SND-009: Turkeys**
+  - **Make:** A small flock of turkeys in a quiet forest. Lower and rounder than chickens or ducks.
+  - **Events:**
+    - `turkey.ambient`: a soft cluck or purr. Each turkey makes one every 10 seconds or so. Make at least four, none of them a gobble. Under 0.6 seconds.
+    - `turkey.gobble`: the famous one: a quick, rolling, falling gobble. It plays when a tom fans its tail, so it should be proud and a little funny. 1 to 1.5 seconds. Make three.
+    - `turkey.hurt`: one short, sharp cluck.
+    - `turkey.death`: a low cluck that sinks and fades. Gentle.
+    - `turkey.step`: a dry, light step of a clawed foot in leaves. Very quiet, and played with every step.
+    - `poult.ambient`: a thin, wavering whistle of a peep. Make at least four and keep them quiet.
+    - `poult.hurt`: a short, surprised peep.
+    - `poult.death`: a fading peep.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/turkey/` and `assets/pasture_pantry/sounds/poult/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/turkey.py`
+  - **Reference:** `sounds/mob/chicken/`.
+  - **Done when:** The gobble is recognized at once with eyes closed, and the quiet sounds could go on all day. If the gobble doesn't sound alive when made with a script, mark this `[!]` and say so instead of settling.
+  - **Redo:** Waiting for an answer about recordings. When it goes on, the static has to go here too.
+  - **Notes:** Three measured gobble drafts are in the gallery. The falling roll still sounds mechanical after two passes. Can we get an original close recording of a tom gobbling without other birds or wind?
+
+- [ ] **SND-010: Quail**
+  - **Make:** Small, shy birds in dry grass, light and clear.
+  - **Events:**
+    - `quail.ambient`: a soft, liquid call of two or three notes, or a tiny chuckle. Each quail makes one every 10 seconds or so, and they live in groups, so make at least four and keep them quiet. Under 0.8 seconds.
+    - `quail.flush`: a sudden whir of small wings as it bursts out of the grass, which makes the player jump a little, and then fades as it gets away. Up to six play within half a second. About 0.8 seconds. Make three.
+    - `quail.hurt`: a short, thin chirp.
+    - `quail.death`: a chirp that falls and fades. Gentle.
+    - `quail.step`: tiny feet in dry grass. Barely there, and played with every step.
+    - `quail.lay_egg`: a very small pop with a content chuckle.
+    - `quail_chick.ambient`: the tiniest peep in the mod. Make at least four.
+    - `quail_chick.hurt`: a short, surprised peep.
+    - `quail_chick.death`: a fading peep.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/quail/` and `assets/pasture_pantry/sounds/quail_chick/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/quail.py`
+  - **Reference:** `sounds/mob/chicken/` and `sounds/mob/parrot/`.
+  - **Done when:** Six flushes at once sound like a covey taking off and not like noise, and a farm full of quail is pleasant to stand in. If the voices don't sound alive when made with a script, mark this `[!]` and say so instead of settling.
+  - **Redo:** Everything in this task has static. Build it again after [No static](STYLE.md#no-static), and look at the picture of every file. The user hasn't judged these one by one. Keep the idea of each sound.
+  - **Notes:**
+
+- [!] **SND-011: Deer**
+  - **Make:** Shy animals in a quiet forest. They are heard rarely, so each sound should feel like a small discovery.
+  - **Events:**
+    - `deer.ambient`: a soft, low, breathy bleat. Each deer makes one every 25 seconds or so. Make at least three.
+    - `deer.alarm`: a sharp snort through the nose as it starts to run, which tells the player that they have been noticed. Under 0.5 seconds. Up to four play at once. Make three.
+    - `deer.graze`: grass being torn and slowly chewed. It plays once at the start of a 4-second animation, so 2 to 3 seconds. Quiet.
+    - `deer.hurt`: a short, startled bleat.
+    - `deer.death`: a bleat that sinks and fades. Sad, but gentle.
+    - `deer.step`: a light hoof on soft forest ground. Quiet, played with every step, and very fast when it runs.
+    - `fawn.ambient`: a tiny, high, questioning bleat. Make at least three.
+    - `fawn.hurt`: a short, surprised bleat.
+    - `fawn.death`: a fading bleat.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/deer/` and `assets/pasture_pantry/sounds/fawn/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/deer.py`
+  - **Reference:** `sounds/mob/goat/` and `sounds/mob/sheep/`.
+  - **Done when:** It can't be mistaken for a goat or a sheep, and the snort makes the player freeze. If the voices don't sound alive when made with a script, mark this `[!]` and say so instead of settling.
+  - **Redo:** Waiting for an answer about recordings. When it goes on, the static has to go here too.
+  - **Notes:** The bleats still have a synthetic buzz after trying nasal resonances. Can we get clean original adult and fawn contact calls? The gallery includes drafts, hoofsteps, alarm and grazing. The vanilla sheep eat event had no local clip for comparison.
+
+- [ ] **SND-012: Crab**
+  - **Make:** Small, dry, clicking sounds. A crab has no voice, so everything comes from its shell, claws, and feet. Crabs also walk under water, but the same sounds are used there.
+  - **Events:**
+    - `crab.ambient`: a few soft clicks and a tiny bubble. Each crab makes one every 15 seconds or so. Make at least three.
+    - `crab.snap`: two or three quick, hollow snaps of the claws. It plays once at the start of the 2-second `snap` animation, so it must match when the claws close in ART-081. Make two.
+    - `crab.hurt`: a sharp crack on a shell.
+    - `crab.death`: a crack, and legs that go limp with a little rattle. Not gross.
+    - `crab.step`: many tiny taps on sand. Very quiet, played with every step.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/crab/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/crab.py`
+  - **Reference:** `sounds/mob/turtle/` and `sounds/mob/silverfish/`.
+  - **Done when:** It sounds like a small, grumpy crab and not like an insect or a skeleton.
+  - **Redo:** Everything in this task has static. Build it again after [No static](STYLE.md#no-static), and look at the picture of every file. The user hasn't judged these one by one. Keep the idea of each sound.
+  - **Notes:**
+
+- [ ] **SND-013: Crab trap**
+  - **Make:** Sounds of a wooden trap in shallow water. The player stands above the water when they hear them.
+  - **Events:**
+    - `crab_trap.bait`: something soft goes through the net, with a small plop. Up to four in a row, so keep it short. Make two.
+    - `crab_trap.catch`: a quick splash and a rattle of the frame, which tells a player nearby that something went in. It happens every few minutes, so it should be nice to notice but never startling. Make two.
+    - `crab_trap.take`: the trap is lifted, water runs out, and wet things tumble into your hands. A small reward. Under 1 second.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/crab_trap/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/crab_trap.py`
+  - **Reference:** `sounds/entity/bobber/` and `sounds/item/bucket/`.
+  - **Done when:** You can tell with your eyes closed whether bait went in or something was caught.
+  - **Redo:** Everything in this task has static. Build it again after [No static](STYLE.md#no-static), and look at the picture of every file. The user hasn't judged these one by one. Keep the idea of each sound.
+  - **Notes:**
+
+- [ ] **SND-014: Caring for animals**
+  - **Make:** Warm, quiet barn sounds of straw, wood, and grain.
+  - **Events:**
+    - `trough.fill`: grain and hay poured into a wooden trough. Under 1 second. Make two.
+    - `trough.eat`: an animal of any size munching something dry. Under 1 second, and heard often, so keep it quiet. Make at least three.
+    - `nest_box.lay`: a soft plop into straw. Every few minutes. Make two.
+    - `nest_box.take`: straw rustles as eggs are picked up, with a tiny clink. Make two.
+    - `grooming_brush.use`: two or three long strokes of a stiff brush through fur. About 1 second. Make three.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/trough/`, `assets/pasture_pantry/sounds/nest_box/`, and `assets/pasture_pantry/sounds/grooming_brush/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/care.py`
+  - **Reference:** `sounds/mob/sheep/` and `sounds/item/`.
+  - **Done when:** They fit under the voices of the animals without covering them.
+  - **Notes:**
+
+- [ ] **SND-015: Vines, fruit trees, and the sprinkler**
+  - **Make:** Light, leafy garden sounds. They sit next to `crop.pick`, which is also used for picking grapes and the fruit that hangs from trees.
+  - **Events:**
+    - `trellis.plant`: a seed is pressed into soil at the foot of a wooden trellis. Under 0.6 seconds. Make two.
+    - `tree.cut`: garden shears snip a thin green twig, with a small rustle. Under 0.5 seconds. Make two.
+    - `tree.graft`: a twig is pushed into a slit in a sapling and tied tight. Under 0.8 seconds. Make two.
+    - `sprinkler.spray`: a soft, steady spray of water. It plays every 2 seconds for as long as the sprinkler runs, so it has to be exactly 2 seconds long, without a clear start or end, and very quiet. Make at least three.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/trellis/`, `assets/pasture_pantry/sounds/tree/`, and `assets/pasture_pantry/sounds/sprinkler/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/orchard.py`
+  - **Reference:** `sounds/item/` and `sounds/block/`.
+  - **Done when:** Cutting and grafting can be told apart with eyes closed, and both sound like something small and green.
+  - **Notes:**
+
+- [ ] **SND-016: Fermenting crock**
+  - **Make:** Cool, heavy, and a little wet: stoneware in a cellar.
+  - **Events:**
+    - `fermenting_crock.pack`: vegetables are pressed down into a crock. A wet crunch, under 0.6 seconds. Make three.
+    - `fermenting_crock.close`: the last handful, and then a stoneware lid settles into place. Under 1 second. Make two.
+    - `fermenting_crock.done`: a few lazy bubbles, and the lid shifts. About 1 second. Heard once a day, and players should come to like it. Make two.
+    - `fermenting_crock.take`: something wet is lifted out of a crock. Under 0.6 seconds. Make two.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/fermenting_crock/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/fermenting_crock.py`
+  - **Reference:** `sounds/block/decorated_pot/`.
+  - **Done when:** The lid sounds like stone and not like wood or glass, and `done` makes you want to look inside.
+  - **Notes:**
+
+- [ ] **SND-017: The feast and the cookbook**
+  - **Make:** Warmth and company: a wooden table, good dishes, and friends. The first three are rewards, so they should feel related, each one a bit grander than the last.
+  - **Events:**
+    - `table.shared`: somebody eats at a table with a good variety on it. It plays with every such meal, so keep it small and soft: a gentle clink of dishes with a warm note. Under 1 second. Make three.
+    - `table.feast`: the same at a table with a real feast. Fuller and happier, such as mugs that meet. Under 1.5 seconds. Make two.
+    - `diet.wholesome`: a player has eaten many different dishes and gets extra hearts for a while. It plays when the hearts appear or grow, so a few times an hour: a short, rising, homely tune. 1 to 1.5 seconds. Make two.
+    - `cookbook.open`: a thick book is opened and a page turns. Under 0.7 seconds. Make two.
+  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/table/`, `sounds/diet/`, and `sounds/cookbook/`, and their entries in `sounds.json`
+  - **Source:** `art/sounds/feast.py`
+  - **Reference:** `sounds/block/amethyst/`, `sounds/random/levelup.ogg`, and `sounds/item/book/`.
+  - **Done when:** The three rewards clearly belong together, and `table.shared` is still pleasant the tenth time in a row.
+  - **Notes:**
+
 - [ ] **ART-118: Onions in 3D**
   - **Make:** Ripening onions whose bulbs become solid, as with the tomatoes from ART-095. Keep the green, tubular leaves flat, from your textures for ART-029, and add the bulbs as cubes that push up out of the soil under the leaves. *Stage 2:* the upright leaves with small, pale bulbs that only just show. *Stage 3:* the bent, yellowing leaves over four plump, golden-brown bulbs, 3 to 4 pixels wide, that stand halfway out of the soil. Give them a papery skin with a few darker stripes and a lighter tip. Paint out the flat bulbs, so that they aren't there twice.
   - **Files:** `assets/pasture_pantry/models/block/onions_3d_stage2.json`, `assets/pasture_pantry/models/block/onions_3d_stage3.json`, `assets/pasture_pantry/textures/block/onions_3d.png`. These are new files. Don't change the flat ones. Stages 0 and 1 stay as they are.
@@ -165,253 +436,7 @@ Paths starting with `assets/` are inside `src/main/resources/`.
 
 ## Paused
 
-The user paused all sound work on December 30, 2026, until they are at their regular workstation. Astra skips these, whatever their mark says, and changes nothing about them. The marks stay as they were, and vanilla stand-ins or drafts are used until then. New sound tasks go here too. Opus moves them back to **To do** when the user says so.
-
-- [x] **SND-001: Skillet and grill**
-  - **Make:** Frying on iron over a campfire. The skillet is hot fat in a heavy pan. The grill is drier and more open, with drips hissing on the coals.
-  - **Events:**
-    - `skillet.sizzle`: a gentle, steady sizzle. It plays every 1.5 seconds while food fries, for up to 8 seconds at a time, so each one should be about 1.5 seconds long and fade in and out softly enough that several in a row sound like one long sizzle. Very quiet.
-    - `skillet.spit`: the pan is asking for a flip: louder crackling and popping that is clearly different from the sizzle, even without looking. It plays twice a second until the player flips, so keep it under half a second.
-    - `skillet.flip`: a spatula scrapes, then the food slaps back down with a short hiss.
-    - `skillet.done`: a last soft hiss as the food comes off the heat.
-    - `skillet.pour_oil`: a short glug of oil from a bottle into the pan.
-    - `skillet.butter`: a pat of butter lands softly and starts to foam.
-    - `grill.sizzle`: like the skillet's sizzle, with the same length and spacing, but drier and airier.
-    - `grill.flare`: the grill is asking for a flip: fat drips and the flames flare up. The same length and spacing as `skillet.spit`.
-    - `grill.flip`: tongs click, then the food lands on the bars with a hiss.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/skillet/` and `assets/pasture_pantry/sounds/grill/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/cooking.py`
-  - **Reference:** `sounds/block/campfire/` and `sounds/random/fizz.ogg`.
-  - **Done when:** With eyes closed, you can tell cooking from asking for a flip, and the skillet from the grill. Ten sizzles in a row have no obvious seams.
-  - **Notes:** 31 takes. Ten-trigger tests use 1.68 s beds over 1.5 s spacing. Reduced codec peaks and rechecked. Please confirm the skillet and grill contrast in game.
-
-- [x] **SND-002: Stockpot**
-  - **Make:** A heavy iron pot of soup.
-  - **Events:**
-    - `stockpot.add`: an ingredient plops into thick broth. No big splash.
-    - `stockpot.simmer`: low, lazy bubbling. It plays every 3 seconds while cooking, so make it 2 to 3 seconds long with soft ends. Quiet.
-    - `stockpot.boil`: the pot is asking for a stir: a fast, rolling boil with the lid-rattling energy of a pot about to boil over. It plays once a second until the player stirs, so keep it to about 1 second.
-    - `stockpot.stir`: a wooden spoon goes once around the inside of the pot, knocking softly against the iron.
-    - `stockpot.done`: one deep, content blub and a breath of steam. It says that dinner is ready.
-    - `stockpot.serve`: a ladle fills a bowl. The same sound plays for bottles.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/stockpot/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/stockpot.py`
-  - **Reference:** `sounds/liquid/` and `sounds/block/brewing_stand/`.
-  - **Done when:** With eyes closed, a simmer and a hard boil can't be confused.
-  - **Notes:** 18 takes. Simmer lasts 2.77 s. Boil packs rapid bubbles and lid taps into 0.98 s. Checked files and levels, with in-game balance still to hear.
-
-- [x] **SND-003: Brick oven**
-  - **Make:** A small wood fire inside thick brick walls, so everything is a little muffled and echoes slightly.
-  - **Events:**
-    - `brick_oven.add_wood`: a split log knocks onto the others in the firebox.
-    - `brick_oven.light`: a spark, then the wood catches with a soft whoomp.
-    - `brick_oven.crackle`: a calm wood fire. It plays about every 1.25 seconds for as long as the oven is lit, which can be 6 minutes, so make at least five and keep them quiet and uneven.
-    - `brick_oven.done`: the food has just turned golden, and the player has 6 seconds to take it out. Clear and friendly enough to notice from across a kitchen, such as a small, warm bell or a crust crackling. Not an alarm.
-    - `brick_oven.go_out`: the last embers settle and sigh.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/brick_oven/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/brick_oven.py`
-  - **Reference:** `sounds/block/campfire/`.
-  - **Done when:** The fire can be left on for minutes without becoming annoying, and `brick_oven.done` still stands out over it.
-  - **Notes:** Six fire beds with short brick reflections and a single brass bell for done. Checked a short sequence, not a full six-minute burn.
-
-- [x] **SND-004: Counter and knife**
-  - **Make:** Preparing food on a stone counter.
-  - **Events:**
-    - `kitchen_counter.cut`: one confident chop through something crisp, ending in a knock on the board. Players chop two to four times in a row.
-    - `kitchen_counter.knead`: one push into soft dough: a low, dull press with a little stretch and no squelch. Players knead four times in a row.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/kitchen_counter/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/kitchen_counter.py`
-  - **Reference:** `sounds/block/pumpkin/` and `sounds/block/honeyblock/`.
-  - **Done when:** Four chops in a row sound like someone cooking, not like one recording repeated.
-  - **Notes:** Five crisp board cuts and four soft presses. Checked a four-cut sequence. Please review the dough texture by ear.
-
-- [x] **SND-005: Millstone, churn, and press**
-  - **Make:** Simple wooden and stone machines worked by hand. Players hold the button, so each stroke plays up to five times a second and must blend into the next.
-  - **Events:**
-    - `millstone.turn`: a quarter turn: stone rolls on stone with grain crunching between. About 0.4 seconds.
-    - `butter_churn.stroke`: one stroke of the plunger: a wooden knock and a thick slosh. About 0.3 seconds.
-    - `cheese_press.turn`: one turn of a wooden screw: a short, dry creak that ends in a soft squeeze. About 0.4 seconds.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/millstone/`, `assets/pasture_pantry/sounds/butter_churn/`, and `assets/pasture_pantry/sounds/cheese_press/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/machines.py`
-  - **Reference:** `sounds/block/grindstone/` and `sounds/block/barrel/`.
-  - **Done when:** Playing one five times a second for ten seconds sounds like steady work, not like a machine gun.
-  - **Notes:** Five takes per machine. Tested 50 triggers each at 200 ms spacing for overlap levels. Sustained listening comfort needs review.
-
-- [x] **SND-006: Everyday kitchen sounds**
-  - **Make:** The small sounds heard all the time, on plates, platters, counters, cookware, and shelves.
-  - **Events:**
-    - `kitchen.put`: something small is set down. It has to suit stoneware, wood, and iron, so keep it soft and neutral. Very short.
-    - `kitchen.take`: the same thing is picked up again. Lighter and a little higher than `kitchen.put`.
-    - `kitchen.perfect`: the reward for perfect timing, when food turns golden brown or the soup is stirred in time. A tiny, warm flourish, such as two or three wooden or bell-like notes going up, under 0.7 seconds. It often plays at the same moment as a flip or a stir, so leave room for those. It should feel lovely the hundredth time.
-    - `crop.pick`: a ripe tomato is twisted off the vine: a small snap and a rustle of leaves.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/kitchen/` and `assets/pasture_pantry/sounds/crop/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/kitchen.py`
-  - **Reference:** `sounds/entity/itemframe/` and `sounds/random/orb.ogg`.
-  - **Done when:** Putting something down and picking it up are easy to tell apart, and `kitchen.perfect` can't be mistaken for vanilla's experience orbs.
-  - **Notes:** Short, lower put and higher take. Two rising wooden tones for perfect. Checked levels and lengths. Please audition over a simultaneous flip or stir.
-
-- [x] **SND-007: Butchery**
-  - **Make:** Quiet, careful work in a clean farmhouse larder: wood, iron, leather, and paper. **Nothing wet, squelching, or crunching, and no sounds from animals.**
-  - **Events:**
-    - `hanging_hook.hang`: a bundle is hung up: two or three chain links clink, and the hook takes the weight with a soft creak. Under 0.8 seconds.
-    - `hanging_hook.skin`: one careful stroke of a knife through leather, like cutting heavy cloth or paper. It plays four times in a row. About 0.4 seconds.
-    - `butchers_block.chop`: a heavy cleaver lands on a thick block of wood: a deep, satisfying thunk, lower and heavier than the kitchen knife. It plays two to five times in a row. About 0.4 seconds.
-    - `drying_rack.done`: something has finished drying. The player may be busy nearby, so it should be noticeable but gentle: a dry rustle and a small wooden tap. Under 0.8 seconds.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/hanging_hook/`, `assets/pasture_pantry/sounds/butchers_block/`, and `assets/pasture_pantry/sounds/drying_rack/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/butchery.py`
-  - **Reference:** `sounds/block/chain/`, `sounds/dig/`, and `sounds/item/armor/`.
-  - **Done when:** Nothing about it is unpleasant, and the cleaver can't be confused with the kitchen knife.
-  - **Notes:** Dry chain, leather, paper and wood. The cleaver uses a 107–135 Hz block resonance below the knife. Repetition levels checked, timbre needs listening review.
-
-- [x] **SND-008: Ducks**
-  - **Make:** Calm farm ducks on a pond. Several may live next to a player's kitchen, so they should be pleasant all day long: soft and low rather than loud and comical.
-  - **Events:**
-    - `duck.ambient`: a quiet quack or a short, contented mutter. Each duck makes one every 10 seconds or so. Make at least four, and only one of them a full quack. Under 0.8 seconds.
-    - `duck.hurt`: one short, startled quack.
-    - `duck.death`: a low quack that trails off. Sad, but gentle.
-    - `duck.step`: a soft, flat, webbed foot on the ground. Very quiet, and played with every step.
-    - `duck.lay_egg`: a small pop with a pleased mutter.
-    - `duck.dabble`: the head dips under water: a small plop and a few bubbles. No big splash.
-    - `duckling.ambient`: a tiny, high peep, or two. Every 10 seconds or so for each duckling, and they come in groups, so make at least four and keep them quiet.
-    - `duckling.hurt`: a short, surprised peep.
-    - `duckling.death`: a fading peep.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/duck/` and `assets/pasture_pantry/sounds/duckling/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/duck.py`
-  - **Reference:** `sounds/mob/chicken/`.
-  - **Done when:** It is obviously a duck and not a chicken with eyes closed, and six ducks at once aren't annoying. Voices are hard to make with a script, so if they don't sound alive, mark this `[!]` and say so instead of settling.
-  - **Notes:** Five adult ambient takes with one full quack, four duckling calls and a separate dabble plop. Tested a six-duck overlap. Please review the short mutters in game.
-
-- [!] **SND-009: Turkeys**
-  - **Make:** A small flock of turkeys in a quiet forest. Lower and rounder than chickens or ducks.
-  - **Events:**
-    - `turkey.ambient`: a soft cluck or purr. Each turkey makes one every 10 seconds or so. Make at least four, none of them a gobble. Under 0.6 seconds.
-    - `turkey.gobble`: the famous one: a quick, rolling, falling gobble. It plays when a tom fans its tail, so it should be proud and a little funny. 1 to 1.5 seconds. Make three.
-    - `turkey.hurt`: one short, sharp cluck.
-    - `turkey.death`: a low cluck that sinks and fades. Gentle.
-    - `turkey.step`: a dry, light step of a clawed foot in leaves. Very quiet, and played with every step.
-    - `poult.ambient`: a thin, wavering whistle of a peep. Make at least four and keep them quiet.
-    - `poult.hurt`: a short, surprised peep.
-    - `poult.death`: a fading peep.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/turkey/` and `assets/pasture_pantry/sounds/poult/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/turkey.py`
-  - **Reference:** `sounds/mob/chicken/`.
-  - **Done when:** The gobble is recognized at once with eyes closed, and the quiet sounds could go on all day. If the gobble doesn't sound alive when made with a script, mark this `[!]` and say so instead of settling.
-  - **Notes:** Three measured gobble drafts are in the gallery. The falling roll still sounds mechanical after two passes. Can we get an original close recording of a tom gobbling without other birds or wind?
-
-- [x] **SND-010: Quail**
-  - **Make:** Small, shy birds in dry grass, light and clear.
-  - **Events:**
-    - `quail.ambient`: a soft, liquid call of two or three notes, or a tiny chuckle. Each quail makes one every 10 seconds or so, and they live in groups, so make at least four and keep them quiet. Under 0.8 seconds.
-    - `quail.flush`: a sudden whir of small wings as it bursts out of the grass, which makes the player jump a little, and then fades as it gets away. Up to six play within half a second. About 0.8 seconds. Make three.
-    - `quail.hurt`: a short, thin chirp.
-    - `quail.death`: a chirp that falls and fades. Gentle.
-    - `quail.step`: tiny feet in dry grass. Barely there, and played with every step.
-    - `quail.lay_egg`: a very small pop with a content chuckle.
-    - `quail_chick.ambient`: the tiniest peep in the mod. Make at least four.
-    - `quail_chick.hurt`: a short, surprised peep.
-    - `quail_chick.death`: a fading peep.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/quail/` and `assets/pasture_pantry/sounds/quail_chick/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/quail.py`
-  - **Reference:** `sounds/mob/chicken/` and `sounds/mob/parrot/`.
-  - **Done when:** Six flushes at once sound like a covey taking off and not like noise, and a farm full of quail is pleasant to stand in. If the voices don't sound alive when made with a script, mark this `[!]` and say so instead of settling.
-  - **Notes:** Five adult calls, four chick calls and three wing rushes. Reduced the hiss after testing six overlapping flushes. Please check the flock outdoors.
-
-- [!] **SND-011: Deer**
-  - **Make:** Shy animals in a quiet forest. They are heard rarely, so each sound should feel like a small discovery.
-  - **Events:**
-    - `deer.ambient`: a soft, low, breathy bleat. Each deer makes one every 25 seconds or so. Make at least three.
-    - `deer.alarm`: a sharp snort through the nose as it starts to run, which tells the player that they have been noticed. Under 0.5 seconds. Up to four play at once. Make three.
-    - `deer.graze`: grass being torn and slowly chewed. It plays once at the start of a 4-second animation, so 2 to 3 seconds. Quiet.
-    - `deer.hurt`: a short, startled bleat.
-    - `deer.death`: a bleat that sinks and fades. Sad, but gentle.
-    - `deer.step`: a light hoof on soft forest ground. Quiet, played with every step, and very fast when it runs.
-    - `fawn.ambient`: a tiny, high, questioning bleat. Make at least three.
-    - `fawn.hurt`: a short, surprised bleat.
-    - `fawn.death`: a fading bleat.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/deer/` and `assets/pasture_pantry/sounds/fawn/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/deer.py`
-  - **Reference:** `sounds/mob/goat/` and `sounds/mob/sheep/`.
-  - **Done when:** It can't be mistaken for a goat or a sheep, and the snort makes the player freeze. If the voices don't sound alive when made with a script, mark this `[!]` and say so instead of settling.
-  - **Notes:** The bleats still have a synthetic buzz after trying nasal resonances. Can we get clean original adult and fawn contact calls? The gallery includes drafts, hoofsteps, alarm and grazing. The vanilla sheep eat event had no local clip for comparison.
-
-- [x] **SND-012: Crab**
-  - **Make:** Small, dry, clicking sounds. A crab has no voice, so everything comes from its shell, claws, and feet. Crabs also walk under water, but the same sounds are used there.
-  - **Events:**
-    - `crab.ambient`: a few soft clicks and a tiny bubble. Each crab makes one every 15 seconds or so. Make at least three.
-    - `crab.snap`: two or three quick, hollow snaps of the claws. It plays once at the start of the 2-second `snap` animation, so it must match when the claws close in ART-081. Make two.
-    - `crab.hurt`: a sharp crack on a shell.
-    - `crab.death`: a crack, and legs that go limp with a little rattle. Not gross.
-    - `crab.step`: many tiny taps on sand. Very quiet, played with every step.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/crab/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/crab.py`
-  - **Reference:** `sounds/mob/turtle/` and `sounds/mob/silverfish/`.
-  - **Done when:** It sounds like a small, grumpy crab and not like an insect or a skeleton.
-  - **Notes:** Both snap takes close at 0.42, 0.87 and 1.34 s to match ART-081. The file starts with the scuff as the crab rears. Check underwater playback and game pitch variation.
-
-- [x] **SND-013: Crab trap**
-  - **Make:** Sounds of a wooden trap in shallow water. The player stands above the water when they hear them.
-  - **Events:**
-    - `crab_trap.bait`: something soft goes through the net, with a small plop. Up to four in a row, so keep it short. Make two.
-    - `crab_trap.catch`: a quick splash and a rattle of the frame, which tells a player nearby that something went in. It happens every few minutes, so it should be nice to notice but never startling. Make two.
-    - `crab_trap.take`: the trap is lifted, water runs out, and wet things tumble into your hands. A small reward. Under 1 second.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/crab_trap/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/crab_trap.py`
-  - **Reference:** `sounds/entity/bobber/` and `sounds/item/bucket/`.
-  - **Done when:** You can tell with your eyes closed whether bait went in or something was caught.
-  - **Notes:** Three bait plops, two splash and frame rattles, three draining takes. Reviewed the three actions in sequence. Underwater balance needs in-game review.
-
-- [ ] **SND-014: Caring for animals**
-  - **Make:** Warm, quiet barn sounds of straw, wood, and grain.
-  - **Events:**
-    - `trough.fill`: grain and hay poured into a wooden trough. Under 1 second. Make two.
-    - `trough.eat`: an animal of any size munching something dry. Under 1 second, and heard often, so keep it quiet. Make at least three.
-    - `nest_box.lay`: a soft plop into straw. Every few minutes. Make two.
-    - `nest_box.take`: straw rustles as eggs are picked up, with a tiny clink. Make two.
-    - `grooming_brush.use`: two or three long strokes of a stiff brush through fur. About 1 second. Make three.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/trough/`, `assets/pasture_pantry/sounds/nest_box/`, and `assets/pasture_pantry/sounds/grooming_brush/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/care.py`
-  - **Reference:** `sounds/mob/sheep/` and `sounds/item/`.
-  - **Done when:** They fit under the voices of the animals without covering them.
-  - **Notes:**
-
-- [ ] **SND-015: Vines, fruit trees, and the sprinkler**
-  - **Make:** Light, leafy garden sounds. They sit next to `crop.pick`, which is also used for picking grapes and the fruit that hangs from trees.
-  - **Events:**
-    - `trellis.plant`: a seed is pressed into soil at the foot of a wooden trellis. Under 0.6 seconds. Make two.
-    - `tree.cut`: garden shears snip a thin green twig, with a small rustle. Under 0.5 seconds. Make two.
-    - `tree.graft`: a twig is pushed into a slit in a sapling and tied tight. Under 0.8 seconds. Make two.
-    - `sprinkler.spray`: a soft, steady spray of water. It plays every 2 seconds for as long as the sprinkler runs, so it has to be exactly 2 seconds long, without a clear start or end, and very quiet. Make at least three.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/trellis/`, `assets/pasture_pantry/sounds/tree/`, and `assets/pasture_pantry/sounds/sprinkler/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/orchard.py`
-  - **Reference:** `sounds/item/` and `sounds/block/`.
-  - **Done when:** Cutting and grafting can be told apart with eyes closed, and both sound like something small and green.
-  - **Notes:**
-
-- [ ] **SND-016: Fermenting crock**
-  - **Make:** Cool, heavy, and a little wet: stoneware in a cellar.
-  - **Events:**
-    - `fermenting_crock.pack`: vegetables are pressed down into a crock. A wet crunch, under 0.6 seconds. Make three.
-    - `fermenting_crock.close`: the last handful, and then a stoneware lid settles into place. Under 1 second. Make two.
-    - `fermenting_crock.done`: a few lazy bubbles, and the lid shifts. About 1 second. Heard once a day, and players should come to like it. Make two.
-    - `fermenting_crock.take`: something wet is lifted out of a crock. Under 0.6 seconds. Make two.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/fermenting_crock/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/fermenting_crock.py`
-  - **Reference:** `sounds/block/decorated_pot/`.
-  - **Done when:** The lid sounds like stone and not like wood or glass, and `done` makes you want to look inside.
-  - **Notes:**
-
-- [ ] **SND-017: The feast and the cookbook**
-  - **Make:** Warmth and company: a wooden table, good dishes, and friends. The first three are rewards, so they should feel related, each one a bit grander than the last.
-  - **Events:**
-    - `table.shared`: somebody eats at a table with a good variety on it. It plays with every such meal, so keep it small and soft: a gentle clink of dishes with a warm note. Under 1 second. Make three.
-    - `table.feast`: the same at a table with a real feast. Fuller and happier, such as mugs that meet. Under 1.5 seconds. Make two.
-    - `diet.wholesome`: a player has eaten many different dishes and gets extra hearts for a while. It plays when the hearts appear or grow, so a few times an hour: a short, rising, homely tune. 1 to 1.5 seconds. Make two.
-    - `cookbook.open`: a thick book is opened and a page turns. Under 0.7 seconds. Make two.
-  - **Files:** as many as each event needs in `assets/pasture_pantry/sounds/table/`, `sounds/diet/`, and `sounds/cookbook/`, and their entries in `sounds.json`
-  - **Source:** `art/sounds/feast.py`
-  - **Reference:** `sounds/block/amethyst/`, `sounds/random/levelup.ogg`, and `sounds/item/book/`.
-  - **Done when:** The three rewards clearly belong together, and `table.shared` is still pleasant the tenth time in a row.
-  - **Notes:**
+Nothing is paused right now. Work that the user can't review for a while goes here, with a line that says what it is and until when. Astra skips it, whatever its mark says, and changes nothing about it. Opus moves it back to **To do** when the user says so.
 
 ## Accepted
 

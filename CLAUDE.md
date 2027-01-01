@@ -49,8 +49,6 @@ The mod needs only Fabric API, and must stay that way. Don't read the code, art,
 
 ## Adding sounds
 
-Sound design is paused until the user is at their regular workstation. Don't ask them to review sounds until they bring it up. Keep doing the steps below for new features, but put the `SND` tasks under **Paused** in the queue.
-
 Code only decides when a sound plays. Never choose a sound, volume, or pitch in Java.
 
 1. Add an event to `ModSounds` and play it with `ModSounds.play`. Name it for what happens, such as `skillet.flip`, not for what it sounds like.

@@ -106,6 +106,31 @@ The code only says when a sound event plays, such as `skillet.flip`. Everything 
 - A sound for a single action is under 1 second. Nothing is longer than 3 seconds.
 - Make at least three recordings of anything that repeats, and vary their timing and texture, not only their pitch.
 
+### No static
+
+The first drafts all had static in them, and the user asked for it to go, even from the sounds they liked. It came from the shared building blocks in `cooking.py`: `air` is white noise through a weak filter, and `tap`, `drop`, `splash`, and `grains` all add some of it, so that even a knock on wood hissed. Don't use them as they are.
+
+**Never lay noise under a sound as a bed.** Build each sound from separate events with silence between them:
+
+| For | Use |
+| --- | --- |
+| Knocks, taps, and things set down | A few tones that fade at different speeds, started by a single smooth pulse of 1 to 3 ms. Wood fades within 0.1 seconds, stoneware and iron a little later. No noise. |
+| Bubbles, drips, and glugs | One sine tone for each bubble that rises a little in pitch as it fades. Big bubbles are low and slow, and small ones high and short. Vary size, time, and loudness. No noise. |
+| Sizzling, crackling, and fire | Hundreds of single, tiny pops, each only a few milliseconds long with its own pitch, in uneven clusters with gaps. Dense for a sizzle, sparse for a fire. |
+| Scrapes, creaks, and rubbing | A fast, uneven row of tiny knocks on the same material. |
+| Leaves, straw, paper, and grain | Many separate, short ticks and flicks with gaps. |
+| Breath, wind, wings, and steam | The only place for noise. Filter it steeply on both sides (24 dB per octave or more), leave nothing above 6 kHz, let its loudness move all the time, and keep it at least 12 dB below the main sound. Most sounds need none. |
+
+Don't make anything louder by distorting it, such as with `tanh`. That adds hiss too.
+
+**Look at every file before you call it done:**
+
+```sh
+ffmpeg -y -i boil1.ogg -lavfi "aformat=channel_layouts=mono,showspectrumpic=s=840x400:legend=0:fscale=lin:stop=12000:drange=70" /tmp/boil1.png
+```
+
+Time runs from left to right, and pitch from bottom to top. A clean sound has lines, dots, and curves on black. Static is an even haze from bottom to top that lasts longer than a moment. `brick_oven/done1.ogg` is a clean example, and the first `skillet/done1.ogg` was nothing but haze. If you see haze, take the sound apart and build it differently. Turning it down or filtering it isn't enough.
+
 ### Where sounds come from
 
 - Make them yourself, for example by synthesizing them with a Python script and `ffmpeg`. Save the script as `art/sounds/<group>.py`, so that a sound can be changed later. Use only Python's standard library.
@@ -114,4 +139,4 @@ The code only says when a sound event plays, such as `skillet.flip`. Everything 
 
 ### Checking them
 
-Measure each file with `ffprobe` and `ffmpeg -af volumedetect`, and compare it with the vanilla sound that it replaces. Be honest in Notes about anything you couldn't judge by listening. The user listens to every sound in the gallery before it is accepted.
+Measure each file with `ffprobe` and `ffmpeg -af volumedetect`, and compare it with the vanilla sound that it replaces. Look at the picture of each file too, as described in [No static](#no-static). Be honest in Notes about anything you couldn't judge by listening. The user listens to every sound in the gallery before it is accepted.

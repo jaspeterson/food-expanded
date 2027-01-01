@@ -46,7 +46,7 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] **Flour for dough.** Wheat Dough is made from flour, and bread is baked from dough.
 - [x] **Dairy.** A butter churn, a cheese press, and an aging shelf. Butter is the best fat for the skillet.
 - [x] Art for all of it.
-- [ ] Our own sounds for everything built so far. Vanilla sounds stand in until then. (paused)
+- [ ] Our own sounds for everything built so far. Vanilla sounds stand in until then.
 
 ### 4. Butchery (waiting for sounds and more carcasses)
 
@@ -56,14 +56,14 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] **Drying rack.** Dries jerky and hides anywhere, and smokes ham, bacon, and sausages over a campfire.
 - [x] **Dishes.** Grilled Ribs, Bacon and Eggs, Sausage Hash, Bone Broth, and a Glazed Ham to share.
 - [x] Art for all of it.
-- [ ] Sounds for all of it. (paused)
+- [ ] Sounds for all of it.
 - [ ] **A carcass for every kind of animal.** Warm and cold cows, pigs, and chickens, mooshrooms, sheep in every color, and all the rabbits. See [the list](DESIGN.md#more-carcasses-planned).
 
 ### 5. The pasture (waiting for sounds)
 
 - [x] One new animal first, to learn how models, animation, and behavior work: a duck.
 - [x] Art for the animals and their gear.
-- [ ] Sounds for them. (paused)
+- [ ] Sounds for them.
 - [x] Turkeys, in flocks with toms that show off, and a Roast Turkey to share.
 - [x] Quail, which burst into the air when startled, until they are fed.
 - [x] Deer, which run from anyone who isn't sneaking.
@@ -79,7 +79,7 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [x] Crop rotation, trellises, sprinklers, greenhouses, scarecrows.
 - [x] Fermenting crock and preserves, and dishes that use the new crops.
 - [x] Art for all of it.
-- [ ] Sounds for all of it. (paused)
+- [ ] Sounds for all of it.
 
 ### 7. The feast (waiting for sounds and a little art)
 
@@ -89,5 +89,5 @@ Food never burns: good timing earns a bonus, and being late only loses it.
 - [ ] Art for the Wholesome effect and the extra hearts.
 - [x] A cookbook: an item that shows every dish, its ingredients, where it is made, and what it is served in. It can also sit open on a counter.
 - [x] Art for all of it.
-- [ ] Sounds for all of it. (paused)
+- [ ] Sounds for all of it.
 - [ ] The first public release. The [changelog](../CHANGELOG.md) and README are ready. It waits for the sounds of every phase, a full test run, and the user's go-ahead.
