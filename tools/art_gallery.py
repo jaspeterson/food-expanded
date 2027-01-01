@@ -215,7 +215,8 @@ def load_animal(path):
 
 def collect():
     tasks = read_queue()
-    owner = {file: task for task in tasks for file in task["files"]}
+    # When a new task redraws accepted art, the new one counts as soon as it waits for review.
+    owner = {file: task for task in sorted(tasks, key=lambda task: task["status"] == "review") for file in task["files"]}
     cards = []
 
     def add(path, group, **extra):
