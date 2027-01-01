@@ -5,6 +5,7 @@ import java.util.List;
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModRecipes;
 import io.github.jaspeterson.pasturepantry.ModSounds;
+import io.github.jaspeterson.pasturepantry.cookbook.Discoveries;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 
 import net.minecraft.core.BlockPos;
@@ -61,7 +62,9 @@ public class StockpotBlock extends CookwareBlock {
 				return InteractionResult.TRY_WITH_EMPTY_HAND;
 			}
 			if (!level.isClientSide()) {
-				player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, pot.serve(1)));
+				ItemStack serving = pot.serve(1);
+				Discoveries.made(player, serving);
+				player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, serving));
 				ModSounds.play(level, pos, ModSounds.STOCKPOT_SERVE);
 			}
 			return InteractionResult.SUCCESS;
@@ -117,7 +120,9 @@ public class StockpotBlock extends CookwareBlock {
 			}
 			case READY -> {
 				if (pot.container().isEmpty()) {
-					ServingBlock.giveTo(player, pot.serve(1));
+					ItemStack serving = pot.serve(1);
+					Discoveries.made(player, serving);
+					ServingBlock.giveTo(player, serving);
 					ModSounds.play(level, pos, ModSounds.TAKE);
 				} else {
 					tell(level, player, "ready", pot.meal().getHoverName(), pot.meal().getCount(), pot.container().getHoverName());

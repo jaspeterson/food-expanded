@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModSounds;
+import io.github.jaspeterson.pasturepantry.cookbook.Discoveries;
 import io.github.jaspeterson.pasturepantry.kitchen.CookwareBlock;
 import io.github.jaspeterson.pasturepantry.kitchen.FoodClock;
 import io.github.jaspeterson.pasturepantry.kitchen.SpotCookingBlockEntity;
@@ -79,10 +80,14 @@ public class DryingRackBlock extends CookwareBlock {
 			return InteractionResult.SUCCESS;
 		}
 		int aimed = SpotCookingBlockEntity.spotAt(hit, pos);
-		ItemStack taken = rack.isDone(aimed) ? rack.take(aimed) : player.isSecondaryUseActive() ? rack.takeRaw(aimed) : ItemStack.EMPTY;
+		boolean done = rack.isDone(aimed);
+		ItemStack taken = done ? rack.take(aimed) : player.isSecondaryUseActive() ? rack.takeRaw(aimed) : ItemStack.EMPTY;
 		if (taken.isEmpty()) {
 			this.report(level, player, rack, aimed);
 		} else {
+			if (done) {
+				Discoveries.made(player, taken);
+			}
 			ServingBlock.giveTo(player, taken);
 			ModSounds.play(level, pos, ModSounds.TAKE);
 		}

@@ -6,6 +6,7 @@ import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModRecipes;
 import io.github.jaspeterson.pasturepantry.ModSounds;
 import io.github.jaspeterson.pasturepantry.ModTags;
+import io.github.jaspeterson.pasturepantry.cookbook.Discoveries;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 
 import net.minecraft.core.BlockPos;
@@ -129,6 +130,7 @@ public class SkilletBlock extends CookwareBlock {
 				tell(level, player, golden ? "golden" : pan.isGreased() ? "flipped" : "flipped_dry");
 			}
 			case READY -> {
+				Discoveries.made(player, pan.meal());
 				ServingBlock.giveTo(player, pan.serve(pan.meal().getCount()));
 				ModSounds.play(level, pos, ModSounds.TAKE);
 			}

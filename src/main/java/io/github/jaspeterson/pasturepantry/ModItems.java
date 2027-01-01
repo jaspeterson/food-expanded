@@ -91,12 +91,15 @@ public final class ModItems {
 
 	public static final Item UNBAKED_FOCACCIA = register("unbaked_focaccia", Item::new, new Item.Properties());
 	public static final Item UNBAKED_CHERRY_PIE = register("unbaked_cherry_pie", Item::new, new Item.Properties());
+	public static final Item UNBAKED_MACARONI = register("unbaked_macaroni", Item::new, new Item.Properties().stacksTo(16));
 	public static final Item UNBAKED_SHORTCAKE = register("unbaked_shortcake", Item::new, new Item.Properties());
 
 	// Fermented in a crock
 	public static final Item SAUERKRAUT = registerDish("sauerkraut", new Item.Properties().food(food(3, 0.6F)));
 	public static final Item KIMCHI = registerDish("kimchi", new Item.Properties().food(food(4, 0.6F)));
 	public static final Item CURED_OLIVES = registerDish("cured_olives", new Item.Properties().food(food(3, 0.6F)));
+	/** Pink from the beetroot. */
+	public static final Item PICKLED_QUAIL_EGGS = registerDish("pickled_quail_eggs", new Item.Properties().food(food(6, 0.6F)));
 	public static final Item SOY_SAUCE = register("soy_sauce", Item::new,
 			new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
 
@@ -181,10 +184,15 @@ public final class ModItems {
 	public static final Item BORSCHT = registerDish("borscht", bowl(food(12, 0.7F), eat(hearty(3))));
 
 	public static final Item BONE_BROTH = registerDish("bone_broth", bowl(food(6, 0.8F),
-			eat(effect(MobEffects.REGENERATION, 200))));
+			eat(effect(MobEffects.REGENERATION, 200))).craftRemainder(Items.BOWL));
 	public static final Item SUNDAY_ROAST = registerDish("sunday_roast", bowl(food(14, 0.7F), eat(hearty(5))));
 	public static final Item FARMHOUSE_CHILI = registerDish("farmhouse_chili", bowl(food(14, 0.7F), eat(hearty(5))));
 	public static final Item LEMON_SHRIMP_PASTA = registerDish("lemon_shrimp_pasta", bowl(food(14, 0.7F), eat(hearty(5))));
+	public static final Item FRENCH_ONION_SOUP = registerDish("french_onion_soup", bowl(food(14, 0.7F), eat(hearty(5))));
+	public static final Item BAKED_MACARONI = registerDish("baked_macaroni", bowl(food(14, 0.7F), eat(hearty(4))));
+	public static final Item HUNTERS_STEW = registerDish("hunters_stew", bowl(food(12, 0.7F), eat(hearty(3))));
+	public static final Item VENISON_STEAK_WITH_CHERRY_SAUCE = registerDish("venison_steak_with_cherry_sauce",
+			new Item.Properties().food(food(12, 0.7F), eat(hearty(3))));
 	/** Plain, as a side or to cook with. */
 	public static final Item COOKED_RICE = registerDish("cooked_rice", bowl(food(5, 0.6F), eat()).craftRemainder(Items.BOWL));
 	public static final Item KIMCHI_FRIED_RICE = registerDish("kimchi_fried_rice", bowl(food(12, 0.7F), eat(hearty(3))));
@@ -221,6 +229,7 @@ public final class ModItems {
 	/** Smoked, but better once it is fried. */
 	public static final Item BACON = registerDish("bacon", new Item.Properties().food(food(3, 0.6F)));
 	public static final Item CRISPY_BACON = registerDish("crispy_bacon", new Item.Properties().food(food(5, 0.8F)));
+	public static final Item SCOTCH_EGGS = registerDish("scotch_eggs", new Item.Properties().food(food(9, 0.7F)));
 	public static final Item TERIYAKI_DUCK = registerDish("teriyaki_duck", new Item.Properties().food(food(10, 0.7F)));
 	public static final Item SAUSAGE_AND_SAUERKRAUT = registerDish("sausage_and_sauerkraut", new Item.Properties().food(food(10, 0.7F)));
 	public static final Item OLIVE_FOCACCIA = registerDish("olive_focaccia", new Item.Properties().food(food(8, 0.7F)));

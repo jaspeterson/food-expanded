@@ -3,6 +3,7 @@ package io.github.jaspeterson.pasturepantry.kitchen;
 import java.util.function.Supplier;
 
 import io.github.jaspeterson.pasturepantry.ModSounds;
+import io.github.jaspeterson.pasturepantry.cookbook.Discoveries;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 
 import net.minecraft.core.BlockPos;
@@ -93,7 +94,9 @@ public class MachineBlock extends CookwareBlock {
 		if (canWork && !player.isSecondaryUseActive()) {
 			this.showWork(server, pos, machine.input());
 			machine.work();
+			Discoveries.made(player, machine.output());
 		} else if (!machine.output().isEmpty() || !machine.isEmpty() && player.isSecondaryUseActive()) {
+			Discoveries.made(player, machine.output());
 			ServingBlock.giveTo(player, machine.takeOut());
 			ModSounds.play(level, pos, ModSounds.TAKE);
 		} else {

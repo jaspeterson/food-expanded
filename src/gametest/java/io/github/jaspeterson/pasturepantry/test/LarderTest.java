@@ -38,6 +38,7 @@ public class LarderTest {
 		ferment(helper, ModItems.KIMCHI, 3, Items.AIR, ModItems.CABBAGE, ModItems.CHILI_PEPPER, ModItems.GARLIC, ModItems.CABBAGE);
 		ferment(helper, ModItems.SOY_SAUCE, 3, Items.GLASS_BOTTLE, ModItems.SOYBEANS, ModItems.SOYBEANS, Items.WHEAT, ModItems.SOYBEANS);
 		ferment(helper, ModItems.CURED_OLIVES, 4, Items.AIR, ModItems.OLIVES, ModItems.OLIVES, ModItems.OLIVES, ModItems.OLIVES);
+		ferment(helper, ModItems.PICKLED_QUAIL_EGGS, 3, Items.AIR, ModItems.QUAIL_EGG, ModItems.QUAIL_EGG, ModItems.QUAIL_EGG, Items.BEETROOT);
 		helper.succeed();
 	}
 
@@ -98,6 +99,15 @@ public class LarderTest {
 		assertCooks(helper, ModRecipes.STOCKPOT, ModItems.LEMON_SHRIMP_PASTA, ModItems.RAW_SHRIMP, ModItems.RAW_SHRIMP, ModItems.RAW_PASTA,
 				ModItems.LEMON, ModItems.GARLIC, ModItems.BUTTER);
 		assertCooks(helper, ModRecipes.STOCKPOT, ModItems.COOKED_RICE, ModItems.RICE, ModItems.RICE);
+		assertCooks(helper, ModRecipes.STOCKPOT, ModItems.FRENCH_ONION_SOUP, ModItems.ONION, ModItems.ONION, ModItems.BONE_BROTH, Items.BREAD,
+				ModItems.AGED_CHEESE);
+		assertCooks(helper, ModRecipes.STOCKPOT, ModItems.HUNTERS_STEW, ModItems.RAW_VENISON, Items.BROWN_MUSHROOM, Items.CARROT, Items.POTATO);
+		assertCooks(helper, ModRecipes.SKILLET, ModItems.SCOTCH_EGGS, ModItems.FLOUR, ModItems.QUAIL_EGG, ModItems.QUAIL_EGG, ModItems.RAW_SAUSAGE);
+		assertCooks(helper, ModRecipes.SKILLET, ModItems.VENISON_STEAK_WITH_CHERRY_SAUCE, ModItems.CHERRIES, ModItems.CHERRIES, ModItems.GARLIC,
+				ModItems.RAW_VENISON);
+		assertCrafts(helper, ModItems.UNBAKED_MACARONI, ModItems.RAW_PASTA, ModItems.AGED_CHEESE, Items.MILK_BUCKET, ModItems.BUTTER, Items.BOWL,
+				Items.BOWL);
+		assertBakes(helper, ModItems.UNBAKED_MACARONI, ModItems.BAKED_MACARONI);
 		for (Item poultry : List.of(Items.CHICKEN, ModItems.RAW_DUCK, ModItems.RAW_TURKEY, ModItems.RAW_QUAIL)) {
 			assertCooks(helper, ModRecipes.STOCKPOT, ModItems.CRIMSON_CURRY, poultry, Items.CRIMSON_FUNGUS, Items.NETHER_WART, ModItems.RICE,
 					ModItems.ONION);

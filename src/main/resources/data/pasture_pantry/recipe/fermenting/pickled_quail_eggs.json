@@ -1,0 +1,13 @@
+{
+  "type": "pasture_pantry:fermenting",
+  "ingredients": [
+    "pasture_pantry:quail_egg",
+    "pasture_pantry:quail_egg",
+    "pasture_pantry:quail_egg",
+    "#c:crops/beetroot"
+  ],
+  "result": {
+    "count": 3,
+    "id": "pasture_pantry:pickled_quail_eggs"
+  }
+}

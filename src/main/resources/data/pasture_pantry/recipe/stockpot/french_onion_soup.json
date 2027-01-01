@@ -1,0 +1,15 @@
+{
+  "type": "pasture_pantry:stockpot",
+  "ingredients": [
+    "#c:crops/onion",
+    "#c:crops/onion",
+    "pasture_pantry:bone_broth",
+    "#c:foods/bread",
+    "pasture_pantry:aged_cheese"
+  ],
+  "container": "minecraft:bowl",
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:french_onion_soup"
+  }
+}

@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModSounds;
+import io.github.jaspeterson.pasturepantry.cookbook.Discoveries;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 
 import net.minecraft.core.BlockPos;
@@ -117,7 +118,10 @@ public class BrickOvenBlock extends CookwareBlock {
 				tell(level, player, "golden");
 				ModSounds.play(level, pos, ModSounds.PERFECT);
 			}
-			oven.takeDone().forEach(food -> ServingBlock.giveTo(player, food));
+			oven.takeDone().forEach(food -> {
+				Discoveries.made(player, food);
+				ServingBlock.giveTo(player, food);
+			});
 			ModSounds.play(level, pos, ModSounds.TAKE);
 			return InteractionResult.SUCCESS;
 		}

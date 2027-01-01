@@ -15,7 +15,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 
 | # | What happens | Possible fix |
 | --- | --- | --- |
-| 79 | The cookbook shows every recipe from the start. The user wants it to show only those that have "been discovered". | Waiting for the user to say what counts as discovering a recipe. |
+| 84 | The crafting table's own recipe book still shows our crafted dishes as soon as a player holds one of the ingredients, before they have found them out. | Only show them there once they have been made, as in the cookbook. |
 | 6 | Adding another steak to a skillet starts that side over for all of them. | Keep the progress, or let each piece cook separately as on the grill. |
 | 8 | When food in the oven stops sparkling, the steam looks the same as while baking. Only the food's own look says it is done. | Give finished food its own sign. |
 | 16 | Cheese curds come out of the stockpot one click at a time. | Take them all at once when no bowl is needed. |
@@ -34,9 +34,6 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | # | Concern | Possible fix |
 | --- | --- | --- |
 | 22 | Farmer villagers probably still turn wheat straight into bread. Not checked in game. | Teach them to use dough, if it is easy. The user is planning a separate mod that redesigns villagers, so nothing big here. |
-| 26 | Aged cheese isn't needed for any dish. Fresh cheese works just as well everywhere. | New dishes with aged cheese. Waiting for the user to choose some. |
-| 44 | A quail egg is worth as much as a chicken or duck egg, though it is much smaller. | New dishes with quail eggs. Waiting for the user to choose some. |
-| 46 | Venison can replace beef in Farmhouse Chili, but has no dish of its own. | New dishes with venison. Waiting for the user to choose some. |
 | 80 | How much company adds to a shared table is a guess: two minutes for each other player, and a third level of Hearty for a feast. With a full variety that makes 20 hearts, exactly as many as fit in one row. | Play a few meals together, then change the numbers. |
 | 81 | The slower fruit trees and vines are still a guess, and so is how much one tree gives now that its fruit hangs farther apart. | Count a harvest while playing. |
 | 60 | "Chairs that connect" in the plan could also mean benches. Only the tables join for now. | A bench, or chairs that join when they stand side by side. |
@@ -48,6 +45,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 27 | An animal turning the millstone, other than one cow on flat ground: horses, large animals, two animals at once, small spaces, uneven ground, and after closing and opening the world. The arm and its lead are new, and have only been looked at with one cow. | Try it in the game. |
 | 82 | Company at a shared table with real players, and sleeping with several players on a server. The tests use pretend ones. | Have a meal and a night on a server together. |
 | 83 | Whether the colors of cooking smoke can be told apart in the evening or in a dark kitchen. They were only looked at in daylight. | Fry something at night with butter, and then in a dry pan. |
+| 85 | How finding out recipes feels in real play: whether players can work out basics such as flour and dough without the book, and how often they end up stuck. | Start a new world with somebody who doesn't know the mod. |
 | 28 | How often wild crops appear in a new world. | Explore a few new worlds. |
 | 29 | Anything with more than one player, such as two people using the same skillet or oven. | Play on a server together. |
 | 30 | How the timing feels in real play. The tests skip ahead, so nobody has judged whether the flips and stirs are too fast or too slow. | Cook a few meals. |
@@ -116,3 +114,7 @@ Numbers are never reused. When something is settled, move it to [Settled](#settl
 | 69 | A fruit tree's trunk couldn't be picked up. | An axe with Silk Touch gives it. Otherwise it still gives sticks. |
 | 70 | Fruit hung very densely. | It never hangs next to other fruit now, and wild trees start with less. |
 | 73 | Variety and a feast together give many hearts. | Left as it is: let players experiment. |
+| 79 | The cookbook showed every recipe from the start. | It only shows what the player has made. |
+| 26 | Aged cheese wasn't needed for any dish. | French Onion Soup and Baked Macaroni need it. |
+| 44 | Quail eggs were no different from other eggs. | Scotch Eggs and Pickled Quail Eggs need them. They still work as any egg, too. |
+| 46 | Venison had no dish of its own. | Hunter's Stew, and Venison Steak with Cherry Sauce. |

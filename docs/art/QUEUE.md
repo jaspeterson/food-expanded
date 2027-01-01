@@ -523,6 +523,50 @@ Sounds come first. They were made once, and the user wants all of them again wit
   - **Done when:** It looks fastened to the stone and not stuck into it, the ring can be seen from a few blocks away, and the gallery shows no red problems.
   - **Notes:**
 
+- [ ] **ART-145: Dishes with cheese, quail eggs, and venison**
+  - **Make:** Seven sprites. *French Onion Soup:* a wooden bowl of dark brown broth, almost covered by a slice of toast with melted golden cheese that runs over the rim in one or two strings. *Unbaked Macaroni:* a wooden bowl of pale, cream-colored macaroni with small, still solid bits of cheese on top. *Baked Macaroni:* the same bowl with a bubbling, golden brown crust, and a few curved noodles showing at the edge. *Scotch Eggs:* one whole egg in a crisp brown crust, and in front of it one cut in half, with a ring of sausage, white, and a bright yolk. *Pickled Quail Eggs:* three small peeled eggs, stained pink by beetroot, one of them cut open to show its yellow yolk. *Hunter's Stew:* a wooden bowl of thick, dark brown stew with chunks of meat, slices of mushroom, and a little orange carrot. *Venison Steak with Cherry Sauce:* a thick, seared steak, pink at the cut edge, with glossy dark red sauce and two cherries on top, and no bowl or plate.
+  - **Files:** `assets/pasture_pantry/textures/item/french_onion_soup.png`, `assets/pasture_pantry/textures/item/unbaked_macaroni.png`, `assets/pasture_pantry/textures/item/baked_macaroni.png`, `assets/pasture_pantry/textures/item/scotch_eggs.png`, `assets/pasture_pantry/textures/item/pickled_quail_eggs.png`, `assets/pasture_pantry/textures/item/hunters_stew.png`, `assets/pasture_pantry/textures/item/venison_steak_with_cherry_sauce.png`
+  - **Size:** 16×16 each, with a transparent background.
+  - **Reference:** Our own `assets/pasture_pantry/textures/item/borscht.png`, `farmhouse_chili.png`, and `uncooked_roast.png` for the bowls and the style. `aged_cheese.png`, `quail_egg.png`, `cooked_venison.png`, and `cherries.png` are what goes into them.
+  - **Done when:** Each can be told apart at inventory size, also from the older dishes: the stew from Farmhouse Chili and vanilla's rabbit stew, the steak from plain Cooked Venison, and baked from unbaked macaroni by color alone.
+  - **Notes:**
+
+- [ ] **ART-146: French Onion Soup, placed**
+  - **Make:** The dish from ART-145 as a small 3D model for plates and platters: a wooden bowl of dark broth with a thick slice of toast lying in it, and melted golden cheese over the toast that hangs over the rim in one or two places.
+  - **Files:** `assets/pasture_pantry/models/block/french_onion_soup.json`, `assets/pasture_pantry/textures/block/french_onion_soup.png`
+  - **Source:** `art/blockbench/french_onion_soup.bbmodel`
+  - **Size:** The same bowl, size, and position as Borscht from ART-018, so that they look like one set of dishes. The texture is 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/models/block/borscht.json` and `farmhouse_chili.json`, which are the same kind of thing.
+  - **Done when:** It matches its sprite, and looks good on a plate and on a serving platter. The gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-147: Baked Macaroni, placed**
+  - **Make:** The dish from ART-145 as a small 3D model for plates and platters: a wooden bowl with a slightly domed, golden brown cheese crust, and a few curved noodles sticking out at the edge.
+  - **Files:** `assets/pasture_pantry/models/block/baked_macaroni.json`, `assets/pasture_pantry/textures/block/baked_macaroni.png`
+  - **Source:** `art/blockbench/baked_macaroni.bbmodel`
+  - **Size:** The same bowl, size, and position as Borscht from ART-018, so that they look like one set of dishes. The texture is 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/models/block/borscht.json` and `farmhouse_chili.json`, which are the same kind of thing.
+  - **Done when:** It matches its sprite, and looks good on a plate and on a serving platter. The gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-148: Hunter's Stew, placed**
+  - **Make:** The dish from ART-145 as a small 3D model for plates and platters: a wooden bowl of thick, dark brown stew, with raised chunks of meat, a few slices of mushroom, and pieces of carrot and potato.
+  - **Files:** `assets/pasture_pantry/models/block/hunters_stew.json`, `assets/pasture_pantry/textures/block/hunters_stew.png`
+  - **Source:** `art/blockbench/hunters_stew.bbmodel`
+  - **Size:** The same bowl, size, and position as Borscht from ART-018, so that they look like one set of dishes. The texture is 64×64.
+  - **Reference:** Our own `assets/pasture_pantry/models/block/borscht.json` and `farmhouse_chili.json`, which are the same kind of thing.
+  - **Done when:** It matches its sprite, and looks good on a plate and on a serving platter. The gallery shows no red problems.
+  - **Notes:**
+
+- [ ] **ART-149: Venison Steak with Cherry Sauce, placed**
+  - **Make:** The dish from ART-145 as a small 3D model for plates and platters: a thick, seared steak with a pink cut edge, a puddle of glossy dark red sauce that runs down one side, and two whole cherries on top. No bowl and no plate, because it lies on ours.
+  - **Files:** `assets/pasture_pantry/models/block/venison_steak_with_cherry_sauce.json`, `assets/pasture_pantry/textures/block/venison_steak_with_cherry_sauce.png`
+  - **Source:** `art/blockbench/venison_steak_with_cherry_sauce.bbmodel`
+  - **Size:** About 10 wide, 4 high, and 8 deep, centered on X and Z 8 and standing on Y 0. At most 12 cubes, and a 32×32 or 64×64 texture.
+  - **Reference:** Our own `assets/pasture_pantry/textures/item/cooked_venison.png` for the meat and `cherries.png` for the fruit. `assets/pasture_pantry/models/block/borscht.json` shows how big a dish is.
+  - **Done when:** It matches its sprite, and looks good on a plate and on a serving platter. The gallery shows no red problems.
+  - **Notes:**
+
 ## Paused
 
 Nothing is paused right now. Work that the user can't review for a while goes here, with a line that says what it is and until when. Astra skips it, whatever its mark says, and changes nothing about it. Opus moves it back to **To do** when the user says so.

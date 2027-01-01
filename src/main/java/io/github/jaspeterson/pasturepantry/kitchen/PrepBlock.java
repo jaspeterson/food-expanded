@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.Optional;
 
 import io.github.jaspeterson.pasturepantry.ModSounds;
+import io.github.jaspeterson.pasturepantry.cookbook.Discoveries;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 
 import net.minecraft.core.BlockPos;
@@ -80,7 +81,7 @@ public class PrepBlock extends ServingBlock {
 				if (recipe.isEmpty()) {
 					return InteractionResult.PASS;
 				}
-				if (this.work(level, pos, counter, recipe.get())) {
+				if (this.work(level, pos, counter, recipe.get(), player)) {
 					stack.hurtAndBreak(1, player, hand);
 					this.hint(level, player, "done");
 				}
@@ -115,7 +116,7 @@ public class PrepBlock extends ServingBlock {
 		}
 		Optional<PrepRecipe> recipe = readyRecipe(level, counter.food(), PrepRecipe.Tool.HANDS);
 		if (recipe.isPresent() && !player.isSecondaryUseActive()) {
-			this.work(level, pos, counter, recipe.get());
+			this.work(level, pos, counter, recipe.get(), player);
 		} else if (!level.isClientSide()) {
 			giveTo(player, counter.take(0, counter.food().getCount()));
 			ModSounds.play(level, pos, ModSounds.TAKE);
@@ -128,7 +129,7 @@ public class PrepBlock extends ServingBlock {
 	}
 
 	/** One chop or knead. Returns whether it finished a piece. */
-	private boolean work(Level level, BlockPos pos, PrepBlockEntity counter, PrepRecipe recipe) {
+	private boolean work(Level level, BlockPos pos, PrepBlockEntity counter, PrepRecipe recipe, Player player) {
 		if (!(level instanceof ServerLevel server)) {
 			return false;
 		}
@@ -146,6 +147,7 @@ public class PrepBlock extends ServingBlock {
 			return false;
 		}
 		this.finish(level, pos, counter, recipe);
+		Discoveries.made(player, recipe.result().create());
 		return true;
 	}
 

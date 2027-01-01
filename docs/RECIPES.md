@@ -20,8 +20,12 @@ Every food in Pasture & Pantry, and how it is made.
 | Rabbit Ragù (×2) | Stockpot, served in a bowl | Raw rabbit, raw pasta, 2 tomatoes, garlic, any mushroom | 14 | 0.7 | Hearty 5:00 |
 | Sunday Roast | Brick oven | Uncooked Roast | 14 | 0.7 | Hearty 5:00 |
 | Roast Turkey (×6) | Brick oven | Uncooked Turkey | 14 | 0.7 | Hearty 4:00 |
+| French Onion Soup (×2) | Stockpot, served in a bowl | 2 onions, bone broth, any bread, aged cheese | 14 | 0.7 | Hearty 5:00 |
+| Baked Macaroni | Brick oven | Unbaked Macaroni | 14 | 0.7 | Hearty 4:00 |
 | Crimson Curry (×2) | Stockpot, served in a bowl | Any raw poultry, crimson fungus, nether wart, rice, onion | 14 | 0.7 | Hearty 4:00, Fire Resistance 0:30 |
 | Bamboo Pork Stir-Fry (×2) | Stockpot, served in a bowl | Raw porkchop, bamboo, carrot, dried kelp, garlic | 12 | 0.7 | Hearty 3:00 |
+| Hunter's Stew (×2) | Stockpot, served in a bowl | Raw venison, any mushroom, carrot, potato | 12 | 0.7 | Hearty 3:00 |
+| Venison Steak with Cherry Sauce (×2) | Skillet | 2 cherries, garlic, raw venison | 12 | 0.7 | Hearty 3:00 |
 | Borscht (×2) | Stockpot, served in a bowl | Beetroot, cabbage, potato, raw mutton | 12 | 0.7 | Hearty 3:00 |
 | Kimchi Fried Rice (×2) | Stockpot, served in a bowl | 2 rice, kimchi, any egg, soy sauce | 12 | 0.7 | Hearty 3:00 |
 | Crab Boil (×4) | Stockpot, taken by hand | 2 raw crab, raw shrimp, corn, potato, lemon | 12 | 0.7 | Hearty 4:00 |
@@ -36,6 +40,7 @@ Every food in Pasture & Pantry, and how it is made.
 | Cactus Beef Wrap | Crafting | Bread, cooked beef, cactus, tomato | 10 | 0.7 |
 | Bacon and Eggs | Crafting | 2 crispy bacon, fried egg, bread | 10 | 0.7 |
 | Sausage Hash (×2) | Skillet | Smoked sausage, potato, cabbage, onion | 10 | 0.7 |
+| Scotch Eggs (×2) | Skillet | Flour, 2 quail eggs, raw sausage | 9 | 0.7 |
 | Garden Pizza | Brick oven | Unbaked Pizza | 9 | 0.7 |
 | Grilled Ribs | Grill, campfire, furnace, or smoker | Raw Ribs. Leaves a bone. | 9 | 0.8 |
 | Garden Skewer | Grill or campfire | Raw Garden Skewer | 8 | 0.7 |
@@ -112,6 +117,7 @@ Killing an animal with a cleaver gives its carcass. Big ones are skinned on a ha
 | --- | --- | --- | --- | --- |
 | Sauerkraut (×3) | Fermenting crock, one day | 3 cabbages | 3 | 0.6 |
 | Kimchi (×3) | Fermenting crock, one day | 2 cabbages, chili pepper, garlic | 4 | 0.6 |
+| Pickled Quail Eggs (×3) | Fermenting crock, one day | 3 quail eggs, beetroot | 6 | 0.6 |
 | Cured Olives (×4) | Fermenting crock, one day | 4 olives | 3 | 0.6 |
 | Soy Sauce (×3) | Fermenting crock, one day, served in a glass bottle | 3 soybeans, wheat | not eaten | |
 | Strawberry Jam (×2) | Stockpot, served in a glass bottle | 3 strawberries, sugar | 4 | 0.4 |
@@ -142,6 +148,7 @@ These are put together at a crafting table, then cooked into the food they are n
 | Unbaked Focaccia (×2) | Wheat dough, cured olives, garlic, and cooking oil, butter, or lard |
 | Unbaked Glazed Ham | Smoked ham, honey bottle, apple |
 | Unbaked Pizza (×2) | Wheat dough, tomato, any cheese, garlic |
+| Unbaked Macaroni (×2) | Raw pasta, aged cheese, bucket of milk, butter, 2 bowls |
 | Unbaked Pot Pie (×2) | Wheat dough, any raw poultry, carrot, potato, onion |
 | Unbaked Shortcake (×2) | Wheat dough, 2 strawberries, butter, sugar |
 | Uncooked Roast (×2) | Raw mutton, potato, carrot, onion, cooking oil, butter, or lard, 2 bowls |

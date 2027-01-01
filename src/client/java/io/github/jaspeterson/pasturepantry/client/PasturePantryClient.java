@@ -18,6 +18,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -27,7 +28,9 @@ public class PasturePantryClient implements ClientModInitializer {
 		HeartBar.init();
 		SprinklerPreview.init();
 		ClientPlayNetworking.registerGlobalReceiver(Cookbook.OpenPayload.TYPE,
-				(payload, context) -> context.client().gui.setScreen(new CookbookScreen(payload.pages())));
+				(payload, context) -> context.client().gui.setScreen(new CookbookScreen(payload.pages(), payload.total())));
+		ClientPlayNetworking.registerGlobalReceiver(Cookbook.DiscoveredPayload.TYPE, (payload, context) -> context.client().gui.toastManager()
+				.addToast(new DiscoveryToast(new ItemStack(payload.food()), context.client().font)));
 		register(ModBlocks.SERVING_ENTITY, ServingRenderer::new);
 		register(ModBlocks.PREP_ENTITY, ServingRenderer::new);
 		register(ModBlocks.STOCKPOT_ENTITY, context -> new StockpotRenderer<>(context, StockpotRenderer.Shape.STOCKPOT));

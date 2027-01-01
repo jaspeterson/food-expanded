@@ -2,6 +2,7 @@ package io.github.jaspeterson.pasturepantry;
 
 import io.github.jaspeterson.pasturepantry.butchery.Carcasses;
 import io.github.jaspeterson.pasturepantry.cookbook.Cookbook;
+import io.github.jaspeterson.pasturepantry.cookbook.Discoveries;
 import io.github.jaspeterson.pasturepantry.farming.CropRotation;
 import io.github.jaspeterson.pasturepantry.feast.Diet;
 import io.github.jaspeterson.pasturepantry.feast.TastedDishes;
@@ -36,6 +37,7 @@ public class PasturePantry implements ModInitializer {
 		CropRotation.init();
 		TastedDishes.init();
 		Diet.init();
+		Discoveries.init();
 		Cookbook.init();
 		LOGGER.info("Pasture & Pantry loaded");
 	}

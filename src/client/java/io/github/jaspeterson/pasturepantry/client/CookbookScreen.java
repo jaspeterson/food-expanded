@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-import io.github.jaspeterson.pasturepantry.DishItem;
 import io.github.jaspeterson.pasturepantry.PasturePantry;
 import io.github.jaspeterson.pasturepantry.cookbook.Page;
 import io.github.jaspeterson.pasturepantry.feast.TastedDishes;
@@ -26,7 +25,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-/** The cookbook, open on two pages: every food on the left, and how to make the chosen one on the right. */
+/** The cookbook, open on two pages: every food that the reader has made on the left, and how to make the chosen one on the right. */
 public class CookbookScreen extends Screen {
 	private static final Identifier BOOK = PasturePantry.id("textures/gui/cookbook.png");
 	/** How far the cover sticks out around the pages. */
@@ -51,6 +50,8 @@ public class CookbookScreen extends Screen {
 	private static final int TASTED = 0xFF5E8C3A;
 
 	private final List<Page> pages;
+	/** How many pages there are to discover. */
+	private final int total;
 	/** The pages that match the search, which the left side shows. */
 	private List<Page> found;
 	private int leaf;
@@ -64,9 +65,10 @@ public class CookbookScreen extends Screen {
 	private Button otherWay;
 	private EditBox search;
 
-	public CookbookScreen(List<Page> pages) {
+	public CookbookScreen(List<Page> pages, int total) {
 		super(Component.translatable("item.pasture_pantry.cookbook"));
 		this.pages = pages;
+		this.total = total;
 		this.found = pages;
 		this.chosen = pages.isEmpty() ? null : pages.getFirst();
 	}
@@ -85,7 +87,6 @@ public class CookbookScreen extends Screen {
 		this.search.setBordered(false);
 		this.search.setTextColor(INK);
 		this.search.setTextShadow(false);
-		this.search.setHint(Component.translatable("cookbook.pasture_pantry.search").withColor(FAINT_INK));
 		this.search.setValue(searched);
 		this.search.setResponder(this::search);
 		this.addRenderableWidget(this.search);
@@ -210,13 +211,21 @@ public class CookbookScreen extends Screen {
 	private void drawFoods(GuiGraphicsExtractor graphics, Set<Identifier> tasted) {
 		int x = this.left + MARGIN;
 		graphics.text(this.font, this.title, x, this.top + MARGIN - 4, INK, false);
-		long dishes = this.pages.stream().filter(page -> page.food().value() instanceof DishItem).count();
-		Component count = Component.translatable("cookbook.pasture_pantry.tasted_count", tasted.size(), dishes);
+		Component count = Component.translatable("cookbook.pasture_pantry.discovered_count", this.pages.size(), this.total);
 		graphics.text(this.font, count, x + TEXT_WIDTH - this.font.width(count), this.top + MARGIN - 4, FAINT_INK, false);
 
 		graphics.fill(x, this.top + SEARCH_TOP + this.font.lineHeight, x + TEXT_WIDTH, this.top + SEARCH_TOP + this.font.lineHeight + 1, FAINT_INK);
+		if (this.search.getValue().isEmpty() && !this.search.isFocused()) {
+			// The box's own hint always has a shadow, which smudges on paper.
+			graphics.text(this.font, this.search.getMessage(), x, this.top + SEARCH_TOP, FAINT_INK, false);
+		}
 		if (this.found.isEmpty()) {
-			graphics.text(this.font, Component.translatable("cookbook.pasture_pantry.nothing_found"), x, this.top + GRID_TOP + 4, FAINT_INK, false);
+			int y = this.top + GRID_TOP + 4;
+			for (FormattedCharSequence line : this.font.split(Component.translatable("cookbook.pasture_pantry."
+					+ (this.pages.isEmpty() ? "nothing_discovered" : "nothing_found")), TEXT_WIDTH)) {
+				graphics.text(this.font, line, x, y, FAINT_INK, false);
+				y += this.font.lineHeight;
+			}
 		}
 
 		int hovered = this.pageAt(graphics.mouseX(), graphics.mouseY());

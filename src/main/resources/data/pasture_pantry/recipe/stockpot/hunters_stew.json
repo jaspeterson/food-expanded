@@ -1,0 +1,14 @@
+{
+  "type": "pasture_pantry:stockpot",
+  "ingredients": [
+    "pasture_pantry:raw_venison",
+    "#c:mushrooms",
+    "#c:crops/carrot",
+    "#c:crops/potato"
+  ],
+  "container": "minecraft:bowl",
+  "result": {
+    "count": 2,
+    "id": "pasture_pantry:hunters_stew"
+  }
+}

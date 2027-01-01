@@ -1,0 +1,7 @@
+{
+  "type": "pasture_pantry:baking",
+  "ingredient": "pasture_pantry:unbaked_macaroni",
+  "result": {
+    "id": "pasture_pantry:baked_macaroni"
+  }
+}

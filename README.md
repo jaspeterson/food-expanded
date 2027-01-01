@@ -21,7 +21,7 @@ It requires Minecraft 26.4.1 and Fabric API.
 11. Ferment vegetables in a crock, and cook fruit into preserves.
 12. Put your food on plates and serving dishes, and eat at the table. The more different foods are out, the longer everyone stays Hearty. Eating many different dishes makes you Wholesome, which gives extra hearts for a while.
 
-Craft a cookbook from a book and any crop to look up how every food in the mod is made.
+Craft a cookbook from a book and any crop. It writes down every food that you make, so that you can look up how you did it.
 
 All the food is in [Foods and recipes](docs/RECIPES.md), and the recipes for tools and cookware are in the [design doc](docs/DESIGN.md#kitchen).
 

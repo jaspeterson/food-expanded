@@ -22,6 +22,7 @@ import io.github.jaspeterson.pasturepantry.care.NestBoxBlock;
 import io.github.jaspeterson.pasturepantry.care.TroughBlock;
 import io.github.jaspeterson.pasturepantry.client.CookbookScreen;
 import io.github.jaspeterson.pasturepantry.cookbook.Cookbook;
+import io.github.jaspeterson.pasturepantry.cookbook.Discoveries;
 import io.github.jaspeterson.pasturepantry.farming.ScarecrowBlock;
 import io.github.jaspeterson.pasturepantry.farming.TallCropBlock;
 import io.github.jaspeterson.pasturepantry.farming.TrellisBlock;
@@ -565,6 +566,20 @@ public class TablePhotoTest implements FabricClientGameTest {
 		game.getServer().runCommand("tp @a 240.5 -59.4 2.3 180 40");
 		context.waitTicks(40);
 		context.takeScreenshot("cookbook_block");
+		game.getServer().runOnServer(server -> Cookbook.open(server.getPlayerList().getPlayers().getFirst()));
+		context.waitForScreen(CookbookScreen.class);
+		context.takeScreenshot("cookbook_empty");
+		context.setScreen(() -> null);
+		// The first thing made slides in at the corner. The rest would take minutes to do the same.
+		game.getServer().runOnServer(server -> Discoveries.made(server.getPlayerList().getPlayers().getFirst(),
+				new ItemStack(ModItems.VENISON_STEAK_WITH_CHERRY_SAUCE)));
+		context.waitTicks(25);
+		context.takeScreenshot("cookbook_discovered");
+		game.getServer().runOnServer(server -> List.of(ModItems.REEF_PAELLA, ModItems.BORSCHT, ModItems.RABBIT_RAGU, ModItems.GARDEN_PIZZA,
+				ModItems.BONE_BROTH, ModItems.FRENCH_ONION_SOUP, ModItems.JAM_TOAST, ModItems.COOKING_OIL, ModItems.FLOUR, ModItems.WHEAT_DOUGH,
+				ModItems.BUTTER).forEach(food -> Discoveries.made(server.getPlayerList().getPlayers().getFirst(), new ItemStack(food))));
+		context.waitTicks(5);
+		context.runOnClient(client -> client.gui.toastManager().clear());
 		game.getServer().runOnServer(server -> Cookbook.open(server.getPlayerList().getPlayers().getFirst()));
 		context.waitForScreen(CookbookScreen.class);
 		context.takeScreenshot("cookbook");

@@ -8,7 +8,7 @@ The first version, for Minecraft 26.4.1 with Fabric API.
 
 - Prepare food by hand on a kitchen counter, and cook it in a stockpot, skillet, grill, or brick oven. There are no menus: you put things in, stir, flip, and take them out. Good timing gives a bonus.
 - Grind flour in a millstone, by hand or with an animal that drags its arm around. Churn butter, press and age cheese, and ferment vegetables in a crock. Food ages while you sleep, too.
-- More than 50 dishes, and a cookbook that shows how to make all of them, with a search.
+- More than 50 dishes, and a cookbook that writes down each recipe once you have made it, with a search.
 
 ### The table
 

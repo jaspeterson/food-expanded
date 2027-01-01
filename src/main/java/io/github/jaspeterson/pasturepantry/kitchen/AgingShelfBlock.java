@@ -2,6 +2,7 @@ package io.github.jaspeterson.pasturepantry.kitchen;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModTags;
+import io.github.jaspeterson.pasturepantry.cookbook.Discoveries;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 
 import net.minecraft.core.BlockPos;
@@ -60,9 +61,11 @@ public class AgingShelfBlock extends ServingBlock {
 	/** Takes food that is done. What is still aging only comes off while sneaking, and otherwise says how long it takes. */
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-		if (!player.isSecondaryUseActive() && level.getBlockEntity(pos) instanceof AgingShelfBlockEntity shelf) {
+		if (level.getBlockEntity(pos) instanceof AgingShelfBlockEntity shelf) {
 			int pile = shelf.findFilled(this.pileAt(hit, pos));
-			if (pile >= 0 && shelf.timeLeft(pile).isPresent()) {
+			if (pile >= 0 && shelf.timeLeft(pile).isEmpty()) {
+				Discoveries.made(player, shelf.getPile(pile));
+			} else if (pile >= 0 && !player.isSecondaryUseActive()) {
 				tell(level, player, Component.translatable("message.pasture_pantry.aging_shelf.aging",
 						FoodClock.describe(shelf.timeLeft(pile).getAsLong())));
 				return InteractionResult.SUCCESS;

@@ -20,6 +20,7 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import io.github.jaspeterson.pasturepantry.ModBlocks;
 import io.github.jaspeterson.pasturepantry.ModSounds;
+import io.github.jaspeterson.pasturepantry.cookbook.Discoveries;
 import io.github.jaspeterson.pasturepantry.serving.ServingBlock;
 
 /** Pack it with vegetables by hand, and come back the next day. It closes by itself once a recipe is complete. */
@@ -71,7 +72,9 @@ public class FermentingCrockBlock extends CookwareBlock {
 				return InteractionResult.TRY_WITH_EMPTY_HAND;
 			}
 			if (!level.isClientSide()) {
-				player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, crock.serve(1)));
+				ItemStack serving = crock.serve(1);
+				Discoveries.made(player, serving);
+				player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, serving));
 				ModSounds.play(level, pos, ModSounds.CROCK_TAKE);
 			}
 			return InteractionResult.SUCCESS;
@@ -98,7 +101,9 @@ public class FermentingCrockBlock extends CookwareBlock {
 		}
 		if (!crock.meal().isEmpty()) {
 			if (crock.container().isEmpty()) {
-				ServingBlock.giveTo(player, crock.serve(1));
+				ItemStack serving = crock.serve(1);
+				Discoveries.made(player, serving);
+				ServingBlock.giveTo(player, serving);
 				ModSounds.play(level, pos, ModSounds.CROCK_TAKE);
 			} else {
 				tell(level, player, "ready", crock.meal().getHoverName(), crock.meal().getCount(), crock.container().getHoverName());

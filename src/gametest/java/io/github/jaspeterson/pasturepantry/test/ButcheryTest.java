@@ -212,19 +212,22 @@ public class ButcheryTest {
 		helper.succeed();
 	}
 
+	/** Waits a moment, because CheeseTest measures the same clock in its first few ticks. */
 	@GameTest
 	public void racksCatchUpOnTime(GameTestHelper helper) {
-		DryingRackBlockEntity rack = rack(helper, BLOCK);
-		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-		Hands.hold(player, ModItems.RAW_HIDE, 1);
-		Hands.click(helper, player, BLOCK);
-		FoodClock.skip(helper.getLevel(), DRYING - 1);
-		rack.catchUp(helper.getLevel());
-		helper.assertFalse(rack.hasDone(), "The hide should need one more tick");
-		FoodClock.skip(helper.getLevel(), 1);
-		rack.catchUp(helper.getLevel());
-		helper.assertTrue(rack.hasDone(), "The hide should have dried while everybody slept");
-		helper.succeed();
+		helper.runAfterDelay(20, () -> {
+			DryingRackBlockEntity rack = rack(helper, BLOCK);
+			Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+			Hands.hold(player, ModItems.RAW_HIDE, 1);
+			Hands.click(helper, player, BLOCK);
+			FoodClock.skip(helper.getLevel(), DRYING - 1);
+			rack.catchUp(helper.getLevel());
+			helper.assertFalse(rack.hasDone(), "The hide should need one more tick");
+			FoodClock.skip(helper.getLevel(), 1);
+			rack.catchUp(helper.getLevel());
+			helper.assertTrue(rack.hasDone(), "The hide should have dried while everybody slept");
+			helper.succeed();
+		});
 	}
 
 	@GameTest
